@@ -89,7 +89,7 @@ jobs:
           aws configure set output json
 
       - name: Install Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: src/aws-type-downloader/go.mod
           cache-dependency-path: src/aws-type-downloader/go.sum
@@ -297,6 +297,7 @@ jobs:
           committer: ${{ steps.bot-details.outputs.name-email }}
           author: ${{ steps.bot-details.outputs.name-email }}
           signoff: true
+          base: main
           branch: ${{ env.PR_BRANCH }}
           delete-branch: true
           title: |
