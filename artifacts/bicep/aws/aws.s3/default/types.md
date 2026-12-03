@@ -48,6 +48,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.S3/BucketPolicyProperties](#awss3bucketpolicyproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.S3/BucketRequestPayment@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.S3/BucketRequestPaymentProperties](#awss3bucketrequestpaymentproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.S3/MultiRegionAccessPoint@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -63,6 +71,14 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.S3/MultiRegionAccessPointPolicyProperties](#awss3multiregionaccesspointpolicyproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.S3/MultiRegionAccessPointRoutes@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.S3/MultiRegionAccessPointRoutesProperties](#awss3multiregionaccesspointroutesproperties) (Required, Identifier): properties of the resource
 
 ## Resource AWS.S3/StorageLens@default
 * **Readable Scope(s)**: None
@@ -242,6 +258,11 @@
 * **WebsiteConfiguration**: [WebsiteConfiguration](#websiteconfiguration): Information used to configure the bucket as a static website. For more information, see [Hosting Websites on Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteHosting.html).
 * **WebsiteURL**: string (ReadOnly)
 
+## AWS.S3/BucketRequestPaymentProperties
+### Properties
+* **Bucket**: string (Required, Identifier): The name of the bucket.
+* **RequestPaymentConfiguration**: [RequestPaymentConfiguration](#requestpaymentconfiguration) (Required)
+
 ## AWS.S3/MultiRegionAccessPointPolicyProperties
 ### Properties
 * **MrapName**: string (Required, Identifier): The name of the Multi Region Access Point to apply policy
@@ -255,6 +276,11 @@
 * **Name**: string (Identifier): The name you want to assign to this Multi Region Access Point.
 * **PublicAccessBlockConfiguration**: [PublicAccessBlockConfiguration](#publicaccessblockconfiguration): The PublicAccessBlock configuration that you want to apply to this Multi Region Access Point. You can enable the configuration options in any combination. For more information about when Amazon S3 considers a bucket or object public, see https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status 'The Meaning of Public' in the Amazon Simple Storage Service Developer Guide.
 * **Regions**: [Region](#region)[] (Required): The list of buckets that you want to associate this Multi Region Access Point with.
+
+## AWS.S3/MultiRegionAccessPointRoutesProperties
+### Properties
+* **Mrap**: string (Required, Identifier): The ARN of the Multi-Region Access Point, such as arn:aws:s3::123456789012:accesspoint/mfzwi23gnjvgw.mrap.
+* **Routes**: [Route](#route)[] (Required): Every route of the Multi-Region Access Point, one for each of its buckets.
 
 ## AWS.S3/StorageLensGroupProperties
 ### Properties
@@ -312,6 +338,20 @@
 * **ExposedHeaders**: string[]: One or more headers in the response that you want customers to be able to access from their applications (for example, from a JavaScript ``XMLHttpRequest`` object).
 * **Id**: string: A unique identifier for this rule. The value must be no more than 255 characters.
 * **MaxAge**: int: The time in seconds that your browser is to cache the preflight response for the specified resource.
+
+## CostAndUsageReportsPrefixLevel
+### Properties
+* **IsEnabled**: bool (Required): Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+* **SelectionCriteria**: [CostAndUsageReportsSelectionCriteria](#costandusagereportsselectioncriteria)
+
+## CostAndUsageReportsPublish
+### Properties
+* **PrefixLevel**: [CostAndUsageReportsPrefixLevel](#costandusagereportsprefixlevel)
+
+## CostAndUsageReportsSelectionCriteria
+### Properties
+* **MaxDepth**: int: The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+* **MinDepth**: int: The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
 
 ## DataExport
 ### Properties
@@ -382,8 +422,12 @@
 
 ## Grantee
 ### Properties
-* **GranteeIdentifier**: string (Required): The unique identifier of the Grantee
-* **GranteeType**: string (Required): Configures the transfer acceleration state for an Amazon S3 bucket.
+* **GranteeIdentifier**: string (Required): The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
+* **GranteeType**: string (Required): The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
+
+## IntAccessTiers
+### Properties
+* **IsEnabled**: bool: Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
 
 ## IntelligentTieringConfiguration
 ### Properties
@@ -683,6 +727,16 @@ Enabling this setting doesn't affect previously stored bucket policies, except t
 * **Minutes**: int (Required): Contains an integer specifying time in minutes. 
   Valid value: 15
 
+## RequestPaymentConfiguration
+### Properties
+* **Payer**: string (Required): Who pays for requests to the bucket and for data downloaded from it: Requester or BucketOwner.
+
+## Route
+### Properties
+* **Bucket**: string: The name of the bucket.
+* **Region**: string: The Region of the bucket.
+* **TrafficDialPercentage**: int (Required): 100 makes the route active, so the Multi-Region Access Point sends requests to the bucket, and 0 makes it passive. S3 takes no other value. At least one route must be active.
+
 ## RoutingRule
 ### Properties
 * **RedirectRule**: [RedirectRule](#redirectrule) (Required): Container for redirect information. You can redirect requests to another host, to another page, or with another protocol. In the event of an error, you can specify a different error code to return.
@@ -785,11 +839,13 @@ Enabling this setting doesn't affect previously stored bucket policies, except t
 ### Properties
 * **AccountLevel**: [AccountLevel](#accountlevel) (Required)
 * **AwsOrg**: [AwsOrg](#awsorg)
+* **CostAndUsageReportsPublish**: [CostAndUsageReportsPublish](#costandusagereportspublish)
 * **DataExport**: [DataExport](#dataexport)
 * **Exclude**: [BucketsAndRegions](#bucketsandregions)
 * **ExpandedPrefixesDataExport**: [StorageLensExpandedPrefixesDataExport](#storagelensexpandedprefixesdataexport)
 * **Id**: string (Required)
 * **Include**: [BucketsAndRegions](#bucketsandregions)
+* **IntAccessTiers**: [IntAccessTiers](#intaccesstiers)
 * **IsEnabled**: bool (Required): Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.
 * **PrefixDelimiter**: string: The delimiter to divide S3 key into hierarchy of prefixes.
 * **StorageLensArn**: string (ReadOnly): The ARN for the Amazon S3 Storage Lens configuration.

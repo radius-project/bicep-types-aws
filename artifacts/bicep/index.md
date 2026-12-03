@@ -27,6 +27,9 @@
 * **Link**: [default](aws/aws.acmpca/default/types.md#resource-awsacmpcapermissiondefault)
 
 ## aws.agentregistry
+### aws.agentregistry/publisher
+* **Link**: [default](aws/aws.agentregistry/default/types.md#resource-awsagentregistrypublisherdefault)
+
 ### aws.agentregistry/registry
 * **Link**: [default](aws/aws.agentregistry/default/types.md#resource-awsagentregistryregistrydefault)
 
@@ -59,6 +62,34 @@
 
 ### aws.amplify/webhook
 * **Link**: [default](aws/aws.amplify/default/types.md#resource-awsamplifywebhookdefault)
+
+## aws.amplifygen3
+### aws.amplifygen3/alias
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3aliasdefault)
+
+### aws.amplifygen3/app
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3appdefault)
+
+### aws.amplifygen3/branch
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3branchdefault)
+
+### aws.amplifygen3/deployment
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3deploymentdefault)
+
+### aws.amplifygen3/domainassociation
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3domainassociationdefault)
+
+### aws.amplifygen3/environment
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3environmentdefault)
+
+### aws.amplifygen3/integrationconfiguration
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3integrationconfigurationdefault)
+
+### aws.amplifygen3/integrationconnection
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3integrationconnectiondefault)
+
+### aws.amplifygen3/networkconnector
+* **Link**: [default](aws/aws.amplifygen3/default/types.md#resource-awsamplifygen3networkconnectordefault)
 
 ## aws.amplifyuibuilder
 ### aws.amplifyuibuilder/codegenjob
@@ -185,6 +216,43 @@
 
 ### aws.apigatewayv2/vpclink
 * **Link**: [default](aws/aws.apigatewayv2/default/types.md#resource-awsapigatewayv2vpclinkdefault)
+
+## aws.apiportal
+### aws.apiportal/discoveryconfiguration
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportaldiscoveryconfigurationdefault)
+
+### aws.apiportal/discoveryenablement
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportaldiscoveryenablementdefault)
+
+### aws.apiportal/managedapi
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalmanagedapidefault)
+
+### aws.apiportal/organizationdiscoveryconfiguration
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalorganizationdiscoveryconfigurationdefault)
+
+### aws.apiportal/portal
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalportaldefault)
+
+### aws.apiportal/portalpublication
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalportalpublicationdefault)
+
+### aws.apiportal/product
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalproductdefault)
+
+### aws.apiportal/productapipage
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalproductapipagedefault)
+
+### aws.apiportal/productdisplayorder
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalproductdisplayorderdefault)
+
+### aws.apiportal/productmanagedapiassociation
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalproductmanagedapiassociationdefault)
+
+### aws.apiportal/productpage
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalproductpagedefault)
+
+### aws.apiportal/productsharingpolicy
+* **Link**: [default](aws/aws.apiportal/default/types.md#resource-awsapiportalproductsharingpolicydefault)
 
 ## aws.appconfig
 ### aws.appconfig/application
@@ -394,6 +462,10 @@
 ### aws.artifact/report
 * **Link**: [default](aws/aws.artifact/default/types.md#resource-awsartifactreportdefault)
 
+## aws.assurance
+### aws.assurance/environment
+* **Link**: [default](aws/aws.assurance/default/types.md#resource-awsassuranceenvironmentdefault)
+
 ## aws.athena
 ### aws.athena/capacityreservation
 * **Link**: [default](aws/aws.athena/default/types.md#resource-awsathenacapacityreservationdefault)
@@ -409,6 +481,9 @@
 
 ### aws.athena/session
 * **Link**: [default](aws/aws.athena/default/types.md#resource-awsathenasessiondefault)
+
+### aws.athena/systemtables
+* **Link**: [default](aws/aws.athena/default/types.md#resource-awsathenasystemtablesdefault)
 
 ### aws.athena/workgroup
 * **Link**: [default](aws/aws.athena/default/types.md#resource-awsathenaworkgroupdefault)
@@ -551,8 +626,14 @@
 * **Link**: [default](aws/aws.bcmdataexports/default/types.md#resource-awsbcmdataexportstabledefault)
 
 ## aws.bcmpricingcalculator
+### aws.bcmpricingcalculator/billestimate
+* **Link**: [default](aws/aws.bcmpricingcalculator/default/types.md#resource-awsbcmpricingcalculatorbillestimatedefault)
+
 ### aws.bcmpricingcalculator/billscenario
 * **Link**: [default](aws/aws.bcmpricingcalculator/default/types.md#resource-awsbcmpricingcalculatorbillscenariodefault)
+
+### aws.bcmpricingcalculator/workloadestimate
+* **Link**: [default](aws/aws.bcmpricingcalculator/default/types.md#resource-awsbcmpricingcalculatorworkloadestimatedefault)
 
 ## aws.bedrock
 ### aws.bedrock/agent
@@ -869,6 +950,18 @@
 ### aws.chime/mediastreampipeline
 * **Link**: [default](aws/aws.chime/default/types.md#resource-awschimemediastreampipelinedefault)
 
+### aws.chime/voiceconnectorloggingconfiguration
+* **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectorloggingconfigurationdefault)
+
+### aws.chime/voiceconnectororigination
+* **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectororiginationdefault)
+
+### aws.chime/voiceconnectorstreamingconfiguration
+* **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectorstreamingconfigurationdefault)
+
+### aws.chime/voiceconnectortermination
+* **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectorterminationdefault)
+
 ## aws.cleanrooms
 ### aws.cleanrooms/analysistemplate
 * **Link**: [default](aws/aws.cleanrooms/default/types.md#resource-awscleanroomsanalysistemplatedefault)
@@ -931,6 +1024,13 @@
 ## aws.cloud9
 ### aws.cloud9/environmentec2
 * **Link**: [default](aws/aws.cloud9/default/types.md#resource-awscloud9environmentec2default)
+
+## aws.cloudextensions
+### aws.cloudextensions/profile
+* **Link**: [default](aws/aws.cloudextensions/default/types.md#resource-awscloudextensionsprofiledefault)
+
+### aws.cloudextensions/profileentry
+* **Link**: [default](aws/aws.cloudextensions/default/types.md#resource-awscloudextensionsprofileentrydefault)
 
 ## aws.cloudformation
 ### aws.cloudformation/changeset
@@ -1009,6 +1109,12 @@
 ### aws.cloudfront/distributiontenant
 * **Link**: [default](aws/aws.cloudfront/default/types.md#resource-awscloudfrontdistributiontenantdefault)
 
+### aws.cloudfront/fieldlevelencryptionconfig
+* **Link**: [default](aws/aws.cloudfront/default/types.md#resource-awscloudfrontfieldlevelencryptionconfigdefault)
+
+### aws.cloudfront/fieldlevelencryptionprofile
+* **Link**: [default](aws/aws.cloudfront/default/types.md#resource-awscloudfrontfieldlevelencryptionprofiledefault)
+
 ### aws.cloudfront/function
 * **Link**: [default](aws/aws.cloudfront/default/types.md#resource-awscloudfrontfunctiondefault)
 
@@ -1046,6 +1152,10 @@
 ### aws.cloudhsm/cluster
 * **Link**: [default](aws/aws.cloudhsm/default/types.md#resource-awscloudhsmclusterdefault)
 
+## aws.cloudhsmv2
+### aws.cloudhsmv2/backup
+* **Link**: [default](aws/aws.cloudhsmv2/default/types.md#resource-awscloudhsmv2backupdefault)
+
 ## aws.cloudtrail
 ### aws.cloudtrail/channel
 * **Link**: [default](aws/aws.cloudtrail/default/types.md#resource-awscloudtrailchanneldefault)
@@ -1075,6 +1185,9 @@
 ### aws.cloudwatch/alarmmuterule
 * **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchalarmmuteruledefault)
 
+### aws.cloudwatch/alert
+* **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchalertdefault)
+
 ### aws.cloudwatch/anomalydetector
 * **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchanomalydetectordefault)
 
@@ -1093,6 +1206,9 @@
 ### aws.cloudwatch/domainfororganization
 * **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchdomainfororganizationdefault)
 
+### aws.cloudwatch/experiment
+* **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchexperimentdefault)
+
 ### aws.cloudwatch/insightrule
 * **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchinsightruledefault)
 
@@ -1101,6 +1217,9 @@
 
 ### aws.cloudwatch/logalarm
 * **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchlogalarmdefault)
+
+### aws.cloudwatch/metricdataquerydefinition
+* **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchmetricdataquerydefinitiondefault)
 
 ### aws.cloudwatch/metricstream
 * **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchmetricstreamdefault)
@@ -1212,6 +1331,9 @@
 * **Link**: [default](aws/aws.codestarnotifications/default/types.md#resource-awscodestarnotificationsnotificationruledefault)
 
 ## aws.cognito
+### aws.cognito/cimdpolicy
+* **Link**: [default](aws/aws.cognito/default/types.md#resource-awscognitocimdpolicydefault)
+
 ### aws.cognito/identitypool
 * **Link**: [default](aws/aws.cognito/default/types.md#resource-awscognitoidentitypooldefault)
 
@@ -1236,6 +1358,9 @@
 ### aws.cognito/userpoolclient
 * **Link**: [default](aws/aws.cognito/default/types.md#resource-awscognitouserpoolclientdefault)
 
+### aws.cognito/userpoolclientsessionconfigurationattachment
+* **Link**: [default](aws/aws.cognito/default/types.md#resource-awscognitouserpoolclientsessionconfigurationattachmentdefault)
+
 ### aws.cognito/userpooldomain
 * **Link**: [default](aws/aws.cognito/default/types.md#resource-awscognitouserpooldomaindefault)
 
@@ -1256,6 +1381,9 @@
 
 ### aws.cognito/userpoolriskconfigurationattachment
 * **Link**: [default](aws/aws.cognito/default/types.md#resource-awscognitouserpoolriskconfigurationattachmentdefault)
+
+### aws.cognito/userpoolsessionconfigurationattachment
+* **Link**: [default](aws/aws.cognito/default/types.md#resource-awscognitouserpoolsessionconfigurationattachmentdefault)
 
 ### aws.cognito/userpooluicustomizationattachment
 * **Link**: [default](aws/aws.cognito/default/types.md#resource-awscognitouserpooluicustomizationattachmentdefault)
@@ -1497,6 +1625,13 @@
 ### aws.controltower/landingzone
 * **Link**: [default](aws/aws.controltower/default/types.md#resource-awscontroltowerlandingzonedefault)
 
+## aws.credentialbroker
+### aws.credentialbroker/credentialprovider
+* **Link**: [default](aws/aws.credentialbroker/default/types.md#resource-awscredentialbrokercredentialproviderdefault)
+
+### aws.credentialbroker/credentialproviderpool
+* **Link**: [default](aws/aws.credentialbroker/default/types.md#resource-awscredentialbrokercredentialproviderpooldefault)
+
 ## aws.customerprofiles
 ### aws.customerprofiles/calculatedattributedefinition
 * **Link**: [default](aws/aws.customerprofiles/default/types.md#resource-awscustomerprofilescalculatedattributedefinitiondefault)
@@ -1521,6 +1656,9 @@
 
 ### aws.customerprofiles/recommender
 * **Link**: [default](aws/aws.customerprofiles/default/types.md#resource-awscustomerprofilesrecommenderdefault)
+
+### aws.customerprofiles/recommenderfilter
+* **Link**: [default](aws/aws.customerprofiles/default/types.md#resource-awscustomerprofilesrecommenderfilterdefault)
 
 ### aws.customerprofiles/recommenderschema
 * **Link**: [default](aws/aws.customerprofiles/default/types.md#resource-awscustomerprofilesrecommenderschemadefault)
@@ -1993,6 +2131,12 @@
 ### aws.ec2/exportinstancetask
 * **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2exportinstancetaskdefault)
 
+### aws.ec2/fcapolicy
+* **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2fcapolicydefault)
+
+### aws.ec2/fcapolicyassociation
+* **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2fcapolicyassociationdefault)
+
 ### aws.ec2/flowlog
 * **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2flowlogdefault)
 
@@ -2025,6 +2169,9 @@
 
 ### aws.ec2/instanceeventwindow
 * **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2instanceeventwindowdefault)
+
+### aws.ec2/instancestate
+* **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2instancestatedefault)
 
 ### aws.ec2/internetgateway
 * **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2internetgatewaydefault)
@@ -2250,6 +2397,9 @@
 
 ### aws.ec2/transitgatewaymulticastgroupsource
 * **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2transitgatewaymulticastgroupsourcedefault)
+
+### aws.ec2/transitgatewaynetworkfunctionattachment
+* **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2transitgatewaynetworkfunctionattachmentdefault)
 
 ### aws.ec2/transitgatewaypeeringattachment
 * **Link**: [default](aws/aws.ec2/default/types.md#resource-awsec2transitgatewaypeeringattachmentdefault)
@@ -2525,6 +2675,13 @@
 ### aws.elasticloadbalancing/loadbalancer
 * **Link**: [default](aws/aws.elasticloadbalancing/default/types.md#resource-awselasticloadbalancingloadbalancerdefault)
 
+## aws.elasticloadbalancingproxy
+### aws.elasticloadbalancingproxy/certificateassociation
+* **Link**: [default](aws/aws.elasticloadbalancingproxy/default/types.md#resource-awselasticloadbalancingproxycertificateassociationdefault)
+
+### aws.elasticloadbalancingproxy/proxy
+* **Link**: [default](aws/aws.elasticloadbalancingproxy/default/types.md#resource-awselasticloadbalancingproxyproxydefault)
+
 ## aws.elasticloadbalancingv2
 ### aws.elasticloadbalancingv2/listener
 * **Link**: [default](aws/aws.elasticloadbalancingv2/default/types.md#resource-awselasticloadbalancingv2listenerdefault)
@@ -2546,6 +2703,10 @@
 
 ### aws.elasticloadbalancingv2/truststorerevocation
 * **Link**: [default](aws/aws.elasticloadbalancingv2/default/types.md#resource-awselasticloadbalancingv2truststorerevocationdefault)
+
+## aws.elasticsearch
+### aws.elasticsearch/domain
+* **Link**: [default](aws/aws.elasticsearch/default/types.md#resource-awselasticsearchdomaindefault)
 
 ## aws.elementalinference
 ### aws.elementalinference/dictionary
@@ -2770,6 +2931,9 @@
 ### aws.fsx/backup
 * **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxbackupdefault)
 
+### aws.fsx/clusterpeer
+* **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxclusterpeerdefault)
+
 ### aws.fsx/datarepositoryassociation
 * **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxdatarepositoryassociationdefault)
 
@@ -2782,11 +2946,23 @@
 ### aws.fsx/s3accesspointattachment
 * **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxs3accesspointattachmentdefault)
 
+### aws.fsx/snapmirrorpolicy
+* **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxsnapmirrorpolicydefault)
+
+### aws.fsx/snapmirrorrelationship
+* **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxsnapmirrorrelationshipdefault)
+
 ### aws.fsx/snapshot
 * **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxsnapshotdefault)
 
+### aws.fsx/snapshotpolicy
+* **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxsnapshotpolicydefault)
+
 ### aws.fsx/storagevirtualmachine
 * **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxstoragevirtualmachinedefault)
+
+### aws.fsx/storagevirtualmachinepeer
+* **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxstoragevirtualmachinepeerdefault)
 
 ### aws.fsx/task
 * **Link**: [default](aws/aws.fsx/default/types.md#resource-awsfsxtaskdefault)
@@ -2896,6 +3072,9 @@
 
 ### aws.glue/partition
 * **Link**: [default](aws/aws.glue/default/types.md#resource-awsgluepartitiondefault)
+
+### aws.glue/partitionindex
+* **Link**: [default](aws/aws.glue/default/types.md#resource-awsgluepartitionindexdefault)
 
 ### aws.glue/registry
 * **Link**: [default](aws/aws.glue/default/types.md#resource-awsglueregistrydefault)
@@ -3252,6 +3431,9 @@
 ### aws.iot/thinggroup
 * **Link**: [default](aws/aws.iot/default/types.md#resource-awsiotthinggroupdefault)
 
+### aws.iot/thinggroupmembership
+* **Link**: [default](aws/aws.iot/default/types.md#resource-awsiotthinggroupmembershipdefault)
+
 ### aws.iot/thingprincipalattachment
 * **Link**: [default](aws/aws.iot/default/types.md#resource-awsiotthingprincipalattachmentdefault)
 
@@ -3448,6 +3630,9 @@
 ### aws.kinesis/channel
 * **Link**: [default](aws/aws.kinesis/default/types.md#resource-awskinesischanneldefault)
 
+### aws.kinesis/queue
+* **Link**: [default](aws/aws.kinesis/default/types.md#resource-awskinesisqueuedefault)
+
 ### aws.kinesis/resourcepolicy
 * **Link**: [default](aws/aws.kinesis/default/types.md#resource-awskinesisresourcepolicydefault)
 
@@ -3464,6 +3649,9 @@
 ### aws.kinesisanalyticsv2/applicationcloudwatchloggingoption
 * **Link**: [default](aws/aws.kinesisanalyticsv2/default/types.md#resource-awskinesisanalyticsv2applicationcloudwatchloggingoptiondefault)
 
+### aws.kinesisanalyticsv2/snapshot
+* **Link**: [default](aws/aws.kinesisanalyticsv2/default/types.md#resource-awskinesisanalyticsv2snapshotdefault)
+
 ## aws.kinesisfirehose
 ### aws.kinesisfirehose/deliverystream
 * **Link**: [default](aws/aws.kinesisfirehose/default/types.md#resource-awskinesisfirehosedeliverystreamdefault)
@@ -3478,6 +3666,9 @@
 ## aws.kms
 ### aws.kms/alias
 * **Link**: [default](aws/aws.kms/default/types.md#resource-awskmsaliasdefault)
+
+### aws.kms/grant
+* **Link**: [default](aws/aws.kms/default/types.md#resource-awskmsgrantdefault)
 
 ### aws.kms/key
 * **Link**: [default](aws/aws.kms/default/types.md#resource-awskmskeydefault)
@@ -3547,6 +3738,15 @@
 ### aws.lambda/resourcepolicy
 * **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdaresourcepolicydefault)
 
+### aws.lambda/runtime
+* **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdaruntimedefault)
+
+### aws.lambda/runtimealias
+* **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdaruntimealiasdefault)
+
+### aws.lambda/runtimeversion
+* **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdaruntimeversiondefault)
+
 ### aws.lambda/url
 * **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdaurldefault)
 
@@ -3594,6 +3794,9 @@
 
 ### aws.licensemanager/licenseconfiguration
 * **Link**: [default](aws/aws.licensemanager/default/types.md#resource-awslicensemanagerlicenseconfigurationdefault)
+
+### aws.licensemanager/reportgenerator
+* **Link**: [default](aws/aws.licensemanager/default/types.md#resource-awslicensemanagerreportgeneratordefault)
 
 ## aws.licensemanagerlinuxsubscriptions
 ### aws.licensemanagerlinuxsubscriptions/subscriptionprovider
@@ -4048,6 +4251,9 @@
 ### aws.neptune/dbcluster
 * **Link**: [default](aws/aws.neptune/default/types.md#resource-awsneptunedbclusterdefault)
 
+### aws.neptune/dbclusterendpoint
+* **Link**: [default](aws/aws.neptune/default/types.md#resource-awsneptunedbclusterendpointdefault)
+
 ### aws.neptune/dbclusterparametergroup
 * **Link**: [default](aws/aws.neptune/default/types.md#resource-awsneptunedbclusterparametergroupdefault)
 
@@ -4108,6 +4314,9 @@
 ### aws.networkflowmonitor/monitor
 * **Link**: [default](aws/aws.networkflowmonitor/default/types.md#resource-awsnetworkflowmonitormonitordefault)
 
+### aws.networkflowmonitor/performancemonitor
+* **Link**: [default](aws/aws.networkflowmonitor/default/types.md#resource-awsnetworkflowmonitorperformancemonitordefault)
+
 ### aws.networkflowmonitor/scope
 * **Link**: [default](aws/aws.networkflowmonitor/default/types.md#resource-awsnetworkflowmonitorscopedefault)
 
@@ -4120,6 +4329,12 @@
 
 ### aws.networkmanager/connectpeer
 * **Link**: [default](aws/aws.networkmanager/default/types.md#resource-awsnetworkmanagerconnectpeerdefault)
+
+### aws.networkmanager/contextstore
+* **Link**: [default](aws/aws.networkmanager/default/types.md#resource-awsnetworkmanagercontextstoredefault)
+
+### aws.networkmanager/contextstoreassociation
+* **Link**: [default](aws/aws.networkmanager/default/types.md#resource-awsnetworkmanagercontextstoreassociationdefault)
 
 ### aws.networkmanager/corenetwork
 * **Link**: [default](aws/aws.networkmanager/default/types.md#resource-awsnetworkmanagercorenetworkdefault)
@@ -4151,6 +4366,12 @@
 ### aws.networkmanager/sitetositevpnattachment
 * **Link**: [default](aws/aws.networkmanager/default/types.md#resource-awsnetworkmanagersitetositevpnattachmentdefault)
 
+### aws.networkmanager/sseconnect
+* **Link**: [default](aws/aws.networkmanager/default/types.md#resource-awsnetworkmanagersseconnectdefault)
+
+### aws.networkmanager/sseconnecttransitgatewayattachment
+* **Link**: [default](aws/aws.networkmanager/default/types.md#resource-awsnetworkmanagersseconnecttransitgatewayattachmentdefault)
+
 ### aws.networkmanager/transitgatewaypeering
 * **Link**: [default](aws/aws.networkmanager/default/types.md#resource-awsnetworkmanagertransitgatewaypeeringdefault)
 
@@ -4171,6 +4392,9 @@
 * **Link**: [default](aws/aws.networkmonitor/default/types.md#resource-awsnetworkmonitorprobedefault)
 
 ## aws.networksecuritymanager
+### aws.networksecuritymanager/deployment
+* **Link**: [default](aws/aws.networksecuritymanager/default/types.md#resource-awsnetworksecuritymanagerdeploymentdefault)
+
 ### aws.networksecuritymanager/policy
 * **Link**: [default](aws/aws.networksecuritymanager/default/types.md#resource-awsnetworksecuritymanagerpolicydefault)
 
@@ -4275,6 +4499,10 @@
 ### aws.opensearch/datasource
 * **Link**: [default](aws/aws.opensearch/default/types.md#resource-awsopensearchdatasourcedefault)
 
+## aws.opensearchmemory
+### aws.opensearchmemory/space
+* **Link**: [default](aws/aws.opensearchmemory/default/types.md#resource-awsopensearchmemoryspacedefault)
+
 ## aws.opensearchserverless
 ### aws.opensearchserverless/accesspolicy
 * **Link**: [default](aws/aws.opensearchserverless/default/types.md#resource-awsopensearchserverlessaccesspolicydefault)
@@ -4309,6 +4537,9 @@
 
 ### aws.opensearchservice/domain
 * **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchservicedomaindefault)
+
+### aws.opensearchservice/replicationpeer
+* **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchservicereplicationpeerdefault)
 
 ## aws.organizations
 ### aws.organizations/account
@@ -4610,6 +4841,9 @@
 ### aws.rds/dbcluster
 * **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdsdbclusterdefault)
 
+### aws.rds/dbclusteractivitystream
+* **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdsdbclusteractivitystreamdefault)
+
 ### aws.rds/dbclusterautomatedbackup
 * **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdsdbclusterautomatedbackupdefault)
 
@@ -4624,6 +4858,9 @@
 
 ### aws.rds/dbinstanceautomatedbackup
 * **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdsdbinstanceautomatedbackupdefault)
+
+### aws.rds/dbinstancestate
+* **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdsdbinstancestatedefault)
 
 ### aws.rds/dbparametergroup
 * **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdsdbparametergroupdefault)
@@ -4663,6 +4900,9 @@
 
 ### aws.rds/reserveddbinstance
 * **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdsreserveddbinstancedefault)
+
+### aws.rds/tenantdatabase
+* **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdstenantdatabasedefault)
 
 ## aws.redshift
 ### aws.redshift/cluster
@@ -4705,6 +4945,9 @@
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftusagelimitdefault)
 
 ## aws.redshiftserverless
+### aws.redshiftserverless/expressconfiguration
+* **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlessexpressconfigurationdefault)
+
 ### aws.redshiftserverless/namespace
 * **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlessnamespacedefault)
 
@@ -4837,17 +5080,29 @@
 ### aws.route53/healthcheck
 * **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53healthcheckdefault)
 
+### aws.route53/healthchecksource
+* **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53healthchecksourcedefault)
+
 ### aws.route53/hostedzone
 * **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53hostedzonedefault)
 
 ### aws.route53/keysigningkey
 * **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53keysigningkeydefault)
 
+### aws.route53/queryloggingconfig
+* **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53queryloggingconfigdefault)
+
 ### aws.route53/recordset
 * **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53recordsetdefault)
 
+### aws.route53/recordsetprotection
+* **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53recordsetprotectiondefault)
+
 ### aws.route53/trafficpolicy
 * **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53trafficpolicydefault)
+
+### aws.route53/trafficpolicyinstance
+* **Link**: [default](aws/aws.route53/default/types.md#resource-awsroute53trafficpolicyinstancedefault)
 
 ## aws.route53globalresolver
 ### aws.route53globalresolver/accesssource
@@ -4855,6 +5110,9 @@
 
 ### aws.route53globalresolver/accesstoken
 * **Link**: [default](aws/aws.route53globalresolver/default/types.md#resource-awsroute53globalresolveraccesstokendefault)
+
+### aws.route53globalresolver/corenetworkendpoint
+* **Link**: [default](aws/aws.route53globalresolver/default/types.md#resource-awsroute53globalresolvercorenetworkendpointdefault)
 
 ### aws.route53globalresolver/dnsview
 * **Link**: [default](aws/aws.route53globalresolver/default/types.md#resource-awsroute53globalresolverdnsviewdefault)
@@ -4986,11 +5244,17 @@
 ### aws.s3/bucketpolicy
 * **Link**: [default](aws/aws.s3/default/types.md#resource-awss3bucketpolicydefault)
 
+### aws.s3/bucketrequestpayment
+* **Link**: [default](aws/aws.s3/default/types.md#resource-awss3bucketrequestpaymentdefault)
+
 ### aws.s3/multiregionaccesspoint
 * **Link**: [default](aws/aws.s3/default/types.md#resource-awss3multiregionaccesspointdefault)
 
 ### aws.s3/multiregionaccesspointpolicy
 * **Link**: [default](aws/aws.s3/default/types.md#resource-awss3multiregionaccesspointpolicydefault)
+
+### aws.s3/multiregionaccesspointroutes
+* **Link**: [default](aws/aws.s3/default/types.md#resource-awss3multiregionaccesspointroutesdefault)
 
 ### aws.s3/storagelens
 * **Link**: [default](aws/aws.s3/default/types.md#resource-awss3storagelensdefault)
@@ -5045,6 +5309,9 @@
 ### aws.s3tables/namespace
 * **Link**: [default](aws/aws.s3tables/default/types.md#resource-awss3tablesnamespacedefault)
 
+### aws.s3tables/storagelens
+* **Link**: [default](aws/aws.s3tables/default/types.md#resource-awss3tablesstoragelensdefault)
+
 ### aws.s3tables/table
 * **Link**: [default](aws/aws.s3tables/default/types.md#resource-awss3tablestabledefault)
 
@@ -5056,6 +5323,9 @@
 
 ### aws.s3tables/tablepolicy
 * **Link**: [default](aws/aws.s3tables/default/types.md#resource-awss3tablestablepolicydefault)
+
+### aws.s3tables/tablereplication
+* **Link**: [default](aws/aws.s3tables/default/types.md#resource-awss3tablestablereplicationdefault)
 
 ## aws.s3vectors
 ### aws.s3vectors/index
@@ -5128,11 +5398,17 @@
 ### aws.sagemaker/endpointconfig
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerendpointconfigdefault)
 
+### aws.sagemaker/endpointpolicy
+* **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerendpointpolicydefault)
+
 ### aws.sagemaker/experiment
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerexperimentdefault)
 
 ### aws.sagemaker/experimenttrialcomponent
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerexperimenttrialcomponentdefault)
+
+### aws.sagemaker/extension
+* **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerextensiondefault)
 
 ### aws.sagemaker/featuregroup
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerfeaturegroupdefault)
@@ -5160,6 +5436,9 @@
 
 ### aws.sagemaker/inferenceexperiment
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerinferenceexperimentdefault)
+
+### aws.sagemaker/inferencerouter
+* **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerinferencerouterdefault)
 
 ### aws.sagemaker/mlflowapp
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakermlflowappdefault)
@@ -5244,6 +5523,10 @@
 
 ### aws.sagemaker/workteam
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerworkteamdefault)
+
+## aws.savingsplans
+### aws.savingsplans/savingsplan
+* **Link**: [default](aws/aws.savingsplans/default/types.md#resource-awssavingsplanssavingsplandefault)
 
 ## aws.scheduler
 ### aws.scheduler/schedule
@@ -5609,6 +5892,9 @@
 ### aws.ssm/cloudconnector
 * **Link**: [default](aws/aws.ssm/default/types.md#resource-awsssmcloudconnectordefault)
 
+### aws.ssm/defaulthostmanagementconfiguration
+* **Link**: [default](aws/aws.ssm/default/types.md#resource-awsssmdefaulthostmanagementconfigurationdefault)
+
 ### aws.ssm/document
 * **Link**: [default](aws/aws.ssm/default/types.md#resource-awsssmdocumentdefault)
 
@@ -5784,6 +6070,9 @@
 ### aws.timestream/database
 * **Link**: [default](aws/aws.timestream/default/types.md#resource-awstimestreamdatabasedefault)
 
+### aws.timestream/influxdbbackup
+* **Link**: [default](aws/aws.timestream/default/types.md#resource-awstimestreaminfluxdbbackupdefault)
+
 ### aws.timestream/influxdbcluster
 * **Link**: [default](aws/aws.timestream/default/types.md#resource-awstimestreaminfluxdbclusterdefault)
 
@@ -5825,6 +6114,9 @@
 * **Link**: [default](aws/aws.transcribe/default/types.md#resource-awstranscribevocabularyfilterdefault)
 
 ## aws.transfer
+### aws.transfer/access
+* **Link**: [default](aws/aws.transfer/default/types.md#resource-awstransferaccessdefault)
+
 ### aws.transfer/agreement
 * **Link**: [default](aws/aws.transfer/default/types.md#resource-awstransferagreementdefault)
 
@@ -5962,8 +6254,14 @@
 ### aws.wellarchitected/agentgoal
 * **Link**: [default](aws/aws.wellarchitected/default/types.md#resource-awswellarchitectedagentgoaldefault)
 
+### aws.wellarchitected/agentorganizationalprofile
+* **Link**: [default](aws/aws.wellarchitected/default/types.md#resource-awswellarchitectedagentorganizationalprofiledefault)
+
 ### aws.wellarchitected/agentprofile
 * **Link**: [default](aws/aws.wellarchitected/default/types.md#resource-awswellarchitectedagentprofiledefault)
+
+### aws.wellarchitected/agentprofilepolicy
+* **Link**: [default](aws/aws.wellarchitected/default/types.md#resource-awswellarchitectedagentprofilepolicydefault)
 
 ### aws.wellarchitected/lens
 * **Link**: [default](aws/aws.wellarchitected/default/types.md#resource-awswellarchitectedlensdefault)

@@ -1,0 +1,234 @@
+[
+  {
+    "$type": "ObjectType",
+    "name": "IdentityStore",
+    "properties": {
+      "ApplicationArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "ARN of the IAM Identity Center application created and managed by AWS Assurance."
+      },
+      "IdentityCenterRole": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "IAM role assumed via Trusted Identity Propagation to vend credentials for Identity Center users."
+      },
+      "InstanceArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "ARN of the customer's IAM Identity Center instance."
+      },
+      "Region": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "Region of the IAM Identity Center instance."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The tag key."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The tag value."
+      }
+    }
+  },
+  {
+    "$type": "StringType"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Assurance/EnvironmentProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Assurance/EnvironmentProperties",
+    "properties": {
+      "CreatedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The timestamp when the environment was created."
+      },
+      "Description": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Human-readable description of the environment."
+      },
+      "DomainPrefix": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Domain prefix for the environment portal URL. Must start with a lowercase letter, contain only lowercase letters, digits, and hyphens, and end with a lowercase letter or digit."
+      },
+      "EnvironmentArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the environment."
+      },
+      "EnvironmentId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The unique identifier of the environment."
+      },
+      "EnvironmentName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The name of the environment. Constrained to alphanumeric characters, dots, underscores, and hyphens."
+      },
+      "EnvironmentScope": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The set of AWS accounts the environment evaluates. ORGANIZATION evaluates the member accounts of the caller's AWS Organization and is created in the organization's management account; SINGLE_ACCOUNT evaluates only the caller's account. Defaults to SINGLE_ACCOUNT."
+      },
+      "IdentityStore": {
+        "type": {
+          "$ref": "#/0"
+        },
+        "flags": 0
+      },
+      "KmsKeyArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "ARN of a customer-managed KMS key for evidence encryption."
+      },
+      "OperatorRole": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "ARN of the IAM operator role used by AWS Assurance."
+      },
+      "OrganizationalUnitIds": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "Organizational units that narrow an organization environment's scope. Omit to evaluate the entire organization."
+      },
+      "Regions": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "List of AWS regions in scope for evaluation."
+      },
+      "ServiceRole": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "ARN of the IAM role AWS Assurance assumes to discover and evaluate the account's resources. Defaults to the AWS Assurance service-linked role."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The status of the environment."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "The tags associated with the environment."
+      },
+      "UpdatedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The timestamp when the environment was last updated."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Assurance/Environment",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Assurance/Environment@default",
+    "body": {
+      "$ref": "#/8"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  }
+]

@@ -56,6 +56,38 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Chime/MediaStreamPipelineProperties](#awschimemediastreampipelineproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Chime/VoiceConnectorLoggingConfiguration@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Chime/VoiceConnectorLoggingConfigurationProperties](#awschimevoiceconnectorloggingconfigurationproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.Chime/VoiceConnectorOrigination@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Chime/VoiceConnectorOriginationProperties](#awschimevoiceconnectororiginationproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.Chime/VoiceConnectorStreamingConfiguration@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Chime/VoiceConnectorStreamingConfigurationProperties](#awschimevoiceconnectorstreamingconfigurationproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.Chime/VoiceConnectorTermination@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Chime/VoiceConnectorTerminationProperties](#awschimevoiceconnectorterminationproperties) (Required, Identifier): properties of the resource
+
 ## ActiveSpeakerOnlyConfiguration
 ### Properties
 * **ActiveSpeakerPosition**: string: The position of the ActiveSpeakerOnly video tile.
@@ -211,6 +243,26 @@
 * **Tags**: [Tag](#tag)[]: The tag key-value pairs.
 * **UpdatedTimestamp**: string (ReadOnly): The time at which the media stream pipeline was updated, in ISO 8601 format.
 
+## AWS.Chime/VoiceConnectorLoggingConfigurationProperties
+### Properties
+* **LoggingConfiguration**: [LoggingConfiguration](#loggingconfiguration) (Required)
+* **VoiceConnectorId**: string (Required, Identifier): The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector.
+
+## AWS.Chime/VoiceConnectorOriginationProperties
+### Properties
+* **Origination**: [Origination](#origination) (Required)
+* **VoiceConnectorId**: string (Required, Identifier): The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector.
+
+## AWS.Chime/VoiceConnectorStreamingConfigurationProperties
+### Properties
+* **StreamingConfiguration**: [StreamingConfiguration](#streamingconfiguration) (Required)
+* **VoiceConnectorId**: string (Required, Identifier): The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector.
+
+## AWS.Chime/VoiceConnectorTerminationProperties
+### Properties
+* **Termination**: [Termination](#termination) (Required)
+* **VoiceConnectorId**: string (Required, Identifier): The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector.
+
 ## ChannelDefinition
 ### Properties
 * **ChannelId**: int (Required): The channel ID.
@@ -351,10 +403,20 @@
 * **ChimeSdkMeetingLiveConnectorConfiguration**: [ChimeSdkMeetingLiveConnectorConfiguration](#chimesdkmeetingliveconnectorconfiguration) (Required)
 * **SourceType**: string (Required): The source configuration's media source type.
 
+## LoggingConfiguration
+### Properties
+* **EnableMediaMetricLogs**: bool: Whether the Voice Connector sends media metric logs to Amazon CloudWatch Logs. Off when left out.
+* **EnableSIPLogs**: bool: Whether the Voice Connector sends SIP message logs to Amazon CloudWatch Logs. Off when left out.
+
 ## MediaCapturePipelineSourceConfiguration
 ### Properties
 * **ChimeSdkMeetingConfiguration**: [ChimeSdkMeetingConcatenationConfiguration](#chimesdkmeetingconcatenationconfiguration) (Required)
 * **MediaPipelineArn**: string (Required, Identifier): The media pipeline ARN in the configuration object of a media capture pipeline.
+
+## MediaInsightsConfiguration
+### Properties
+* **ConfigurationArn**: string: The ARN of the media insights pipeline configuration.
+* **Disabled**: bool: When true, call analytics is off. AWS uses false when left out.
 
 ## MediaInsightsPipeline_MediaInsightsRuntimeMetadata
 ### Properties
@@ -394,6 +456,19 @@
 ## MeetingEventsConcatenationConfiguration
 ### Properties
 * **State**: string (Required): Enables or disables the configuration object.
+
+## Origination
+### Properties
+* **Disabled**: bool: When true, inbound calls are off.
+* **Routes**: [OriginationRoute](#originationroute)[] (Required): The routes to your SIP hosts, up to 10.
+
+## OriginationRoute
+### Properties
+* **Host**: string (Required): The FQDN or IP address of the SIP host.
+* **Port**: int: The port of the SIP host. AWS uses 5060 when left out, and reports the port as 0.
+* **Priority**: int (Required): The priority of the host, with 1 the highest. AWS tries hosts with higher priority first.
+* **Protocol**: string: The protocol of the route.
+* **Weight**: int (Required): The weight of the host. AWS shares calls between hosts of equal priority by weight.
 
 ## PostCallAnalyticsSettings
 ### Properties
@@ -480,6 +555,17 @@
 * **StreamArn**: string (Required): The ARN of the Kinesis video stream.
 * **StreamChannelDefinition**: [StreamChannelDefinition](#streamchanneldefinition) (Required)
 
+## StreamingConfiguration
+### Properties
+* **DataRetentionInHours**: int (Required): How long, in hours, Amazon Kinesis Video Streams keeps the streamed data.
+* **Disabled**: bool (Required): When true, streaming to Amazon Kinesis Video Streams is off.
+* **MediaInsightsConfiguration**: [MediaInsightsConfiguration](#mediainsightsconfiguration)
+* **StreamingNotificationTargets**: [StreamingNotificationTarget](#streamingnotificationtarget)[]: Where the Voice Connector sends streaming notifications. AWS sends them to EventBridge when left out.
+
+## StreamingNotificationTarget
+### Properties
+* **NotificationTarget**: string: The service that gets streaming notifications.
+
 ## Tag
 ### Properties
 * **Key**: string (Required): The key name of the tag.
@@ -509,6 +595,14 @@
 ### Properties
 * **Key**: string (Required): The key name of the tag.
 * **Value**: string (Required): The value for the tag.
+
+## Termination
+### Properties
+* **CallingRegions**: string[] (Required): The countries your SIP hosts can call, in ISO 3166-1 alpha-2 format, such as US.
+* **CidrAllowedList**: string[] (Required): The IP addresses allowed to make calls, in CIDR notation.
+* **CpsLimit**: int: The limit on calls per second, up to the account's service quota. AWS uses 1 when left out.
+* **DefaultPhoneNumber**: string (WriteOnly): The default outbound calling number, in E.164 format, which must be a phone number of the Voice Connector. UCP never returns it, and compares it by fingerprint.
+* **Disabled**: bool: When true, outbound calls are off.
 
 ## TimestampRange
 ### Properties

@@ -1,0 +1,302 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Assurance-Environment",
+  "type": "AWS::Assurance::Environment",
+  "time": "2026-12-03T20:35:55.937Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/EnvironmentId"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/EnvironmentName",
+      "/properties/DomainPrefix"
+    ],
+    "definitions": {
+      "IdentityStore": {
+        "additionalProperties": false,
+        "description": "Identity store configuration for the environment. AWS Assurance creates and manages the IAM Identity Center application on the customer's behalf.",
+        "properties": {
+          "ApplicationArn": {
+            "description": "ARN of the IAM Identity Center application created and managed by AWS Assurance.",
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:aws[a-zA-Z-]*:sso::[0-9]{12}:application/.*$",
+            "type": "string"
+          },
+          "IdentityCenterRole": {
+            "description": "IAM role assumed via Trusted Identity Propagation to vend credentials for Identity Center users.",
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^arn:aws[a-zA-Z-]*:iam::[0-9]{12}:role/.+$",
+            "type": "string"
+          },
+          "InstanceArn": {
+            "description": "ARN of the customer's IAM Identity Center instance.",
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:aws[a-zA-Z-]*:sso:::instance/.*$",
+            "type": "string"
+          },
+          "Region": {
+            "description": "Region of the IAM Identity Center instance.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "InstanceArn",
+          "IdentityCenterRole"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value tag.",
+        "properties": {
+          "Key": {
+            "description": "The tag key.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The tag value.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::Assurance::Environment. An environment contains the projects, frameworks, assessments, and evidence for a compliance workspace.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "assurance:CreateEnvironment",
+          "assurance:UpdateEnvironment",
+          "assurance:GetEnvironment",
+          "assurance:TagResource",
+          "iam:PassRole",
+          "kms:DescribeKey",
+          "kms:GenerateDataKey",
+          "kms:GenerateDataKeyWithoutPlaintext",
+          "kms:ReEncryptFrom",
+          "kms:ReEncryptTo",
+          "kms:Decrypt",
+          "sso:CreateApplication",
+          "sso:PutApplicationGrant",
+          "sso:PutApplicationAuthenticationMethod",
+          "sso:PutApplicationAccessScope",
+          "sso:DescribeInstance",
+          "iam:CreateServiceLinkedRole",
+          "iam:PutRolePolicy",
+          "organizations:DescribeOrganization",
+          "organizations:ListAWSServiceAccessForOrganization"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "assurance:DeleteEnvironment",
+          "assurance:GetEnvironment",
+          "assurance:ListTagsForResource",
+          "sso:DeleteApplication",
+          "iam:DeleteRolePolicy"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "assurance:ListEnvironments"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "assurance:GetEnvironment",
+          "assurance:ListTagsForResource"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "assurance:UpdateEnvironment",
+          "assurance:GetEnvironment",
+          "assurance:TagResource",
+          "assurance:UntagResource",
+          "assurance:ListTagsForResource",
+          "iam:PassRole",
+          "kms:DescribeKey",
+          "kms:GenerateDataKey",
+          "kms:GenerateDataKeyWithoutPlaintext",
+          "kms:ReEncryptFrom",
+          "kms:ReEncryptTo",
+          "kms:Decrypt",
+          "sso:CreateApplication",
+          "sso:PutApplicationGrant",
+          "sso:PutApplicationAuthenticationMethod",
+          "sso:PutApplicationAccessScope",
+          "sso:DeleteApplication",
+          "sso:DescribeInstance",
+          "iam:CreateServiceLinkedRole",
+          "iam:PutRolePolicy",
+          "iam:DeleteRolePolicy",
+          "organizations:DescribeOrganization",
+          "organizations:ListAWSServiceAccessForOrganization"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/EnvironmentArn"
+    ],
+    "properties": {
+      "CreatedAt": {
+        "description": "The timestamp when the environment was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "Description": {
+        "description": "Human-readable description of the environment.",
+        "maxLength": 512,
+        "type": "string"
+      },
+      "DomainPrefix": {
+        "description": "Domain prefix for the environment portal URL. Must start with a lowercase letter, contain only lowercase letters, digits, and hyphens, and end with a lowercase letter or digit.",
+        "maxLength": 64,
+        "minLength": 3,
+        "pattern": "^[a-z][a-z0-9-]{1,62}[a-z0-9]$",
+        "type": "string"
+      },
+      "EnvironmentArn": {
+        "description": "The Amazon Resource Name (ARN) of the environment.",
+        "maxLength": 2048,
+        "pattern": "^arn:aws[a-zA-Z-]*:assurance:[a-z0-9-]+:[0-9]{12}:environment/[a-zA-Z0-9][a-zA-Z0-9\\-]*$",
+        "type": "string"
+      },
+      "EnvironmentId": {
+        "description": "The unique identifier of the environment.",
+        "maxLength": 36,
+        "minLength": 3,
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-]*$",
+        "type": "string"
+      },
+      "EnvironmentName": {
+        "description": "The name of the environment. Constrained to alphanumeric characters, dots, underscores, and hyphens.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9._-]+$",
+        "type": "string"
+      },
+      "EnvironmentScope": {
+        "description": "The set of AWS accounts the environment evaluates. ORGANIZATION evaluates the member accounts of the caller's AWS Organization and is created in the organization's management account; SINGLE_ACCOUNT evaluates only the caller's account. Defaults to SINGLE_ACCOUNT.",
+        "enum": [
+          "ORGANIZATION",
+          "SINGLE_ACCOUNT"
+        ],
+        "type": "string"
+      },
+      "IdentityStore": {
+        "$ref": "#/definitions/IdentityStore"
+      },
+      "KmsKeyArn": {
+        "description": "ARN of a customer-managed KMS key for evidence encryption.",
+        "maxLength": 2048,
+        "minLength": 20,
+        "pattern": "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/[a-zA-Z0-9-]+$",
+        "type": "string"
+      },
+      "OperatorRole": {
+        "description": "ARN of the IAM operator role used by AWS Assurance.",
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^arn:aws[a-zA-Z-]*:iam::[0-9]{12}:role/.+$",
+        "type": "string"
+      },
+      "OrganizationalUnitIds": {
+        "description": "Organizational units that narrow an organization environment's scope. Omit to evaluate the entire organization.",
+        "insertionOrder": false,
+        "items": {
+          "description": "AWS Organizations organizational unit (OU) identifier.",
+          "maxLength": 68,
+          "minLength": 16,
+          "pattern": "^ou-[0-9a-z]{4,32}-[0-9a-z]{8,32}$",
+          "type": "string"
+        },
+        "maxItems": 10,
+        "minItems": 1,
+        "type": "array"
+      },
+      "Regions": {
+        "description": "List of AWS regions in scope for evaluation.",
+        "insertionOrder": false,
+        "items": {
+          "description": "An AWS region identifier.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 50,
+        "type": "array"
+      },
+      "ServiceRole": {
+        "description": "ARN of the IAM role AWS Assurance assumes to discover and evaluate the account's resources. Defaults to the AWS Assurance service-linked role.",
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^arn:aws[a-zA-Z-]*:iam::[0-9]{12}:role/.+$",
+        "type": "string"
+      },
+      "Status": {
+        "description": "The status of the environment.",
+        "enum": [
+          "CREATED"
+        ],
+        "type": "string"
+      },
+      "Tags": {
+        "description": "The tags associated with the environment.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 50,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "UpdatedAt": {
+        "description": "The timestamp when the environment was last updated.",
+        "format": "date-time",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/EnvironmentArn",
+      "/properties/EnvironmentId",
+      "/properties/ServiceRole",
+      "/properties/Status",
+      "/properties/CreatedAt",
+      "/properties/UpdatedAt",
+      "/properties/IdentityStore/ApplicationArn",
+      "/properties/IdentityStore/Region"
+    ],
+    "required": [
+      "EnvironmentName"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": false,
+      "permissions": [
+        "assurance:TagResource",
+        "assurance:UntagResource",
+        "assurance:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::Assurance::Environment"
+  }
+}

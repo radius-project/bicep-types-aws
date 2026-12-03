@@ -72,6 +72,314 @@
   },
   {
     "$type": "ObjectType",
+    "name": "AwsOrg",
+    "properties": {
+      "Arn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The ARN of the AWS Organization."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CloudWatchMetrics",
+    "properties": {
+      "IsEnabled": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "Indicates whether CloudWatch publishing is enabled."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "DataExport",
+    "properties": {
+      "CloudWatchMetrics": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "S3BucketDestination": {
+        "type": {
+          "$ref": "#/11"
+        },
+        "flags": 0
+      },
+      "StorageLensTableDestination": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "EncryptionConfiguration",
+    "properties": {
+      "KMSKeyArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "ARN of the KMS key to use for encryption"
+      },
+      "SSEAlgorithm": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "Server-side encryption algorithm"
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "S3BucketDestination",
+    "properties": {
+      "AccountId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration."
+      },
+      "Arn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The ARN of the destination bucket."
+      },
+      "Encryption": {
+        "type": {
+          "$ref": "#/10"
+        },
+        "flags": 0
+      },
+      "Format": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The export format."
+      },
+      "OutputSchemaVersion": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The schema version of the export file."
+      },
+      "Prefix": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The prefix under which the export is written."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "StorageLensScope",
+    "properties": {
+      "Regions": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The list of AWS Regions."
+      },
+      "TableBuckets": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 0,
+        "description": "The list of table bucket ARNs."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "StorageLensTableDestination",
+    "properties": {
+      "Encryption": {
+        "type": {
+          "$ref": "#/10"
+        },
+        "flags": 0
+      },
+      "IsEnabled": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "Indicates whether the S3 Tables export is enabled."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "Tag key must be between 1 to 128 characters in length. Tag key cannot start with 'aws:' and can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "Tag value must be between 0 to 256 characters in length. Tag value can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @."
+      }
+    }
+  },
+  {
+    "$type": "BooleanType"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.S3Tables/StorageLensProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/14"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.S3Tables/StorageLensProperties",
+    "properties": {
+      "AdvancedMetricsCategories": {
+        "type": {
+          "$ref": "#/19"
+        },
+        "flags": 1,
+        "description": "The advanced metrics categories enabled for the Storage Lens configuration. An empty list enables free metrics only."
+      },
+      "AwsOrg": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0
+      },
+      "DataExport": {
+        "type": {
+          "$ref": "#/9"
+        },
+        "flags": 0
+      },
+      "Exclude": {
+        "type": {
+          "$ref": "#/12"
+        },
+        "flags": 0
+      },
+      "Include": {
+        "type": {
+          "$ref": "#/12"
+        },
+        "flags": 0
+      },
+      "IsEnabled": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "Indicates whether the Storage Lens configuration is enabled."
+      },
+      "StorageLensArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the Storage Lens configuration."
+      },
+      "StorageLensConfigurationId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The customer-provided identifier of the Storage Lens configuration. Unique within the account and region."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/20"
+        },
+        "flags": 0,
+        "description": "User tags (key-value pairs) to associate with the Storage Lens configuration."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.S3Tables/StorageLens",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/21"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.S3Tables/StorageLens@default",
+    "body": {
+      "$ref": "#/22"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
     "name": "Compaction",
     "properties": {
       "Status": {
@@ -83,7 +391,7 @@
       },
       "TargetFileSizeMB": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "The target file size for the table in MB."
@@ -96,33 +404,33 @@
     "properties": {
       "IcebergPartitionSpec": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/28"
         },
         "flags": 0
       },
       "IcebergSchema": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/29"
         },
         "flags": 0,
         "description": "Schema definition for flat tables with primitive types only. Mutually exclusive with IcebergSchemaV2."
       },
       "IcebergSchemaV2": {
         "type": {
-          "$ref": "#/13"
+          "$ref": "#/30"
         },
         "flags": 0,
         "description": "Schema definition that supports Apache Iceberg nested types (struct, list, map) and primitive types. Mutually exclusive with IcebergSchema."
       },
       "IcebergSortOrder": {
         "type": {
-          "$ref": "#/16"
+          "$ref": "#/33"
         },
         "flags": 0
       },
       "TableProperties": {
         "type": {
-          "$ref": "#/28"
+          "$ref": "#/45"
         },
         "flags": 0
       }
@@ -134,7 +442,7 @@
     "properties": {
       "FieldId": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "The partition field ID (auto-assigned starting from 1000 if not specified)"
@@ -148,7 +456,7 @@
       },
       "SourceId": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 1,
         "description": "The source column ID to partition on"
@@ -173,14 +481,14 @@
     "properties": {
       "Fields": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/52"
         },
         "flags": 1,
         "description": "List of partition fields"
       },
       "SpecId": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "The partition spec ID (defaults to 0 if not specified)"
@@ -193,7 +501,7 @@
     "properties": {
       "SchemaFieldList": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/53"
         },
         "flags": 1
       }
@@ -205,21 +513,21 @@
     "properties": {
       "IdentifierFieldIds": {
         "type": {
-          "$ref": "#/37"
+          "$ref": "#/54"
         },
         "flags": 0,
         "description": "A list of field IDs that are used as the identifier fields for the table. Identifier fields uniquely identify a row in the table."
       },
       "SchemaId": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "An optional unique identifier for the schema"
       },
       "SchemaV2FieldList": {
         "type": {
-          "$ref": "#/38"
+          "$ref": "#/55"
         },
         "flags": 1,
         "description": "The schema fields for the table"
@@ -253,7 +561,7 @@
       },
       "SourceId": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 1,
         "description": "The source column ID to sort on"
@@ -278,14 +586,14 @@
     "properties": {
       "Fields": {
         "type": {
-          "$ref": "#/40"
+          "$ref": "#/57"
         },
         "flags": 1,
         "description": "List of sort fields"
       },
       "OrderId": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "The sort order ID (defaults to 1 if not specified, 0 is reserved for unsorted)"
@@ -308,7 +616,7 @@
     "properties": {
       "Id": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "The unique identifier for the field"
@@ -322,7 +630,7 @@
       },
       "Required": {
         "type": {
-          "$ref": "#/41"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "A Boolean value that specifies whether values are required for each row in this field"
@@ -354,7 +662,7 @@
       },
       "Id": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 1,
         "description": "The unique identifier for the field"
@@ -368,14 +676,14 @@
       },
       "Required": {
         "type": {
-          "$ref": "#/41"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "A Boolean value that specifies whether values are required for each row in this field"
       },
       "Type": {
         "type": {
-          "$ref": "#/43"
+          "$ref": "#/59"
         },
         "flags": 1,
         "description": "The field type. For primitive types, use a string (e.g., 'int', 'string', 'long'). For nested types, use an object (e.g., {'type': 'struct', 'fields': [...]} for struct, {'type': 'list', 'element-id': N, 'element': 'type'} for list, {'type': 'map', 'key-id': N, 'key': 'type', 'value-id': N, 'value': 'type'} for map)."
@@ -393,14 +701,14 @@
     "properties": {
       "MaxSnapshotAgeHours": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "The maximum age of a snapshot before it can be expired."
       },
       "MinSnapshotsToKeep": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "The minimum number of snapshots to keep."
@@ -491,52 +799,49 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/9"
+      "$ref": "#/26"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/9"
+      "$ref": "#/26"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/19"
+      "$ref": "#/36"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/33"
+      "$ref": "#/50"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/21"
+      "$ref": "#/38"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/14"
+      "$ref": "#/31"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/14"
+      "$ref": "#/31"
     }
-  },
-  {
-    "$type": "BooleanType"
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/19"
+      "$ref": "#/36"
     }
   },
   {
@@ -547,7 +852,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/21"
+      "$ref": "#/38"
     }
   },
   {
@@ -557,7 +862,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/29"
+      "$ref": "#/46"
     }
   },
   {
@@ -566,13 +871,13 @@
     "properties": {
       "Compaction": {
         "type": {
-          "$ref": "#/7"
+          "$ref": "#/24"
         },
         "flags": 0
       },
       "IcebergMetadata": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/25"
         },
         "flags": 4
       },
@@ -590,13 +895,13 @@
       },
       "SnapshotManagement": {
         "type": {
-          "$ref": "#/23"
+          "$ref": "#/40"
         },
         "flags": 0
       },
       "StorageClassConfiguration": {
         "type": {
-          "$ref": "#/24"
+          "$ref": "#/41"
         },
         "flags": 0
       },
@@ -620,7 +925,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/46"
+          "$ref": "#/62"
         },
         "flags": 0,
         "description": "User tags (key-value pairs) to associate with the table."
@@ -665,7 +970,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/63"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -676,7 +981,7 @@
     "$type": "ResourceType",
     "name": "AWS.S3Tables/Table@default",
     "body": {
-      "$ref": "#/48"
+      "$ref": "#/64"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -703,6 +1008,32 @@
   },
   {
     "$type": "ObjectType",
+    "name": "LoggingConfiguration",
+    "properties": {
+      "TargetBucket": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the table bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple table buckets to the same target bucket. In this case, choose a different TargetPrefix for each table bucket so that you can tell their log objects apart."
+      },
+      "TargetObjectKeyFormat": {
+        "type": {
+          "$ref": "#/77"
+        },
+        "flags": 1
+      },
+      "TargetPrefix": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The prefix for the keys of the log objects that are delivered to the target bucket."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "MetricsConfiguration",
     "properties": {
       "Status": {
@@ -711,6 +1042,19 @@
         },
         "flags": 0,
         "description": "Indicates whether Metrics are enabled."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PartitionedPrefix",
+    "properties": {
+      "PartitionDateSource": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered."
       }
     }
   },
@@ -727,7 +1071,7 @@
       },
       "Rules": {
         "type": {
-          "$ref": "#/60"
+          "$ref": "#/79"
         },
         "flags": 1,
         "description": "List of replication rules"
@@ -753,7 +1097,7 @@
     "properties": {
       "Destinations": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/80"
         },
         "flags": 1,
         "description": "List of replication destinations"
@@ -805,11 +1149,23 @@
   },
   {
     "$type": "ObjectType",
+    "name": "TargetObjectKeyFormat",
+    "properties": {
+      "PartitionedPrefix": {
+        "type": {
+          "$ref": "#/69"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "UnreferencedFileRemoval",
     "properties": {
       "NoncurrentDays": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "S3 permanently deletes noncurrent objects after the number of days specified by the NoncurrentDays property."
@@ -823,7 +1179,7 @@
       },
       "UnreferencedDays": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "For any object not referenced by your table and older than the UnreferencedDays property, S3 creates a delete marker and marks the object version as noncurrent."
@@ -833,13 +1189,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/54"
+      "$ref": "#/72"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/53"
+      "$ref": "#/71"
     }
   },
   {
@@ -849,7 +1205,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/58"
+      "$ref": "#/76"
     }
   },
   {
@@ -858,25 +1214,31 @@
     "properties": {
       "EncryptionConfiguration": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/66"
+        },
+        "flags": 0
+      },
+      "LoggingConfiguration": {
+        "type": {
+          "$ref": "#/67"
         },
         "flags": 0
       },
       "MetricsConfiguration": {
         "type": {
-          "$ref": "#/51"
+          "$ref": "#/68"
         },
         "flags": 0
       },
       "ReplicationConfiguration": {
         "type": {
-          "$ref": "#/52"
+          "$ref": "#/70"
         },
         "flags": 0
       },
       "StorageClassConfiguration": {
         "type": {
-          "$ref": "#/55"
+          "$ref": "#/73"
         },
         "flags": 0
       },
@@ -894,14 +1256,14 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/82"
         },
         "flags": 0,
         "description": "User tags (key-value pairs) to associate with the table bucket."
       },
       "UnreferencedFileRemoval": {
         "type": {
-          "$ref": "#/59"
+          "$ref": "#/78"
         },
         "flags": 0
       }
@@ -927,7 +1289,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/64"
+          "$ref": "#/83"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -938,7 +1300,7 @@
     "$type": "ResourceType",
     "name": "AWS.S3Tables/TableBucket@default",
     "body": {
-      "$ref": "#/65"
+      "$ref": "#/84"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -948,7 +1310,7 @@
     "name": "ResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/69"
+      "$ref": "#/88"
     }
   },
   {
@@ -963,7 +1325,7 @@
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/67"
+        "$ref": "#/86"
       },
       {
         "$ref": "#/2"
@@ -979,14 +1341,14 @@
     "name": "TableBucketPolicy_ResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/69"
+      "$ref": "#/88"
     }
   },
   {
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/72"
+        "$ref": "#/91"
       },
       {
         "$ref": "#/2"
@@ -999,7 +1361,7 @@
     "properties": {
       "ResourcePolicy": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/92"
         },
         "flags": 1
       },
@@ -1031,7 +1393,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/93"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1042,7 +1404,7 @@
     "$type": "ResourceType",
     "name": "AWS.S3Tables/TableBucketPolicy@default",
     "body": {
-      "$ref": "#/75"
+      "$ref": "#/94"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1057,7 +1419,7 @@
     "name": "ResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/69"
+      "$ref": "#/88"
     }
   },
   {
@@ -1079,7 +1441,7 @@
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/78"
+        "$ref": "#/97"
       },
       {
         "$ref": "#/2"
@@ -1095,14 +1457,14 @@
     "name": "TablePolicy_ResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/69"
+      "$ref": "#/88"
     }
   },
   {
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/84"
+        "$ref": "#/103"
       },
       {
         "$ref": "#/2"
@@ -1121,7 +1483,7 @@
       },
       "ResourcePolicy": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/104"
         },
         "flags": 1
       },
@@ -1165,7 +1527,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/86"
+          "$ref": "#/105"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1176,7 +1538,124 @@
     "$type": "ResourceType",
     "name": "AWS.S3Tables/TablePolicy@default",
     "body": {
-      "$ref": "#/87"
+      "$ref": "#/106"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TableReplicationConfiguration",
+    "properties": {
+      "Role": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The ARN of the IAM role S3 Tables assumes to replicate the table."
+      },
+      "Rules": {
+        "type": {
+          "$ref": "#/111"
+        },
+        "flags": 1,
+        "description": "The replication rules. AWS takes exactly one."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TableReplicationRule",
+    "properties": {
+      "Destinations": {
+        "type": {
+          "$ref": "#/112"
+        },
+        "flags": 1,
+        "description": "The table buckets to replicate the table to."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ReplicationDestination",
+    "properties": {
+      "DestinationTableBucketARN": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The ARN of the destination table bucket."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/109"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/110"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.S3Tables/TableReplicationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.S3Tables/TableReplicationProperties",
+    "properties": {
+      "TableArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "The ARN of the source table."
+      },
+      "Configuration": {
+        "type": {
+          "$ref": "#/108"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.S3Tables/TableReplication",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/114"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.S3Tables/TableReplication@default",
+    "body": {
+      "$ref": "#/115"
     },
     "readableScopes": 0,
     "writableScopes": 0

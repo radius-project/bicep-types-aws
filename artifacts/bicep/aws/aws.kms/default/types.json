@@ -404,5 +404,162 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "EncryptionContext",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Constraints",
+    "properties": {
+      "EncryptionContextEquals": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 0,
+        "description": "The grant allows a cryptographic operation only when the request's encryption context is exactly these pairs."
+      },
+      "EncryptionContextSubset": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 0,
+        "description": "The grant allows a cryptographic operation only when the request's encryption context includes these pairs."
+      },
+      "SourceArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The grant allows its operations only when the request is made on behalf of the AWS resource with this ARN."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.KMS/GrantProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.KMS/GrantProperties",
+    "properties": {
+      "KeyId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The key ID or key ARN of the KMS key. Use the key ARN for a key in another AWS account. AWS reports the key ARN."
+      },
+      "GranteePrincipal": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the AWS principal that gets the grant's permissions. Set this or GranteeServicePrincipal, not both."
+      },
+      "GranteeServicePrincipal": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The AWS service principal that gets the grant's permissions, such as rds.amazonaws.com. It needs Constraints.SourceArn and a retiring principal."
+      },
+      "RetiringPrincipal": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the AWS principal that can retire the grant. Set this or RetiringServicePrincipal, not both."
+      },
+      "RetiringServicePrincipal": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The AWS service principal that can retire the grant."
+      },
+      "Operations": {
+        "type": {
+          "$ref": "#/27"
+        },
+        "flags": 1,
+        "description": "The operations the grant allows. The key must support each one."
+      },
+      "Constraints": {
+        "type": {
+          "$ref": "#/25"
+        },
+        "flags": 0,
+        "description": "Conditions on the requests the grant allows."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The name Radius gives the grant, from the create's client token. AWS returns the existing grant for a create with the same name and values, so a create Radius sends again never makes a second grant."
+      },
+      "GrantId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 18,
+        "description": "The ID AWS gives the grant."
+      },
+      "IssuingAccount": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The AWS account that created the grant, as the ARN of its root user."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.KMS/Grant",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/28"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.KMS/Grant@default",
+    "body": {
+      "$ref": "#/29"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

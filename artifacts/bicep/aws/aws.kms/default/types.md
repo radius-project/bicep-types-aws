@@ -8,6 +8,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.KMS/AliasProperties](#awskmsaliasproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.KMS/Grant@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.KMS/GrantProperties](#awskmsgrantproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.KMS/Key@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -38,6 +46,19 @@
   +  Key ARN: ``arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab``
   
  To get the key ID and key ARN for a KMS key, use [ListKeys](https://docs.aws.amazon.com/kms/latest/APIReference/API_ListKeys.html) or [DescribeKey](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html).
+
+## AWS.KMS/GrantProperties
+### Properties
+* **Constraints**: [Constraints](#constraints): Conditions on the requests the grant allows.
+* **GranteePrincipal**: string: The ARN of the AWS principal that gets the grant's permissions. Set this or GranteeServicePrincipal, not both.
+* **GranteeServicePrincipal**: string: The AWS service principal that gets the grant's permissions, such as rds.amazonaws.com. It needs Constraints.SourceArn and a retiring principal.
+* **GrantId**: string (ReadOnly, Identifier): The ID AWS gives the grant.
+* **IssuingAccount**: string (ReadOnly): The AWS account that created the grant, as the ARN of its root user.
+* **KeyId**: string (Required, Identifier): The key ID or key ARN of the KMS key. Use the key ARN for a key in another AWS account. AWS reports the key ARN.
+* **Name**: string (ReadOnly): The name Radius gives the grant, from the create's client token. AWS returns the existing grant for a create with the same name and values, so a create Radius sends again never makes a second grant.
+* **Operations**: string[] (Required): The operations the grant allows. The key must support each one.
+* **RetiringPrincipal**: string: The ARN of the AWS principal that can retire the grant. Set this or RetiringServicePrincipal, not both.
+* **RetiringServicePrincipal**: string: The AWS service principal that can retire the grant.
 
 ## AWS.KMS/KeyProperties
 ### Properties
@@ -151,6 +172,17 @@
 * **PendingWindowInDays**: int (WriteOnly): Specifies the number of days in the waiting period before AWS KMS deletes an AWS KMS key that has been removed from a CloudFormation stack. Enter a value between 7 and 30 days. The default value is 30 days.
 * **PrimaryKeyArn**: string (Required): Identifies the primary AWS KMS key to create a replica of. Specify the Amazon Resource Name (ARN) of the AWS KMS key. You cannot specify an alias or key ID. For help finding the ARN, see Finding the Key ID and ARN in the AWS Key Management Service Developer Guide.
 * **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
+
+## Constraints
+### Properties
+* **EncryptionContextEquals**: [EncryptionContext](#encryptioncontext): The grant allows a cryptographic operation only when the request's encryption context is exactly these pairs.
+* **EncryptionContextSubset**: [EncryptionContext](#encryptioncontext): The grant allows a cryptographic operation only when the request's encryption context includes these pairs.
+* **SourceArn**: string: The grant allows its operations only when the request is made on behalf of the AWS resource with this ARN.
+
+## EncryptionContext
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
 
 ## Tag
 ### Properties

@@ -1,0 +1,185 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AmplifyGen3-Branch",
+  "type": "AWS::AmplifyGen3::Branch",
+  "time": "2026-12-03T20:20:44.865Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/AppName",
+        "/properties/EnvironmentName",
+        "/properties/BranchName"
+      ]
+    ],
+    "additionalProperties": false,
+    "definitions": {
+      "RestoreSourceBranch": {
+        "additionalProperties": false,
+        "description": "The source of a point-in-time restore.",
+        "properties": {
+          "RestoreToTime": {
+            "description": "The point in time the branch was restored to.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "SourceBranchArn": {
+            "description": "The ARN of the branch that was restored.",
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "^arn:(aws|aws-cn|aws-us-gov):amplifygen3:[a-z0-9-]+:[0-9]{12}:app/[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?/environment/[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?/branch/[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "type": "string"
+          },
+          "SourceBranchName": {
+            "description": "The name of the branch that was restored.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "SourceBranchName",
+          "SourceBranchArn",
+          "RestoreToTime"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The tag key.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]+$",
+            "type": "string"
+          },
+          "Value": {
+            "description": "The tag value.",
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::AmplifyGen3::Branch. A branch of an AWS Amplify Gen3 full-stack app: the database the deployments of one Git branch use. Branches are made by the service when it deploys, or by a point-in-time restore; this type reads them.",
+    "handlers": {
+      "list": {
+        "handlerSchema": {
+          "properties": {
+            "AppName": {
+              "description": "The name of the app the branch belongs to.",
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            "EnvironmentName": {
+              "description": "The name of the environment the branch belongs to.",
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "AppName",
+            "EnvironmentName"
+          ]
+        },
+        "permissions": [
+          "amplifygen3:ListApps",
+          "amplifygen3:ListEnvironments",
+          "amplifygen3:ListBranches"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "amplifygen3:GetBranch",
+          "amplifygen3:ListTagsForResource"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/BranchArn"
+    ],
+    "properties": {
+      "AppName": {
+        "description": "The name of the app the branch belongs to.",
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "BranchArn": {
+        "description": "The Amazon Resource Name (ARN) of the branch.",
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "^arn:(aws|aws-cn|aws-us-gov):amplifygen3:[a-z0-9-]+:[0-9]{12}:app/[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?/environment/[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?/branch/[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+        "type": "string"
+      },
+      "BranchName": {
+        "description": "The name of the branch.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+        "type": "string"
+      },
+      "CreatedAt": {
+        "description": "When the branch was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "EnvironmentName": {
+        "description": "The name of the environment the branch belongs to.",
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "GitBranchName": {
+        "description": "The name of the Git branch the branch was made for.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "SourceBranch": {
+        "$ref": "#/definitions/RestoreSourceBranch",
+        "description": "The branch and point in time this branch was restored from, for a branch made by a point-in-time restore."
+      },
+      "Tags": {
+        "description": "The tags of the resource.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/BranchArn",
+      "/properties/AppName",
+      "/properties/EnvironmentName",
+      "/properties/BranchName",
+      "/properties/GitBranchName",
+      "/properties/SourceBranch",
+      "/properties/CreatedAt",
+      "/properties/Tags"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": false,
+      "permissions": [
+        "amplifygen3:ListTagsForResource"
+      ],
+      "tagOnCreate": false,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": false,
+      "taggable": true
+    },
+    "typeName": "AWS::AmplifyGen3::Branch"
+  }
+}

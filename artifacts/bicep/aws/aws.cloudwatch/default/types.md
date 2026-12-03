@@ -32,6 +32,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.CloudWatch/AlarmMuteRuleProperties](#awscloudwatchalarmmuteruleproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.CloudWatch/Alert@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.CloudWatch/AlertProperties](#awscloudwatchalertproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.CloudWatch/AnomalyDetector@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -80,6 +88,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.CloudWatch/DomainForOrganizationProperties](#awscloudwatchdomainfororganizationproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.CloudWatch/Experiment@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.CloudWatch/ExperimentProperties](#awscloudwatchexperimentproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.CloudWatch/InsightRule@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -103,6 +119,14 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.CloudWatch/LogAlarmProperties](#awscloudwatchlogalarmproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.CloudWatch/MetricDataQueryDefinition@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.CloudWatch/MetricDataQueryDefinitionProperties](#awscloudwatchmetricdataquerydefinitionproperties) (Required, Identifier): properties of the resource
 
 ## Resource AWS.CloudWatch/MetricStream@default
 * **Readable Scope(s)**: None
@@ -184,6 +208,10 @@
 ## ActionConfiguration
 ### Properties
 * **AlarmTagsPropagation**: [AlarmTagsPropagation](#alarmtagspropagation): Whether the alarm's tags are included in its action notifications and state-change events.
+
+## AgentCoreRuntimeDefinition
+### Properties
+* **RuntimeArn**: string (Required): The ARN of the AgentCore Runtime.
 
 ## Alarm_SlidingWindow
 ### Properties
@@ -316,6 +344,22 @@
 * **WarmUpConfiguration**: [WarmUpConfiguration](#warmupconfiguration): The warm-up configuration for the alarm. A warm-up period delays alarm evaluation after you create or update the alarm. During the warm-up period, the alarm stays in ``INSUFFICIENT_DATA`` and does not perform alarm actions.
  For more information, see [Alarm warm-up periods](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-warm-up.html) in the *Amazon CloudWatch User Guide*.
 
+## AWS.CloudWatch/AlertProperties
+### Properties
+* **AccountId**: string (ReadOnly): The AWS account ID that owns the alert.
+* **AlertId**: string (ReadOnly, Identifier): The ID of the alert, assigned by CloudWatch when the alert is created. It doesn't change when the alert is updated, and it is the resource ID in the alert's ARN.
+* **Arn**: string (ReadOnly): The Amazon Resource Name (ARN) of the alert.
+* **CreatedAt**: string (ReadOnly): The time the alert was created, in ISO 8601 format (UTC).
+* **Description**: string: A description of the alert.
+* **Name**: string (Required): The display name of the alert. Names don't need to be unique within a space; the alert is identified by AlertId.
+* **NotificationRules**: [NotificationRule](#notificationrule)[]: The notification rules that determine when and where notifications are sent.
+* **NotificationsEnabled**: bool: Whether the alert sends notifications. When false, the alert is still evaluated and records its state, but sends nothing. Defaults to true.
+* **ProfileId**: string (Required): The ID of the access profile the alert uses to run its query and send notifications.
+* **Rule**: [Rule](#rule) (Required)
+* **SpaceId**: string (Required, Identifier): The ID of the space to create the alert in. Changing this value replaces the alert.
+* **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
+* **UpdatedAt**: string (ReadOnly): The time the alert was last updated, in ISO 8601 format (UTC).
+
 ## AWS.CloudWatch/AnomalyDetectorProperties
 ### Properties
 * **Configuration**: [Configuration](#configuration)
@@ -399,6 +443,19 @@
 * **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
 * **UpdatedAt**: string (ReadOnly): The timestamp when the domain was last updated.
 
+## AWS.CloudWatch/ExperimentProperties
+### Properties
+* **Arn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the experiment.
+* **CreatedAt**: string (ReadOnly): The time the experiment was created, in ISO 8601 format (UTC).
+* **Description**: string: A description of the experiment. Up to 1,024 characters, with no control characters.
+* **ExperimentConfig**: [ExperimentConfig](#experimentconfig) (Required): The configuration for the experiment's type. Its member must match ExperimentType: a DATASET experiment takes ExperimentConfig.Dataset.
+* **ExperimentId**: string (ReadOnly): The ID of the experiment, generated by the service when the experiment is created: "exp-" followed by 26 characters.
+* **ExperimentType**: string (Required): The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
+* **Name**: string: The name of the experiment, 1 to 256 characters with no control characters.
+* **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
+* **Target**: [ExperimentTarget](#experimenttarget) (Required): The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
+* **UpdatedAt**: string (ReadOnly): The time the experiment was last updated, in ISO 8601 format (UTC).
+
 ## AWS.CloudWatch/InsightRuleProperties
 ### Properties
 * **ApplyOnTransformedLogs**: bool
@@ -442,6 +499,17 @@
 * **Threshold**: int (Required): The value to compare against the results of the scheduled query evaluation.
 * **TreatMissingData**: string: Sets how this alarm is to handle missing data points. Valid values are breaching, notBreaching, ignore, and missing.
 * **WarmUpConfiguration**: [WarmUpConfiguration](#warmupconfiguration): The warm-up configuration for the alarm. During the warm-up period, the alarm stays in INSUFFICIENT_DATA and doesn't perform alarm actions. For more information, see Alarm warm-up periods in the Amazon CloudWatch User Guide.
+
+## AWS.CloudWatch/MetricDataQueryDefinitionProperties
+### Properties
+* **Arn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the metric data query definition.
+* **CreatedAt**: string (ReadOnly): The timestamp when the metric data query definition was created.
+* **Expression**: string (Required): The metric query. It is stored as-is and is not validated.
+* **Id**: string (ReadOnly): The ID of the metric data query definition, generated by the service.
+* **Path**: string (Required): The name of the metric data query definition. Use '/' to organize definitions into folders. Must be unique in the account and Region. Changing it renames the definition in place.
+* **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to the metric data query definition.
+* **Type**: string (Required): The query language of Expression.
+* **UpdatedAt**: string (ReadOnly): The timestamp when the metric data query definition was last updated.
 
 ## AWS.CloudWatch/MetricStreamProperties
 ### Properties
@@ -488,19 +556,19 @@
 
 ## AWS.CloudWatch/SpaceProperties
 ### Properties
-* **AgentCoreEvaluationRoleArn**: string: The Amazon Resource Name (ARN) of the IAM role used for AgentCore evaluation.
+* **AgentCoreEvaluationRoleArn**: string: The ARN of the IAM role used by AgentCore online evaluation. Absent when the space was created without one.
 * **Arn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the space.
-* **CreatedAt**: string (ReadOnly): The time the space was created.
-* **DataAccessRoleArn**: string (Required): The Amazon Resource Name (ARN) of the IAM role the space uses to access observability data.
-* **DomainId**: string (Required): The identifier of the domain the space belongs to.
-* **EncryptionConfiguration**: [EncryptionConfiguration](#encryptionconfiguration): The encryption configuration for the space.
-* **Name**: string (Required): The name of the space.
-* **OwnerAccountId**: string (ReadOnly): The AWS account that owns the space.
-* **Region**: string (ReadOnly): The AWS Region the space resides in.
-* **SpaceId**: string (ReadOnly): The unique identifier of the space.
+* **CreatedAt**: string (ReadOnly): The timestamp when the space was created.
+* **DataAccessRoleArn**: string (Required): The ARN of the IAM role used for data access.
+* **DomainId**: string (Required): The ID of the domain to create the space in.
+* **EncryptionConfiguration**: [EncryptionConfiguration](#encryptionconfiguration): How the space's data at rest is encrypted. Always populated.
+* **Name**: string (Required): A name that identifies the space.
+* **OwnerAccountId**: string (ReadOnly): AWS account ID that owns this space.
+* **Region**: string (ReadOnly): The region where this space was created.
+* **SpaceId**: string (ReadOnly): The unique ID of the space.
 * **Status**: string (ReadOnly): The status of the space.
 * **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
-* **UpdatedAt**: string (ReadOnly): The time the space was last updated.
+* **UpdatedAt**: string (ReadOnly): The timestamp when the space was last updated.
 
 ## AWS.CloudWatch/ViewProperties
 ### Properties
@@ -513,10 +581,28 @@
 * **Type**: string (ReadOnly): The ownership category of the view. Views created through CloudFormation are always USER views; MANAGED views are provisioned by AWS.
 * **UpdatedAt**: string (ReadOnly): The timestamp when the view was last updated.
 
+## Condition
+### Properties
+* **Comparator**: string: The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+* **CriticalThreshold**: int: The value at which the alert enters the CRITICAL state.
+* **ThresholdField**: string: The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+* **ThresholdMode**: string: How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+* **WarningThreshold**: int: The value at which the alert enters the WARNING state.
+
 ## Configuration
 ### Properties
 * **ExcludedTimeRanges**: [Range](#range)[]
 * **MetricTimeZone**: string
+
+## CustomDefinition
+### Properties
+
+## DatasetExperimentConfig
+### Properties
+* **CollectTraceStats**: bool: Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+* **ExecutionRoleArn**: string (Required): The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+* **ResultsLogGroup**: string (Required): The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+* **TraceLogGroups**: string[]: The log groups that contain the target's spans, if they are not in aws/spans.
 
 ## Dimension
 ### Properties
@@ -530,8 +616,14 @@
 
 ## EncryptionConfiguration
 ### Properties
-* **EncryptionStrategy**: string (Required): Whether the space is encrypted with an AWS owned key or a customer managed key.
-* **KmsKeyArn**: string: The Amazon Resource Name (ARN) of the customer managed KMS key. Required when encryptionStrategy is CUSTOMER_MANAGED.
+* **EncryptionStrategy**: string (Required): Which kind of key to use. Required.
+* **KmsKeyArn**: string: Customer managed KMS key ARN. Required when encryptionStrategy is CUSTOMER_MANAGED, and must be omitted when it is AWS_OWNED. Must be a symmetric ENCRYPT_DECRYPT key in the caller's account and region.
+
+## Evaluation
+### Properties
+* **IntervalSeconds**: int (Required): The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
+* **PendingDurationSeconds**: int: How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+* **RecoveryDurationSeconds**: int: How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
 
 ## EvaluationCriteria
 ### Properties
@@ -541,6 +633,21 @@
 ### Properties
 * **SlidingWindow**: [Alarm_SlidingWindow](#alarmslidingwindow): A sliding window, which advances each time the alarm is evaluated, forming a rolling time window. This is the default evaluation window.
 * **WallClockWindow**: [WallClockWindow](#wallclockwindow): A wall clock window, which aligns the evaluated range to fixed clock boundaries that match the alarm's period, such as the top of the hour, midnight, or the start of the calendar week.
+
+## ExperimentConfig
+### Properties
+* **Dataset**: [DatasetExperimentConfig](#datasetexperimentconfig) (Required)
+
+## ExperimentTarget
+### Properties
+* **Definition**: [TargetDefinition](#targetdefinition) (Required): The kind of target and its identity. Cannot be changed after the experiment is created.
+* **Environment**: string (Required): The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+* **Name**: string: A display name for the target.
+* **ServiceName**: string (Required): The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+
+## HttpsEndpointDefinition
+### Properties
+* **BaseUrl**: string (Required): The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
 
 ## IdentityCenterConfiguration
 ### Properties
@@ -575,6 +682,11 @@
 ## IntegrationCredential
 ### Properties
 * **ApiKeyCredential**: [Integration_ApiKeyCredential](#integrationapikeycredential) (Required): API-key credential material that can be rotated in place on update.
+
+## Metadata
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
 
 ## Metric
 ### Properties
@@ -654,6 +766,15 @@
 * **MetricName**: string (Required): The name of the metric.
 * **Namespace**: string (Required): The namespace of the metric.
 
+## NoData
+### Properties
+* **TreatAs**: string (Required): The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
+
+## NotificationRule
+### Properties
+* **Target**: [Target](#target) (Required)
+* **Trigger**: [Trigger](#trigger) (Required)
+
 ## OrganizationAccessGrantPrincipal
 ### Properties
 * **PrincipalAttributes**: [PrincipalAttribute](#principalattribute)[]: Attribute key-value pairs that select the principals the grant applies to.
@@ -669,6 +790,11 @@
 ### Properties
 * **Key**: string (Required): The attribute name.
 * **Value**: string (Required): The attribute value.
+
+## Query
+### Properties
+* **Expression**: string (Required): The query expression. For PromQL, the series value is returned in a field named value.
+* **Language**: string (Required): The query language. Valid values: SQL, PROMQL.
 
 ## Range
 ### Properties
@@ -692,6 +818,11 @@
 * **Field**: string (Required): The field the allowlist applies to, for example serviceName or accountId.
 * **Operator**: string (Required): Match operator applied to this filter's values.
 * **Values**: string[] (Required): The values the field is matched against.
+
+## Rule
+### Properties
+* **SloRule**: [SloRule](#slorule)
+* **TelemetryRule**: [TelemetryRule](#telemetryrule)
 
 ## ScheduleConfiguration
 ### Properties
@@ -722,6 +853,36 @@
 * **Namespace**: string
 * **Stat**: string
 
+## SloAlertCondition
+### Properties
+* **BurnRate**: [SloBurnRateCondition](#sloburnratecondition)
+* **ErrorBudget**: [SloErrorBudgetCondition](#sloerrorbudgetcondition)
+
+## SloBurnRateCondition
+### Properties
+* **CriticalThreshold**: int: The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+* **ShortWindowMinutes**: int: The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+* **WarningThreshold**: int: The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+* **WindowMinutes**: int (Required): The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+
+## SloErrorBudgetCondition
+### Properties
+* **CriticalThreshold**: int: The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+* **WarningThreshold**: int: The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+
+## SloEvaluation
+### Properties
+* **IntervalSeconds**: int (Required): The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+* **PendingDurationSeconds**: int: How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+* **RecoveryDurationSeconds**: int: How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+
+## SloRule
+### Properties
+* **Condition**: [SloAlertCondition](#sloalertcondition) (Required)
+* **Evaluation**: [SloEvaluation](#sloevaluation) (Required)
+* **NoData**: [NoData](#nodata)
+* **SloId**: string (Required): The ID of the SLO. It must be in the same space as the alert.
+
 ## Tag
 ### Properties
 * **Key**: string (Required): The key name of the tag.
@@ -744,6 +905,11 @@
 
 ## Tag
 ### Properties
+* **Key**: string (Required): The key name of the tag.
+* **Value**: string (Required): The value for the tag.
+
+## Tag
+### Properties
 * **Key**: string (Required): A unique identifier for the tag. The combination of tag keys and values can help you organize and categorize your resources.
 * **Value**: string (Required): The value for the specified tag key.
 
@@ -751,6 +917,11 @@
 ### Properties
 * **Key**: string (Required): A unique identifier for the tag. The combination of tag keys and values can help you organize and categorize your resources.
 * **Value**: string (Required): The value for the specified tag key.
+
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag.
+* **Value**: string (Required): The value for the tag.
 
 ## Tag
 ### Properties
@@ -779,6 +950,11 @@
 
 ## Tag
 ### Properties
+* **Key**: string (Required): The key of the tag.
+* **Value**: string (Required): The value of the tag.
+
+## Tag
+### Properties
 * **Key**: string (Required): A unique identifier for the tag.
 * **Value**: string (Required): String which you can use to describe or define the tag.
 
@@ -796,6 +972,29 @@
 ### Properties
 * **Key**: string (Required): The key of the tag.
 * **Value**: string (Required): The value of the tag.
+
+## Target
+### Properties
+* **Arn**: string (Required): The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
+* **Metadata**: [Metadata](#metadata)
+* **Type**: string (Required): The target type. Valid values: sns, slack, pagerduty, investigation.
+
+## TargetDefinition
+### Properties
+* **AgentCoreRuntime**: [AgentCoreRuntimeDefinition](#agentcoreruntimedefinition)
+* **Custom**: [CustomDefinition](#customdefinition)
+* **HttpsEndpoint**: [HttpsEndpointDefinition](#httpsendpointdefinition)
+
+## TelemetryRule
+### Properties
+* **Condition**: [Condition](#condition) (Required)
+* **Evaluation**: [Evaluation](#evaluation) (Required)
+* **NoData**: [NoData](#nodata)
+* **Query**: [Query](#query) (Required)
+
+## Trigger
+### Properties
+* **StateValues**: string[]: The alert states that trigger this rule. A notification is sent when the alert enters any listed state. If omitted or empty, every state triggers the rule.
 
 ## WallClockWindow
 ### Properties

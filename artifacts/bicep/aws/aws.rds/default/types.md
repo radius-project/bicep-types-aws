@@ -24,6 +24,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.RDS/DBClusterProperties](#awsrdsdbclusterproperties) (Identifier): properties of the resource
 
+## Resource AWS.RDS/DBClusterActivityStream@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.RDS/DBClusterActivityStreamProperties](#awsrdsdbclusteractivitystreamproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.RDS/DBClusterAutomatedBackup@default
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
@@ -63,6 +71,14 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.RDS/DBInstanceAutomatedBackupProperties](#awsrdsdbinstanceautomatedbackupproperties) (Identifier): properties of the resource
+
+## Resource AWS.RDS/DBInstanceState@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.RDS/DBInstanceStateProperties](#awsrdsdbinstancestateproperties) (Required, Identifier): properties of the resource
 
 ## Resource AWS.RDS/DBParameterGroup@default
 * **Readable Scope(s)**: None
@@ -168,6 +184,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.RDS/ReservedDBInstanceProperties](#awsrdsreserveddbinstanceproperties) (Identifier): properties of the resource
 
+## Resource AWS.RDS/TenantDatabase@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.RDS/TenantDatabaseProperties](#awsrdstenantdatabaseproperties) (Required, Identifier): properties of the resource
+
 ## AdditionalStorageVolume
 ### Properties
 * **AllocatedStorage**: string: The amount of storage allocated for the additional storage volume, in gibibytes (GiB). The minimum is 20 GiB. The maximum is 65,536 GiB (64 TiB).
@@ -242,6 +266,13 @@
 * **Status**: string: A value that indicates the status of a custom engine version (CEV).
 * **Tags**: [Tag](#tag)[]: A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*
 * **UseAwsProvidedLatestImage**: bool (WriteOnly): Specifies whether to use the latest service-provided Amazon Machine Image (AMI) for the CEV. If you specify ``UseAwsProvidedLatestImage``, you can't also specify ``ImageId``.
+
+## AWS.RDS/DBClusterActivityStreamProperties
+### Properties
+* **KinesisStreamName**: string (ReadOnly): The name of the Amazon Kinesis data stream AWS creates for the activity stream.
+* **KmsKeyId**: string (Required): The AWS KMS key that encrypts the stream's messages: its key ARN, key ID, alias ARN, or alias name.
+* **Mode**: string (Required): Whether database sessions handle activity events synchronously or asynchronously. Aurora MySQL supports only async.
+* **ResourceArn**: string (Required, Identifier): The ARN of the DB cluster, such as arn:aws:rds:us-east-1:123456789012:cluster:das-cluster.
 
 ## AWS.RDS/DBClusterAutomatedBackupProperties
 ### Properties
@@ -1231,6 +1262,12 @@
   *Amazon Aurora* 
  Not applicable. The associated list of EC2 VPC security groups is managed by the DB cluster. If specified, the setting must match the DB cluster setting.
 
+## AWS.RDS/DBInstanceStateProperties
+### Properties
+* **DBInstanceIdentifier**: string (Required, Identifier): The identifier of the DB instance. RDS stores it in lowercase. A DB instance of an Aurora DB cluster starts and stops only with its cluster, and one of a Multi-AZ DB cluster can't be stopped.
+* **DBInstanceStatus**: string (ReadOnly): The status RDS reports for the DB instance, such as available, backing-up, or stopped.
+* **State**: string (Required): The state to keep the DB instance in: running or stopped. A read returns running for every status in which the DB instance runs, such as available or backing-up, and RDS's status while it starts or stops, such as starting.
+
 ## AWS.RDS/DBParameterGroupProperties
 ### Properties
 * **DBParameterGroupArn**: string (ReadOnly)
@@ -1500,6 +1537,22 @@ If you specify the SourceDBClusterIdentifier property, don't specify this proper
 * **Tags**: [Tag](#tag)[] (ReadOnly): A list of tags.
 * **UsagePrice**: int (ReadOnly): The hourly price charged for this reserved DB instance.
 
+## AWS.RDS/TenantDatabaseProperties
+### Properties
+* **CharacterSetName**: string: The character set of the tenant database. AWS uses AL32UTF8 when it isn't set.
+* **DBInstanceIdentifier**: string (Required, Identifier): The identifier of the CDB instance the tenant database is in. It isn't case-sensitive.
+* **DbiResourceId**: string (ReadOnly): The AWS Region-unique, immutable identifier of the DB instance.
+* **ManageMasterUserPassword**: bool: Whether RDS manages the master user password in AWS Secrets Manager.
+* **MasterUsername**: string (Required): The name of the master user of the tenant database: 1 to 16 letters, numbers, or underscores, starting with a letter.
+* **MasterUserPassword**: string (WriteOnly): The password of the master user: 8 to 30 printable ASCII characters other than /, ", @, &, and '. Can't be set with ManageMasterUserPassword.
+* **MasterUserSecret**: [MasterUserSecret](#masterusersecret) (ReadOnly): The secret RDS manages in AWS Secrets Manager for the master user password.
+* **MasterUserSecretKmsKeyId**: string (WriteOnly): The AWS KMS key that encrypts the secret RDS manages, when ManageMasterUserPassword is true. It can't change once RDS manages the password.
+* **NcharCharacterSetName**: string: The NCHAR character set of the tenant database. AWS uses AL16UTF16 when it isn't set.
+* **Tags**: [Tag](#tag)[]: The tags of the tenant database. An RDS resource has at most 50 tags.
+* **TenantDatabaseARN**: string (ReadOnly): The ARN of the tenant database.
+* **TenantDatabaseResourceId**: string (ReadOnly): The AWS Region-unique, immutable identifier of the tenant database.
+* **TenantDBName**: string (Required, Identifier): The name of the tenant database. It isn't case-sensitive.
+
 ## CertificateDetails
 ### Properties
 * **CAIdentifier**: string (ReadOnly): The CA identifier of the CA certificate used for the DB instance's server certificate.
@@ -1580,6 +1633,12 @@ If you specify the SourceDBClusterIdentifier property, don't specify this proper
 ### Properties
 * **KmsKeyId**: string: The AWS KMS key identifier that is used to encrypt the secret.
 * **SecretArn**: string (ReadOnly): The Amazon Resource Name (ARN) of the secret. This parameter is a return value that you can retrieve using the ``Fn::GetAtt`` intrinsic function. For more information, see [Return values](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbinstance.html#aws-resource-rds-dbinstance-return-values).
+
+## MasterUserSecret
+### Properties
+* **KmsKeyId**: string: The AWS KMS key that encrypts the secret.
+* **SecretArn**: string: The ARN of the secret.
+* **SecretStatus**: string: The status of the secret, such as active.
 
 ## OptionConfiguration
 ### Properties
@@ -1750,6 +1809,11 @@ If you specify the SourceDBClusterIdentifier property, don't specify this proper
 ### Properties
 * **Key**: string (Required): The key of the tag.
 * **Value**: string (Required): The value of the tag.
+
+## Tag
+### Properties
+* **Key**: string (Required)
+* **Value**: string
 
 ## TagFormat
 ### Properties

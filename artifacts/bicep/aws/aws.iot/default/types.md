@@ -240,6 +240,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.IoT/ThingGroupProperties](#awsiotthinggroupproperties) (Identifier): properties of the resource
 
+## Resource AWS.IoT/ThingGroupMembership@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.IoT/ThingGroupMembershipProperties](#awsiotthinggroupmembershipproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.IoT/ThingPrincipalAttachment@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -723,6 +731,11 @@
 * **StreamId**: string (Required): The stream ID.
 * **StreamVersion**: int (ReadOnly): The stream version.
 * **Tags**: [Tag](#tag)[]: Metadata which can be used to manage streams.
+
+## AWS.IoT/ThingGroupMembershipProperties
+### Properties
+* **ThingGroupName**: string (Required, Identifier): The name of the static thing group.
+* **ThingName**: string (Required, Identifier): The name of the thing to add to the group.
 
 ## AWS.IoT/ThingGroupProperties
 ### Properties

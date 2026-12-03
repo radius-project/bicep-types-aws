@@ -1,0 +1,209 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-NetworkManager-SseConnect",
+  "type": "AWS::NetworkManager::SseConnect",
+  "time": "2026-12-03T20:48:50.645Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/SseConnectId"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/SseVendor",
+      "/properties/SseLicenseModel"
+    ],
+    "definitions": {
+      "SseRegion": {
+        "additionalProperties": false,
+        "description": "A region participating in an SSE connect and its per-region peer health status.",
+        "properties": {
+          "RegionName": {
+            "maxLength": 63,
+            "minLength": 1,
+            "pattern": "^[\\s\\S]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "RegionName"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The key name of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value for the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::NetworkManager::SseConnect",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "iam:CreateServiceLinkedRole",
+          "networkmanager:CreateSseConnect",
+          "networkmanager:GetSseConnect",
+          "networkmanager:TagResource"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "networkmanager:DeleteSseConnect",
+          "networkmanager:GetSseConnect",
+          "networkmanager:ListTagsForResource"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "networkmanager:ListSseConnects"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "networkmanager:GetSseConnect",
+          "networkmanager:ListTagsForResource"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "networkmanager:GetSseConnect",
+          "networkmanager:ListTagsForResource",
+          "networkmanager:TagResource",
+          "networkmanager:UntagResource",
+          "networkmanager:UpdateSseConnect"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/Arn"
+    ],
+    "properties": {
+      "Arn": {
+        "description": "The Amazon Resource Name (ARN) of the resource.",
+        "pattern": "^arn:aws(?:-[a-z]+)*:networkmanager::[0-9]{12}:sse-connect/(?:sse-connect-[0-9a-f]{8,17})$",
+        "type": "string"
+      },
+      "CreatedAt": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "Description": {
+        "maxLength": 256,
+        "minLength": 0,
+        "pattern": "^[\\s\\S]*$",
+        "type": "string"
+      },
+      "PartnerLinkStatus": {
+        "enum": [
+          "PENDING",
+          "LINKED",
+          "NOT_LINKED"
+        ],
+        "type": "string"
+      },
+      "SseConnectArn": {
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^arn:aws[a-z-]*:networkmanager::[0-9]{12}:sse-connect/sse-connect-[0-9a-f]{8,17}$",
+        "type": "string"
+      },
+      "SseConnectId": {
+        "maxLength": 50,
+        "minLength": 1,
+        "pattern": "^sse-connect-[0-9a-f]{8,17}$",
+        "type": "string"
+      },
+      "SseLicenseModel": {
+        "enum": [
+          "BRING_YOUR_OWN_LICENSE",
+          "AWS_MARKETPLACE"
+        ],
+        "type": "string"
+      },
+      "SseRegions": {
+        "items": {
+          "$ref": "#/definitions/SseRegion"
+        },
+        "maxItems": 30,
+        "minItems": 2,
+        "type": "array"
+      },
+      "SseVendor": {
+        "enum": [
+          "CISCO",
+          "PALO_ALTO",
+          "NETSKOPE",
+          "VERSA",
+          "MOCK"
+        ],
+        "type": "string"
+      },
+      "State": {
+        "enum": [
+          "CREATING",
+          "AVAILABLE",
+          "UPDATING",
+          "FAILED",
+          "DELETING",
+          "DELETED"
+        ],
+        "type": "string"
+      },
+      "Tags": {
+        "description": "An array of key-value pairs to apply to this resource.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/SseConnectArn",
+      "/properties/State",
+      "/properties/PartnerLinkStatus",
+      "/properties/CreatedAt",
+      "/properties/SseConnectId",
+      "/properties/Arn"
+    ],
+    "required": [
+      "SseRegions",
+      "SseVendor"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "networkmanager:ListTagsForResource",
+        "networkmanager:TagResource",
+        "networkmanager:UntagResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::NetworkManager::SseConnect",
+    "writeOnlyProperties": [
+      "/properties/SseLicenseModel"
+    ]
+  }
+}

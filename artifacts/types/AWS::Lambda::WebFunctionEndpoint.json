@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Lambda-WebFunctionEndpoint",
   "type": "AWS::Lambda::WebFunctionEndpoint",
-  "time": "2026-10-21T21:15:16.988Z",
+  "time": "2026-12-03T20:43:38.61Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -302,6 +302,9 @@
         "format": "date-time",
         "type": "string"
       }
+    },
+    "propertyTransform": {
+      "/properties/FunctionName": "$substringAfter(FunctionName, \":web-function/\")"
     },
     "readOnlyProperties": [
       "/properties/FunctionArn",
