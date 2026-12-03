@@ -5301,5 +5301,334 @@
     },
     "readableScopes": 31,
     "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.RDS/DBClusterActivityStreamProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RDS/DBClusterActivityStreamProperties",
+    "properties": {
+      "ResourceArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The ARN of the DB cluster, such as arn:aws:rds:us-east-1:123456789012:cluster:das-cluster."
+      },
+      "Mode": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "Whether database sessions handle activity events synchronously or asynchronously. Aurora MySQL supports only async."
+      },
+      "KmsKeyId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The AWS KMS key that encrypts the stream's messages: its key ARN, key ID, alias ARN, or alias name."
+      },
+      "KinesisStreamName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The name of the Amazon Kinesis data stream AWS creates for the activity stream."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RDS/DBClusterActivityStream",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/197"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.RDS/DBClusterActivityStream@default",
+    "body": {
+      "$ref": "#/198"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.RDS/DBInstanceStateProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RDS/DBInstanceStateProperties",
+    "properties": {
+      "DBInstanceIdentifier": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The identifier of the DB instance. RDS stores it in lowercase. A DB instance of an Aurora DB cluster starts and stops only with its cluster, and one of a Multi-AZ DB cluster can't be stopped."
+      },
+      "State": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The state to keep the DB instance in: running or stopped. A read returns running for every status in which the DB instance runs, such as available or backing-up, and RDS's status while it starts or stops, such as starting."
+      },
+      "DBInstanceStatus": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The status RDS reports for the DB instance, such as available, backing-up, or stopped."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RDS/DBInstanceState",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/201"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.RDS/DBInstanceState@default",
+    "body": {
+      "$ref": "#/202"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MasterUserSecret",
+    "properties": {
+      "SecretArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the secret."
+      },
+      "SecretStatus": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The status of the secret, such as active."
+      },
+      "KmsKeyId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The AWS KMS key that encrypts the secret."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.RDS/TenantDatabaseProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/204"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RDS/TenantDatabaseProperties",
+    "properties": {
+      "DBInstanceIdentifier": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The identifier of the CDB instance the tenant database is in. It isn't case-sensitive."
+      },
+      "TenantDBName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The name of the tenant database. It isn't case-sensitive."
+      },
+      "MasterUsername": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The name of the master user of the tenant database: 1 to 16 letters, numbers, or underscores, starting with a letter."
+      },
+      "MasterUserPassword": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "The password of the master user: 8 to 30 printable ASCII characters other than /, \", @, &, and '. Can't be set with ManageMasterUserPassword."
+      },
+      "ManageMasterUserPassword": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "Whether RDS manages the master user password in AWS Secrets Manager."
+      },
+      "MasterUserSecretKmsKeyId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "The AWS KMS key that encrypts the secret RDS manages, when ManageMasterUserPassword is true. It can't change once RDS manages the password."
+      },
+      "CharacterSetName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The character set of the tenant database. AWS uses AL32UTF8 when it isn't set."
+      },
+      "NcharCharacterSetName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The NCHAR character set of the tenant database. AWS uses AL16UTF16 when it isn't set."
+      },
+      "MasterUserSecret": {
+        "type": {
+          "$ref": "#/205"
+        },
+        "flags": 2,
+        "description": "The secret RDS manages in AWS Secrets Manager for the master user password."
+      },
+      "TenantDatabaseARN": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The ARN of the tenant database."
+      },
+      "TenantDatabaseResourceId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The AWS Region-unique, immutable identifier of the tenant database."
+      },
+      "DbiResourceId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The AWS Region-unique, immutable identifier of the DB instance."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/207"
+        },
+        "flags": 0,
+        "description": "The tags of the tenant database. An RDS resource has at most 50 tags."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RDS/TenantDatabase",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/208"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.RDS/TenantDatabase@default",
+    "body": {
+      "$ref": "#/209"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

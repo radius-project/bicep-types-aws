@@ -1,5 +1,13 @@
 # AWS.Transfer @ default
 
+## Resource AWS.Transfer/Access@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Transfer/AccessProperties](#awstransferaccessproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Transfer/Agreement@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -79,6 +87,17 @@
 * **PayloadFilesDirectory**: string (Required): Specifies a location to store the payload file for an AS2 message.
 * **StatusFilesDirectory**: string (Required): Specifies a location to store the status file for an AS2 message.
 * **TemporaryFilesDirectory**: string (Required): Specifies a location to store the temporary processing file for an AS2 message.
+
+## AWS.Transfer/AccessProperties
+### Properties
+* **ExternalId**: string (Required, Identifier): The security identifier (SID) of the directory group, such as S-1-1-12-1234567890-123456789-1234567890-1234.
+* **HomeDirectory**: string: The directory the users land in when they sign in, such as /bucket_name/home/mydirectory.
+* **HomeDirectoryMappings**: [HomeDirectoryMapEntry](#homedirectorymapentry)[]: The paths the users see, when HomeDirectoryType is LOGICAL.
+* **HomeDirectoryType**: string: PATH, AWS's default, to show the users Amazon S3 or Amazon EFS paths as they are, or LOGICAL to show them HomeDirectoryMappings.
+* **Policy**: string: A session policy, as JSON, that scopes down the role's access for the users. Amazon EFS doesn't use it.
+* **PosixProfile**: [PosixProfile](#posixprofile)
+* **Role**: string (Required, WriteOnly): The ARN of the IAM role that gives the group's users access to the Amazon S3 bucket or Amazon EFS file system. It is write-only, because DescribeAccess may leave it out.
+* **ServerId**: string (Required, Identifier): The ID of the server.
 
 ## AWS.Transfer/AgreementProperties
 ### Properties
@@ -272,6 +291,12 @@
 
 ## HomeDirectoryMapEntry
 ### Properties
+* **Entry**: string (Required): The path the users see.
+* **Target**: string (Required): The Amazon S3 or Amazon EFS path the entry shows.
+* **Type**: string: FILE for a target that is a file, or DIRECTORY, AWS's default, for a directory.
+
+## HomeDirectoryMapEntry
+### Properties
 * **Entry**: string (Required)
 * **Target**: string (Required)
 * **Type**: string
@@ -294,6 +319,12 @@
 ### Properties
 * **EfsFileLocation**: [EfsInputFileLocation](#efsinputfilelocation)
 * **S3FileLocation**: [S3InputFileLocation](#s3inputfilelocation)
+
+## PosixProfile
+### Properties
+* **Gid**: int (Required): The POSIX group ID.
+* **SecondaryGids**: int[]: The secondary POSIX group IDs.
+* **Uid**: int (Required): The POSIX user ID.
 
 ## PosixProfile
 ### Properties

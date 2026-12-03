@@ -1,0 +1,302 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AmplifyGen3-Deployment",
+  "type": "AWS::AmplifyGen3::Deployment",
+  "time": "2026-12-03T20:50:26.353Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/AppName",
+        "/properties/EnvironmentName",
+        "/properties/DeploymentId"
+      ]
+    ],
+    "additionalProperties": false,
+    "definitions": {
+      "DatabaseConfig": {
+        "additionalProperties": false,
+        "description": "Database settings.",
+        "properties": {
+          "BackupRetentionDays": {
+            "description": "The number of days backups are kept.",
+            "type": "integer"
+          },
+          "MaxBackendCapacityUnits": {
+            "description": "The maximum backend capacity units.",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "DeploymentBackend": {
+        "additionalProperties": false,
+        "description": "The backend settings of a deployment.",
+        "properties": {
+          "Auth": {
+            "description": "The authentication configuration document.",
+            "type": "object"
+          },
+          "Database": {
+            "$ref": "#/definitions/DatabaseConfig",
+            "description": "The database settings."
+          },
+          "MigrationsDirectory": {
+            "description": "The directory of the database migrations.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DeploymentGitSource": {
+        "additionalProperties": false,
+        "description": "A Git commit.",
+        "properties": {
+          "Author": {
+            "description": "The author of the commit.",
+            "type": "string"
+          },
+          "CommitId": {
+            "description": "The ID of the commit.",
+            "type": "string"
+          },
+          "CommitMessage": {
+            "description": "The message of the commit.",
+            "type": "string"
+          },
+          "GitRef": {
+            "description": "The Git reference that was deployed.",
+            "type": "string"
+          },
+          "RepositoryUrl": {
+            "description": "The URL of the repository.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "GitRef",
+          "RepositoryUrl"
+        ],
+        "type": "object"
+      },
+      "DeploymentManualUploadSource": {
+        "additionalProperties": false,
+        "description": "A source upload.",
+        "properties": {
+          "SourceType": {
+            "description": "Whether the upload is source code or a prebuilt artifact.",
+            "enum": [
+              "SOURCE_CODE",
+              "PREBUILT_ARTIFACT"
+            ],
+            "type": "string"
+          },
+          "SourceUploadId": {
+            "description": "The ID of the source upload.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "SourceUploadId",
+          "SourceType"
+        ],
+        "type": "object"
+      },
+      "DeploymentSourceConfig": {
+        "additionalProperties": false,
+        "description": "The source of a deployment: a Git commit or a manual upload.",
+        "oneOf": [
+          {
+            "required": [
+              "GitSource"
+            ]
+          },
+          {
+            "required": [
+              "ManualUploadSource"
+            ]
+          }
+        ],
+        "properties": {
+          "GitSource": {
+            "$ref": "#/definitions/DeploymentGitSource",
+            "description": "The Git commit the deployment was built from."
+          },
+          "ManualUploadSource": {
+            "$ref": "#/definitions/DeploymentManualUploadSource",
+            "description": "The source upload the deployment was built from."
+          }
+        },
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The tag key.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]+$",
+            "type": "string"
+          },
+          "Value": {
+            "description": "The tag value.",
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::AmplifyGen3::Deployment. A deployment of an AWS Amplify Gen3 app to one of its environments. Deployments are made by the service, from a Git push or a source upload; this type reads them.",
+    "handlers": {
+      "list": {
+        "handlerSchema": {
+          "properties": {
+            "AppName": {
+              "description": "The name of the app the deployment belongs to.",
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            "EnvironmentName": {
+              "description": "The name of the environment the deployment was made to.",
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "AppName",
+            "EnvironmentName"
+          ]
+        },
+        "permissions": [
+          "amplifygen3:ListApps",
+          "amplifygen3:ListEnvironments",
+          "amplifygen3:ListDeploymentsForEnvironment"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "amplifygen3:GetDeployment",
+          "amplifygen3:ListTagsForResource"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/DeploymentArn"
+    ],
+    "properties": {
+      "AppName": {
+        "description": "The name of the app the deployment belongs to.",
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "Backend": {
+        "$ref": "#/definitions/DeploymentBackend",
+        "description": "The backend settings the deployment was made with."
+      },
+      "CreatedAt": {
+        "description": "When the deployment was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "DeploymentArn": {
+        "description": "The Amazon Resource Name (ARN) of the deployment.",
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      },
+      "DeploymentId": {
+        "description": "The ID of the deployment.",
+        "maxLength": 10,
+        "minLength": 10,
+        "pattern": "^[a-z0-9]{10}$",
+        "type": "string"
+      },
+      "Description": {
+        "description": "The description of the deployment.",
+        "maxLength": 256,
+        "minLength": 0,
+        "type": "string"
+      },
+      "DomainName": {
+        "description": "The URL of this deployment.",
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "EndedAt": {
+        "description": "When the deployment ended.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "EnvironmentName": {
+        "description": "The name of the environment the deployment was made to.",
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "SessionPolicy": {
+        "description": "The IAM session policy that the app's runtime was scoped to for this deployment.",
+        "type": "object"
+      },
+      "SourceConfig": {
+        "$ref": "#/definitions/DeploymentSourceConfig",
+        "description": "The source the deployment was built from."
+      },
+      "StartedAt": {
+        "description": "When the deployment started.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "The tags of the resource.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/DeploymentArn",
+      "/properties/AppName",
+      "/properties/EnvironmentName",
+      "/properties/DeploymentId",
+      "/properties/Description",
+      "/properties/SourceConfig",
+      "/properties/DomainName",
+      "/properties/SessionPolicy",
+      "/properties/Backend",
+      "/properties/CreatedAt",
+      "/properties/StartedAt",
+      "/properties/EndedAt",
+      "/properties/Tags"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": false,
+      "permissions": [
+        "amplifygen3:ListTagsForResource"
+      ],
+      "tagOnCreate": false,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": false,
+      "taggable": true
+    },
+    "typeName": "AWS::AmplifyGen3::Deployment"
+  }
+}

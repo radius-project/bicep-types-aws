@@ -1,0 +1,171 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AmplifyGen3-NetworkConnector",
+  "type": "AWS::AmplifyGen3::NetworkConnector",
+  "time": "2026-12-03T20:36:06.351Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/NetworkConnectorName"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/NetworkConnectorName"
+    ],
+    "definitions": {
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The key name of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]+$",
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value for the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::AmplifyGen3::NetworkConnector. A network connector connects AWS Amplify Gen 3 environments to a VPC in your account.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "amplifygen3:CreateNetworkConnector",
+          "amplifygen3:GetNetworkConnector",
+          "amplifygen3:TagResource",
+          "amplifygen3:ListTagsForResource",
+          "iam:PassRole"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "amplifygen3:DeleteNetworkConnector",
+          "amplifygen3:GetNetworkConnector"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "amplifygen3:ListNetworkConnectors"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "amplifygen3:GetNetworkConnector",
+          "amplifygen3:ListTagsForResource"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "amplifygen3:UpdateNetworkConnector",
+          "amplifygen3:GetNetworkConnector",
+          "amplifygen3:TagResource",
+          "amplifygen3:UntagResource",
+          "amplifygen3:ListTagsForResource",
+          "iam:PassRole"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/NetworkConnectorArn"
+    ],
+    "properties": {
+      "CreatedAt": {
+        "description": "The time the network connector was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "NetworkConnectorArn": {
+        "description": "The Amazon Resource Name (ARN) of the network connector.",
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "^arn:(aws|aws-cn|aws-us-gov):amplifygen3:[a-z0-9-]+:[0-9]{12}:network-connector/[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$",
+        "type": "string"
+      },
+      "NetworkConnectorName": {
+        "description": "The name of the network connector. The name must be unique within the account and Region.",
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$",
+        "type": "string"
+      },
+      "NetworkConnectorRoleArn": {
+        "description": "The ARN of the IAM role in your account that grants the service access to your VPC.",
+        "maxLength": 2048,
+        "minLength": 20,
+        "pattern": "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$",
+        "type": "string"
+      },
+      "SecurityGroupIds": {
+        "description": "The IDs of the security groups attached to the connector's network interfaces. They must belong to the connector's VPC.",
+        "insertionOrder": false,
+        "items": {
+          "maxLength": 20,
+          "minLength": 11,
+          "pattern": "^sg-[a-z0-9]+$",
+          "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 1,
+        "type": "array"
+      },
+      "SubnetIds": {
+        "description": "The IDs of the subnets to place the connector in. The connector uses the VPC that the subnets belong to. Subnets given in an update must belong to that same VPC; to move the connector to another VPC, replace it.",
+        "insertionOrder": false,
+        "items": {
+          "maxLength": 24,
+          "minLength": 15,
+          "pattern": "^subnet-[a-z0-9]+$",
+          "type": "string"
+        },
+        "maxItems": 16,
+        "minItems": 1,
+        "type": "array"
+      },
+      "Tags": {
+        "description": "The tags to apply to the network connector.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/NetworkConnectorArn",
+      "/properties/CreatedAt"
+    ],
+    "required": [
+      "NetworkConnectorName",
+      "SubnetIds",
+      "SecurityGroupIds",
+      "NetworkConnectorRoleArn"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "amplifygen3:TagResource",
+        "amplifygen3:UntagResource",
+        "amplifygen3:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::AmplifyGen3::NetworkConnector"
+  }
+}

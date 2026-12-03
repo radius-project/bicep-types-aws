@@ -2678,5 +2678,453 @@
     },
     "readableScopes": 31,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "LoggingConfiguration",
+    "properties": {
+      "EnableSIPLogs": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 0,
+        "description": "Whether the Voice Connector sends SIP message logs to Amazon CloudWatch Logs. Off when left out."
+      },
+      "EnableMediaMetricLogs": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 0,
+        "description": "Whether the Voice Connector sends media metric logs to Amazon CloudWatch Logs. Off when left out."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Chime/VoiceConnectorLoggingConfigurationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorLoggingConfigurationProperties",
+    "properties": {
+      "VoiceConnectorId": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector."
+      },
+      "LoggingConfiguration": {
+        "type": {
+          "$ref": "#/127"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorLoggingConfiguration",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/129"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Chime/VoiceConnectorLoggingConfiguration@default",
+    "body": {
+      "$ref": "#/130"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Origination",
+    "properties": {
+      "Routes": {
+        "type": {
+          "$ref": "#/134"
+        },
+        "flags": 1,
+        "description": "The routes to your SIP hosts, up to 10."
+      },
+      "Disabled": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 0,
+        "description": "When true, inbound calls are off."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "OriginationRoute",
+    "properties": {
+      "Host": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The FQDN or IP address of the SIP host."
+      },
+      "Port": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 0,
+        "description": "The port of the SIP host. AWS uses 5060 when left out, and reports the port as 0."
+      },
+      "Protocol": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The protocol of the route."
+      },
+      "Priority": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 1,
+        "description": "The priority of the host, with 1 the highest. AWS tries hosts with higher priority first."
+      },
+      "Weight": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 1,
+        "description": "The weight of the host. AWS shares calls between hosts of equal priority by weight."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/133"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Chime/VoiceConnectorOriginationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorOriginationProperties",
+    "properties": {
+      "VoiceConnectorId": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector."
+      },
+      "Origination": {
+        "type": {
+          "$ref": "#/132"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorOrigination",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/136"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Chime/VoiceConnectorOrigination@default",
+    "body": {
+      "$ref": "#/137"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "StreamingConfiguration",
+    "properties": {
+      "DataRetentionInHours": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 1,
+        "description": "How long, in hours, Amazon Kinesis Video Streams keeps the streamed data."
+      },
+      "Disabled": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 1,
+        "description": "When true, streaming to Amazon Kinesis Video Streams is off."
+      },
+      "StreamingNotificationTargets": {
+        "type": {
+          "$ref": "#/142"
+        },
+        "flags": 0,
+        "description": "Where the Voice Connector sends streaming notifications. AWS sends them to EventBridge when left out."
+      },
+      "MediaInsightsConfiguration": {
+        "type": {
+          "$ref": "#/141"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "StreamingNotificationTarget",
+    "properties": {
+      "NotificationTarget": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The service that gets streaming notifications."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MediaInsightsConfiguration",
+    "properties": {
+      "ConfigurationArn": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The ARN of the media insights pipeline configuration."
+      },
+      "Disabled": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 0,
+        "description": "When true, call analytics is off. AWS uses false when left out."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/140"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Chime/VoiceConnectorStreamingConfigurationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorStreamingConfigurationProperties",
+    "properties": {
+      "VoiceConnectorId": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector."
+      },
+      "StreamingConfiguration": {
+        "type": {
+          "$ref": "#/139"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorStreamingConfiguration",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/144"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Chime/VoiceConnectorStreamingConfiguration@default",
+    "body": {
+      "$ref": "#/145"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Termination",
+    "properties": {
+      "CallingRegions": {
+        "type": {
+          "$ref": "#/148"
+        },
+        "flags": 1,
+        "description": "The countries your SIP hosts can call, in ISO 3166-1 alpha-2 format, such as US."
+      },
+      "CidrAllowedList": {
+        "type": {
+          "$ref": "#/149"
+        },
+        "flags": 1,
+        "description": "The IP addresses allowed to make calls, in CIDR notation."
+      },
+      "CpsLimit": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 0,
+        "description": "The limit on calls per second, up to the account's service quota. AWS uses 1 when left out."
+      },
+      "DefaultPhoneNumber": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 4,
+        "description": "The default outbound calling number, in E.164 format, which must be a phone number of the Voice Connector. UCP never returns it, and compares it by fingerprint."
+      },
+      "Disabled": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 0,
+        "description": "When true, outbound calls are off."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/16"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/16"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Chime/VoiceConnectorTerminationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorTerminationProperties",
+    "properties": {
+      "VoiceConnectorId": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector."
+      },
+      "Termination": {
+        "type": {
+          "$ref": "#/147"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorTermination",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/151"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Chime/VoiceConnectorTermination@default",
+    "body": {
+      "$ref": "#/152"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

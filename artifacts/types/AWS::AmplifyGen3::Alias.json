@@ -1,0 +1,235 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AmplifyGen3-Alias",
+  "type": "AWS::AmplifyGen3::Alias",
+  "time": "2026-12-03T20:55:40.345Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/AppName",
+        "/properties/EnvironmentName",
+        "/properties/AliasName"
+      ]
+    ],
+    "additionalProperties": false,
+    "definitions": {
+      "GradualRolloutConfig": {
+        "additionalProperties": false,
+        "description": "Gradual rollout settings.",
+        "properties": {
+          "PresetConfig": {
+            "$ref": "#/definitions/PresetConfig",
+            "description": "A preset rollout schedule."
+          }
+        },
+        "required": [
+          "PresetConfig"
+        ],
+        "type": "object"
+      },
+      "PresetConfig": {
+        "additionalProperties": false,
+        "description": "A preset rollout schedule.",
+        "properties": {
+          "Preset": {
+            "description": "The rollout schedule.",
+            "enum": [
+              "ALL_AT_ONCE",
+              "CANARY_10_PERCENT_5_MINUTES",
+              "CANARY_10_PERCENT_15_MINUTES",
+              "CANARY_10_PERCENT_30_MINUTES",
+              "LINEAR_10_PERCENT_EVERY_1_MINUTE",
+              "LINEAR_10_PERCENT_EVERY_3_MINUTES",
+              "LINEAR_10_PERCENT_EVERY_10_MINUTES"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "Preset"
+        ],
+        "type": "object"
+      },
+      "RoutingConfigEntry": {
+        "additionalProperties": false,
+        "description": "A deployment and the share of traffic it gets.",
+        "properties": {
+          "DeploymentId": {
+            "description": "The ID of the deployment.",
+            "maxLength": 10,
+            "minLength": 10,
+            "pattern": "^[a-z0-9]{10}$",
+            "type": "string"
+          },
+          "Weight": {
+            "description": "The percentage of traffic routed to the deployment.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "DeploymentId",
+          "Weight"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The tag key.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]+$",
+            "type": "string"
+          },
+          "Value": {
+            "description": "The tag value.",
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::AmplifyGen3::Alias. An alias of an AWS Amplify Gen3 environment: a stable URL that points at a deployment. Aliases are made by the service when it deploys; this type reads them.",
+    "handlers": {
+      "list": {
+        "handlerSchema": {
+          "properties": {
+            "AppName": {
+              "description": "The name of the app the alias belongs to.",
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            "EnvironmentName": {
+              "description": "The name of the environment the alias belongs to.",
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "AppName",
+            "EnvironmentName"
+          ]
+        },
+        "permissions": [
+          "amplifygen3:ListApps",
+          "amplifygen3:ListEnvironments",
+          "amplifygen3:ListAliases"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "amplifygen3:GetAlias",
+          "amplifygen3:ListTagsForResource"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/AliasArn"
+    ],
+    "properties": {
+      "AliasArn": {
+        "description": "The Amazon Resource Name (ARN) of the alias.",
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      },
+      "AliasName": {
+        "description": "The name of the alias.",
+        "maxLength": 128,
+        "minLength": 2,
+        "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$",
+        "type": "string"
+      },
+      "AppName": {
+        "description": "The name of the app the alias belongs to.",
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "CreatedAt": {
+        "description": "When the alias was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "EnvironmentName": {
+        "description": "The name of the environment the alias belongs to.",
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "GradualRolloutConfig": {
+        "$ref": "#/definitions/GradualRolloutConfig",
+        "description": "The gradual rollout settings of the alias."
+      },
+      "RoutingConfig": {
+        "description": "The deployments the alias routes traffic to.",
+        "insertionOrder": true,
+        "items": {
+          "$ref": "#/definitions/RoutingConfigEntry"
+        },
+        "maxItems": 1,
+        "minItems": 1,
+        "type": "array"
+      },
+      "Tags": {
+        "description": "The tags of the resource.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "Type": {
+        "description": "What the alias tracks.",
+        "enum": [
+          "ENVIRONMENT",
+          "BRANCH",
+          "PULL_REQUEST"
+        ],
+        "type": "string"
+      },
+      "Url": {
+        "description": "The URL of the alias.",
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/AliasArn",
+      "/properties/AppName",
+      "/properties/EnvironmentName",
+      "/properties/AliasName",
+      "/properties/Type",
+      "/properties/Url",
+      "/properties/RoutingConfig",
+      "/properties/GradualRolloutConfig",
+      "/properties/CreatedAt",
+      "/properties/Tags"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": false,
+      "permissions": [
+        "amplifygen3:ListTagsForResource"
+      ],
+      "tagOnCreate": false,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": false,
+      "taggable": true
+    },
+    "typeName": "AWS::AmplifyGen3::Alias"
+  }
+}

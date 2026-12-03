@@ -1,0 +1,231 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AmplifyGen3-DomainAssociation",
+  "type": "AWS::AmplifyGen3::DomainAssociation",
+  "time": "2026-12-03T20:36:54.819Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/AppName",
+        "/properties/DomainName"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/AppName",
+      "/properties/DomainName",
+      "/properties/DnsManagementType"
+    ],
+    "definitions": {
+      "AliasRouting": {
+        "additionalProperties": false,
+        "description": "Routes the domain to an alias of an environment.",
+        "properties": {
+          "AliasArn": {
+            "description": "The ARN of the alias.",
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "AliasArn"
+        ],
+        "type": "object"
+      },
+      "RedirectRouting": {
+        "additionalProperties": false,
+        "description": "Redirects requests for the domain to a URL.",
+        "properties": {
+          "StatusCode": {
+            "description": "The HTTP status code of the redirect.",
+            "enum": [
+              "HTTP_301",
+              "HTTP_302",
+              "HTTP_307",
+              "HTTP_308"
+            ],
+            "type": "string"
+          },
+          "TargetUrl": {
+            "description": "The URL to redirect to.",
+            "maxLength": 2048,
+            "minLength": 8,
+            "pattern": "^https://.*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "TargetUrl",
+          "StatusCode"
+        ],
+        "type": "object"
+      },
+      "Routing": {
+        "additionalProperties": false,
+        "description": "Where requests for the domain go. Specify exactly one of Alias and Redirect.",
+        "oneOf": [
+          {
+            "required": [
+              "Alias"
+            ]
+          },
+          {
+            "required": [
+              "Redirect"
+            ]
+          }
+        ],
+        "properties": {
+          "Alias": {
+            "$ref": "#/definitions/AliasRouting",
+            "description": "Routes the domain to an alias of an environment."
+          },
+          "Redirect": {
+            "$ref": "#/definitions/RedirectRouting",
+            "description": "Redirects requests for the domain to a URL."
+          }
+        },
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The tag key.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]+$",
+            "type": "string"
+          },
+          "Value": {
+            "description": "The tag value.",
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9 _\\.:\\/=+\\-@]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::AmplifyGen3::DomainAssociation, a custom domain of an AWS Amplify Gen 3 app.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "amplifygen3:CreateDomainAssociation",
+          "amplifygen3:GetDomainAssociation",
+          "amplifygen3:ListTagsForResource",
+          "amplifygen3:TagResource"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "amplifygen3:DeleteDomainAssociation",
+          "amplifygen3:GetDomainAssociation",
+          "amplifygen3:ListTagsForResource"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "amplifygen3:ListDomainAssociationsForAccount"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "amplifygen3:GetDomainAssociation",
+          "amplifygen3:ListTagsForResource"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "amplifygen3:GetDomainAssociation",
+          "amplifygen3:ListTagsForResource",
+          "amplifygen3:TagResource",
+          "amplifygen3:UntagResource",
+          "amplifygen3:UpdateDomainAssociation"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/DomainAssociationArn"
+    ],
+    "properties": {
+      "AppName": {
+        "description": "The name of the app.",
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "CreatedAt": {
+        "description": "When the domain association was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "DnsManagementType": {
+        "description": "Who manages the domain's DNS records. ROUTE_53: the service creates them in a Route 53 hosted zone of the account. MANUAL: the customer creates the records. NS_DELEGATION: the service creates a hosted zone and the customer delegates the domain to its name servers.",
+        "enum": [
+          "ROUTE_53",
+          "MANUAL",
+          "NS_DELEGATION"
+        ],
+        "type": "string"
+      },
+      "DomainAssociationArn": {
+        "description": "The ARN of the domain association.",
+        "maxLength": 512,
+        "minLength": 1,
+        "pattern": "^arn:(aws|aws-cn|aws-us-gov):amplifygen3:[a-z0-9-]+:[0-9]{12}:app/[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?/domain/([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.){1,31}[a-z]{2,}$",
+        "type": "string"
+      },
+      "DomainName": {
+        "description": "The custom domain name.",
+        "maxLength": 64,
+        "minLength": 4,
+        "pattern": "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.){1,31}[a-z]{2,}$",
+        "type": "string"
+      },
+      "Routing": {
+        "$ref": "#/definitions/Routing",
+        "description": "Where requests for the domain go. Specify exactly one of Alias and Redirect."
+      },
+      "Tags": {
+        "description": "Tags to apply to the resource.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/DomainAssociationArn",
+      "/properties/CreatedAt"
+    ],
+    "replacementStrategy": "delete_then_create",
+    "required": [
+      "AppName",
+      "DomainName",
+      "Routing",
+      "DnsManagementType"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "amplifygen3:TagResource",
+        "amplifygen3:UntagResource",
+        "amplifygen3:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::AmplifyGen3::DomainAssociation"
+  }
+}

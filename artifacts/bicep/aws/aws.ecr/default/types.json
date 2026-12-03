@@ -20,43 +20,49 @@
     "properties": {
       "CredentialArn": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0
       },
       "CustomRoleArn": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0
       },
       "EcrRepositoryPrefix": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17
       },
       "RegistryId": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0
       },
       "UpstreamRegistry": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0
       },
       "UpstreamRegistryUrl": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1
       },
       "UpstreamRepositoryPrefix": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
+        },
+        "flags": 0
+      },
+      "UpstreamRoleArn": {
+        "type": {
+          "$ref": "#/9"
         },
         "flags": 0
       }
@@ -83,6 +89,11 @@
     "properties": {}
   },
   {
+    "$type": "ObjectType",
+    "name": "UpstreamRoleArn",
+    "properties": {}
+  },
+  {
     "$type": "StringType"
   },
   {
@@ -95,45 +106,52 @@
     "properties": {
       "CredentialArn": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 4,
         "description": "The ARN of the Secrets Manager secret associated with the pull through cache rule."
       },
       "CustomRoleArn": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 4,
         "description": "The ARN of the IAM role associated with the pull through cache rule."
       },
       "EcrRepositoryPrefix": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 16,
         "description": "The Amazon ECR repository prefix associated with the pull through cache rule."
       },
       "UpstreamRegistry": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 4,
         "description": "The name of the upstream source registry associated with the pull through cache rule."
       },
       "UpstreamRegistryUrl": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The upstream registry URL associated with the pull through cache rule."
       },
       "UpstreamRepositoryPrefix": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The upstream repository prefix associated with the pull through cache rule."
+      },
+      "UpstreamRoleArn": {
+        "type": {
+          "$ref": "#/9"
+        },
+        "flags": 4,
+        "description": ""
       }
     }
   },
@@ -143,21 +161,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/10"
+          "$ref": "#/11"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -168,7 +186,7 @@
     "$type": "ResourceType",
     "name": "AWS.ECR/PullThroughCacheRule@default",
     "body": {
-      "$ref": "#/11"
+      "$ref": "#/12"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -188,7 +206,7 @@
     "properties": {
       "PrincipalArn": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "The ARN of the IAM principal to remove from the pull time update exclusion list."
@@ -201,21 +219,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/15"
+          "$ref": "#/16"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -226,7 +244,7 @@
     "$type": "ResourceType",
     "name": "AWS.ECR/PullTimeUpdateExclusion@default",
     "body": {
-      "$ref": "#/16"
+      "$ref": "#/17"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -248,7 +266,7 @@
     "name": "RegistryPolicy_PolicyText",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/20"
+      "$ref": "#/21"
     }
   },
   {
@@ -257,14 +275,14 @@
     "properties": {
       "PolicyText": {
         "type": {
-          "$ref": "#/21"
+          "$ref": "#/22"
         },
         "flags": 1,
         "description": "The JSON policy text for your registry."
       },
       "RegistryId": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 18,
         "description": ""
@@ -277,21 +295,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/22"
+          "$ref": "#/23"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -302,7 +320,7 @@
     "$type": "ResourceType",
     "name": "AWS.ECR/RegistryPolicy@default",
     "body": {
-      "$ref": "#/23"
+      "$ref": "#/24"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -328,14 +346,14 @@
     "properties": {
       "Filter": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The filter to use when scanning."
       },
       "FilterType": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The type associated with the filter."
@@ -358,14 +376,14 @@
     "properties": {
       "RepositoryFilters": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/34"
         },
         "flags": 1,
         "description": "The details of a scanning repository filter. For more information on how to use filters, see [Using filters](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html#image-scanning-filters) in the *Amazon Elastic Container Registry User Guide*."
       },
       "ScanFrequency": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The frequency that scans are performed at for a private registry. When the ``ENHANCED`` scan type is specified, the supported scan frequencies are ``CONTINUOUS_SCAN`` and ``SCAN_ON_PUSH``. When the ``BASIC`` scan type is specified, the ``SCAN_ON_PUSH`` scan frequency is supported. If scan on push is not specified, then the ``MANUAL`` scan frequency is set by default."
@@ -380,13 +398,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/28"
+      "$ref": "#/29"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/31"
+      "$ref": "#/32"
     }
   },
   {
@@ -396,7 +414,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/31"
+      "$ref": "#/32"
     }
   },
   {
@@ -405,21 +423,21 @@
     "properties": {
       "RegistryId": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 18,
         "description": ""
       },
       "Rules": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/37"
         },
         "flags": 1,
         "description": "The scanning rules associated with the registry."
       },
       "ScanType": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The type of scanning configured for the registry."
@@ -432,21 +450,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/37"
+          "$ref": "#/38"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -457,10 +475,23 @@
     "$type": "ResourceType",
     "name": "AWS.ECR/RegistryScanningConfiguration@default",
     "body": {
-      "$ref": "#/38"
+      "$ref": "#/39"
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "DeleteReplication",
+    "properties": {
+      "Enabled": {
+        "type": {
+          "$ref": "#/50"
+        },
+        "flags": 1,
+        "description": "Whether image deletions and image tag removals in the source registry are replicated to the replication destinations."
+      }
+    }
   },
   {
     "$type": "ObjectType",
@@ -488,7 +519,7 @@
     "properties": {
       "Rules": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/51"
         },
         "flags": 1,
         "description": "An array of objects representing the replication destinations and repository filters for a replication configuration."
@@ -501,14 +532,14 @@
     "properties": {
       "Region": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The Region to replicate to."
       },
       "RegistryId": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "The AWS account ID of the Amazon ECR private registry to replicate to. When configuring cross-Region replication within your own registry, specify your own account ID."
@@ -519,16 +550,23 @@
     "$type": "ObjectType",
     "name": "ReplicationRule",
     "properties": {
+      "DeleteReplication": {
+        "type": {
+          "$ref": "#/41"
+        },
+        "flags": 0,
+        "description": ""
+      },
       "Destinations": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/52"
         },
         "flags": 1,
         "description": "An array of objects representing the destination for a replication rule."
       },
       "RepositoryFilters": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/53"
         },
         "flags": 0,
         "description": "An array of objects representing the filters for a replication rule. Specifying a repository filter for a replication rule provides a method for controlling which repositories in a private registry are replicated."
@@ -541,14 +579,14 @@
     "properties": {
       "Filter": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The repository filter details. When the ``PREFIX_MATCH`` filter type is specified, this value is required and should be the repository name prefix to configure replication for."
       },
       "FilterType": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The repository filter type. The only supported value is ``PREFIX_MATCH``, which is a repository name prefix specified with the ``filter`` parameter."
@@ -556,21 +594,24 @@
     }
   },
   {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/46"
-    }
+    "$type": "BooleanType"
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/45"
+      "$ref": "#/48"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/47"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/49"
     }
   },
   {
@@ -583,14 +624,14 @@
     "properties": {
       "RegistryId": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 18,
         "description": ""
       },
       "ReplicationConfiguration": {
         "type": {
-          "$ref": "#/44"
+          "$ref": "#/46"
         },
         "flags": 1,
         "description": "The replication configuration for a registry."
@@ -603,21 +644,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/52"
+          "$ref": "#/55"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -628,7 +669,7 @@
     "$type": "ResourceType",
     "name": "AWS.ECR/ReplicationConfiguration@default",
     "body": {
-      "$ref": "#/53"
+      "$ref": "#/56"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -644,14 +685,14 @@
     "properties": {
       "EncryptionType": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The encryption type to use.\n If you use the ``KMS`` encryption type, the contents of the repository will be encrypted using server-side encryption with KMSlong key stored in KMS. When you use KMS to encrypt your data, you can either use the default AWS managed KMS key for Amazon ECR, or specify your own KMS key, which you already created.\n If you use the ``KMS_DSSE`` encryption type, the contents of the repository will be encrypted with two layers of encryption using server-side encryption with the KMS Management Service key stored in KMS. Similar to the ``KMS`` encryption type, you can either use the default AWS managed KMS key for Amazon ECR, or specify your own KMS key, which you've already created. \n If you use the ``AES256`` encryption type, Amazon ECR uses server-side encryption with Amazon S3-managed encryption keys which encrypts the images in the repository using an AES256 encryption algorithm.\n For more information, see [Amazon ECR encryption at rest](https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html) in the *Amazon Elastic Container Registry User Guide*."
       },
       "KmsKey": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "If you use the ``KMS`` encryption type, specify the KMS key to use for encryption. The alias, key ID, or full ARN of the KMS key can be specified. The key must exist in the same Region as the repository. If no key is specified, the default AWS managed KMS key for Amazon ECR will be used."
@@ -669,7 +710,7 @@
     "properties": {
       "ScanOnPush": {
         "type": {
-          "$ref": "#/68"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "The setting that determines whether images are scanned after being pushed to a repository. If set to ``true``, images will be scanned after being pushed. If this parameter is not specified, it will default to ``false`` and images will not be scanned unless a scan is manually started."
@@ -682,14 +723,14 @@
     "properties": {
       "ImageTagMutabilityExclusionFilterType": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": ""
       },
       "ImageTagMutabilityExclusionFilterValue": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": ""
@@ -717,14 +758,14 @@
     "properties": {
       "LifecyclePolicyText": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The JSON repository policy text to apply to the repository."
       },
       "RegistryId": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The AWS account ID associated with the registry that contains the repository. If you do? not specify a registry, the default registry is assumed."
@@ -752,22 +793,19 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "One part of a key-value pair that make up a tag. A ``key`` is a general label that acts like a category for more specific tag values."
       },
       "Value": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "A ``value`` acts as a descriptor within a tag category (key)."
       }
     }
-  },
-  {
-    "$type": "BooleanType"
   },
   {
     "$type": "StringLiteralType",
@@ -776,7 +814,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/59"
+      "$ref": "#/62"
     }
   },
   {
@@ -784,24 +822,24 @@
     "name": "Repository_RepositoryPolicyText",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/20"
+      "$ref": "#/21"
     }
   },
   {
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/71"
+        "$ref": "#/73"
       },
       {
-        "$ref": "#/8"
+        "$ref": "#/9"
       }
     ]
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/67"
+      "$ref": "#/70"
     }
   },
   {
@@ -810,77 +848,77 @@
     "properties": {
       "Arn": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 2,
         "description": ""
       },
       "EmptyOnDelete": {
         "type": {
-          "$ref": "#/68"
+          "$ref": "#/50"
         },
         "flags": 4,
         "description": "If true, deleting the repository force deletes the contents of the repository. If false, the repository must be empty before attempting to delete it."
       },
       "EncryptionConfiguration": {
         "type": {
-          "$ref": "#/56"
+          "$ref": "#/59"
         },
         "flags": 0,
         "description": "The encryption configuration for the repository. This determines how the contents of your repository are encrypted at rest."
       },
       "ImageScanningConfiguration": {
         "type": {
-          "$ref": "#/58"
+          "$ref": "#/61"
         },
         "flags": 0,
         "description": "The ``imageScanningConfiguration`` parameter is being deprecated, in favor of specifying the image scanning configuration at the registry level. For more information, see ``PutRegistryScanningConfiguration``.\n  The image scanning configuration for the repository. This determines whether images are scanned for known vulnerabilities after being pushed to the repository."
       },
       "ImageTagMutability": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The tag mutability setting for the repository. If this parameter is omitted, the default setting of ``MUTABLE`` will be used which will allow image tags to be overwritten. If ``IMMUTABLE`` is specified, all image tags within the repository will be immutable which will prevent them from being overwritten."
       },
       "ImageTagMutabilityExclusionFilters": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/72"
         },
         "flags": 0,
         "description": "A list of filters that specify which image tags are excluded from the repository's image tag mutability setting."
       },
       "LifecyclePolicy": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/66"
         },
         "flags": 0,
         "description": "Creates or updates a lifecycle policy. For information about lifecycle policy syntax, see [Lifecycle policy template](https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html)."
       },
       "RepositoryName": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 16,
         "description": "The name to use for the repository. The repository name may be specified on its own (such as ``nginx-web-app``) or it can be prepended with a namespace to group the repository into a category (such as ``project-a/nginx-web-app``). If you don't specify a name, CFNlong generates a unique physical ID and uses that ID for the repository name. For more information, see [Name type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html).\n The repository name must start with a letter and can only contain lowercase letters, numbers, hyphens, underscores, and forward slashes.\n  If you specify a name, you cannot perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name."
       },
       "RepositoryPolicyText": {
         "type": {
-          "$ref": "#/72"
+          "$ref": "#/74"
         },
         "flags": 0,
         "description": "The JSON repository policy text to apply to the repository. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html) in the *Amazon Elastic Container Registry User Guide*."
       },
       "RepositoryUri": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 2,
         "description": ""
       },
       "Tags": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/75"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -893,21 +931,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/76"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -918,7 +956,7 @@
     "$type": "ResourceType",
     "name": "AWS.ECR/Repository@default",
     "body": {
-      "$ref": "#/75"
+      "$ref": "#/77"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -934,14 +972,14 @@
     "properties": {
       "EncryptionType": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "The encryption type to use.\n If you use the ``KMS`` encryption type, the contents of the repository will be encrypted using server-side encryption with KMSlong key stored in KMS. When you use KMS to encrypt your data, you can either use the default AWS managed KMS key for Amazon ECR, or specify your own KMS key, which you already created.\n If you use the ``KMS_DSSE`` encryption type, the contents of the repository will be encrypted with two layers of encryption using server-side encryption with the KMS Management Service key stored in KMS. Similar to the ``KMS`` encryption type, you can either use the default AWS managed KMS key for Amazon ECR, or specify your own KMS key, which you've already created. \n If you use the ``AES256`` encryption type, Amazon ECR uses server-side encryption with Amazon S3-managed encryption keys which encrypts the images in the repository using an AES256 encryption algorithm.\n For more information, see [Amazon ECR encryption at rest](https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html) in the *Amazon Elastic Container Registry User Guide*."
       },
       "KmsKey": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "If you use the ``KMS`` encryption type, specify the KMS key to use for encryption. The alias, key ID, or full ARN of the KMS key can be specified. The key must exist in the same Region as the repository. If no key is specified, the default AWS managed KMS key for Amazon ECR will be used."
@@ -959,14 +997,14 @@
     "properties": {
       "ImageTagMutabilityExclusionFilterType": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": ""
       },
       "ImageTagMutabilityExclusionFilterValue": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": ""
@@ -984,14 +1022,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "One part of a key-value pair that make up a tag. A ``key`` is a general label that acts like a category for more specific tag values."
       },
       "Value": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "A ``value`` acts as a descriptor within a tag category (key)."
@@ -1005,13 +1043,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/8"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/80"
+      "$ref": "#/9"
     }
   },
   {
@@ -1021,89 +1053,95 @@
     }
   },
   {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/84"
+    }
+  },
+  {
     "$type": "ObjectType",
     "name": "AWS.ECR/RepositoryCreationTemplateProperties",
     "properties": {
       "AppliedFor": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/86"
         },
         "flags": 1,
         "description": "A list of enumerable Strings representing the repository creation scenarios that this template will apply towards. The supported scenarios are PULL_THROUGH_CACHE, REPLICATION, and CREATE_ON_PUSH"
       },
       "CreatedAt": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 2,
         "description": ""
       },
       "CustomRoleArn": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The ARN of the role to be assumed by Amazon ECR. Amazon ECR will assume your supplied role when the customRoleArn is specified. When this field isn't specified, Amazon ECR will use the service-linked role for the repository creation template."
       },
       "Description": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The description associated with the repository creation template."
       },
       "EncryptionConfiguration": {
         "type": {
-          "$ref": "#/78"
+          "$ref": "#/80"
         },
         "flags": 0,
         "description": "The encryption configuration associated with the repository creation template."
       },
       "ImageTagMutability": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The tag mutability setting for the repository. If this parameter is omitted, the default setting of ``MUTABLE`` will be used which will allow image tags to be overwritten. If ``IMMUTABLE`` is specified, all image tags within the repository will be immutable which will prevent them from being overwritten."
       },
       "ImageTagMutabilityExclusionFilters": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/87"
         },
         "flags": 0,
         "description": "A list of filters that specify which image tags are excluded from the repository creation template's image tag mutability setting."
       },
       "LifecyclePolicy": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The lifecycle policy to use for repositories created using the template."
       },
       "Prefix": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "The repository namespace prefix associated with the repository creation template."
       },
       "RepositoryPolicy": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "The repository policy to apply to repositories created using the template. A repository policy is a permissions policy associated with a repository to control access permissions."
       },
       "ResourceTags": {
         "type": {
-          "$ref": "#/86"
+          "$ref": "#/88"
         },
         "flags": 0,
         "description": "The metadata to apply to the repository to help you categorize and organize. Each tag consists of a key and an optional value, both of which you define. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters."
       },
       "UpdatedAt": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 2,
         "description": ""
@@ -1116,21 +1154,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/87"
+          "$ref": "#/89"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1141,7 +1179,7 @@
     "$type": "ResourceType",
     "name": "AWS.ECR/RepositoryCreationTemplate@default",
     "body": {
-      "$ref": "#/88"
+      "$ref": "#/90"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1162,13 +1200,13 @@
     "properties": {
       "Filter": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1
       },
       "FilterType": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1
       }
@@ -1180,14 +1218,14 @@
     "properties": {
       "RepositoryFilters": {
         "type": {
-          "$ref": "#/94"
+          "$ref": "#/96"
         },
         "flags": 0,
         "description": "Optional array of repository filters. If omitted, the rule matches all repositories. If provided, must contain at least one filter. Empty arrays are not allowed."
       },
       "SigningProfileArn": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 1,
         "description": "AWS Signer signing profile ARN to use for matched repositories."
@@ -1197,7 +1235,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/92"
+      "$ref": "#/94"
     }
   },
   {
@@ -1207,7 +1245,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/93"
+      "$ref": "#/95"
     }
   },
   {
@@ -1216,14 +1254,14 @@
     "properties": {
       "RegistryId": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 18,
         "description": "12-digit AWS account ID of the ECR registry."
       },
       "Rules": {
         "type": {
-          "$ref": "#/96"
+          "$ref": "#/98"
         },
         "flags": 1,
         "description": "Array of signing rules that define which repositories should be signed and with which signing profiles."
@@ -1236,21 +1274,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/97"
+          "$ref": "#/99"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1261,7 +1299,7 @@
     "$type": "ResourceType",
     "name": "AWS.ECR/SigningConfiguration@default",
     "body": {
-      "$ref": "#/98"
+      "$ref": "#/100"
     },
     "readableScopes": 0,
     "writableScopes": 0
