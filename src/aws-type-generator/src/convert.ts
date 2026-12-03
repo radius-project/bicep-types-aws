@@ -1,6 +1,5 @@
 import { Dictionary } from "lodash";
 import isEqual from "lodash/isEqual";
-import { boolean } from "yargs";
 import { Context, SchemaDefinition, SchemaRecord } from "./schemarecord";
 import { All, TypeBaseKind, TypeFactory, ObjectTypeProperty, ObjectTypePropertyFlags, ObjectType, ResourceType, ScopeType, BicepType, TypeReference, ArrayType, UnionType } from "bicep-types";
 
