@@ -1,6 +1,269 @@
 [
   {
     "$type": "ObjectType",
+    "name": "ConfigParameter",
+    "properties": {
+      "ParameterKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      },
+      "ParameterValue": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "StringType"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.RedshiftServerless/ExpressConfigurationProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/0"
+    }
+  },
+  {
+    "$type": "IntegerType"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ExpressConfiguration_Endpoint",
+    "properties": {
+      "Address": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The DNS address of the endpoint."
+      },
+      "Port": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The port that Amazon Redshift Serverless listens on. The value is always 5439."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "BooleanType"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ExpressConfiguration_LoggingConfiguration_S3TablePublishStatus_LastIngestionTimes",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ExpressConfiguration_LoggingConfiguration_S3TablePublishStatus",
+    "properties": {
+      "EnabledAll": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "True when enrolled in every current and future system table rather than an explicit list."
+      },
+      "LastIngestionTimes": {
+        "type": {
+          "$ref": "#/9"
+        },
+        "flags": 0,
+        "description": "Map of system table name to the last ingestion time (ISO-8601)."
+      },
+      "S3TableNamespace": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The identifier of the namespace in the S3 table bucket that holds the published tables."
+      },
+      "S3Tables": {
+        "type": {
+          "$ref": "#/10"
+        },
+        "flags": 0,
+        "description": "The system tables currently being published."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ExpressConfiguration_LoggingConfiguration",
+    "properties": {
+      "LogDestinationType": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "The destination type for log publishing."
+      },
+      "LogExports": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported."
+      },
+      "S3TableAction": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "Whether to enable or disable S3 Tables log publishing."
+      },
+      "S3TableGranularity": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "The scope for S3 Tables publishing."
+      },
+      "S3TableKmsKeyId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "The KMS key used to encrypt the published S3 Tables."
+      },
+      "S3TableNames": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 4,
+        "description": "The system tables (or \"all\") to publish to S3 Tables."
+      },
+      "S3TablePublishStatus": {
+        "type": {
+          "$ref": "#/11"
+        },
+        "flags": 2,
+        "description": "The current state of S3 Tables log publishing."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/ExpressConfigurationProperties",
+    "properties": {
+      "ConfigParameters": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, use_fips_ssl, and the query monitoring metrics max_io_skew, max_join_row_count, max_nested_loop_join_row_count, max_query_blocks_read, max_query_execution_time, max_query_queue_time, max_query_temp_blocks_to_disk, max_return_row_count, and max_scan_row_count. Parameters you haven't set are returned with their default values."
+      },
+      "DbName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The name of the database. The value is always dev."
+      },
+      "Endpoint": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 2,
+        "description": "The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available."
+      },
+      "LoggingConfiguration": {
+        "type": {
+          "$ref": "#/12"
+        },
+        "flags": 0,
+        "description": "The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing."
+      },
+      "MaxCapacity": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries, in Redshift Processing Units (RPUs). To remove a previously set maximum capacity, specify -1. Not returned when no maximum capacity is set."
+      },
+      "WorkgroupArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The Amazon Resource Name (ARN) of Amazon Redshift Serverless with express configuration."
+      },
+      "WorkgroupName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 18,
+        "description": "The name of Amazon Redshift Serverless with express configuration. The value is always express-default."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/ExpressConfiguration",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 16,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.RedshiftServerless/ExpressConfiguration@default",
+    "body": {
+      "$ref": "#/14"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
     "name": "LogExport",
     "properties": {}
   },
@@ -10,79 +273,79 @@
     "properties": {
       "AdminPasswordSecretArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0
       },
       "AdminPasswordSecretKmsKeyId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0
       },
       "AdminUsername": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "CreationDate": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "DbName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "DefaultIamRoleArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "IamRoles": {
         "type": {
-          "$ref": "#/6"
+          "$ref": "#/21"
         },
         "flags": 2
       },
       "KmsKeyId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "LogExports": {
         "type": {
-          "$ref": "#/7"
+          "$ref": "#/22"
         },
         "flags": 2
       },
       "NamespaceArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "NamespaceId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "NamespaceName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 18
       },
       "Status": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       }
@@ -99,19 +362,19 @@
     "properties": {
       "DestinationKmsKeyId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0
       },
       "DestinationRegion": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       },
       "SnapshotRetentionPeriod": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 0
       }
@@ -123,35 +386,29 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       },
       "Value": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       }
     }
   },
   {
-    "$type": "StringType"
-  },
-  {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/1"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/1"
     }
-  },
-  {
-    "$type": "IntegerType"
   },
   {
     "$type": "StringLiteralType",
@@ -160,17 +417,14 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/1"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/1"
     }
-  },
-  {
-    "$type": "BooleanType"
   },
   {
     "$type": "AnyType"
@@ -180,19 +434,19 @@
     "name": "Namespace_NamespaceResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/13"
+      "$ref": "#/26"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/3"
+      "$ref": "#/19"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/4"
+      "$ref": "#/20"
     }
   },
   {
@@ -201,119 +455,119 @@
     "properties": {
       "AdminPasswordSecretKmsKeyId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "The ID of the AWS Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if manageAdminPassword is true."
       },
       "AdminUserPassword": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 4,
         "description": "The password associated with the admin user for the namespace that is being created. Password must be at least 8 characters in length, should be any printable ASCII character. Must contain at least one lowercase letter, one uppercase letter and one decimal digit. You can't use adminUserPassword if manageAdminPassword is true."
       },
       "AdminUsername": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "The user name associated with the admin user for the namespace that is being created. Only alphanumeric characters and underscores are allowed. It should start with an alphabet."
       },
       "DbName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "The database name associated for the namespace that is being created. Only alphanumeric characters and underscores are allowed. It should start with an alphabet."
       },
       "DefaultIamRoleArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "The default IAM role ARN for the namespace that is being created."
       },
       "FinalSnapshotName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 4,
         "description": "The name of the namespace the source snapshot was created from. Please specify the name if needed before deleting namespace"
       },
       "FinalSnapshotRetentionPeriod": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 4,
         "description": "The number of days to retain automated snapshot in the destination region after they are copied from the source region. If the value is -1, the manual snapshot is retained indefinitely. The value must be either -1 or an integer between 1 and 3,653."
       },
       "IamRoles": {
         "type": {
-          "$ref": "#/10"
+          "$ref": "#/24"
         },
         "flags": 0,
         "description": "A list of AWS Identity and Access Management (IAM) roles that can be used by the namespace to access other AWS services. You must supply the IAM roles in their Amazon Resource Name (ARN) format. The Default role limit for each request is 10."
       },
       "KmsKeyId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "The AWS Key Management Service (KMS) key ID of the encryption key that you want to use to encrypt data in the namespace."
       },
       "LogExports": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/25"
         },
         "flags": 0,
         "description": "The collection of log types to be exported provided by the customer. Should only be one of the three supported log types: userlog, useractivitylog and connectionlog"
       },
       "ManageAdminPassword": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/8"
         },
         "flags": 4,
         "description": "If true, Amazon Redshift uses AWS Secrets Manager to manage the namespace's admin credentials. You can't use adminUserPassword if manageAdminPassword is true. If manageAdminPassword is false or not set, Amazon Redshift uses adminUserPassword for the admin user account's password."
       },
       "Namespace": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/17"
         },
         "flags": 2,
         "description": "Definition of Namespace resource."
       },
       "NamespaceName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 17,
         "description": "A unique identifier for the namespace. You use this identifier to refer to the namespace for any subsequent namespace operations such as deleting or modifying. All alphabetical characters must be lower case. Namespace name should be unique for all namespaces within an AWS account."
       },
       "NamespaceResourcePolicy": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/27"
         },
         "flags": 0,
         "description": "The resource policy document that will be attached to the namespace."
       },
       "RedshiftIdcApplicationArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 4,
         "description": "The ARN for the Redshift application that integrates with IAM Identity Center."
       },
       "SnapshotCopyConfigurations": {
         "type": {
-          "$ref": "#/15"
+          "$ref": "#/28"
         },
         "flags": 0,
         "description": "The snapshot copy configurations for the namespace."
       },
       "Tags": {
         "type": {
-          "$ref": "#/16"
+          "$ref": "#/29"
         },
         "flags": 0,
         "description": "The list of tags for the namespace."
@@ -326,21 +580,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/17"
+          "$ref": "#/30"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -351,7 +605,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/Namespace@default",
     "body": {
-      "$ref": "#/18"
+      "$ref": "#/31"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -362,13 +616,13 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       },
       "Value": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       }
@@ -381,7 +635,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/20"
+      "$ref": "#/33"
     }
   },
   {
@@ -390,49 +644,49 @@
     "properties": {
       "Arn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 16,
         "description": "The Amazon Resource Name (ARN) of the recovery point."
       },
       "NamespaceArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2,
         "description": "The Amazon Resource Name (ARN) of the namespace the recovery point is associated with."
       },
       "NamespaceName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "The name of the namespace the recovery point is associated with."
       },
       "RecoveryPointCreateTime": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2,
         "description": "The time the recovery point was created, in ISO 8601 format."
       },
       "RecoveryPointId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2,
         "description": "The unique identifier of the recovery point."
       },
       "Tags": {
         "type": {
-          "$ref": "#/22"
+          "$ref": "#/35"
         },
         "flags": 2,
         "description": "The list of tags associated with the recovery point."
       },
       "TotalSizeInMegaBytes": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 2,
         "description": "The total size of the data in the recovery point in megabytes."
@@ -445,21 +699,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/23"
+          "$ref": "#/36"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -470,7 +724,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/RecoveryPoint@default",
     "body": {
-      "$ref": "#/24"
+      "$ref": "#/37"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -481,61 +735,61 @@
     "properties": {
       "AdminUsername": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "KmsKeyId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "NamespaceArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "NamespaceName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "OwnerAccount": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "RetentionPeriod": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 2
       },
       "SnapshotArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "SnapshotCreateTime": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "SnapshotName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 18
       },
       "Status": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       }
@@ -552,13 +806,13 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       },
       "Value": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       }
@@ -571,7 +825,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/28"
+      "$ref": "#/41"
     }
   },
   {
@@ -580,42 +834,42 @@
     "properties": {
       "NamespaceName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "The namespace the snapshot is associated with."
       },
       "OwnerAccount": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2,
         "description": "The owner account of the snapshot."
       },
       "RetentionPeriod": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 0,
         "description": "The retention period of the snapshot."
       },
       "Snapshot": {
         "type": {
-          "$ref": "#/26"
+          "$ref": "#/39"
         },
         "flags": 2,
         "description": "Definition for snapshot resource"
       },
       "SnapshotName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 17,
         "description": "The name of the snapshot."
       },
       "Tags": {
         "type": {
-          "$ref": "#/30"
+          "$ref": "#/43"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -628,21 +882,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/44"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -653,7 +907,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/Snapshot@default",
     "body": {
-      "$ref": "#/32"
+      "$ref": "#/45"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -664,13 +918,13 @@
     "properties": {
       "ParameterKey": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0
       },
       "ParameterValue": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0
       }
@@ -682,19 +936,19 @@
     "properties": {
       "Address": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "Port": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 2
       },
       "VpcEndpoints": {
         "type": {
-          "$ref": "#/43"
+          "$ref": "#/56"
         },
         "flags": 0
       }
@@ -706,25 +960,25 @@
     "properties": {
       "AvailabilityZone": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "NetworkInterfaceId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "PrivateIpAddress": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "SubnetId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       }
@@ -736,13 +990,13 @@
     "properties": {
       "Level": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 0
       },
       "Status": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0
       }
@@ -759,13 +1013,13 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       },
       "Value": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 1
       }
@@ -777,19 +1031,19 @@
     "properties": {
       "NetworkInterfaces": {
         "type": {
-          "$ref": "#/44"
+          "$ref": "#/57"
         },
         "flags": 0
       },
       "VpcEndpointId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "VpcId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       }
@@ -801,97 +1055,97 @@
     "properties": {
       "BaseCapacity": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 2
       },
       "ConfigParameters": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/58"
         },
         "flags": 2
       },
       "CreationDate": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "Endpoint": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/48"
         },
         "flags": 0
       },
       "EnhancedVpcRouting": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/8"
         },
         "flags": 2
       },
       "MaxCapacity": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 2
       },
       "NamespaceName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "PricePerformanceTarget": {
         "type": {
-          "$ref": "#/37"
+          "$ref": "#/50"
         },
         "flags": 0
       },
       "PubliclyAccessible": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/8"
         },
         "flags": 2
       },
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/46"
+          "$ref": "#/59"
         },
         "flags": 2
       },
       "Status": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/60"
         },
         "flags": 2
       },
       "TrackName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "WorkgroupArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "WorkgroupId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 2
       },
       "WorkgroupName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 18
       }
@@ -905,31 +1159,31 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/40"
+      "$ref": "#/53"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/36"
+      "$ref": "#/49"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/34"
+      "$ref": "#/47"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/1"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/1"
     }
   },
   {
@@ -939,7 +1193,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/34"
+      "$ref": "#/47"
     }
   },
   {
@@ -948,13 +1202,13 @@
     "properties": {
       "Level": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 0
       },
       "Status": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0
       }
@@ -963,19 +1217,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/1"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/1"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/39"
+      "$ref": "#/52"
     }
   },
   {
@@ -984,125 +1238,125 @@
     "properties": {
       "BaseCapacity": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 0,
         "description": "The base compute capacity of the workgroup in Redshift Processing Units (RPUs)."
       },
       "ConfigParameters": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/62"
         },
         "flags": 4,
         "description": "A list of parameters to set for finer control over a database. Available options are datestyle, enable_user_activity_logging, query_group, search_path, max_query_execution_time, and require_ssl."
       },
       "EnhancedVpcRouting": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/8"
         },
         "flags": 0,
         "description": "The value that specifies whether to enable enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC."
       },
       "MaxCapacity": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 0,
         "description": "The max compute capacity of the workgroup in Redshift Processing Units (RPUs)."
       },
       "NamespaceName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "The namespace the workgroup is associated with."
       },
       "Port": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/4"
         },
         "flags": 0,
         "description": "The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439."
       },
       "PricePerformanceTarget": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/63"
         },
         "flags": 0,
         "description": "A property that represents the price performance target settings for the workgroup."
       },
       "PubliclyAccessible": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/8"
         },
         "flags": 0,
         "description": "A value that specifies whether the workgroup can be accessible from a public network."
       },
       "RecoveryPointId": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 4,
         "description": "The identifier of the recovery point to restore the namespace from. When this resource is first created, the namespace is restored from this recovery point. On subsequent updates, a restore occurs only when RecoveryPointId changes from its previous value. If the value is unchanged or removed, no restore takes place and existing data is preserved."
       },
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/51"
+          "$ref": "#/64"
         },
         "flags": 4,
         "description": "A list of security group IDs to associate with the workgroup."
       },
       "SnapshotArn": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 4,
         "description": "The Amazon Resource Name (ARN) of the snapshot to restore the namespace from. Specify either SnapshotArn or SnapshotName, but not both. When this resource is first created, the namespace is restored from this snapshot. On subsequent updates, a restore occurs only when SnapshotArn changes from its previous value. If the value is unchanged or removed, no restore takes place and existing data is preserved."
       },
       "SnapshotName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 4,
         "description": "The name of the snapshot to restore the namespace from. Because snapshot names are unique only within an account, also specify SnapshotOwnerAccount when restoring from a snapshot owned by a different account. Specify either SnapshotName or SnapshotArn, but not both. When this resource is first created, the namespace is restored from this snapshot. On subsequent updates, a restore occurs only when SnapshotName or SnapshotOwnerAccount changes from its previous value. If both values are unchanged or SnapshotName is removed, no restore takes place and existing data is preserved."
       },
       "SnapshotOwnerAccount": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 4,
         "description": "The AWS account ID that owns the snapshot. Required when restoring from a snapshot shared by another account. Used in combination with SnapshotName. On updates, changing this value while SnapshotName is set triggers a restore from the newly referenced snapshot. If the value is unchanged, no restore takes place and existing data is preserved."
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/52"
+          "$ref": "#/65"
         },
         "flags": 4,
         "description": "A list of subnet IDs the workgroup is associated with."
       },
       "Tags": {
         "type": {
-          "$ref": "#/53"
+          "$ref": "#/66"
         },
         "flags": 0,
         "description": "The map of the key-value pairs used to tag the workgroup."
       },
       "TrackName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0
       },
       "Workgroup": {
         "type": {
-          "$ref": "#/41"
+          "$ref": "#/54"
         },
         "flags": 0,
         "description": "Definition for workgroup resource"
       },
       "WorkgroupName": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 17,
         "description": "The name of the workgroup."
@@ -1115,21 +1369,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/1"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/54"
+          "$ref": "#/67"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1140,7 +1394,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/Workgroup@default",
     "body": {
-      "$ref": "#/55"
+      "$ref": "#/68"
     },
     "readableScopes": 0,
     "writableScopes": 0

@@ -1,0 +1,335 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-S3Tables-StorageLens",
+  "type": "AWS::S3Tables::StorageLens",
+  "time": "2026-12-01T08:03:27.246Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/StorageLensConfigurationId"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/StorageLensConfigurationId"
+    ],
+    "definitions": {
+      "AwsOrg": {
+        "additionalProperties": false,
+        "description": "Specifies the AWS Organization for an organization-level Storage Lens configuration.",
+        "properties": {
+          "Arn": {
+            "description": "The ARN of the AWS Organization.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^arn:aws[-a-z0-9]*:organizations::[0-9]{12}:organization/[a-z]-[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Arn"
+        ],
+        "type": "object"
+      },
+      "CloudWatchMetrics": {
+        "additionalProperties": false,
+        "description": "Specifies whether Storage Lens metrics are published to CloudWatch.",
+        "properties": {
+          "IsEnabled": {
+            "description": "Indicates whether CloudWatch publishing is enabled.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "IsEnabled"
+        ],
+        "type": "object"
+      },
+      "DataExport": {
+        "additionalProperties": false,
+        "description": "Specifies where Storage Lens metrics are exported.",
+        "properties": {
+          "CloudWatchMetrics": {
+            "$ref": "#/definitions/CloudWatchMetrics"
+          },
+          "S3BucketDestination": {
+            "$ref": "#/definitions/S3BucketDestination"
+          },
+          "StorageLensTableDestination": {
+            "$ref": "#/definitions/StorageLensTableDestination"
+          }
+        },
+        "type": "object"
+      },
+      "EncryptionConfiguration": {
+        "additionalProperties": false,
+        "description": "Specifies encryption settings for an export destination",
+        "properties": {
+          "KMSKeyArn": {
+            "description": "ARN of the KMS key to use for encryption",
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^(arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+)$",
+            "type": "string"
+          },
+          "SSEAlgorithm": {
+            "description": "Server-side encryption algorithm",
+            "enum": [
+              "AES256",
+              "aws:kms"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "SSEAlgorithm"
+        ],
+        "type": "object"
+      },
+      "S3BucketDestination": {
+        "additionalProperties": false,
+        "description": "Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.",
+        "properties": {
+          "AccountId": {
+            "description": "The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.",
+            "pattern": "^[0-9]{12}$",
+            "type": "string"
+          },
+          "Arn": {
+            "description": "The ARN of the destination bucket.",
+            "maxLength": 1024,
+            "minLength": 12,
+            "pattern": "^arn:aws[-a-z0-9]*:s3[a-z]*:[-a-z0-9]*:([0-9]{12})?:.+$",
+            "type": "string"
+          },
+          "Encryption": {
+            "$ref": "#/definitions/EncryptionConfiguration"
+          },
+          "Format": {
+            "description": "The export format.",
+            "enum": [
+              "CSV",
+              "Parquet"
+            ],
+            "type": "string"
+          },
+          "OutputSchemaVersion": {
+            "description": "The schema version of the export file.",
+            "enum": [
+              "V_1"
+            ],
+            "type": "string"
+          },
+          "Prefix": {
+            "description": "The prefix under which the export is written.",
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Format",
+          "OutputSchemaVersion",
+          "AccountId",
+          "Arn"
+        ],
+        "type": "object"
+      },
+      "StorageLensScope": {
+        "additionalProperties": false,
+        "description": "Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.",
+        "properties": {
+          "Regions": {
+            "description": "The list of AWS Regions.",
+            "insertionOrder": false,
+            "items": {
+              "maxLength": 30,
+              "minLength": 5,
+              "pattern": "^[a-z0-9-]+$",
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "TableBuckets": {
+            "description": "The list of table bucket ARNs.",
+            "insertionOrder": false,
+            "items": {
+              "pattern": "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$",
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "type": "object"
+      },
+      "StorageLensTableDestination": {
+        "additionalProperties": false,
+        "description": "Specifies whether Storage Lens metrics are exported to S3 Tables in the account.",
+        "properties": {
+          "Encryption": {
+            "$ref": "#/definitions/EncryptionConfiguration"
+          },
+          "IsEnabled": {
+            "description": "Indicates whether the S3 Tables export is enabled.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "IsEnabled"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "description": "Tag key must be between 1 to 128 characters in length. Tag key cannot start with 'aws:' and can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "Tag value must be between 0 to 256 characters in length. Tag value can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.",
+            "maxLength": 256,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::S3Tables::StorageLens. Creates an S3 Storage Lens configuration for table buckets.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "s3tables:PutStorageLensConfiguration",
+          "s3tables:GetStorageLensConfiguration",
+          "s3tables:TagResource",
+          "s3tables:ListTagsForResource",
+          "s3tables:CreateTableBucket",
+          "s3tables:PutTableBucketPolicy",
+          "kms:DescribeKey",
+          "organizations:DescribeOrganization",
+          "organizations:ListAWSServiceAccessForOrganization",
+          "organizations:ListDelegatedAdministrators",
+          "iam:CreateServiceLinkedRole"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "s3tables:DeleteStorageLensConfiguration"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "s3tables:ListStorageLensConfigurations"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "s3tables:GetStorageLensConfiguration",
+          "s3tables:ListTagsForResource"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "s3tables:PutStorageLensConfiguration",
+          "s3tables:GetStorageLensConfiguration",
+          "s3tables:TagResource",
+          "s3tables:UntagResource",
+          "s3tables:ListTagsForResource",
+          "s3tables:CreateTableBucket",
+          "s3tables:PutTableBucketPolicy",
+          "kms:DescribeKey",
+          "organizations:DescribeOrganization",
+          "organizations:ListAWSServiceAccessForOrganization",
+          "organizations:ListDelegatedAdministrators",
+          "iam:CreateServiceLinkedRole"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/StorageLensArn"
+    ],
+    "properties": {
+      "AdvancedMetricsCategories": {
+        "description": "The advanced metrics categories enabled for the Storage Lens configuration. An empty list enables free metrics only.",
+        "insertionOrder": false,
+        "items": {
+          "enum": [
+            "ActivityMetrics",
+            "MaintenanceMetrics",
+            "StorageMetrics"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "AwsOrg": {
+        "$ref": "#/definitions/AwsOrg"
+      },
+      "DataExport": {
+        "$ref": "#/definitions/DataExport"
+      },
+      "Exclude": {
+        "$ref": "#/definitions/StorageLensScope"
+      },
+      "Include": {
+        "$ref": "#/definitions/StorageLensScope"
+      },
+      "IsEnabled": {
+        "description": "Indicates whether the Storage Lens configuration is enabled.",
+        "type": "boolean"
+      },
+      "StorageLensArn": {
+        "description": "The Amazon Resource Name (ARN) of the Storage Lens configuration.",
+        "maxLength": 1024,
+        "minLength": 4,
+        "pattern": "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:storage-lens/.+$",
+        "type": "string"
+      },
+      "StorageLensConfigurationId": {
+        "description": "The customer-provided identifier of the Storage Lens configuration. Unique within the account and region.",
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9-_.]+$",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "User tags (key-value pairs) to associate with the Storage Lens configuration.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/StorageLensArn"
+    ],
+    "required": [
+      "StorageLensConfigurationId",
+      "IsEnabled",
+      "AdvancedMetricsCategories"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "s3tables:TagResource",
+        "s3tables:UntagResource",
+        "s3tables:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::S3Tables::StorageLens"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-BedrockAgentCore-PaymentConnector",
   "type": "AWS::BedrockAgentCore::PaymentConnector",
-  "time": "2026-11-01T18:56:59.307Z",
+  "time": "2026-12-03T20:32:55.311Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -20,7 +20,16 @@
       "CredentialsProviderConfiguration": {
         "additionalProperties": false,
         "properties": {
+          "AmazonPay": {
+            "$ref": "#/definitions/PaymentCredentialProviderConfiguration"
+          },
           "CoinbaseCDP": {
+            "$ref": "#/definitions/PaymentCredentialProviderConfiguration"
+          },
+          "PayPal": {
+            "$ref": "#/definitions/PaymentCredentialProviderConfiguration"
+          },
+          "Stripe": {
             "$ref": "#/definitions/PaymentCredentialProviderConfiguration"
           },
           "StripePrivy": {
@@ -56,7 +65,11 @@
       "PaymentConnectorType": {
         "enum": [
           "CoinbaseCDP",
-          "StripePrivy"
+          "StripePrivy",
+          "Stripe",
+          "PayPal",
+          "AmazonPay",
+          "AwsBilling"
         ],
         "type": "string"
       },
@@ -80,7 +93,8 @@
         "permissions": [
           "bedrock-agentcore:CreatePaymentConnector",
           "bedrock-agentcore:GetPaymentConnector",
-          "bedrock-agentcore:GetPaymentCredentialProvider"
+          "bedrock-agentcore:GetPaymentCredentialProvider",
+          "iam:GetRole"
         ]
       },
       "delete": {
@@ -126,6 +140,13 @@
         "description": "The URL the user must open to complete OAuth consent. Only present when ConnectorStatus is PENDING_AUTHENTICATION.",
         "maxLength": 4096,
         "pattern": "^https://[^\\p{C}]*$",
+        "type": "string"
+      },
+      "AwsBillingIamRoleArn": {
+        "description": "The ARN of the AWS Marketplace service-linked role in the payment manager's account, set by the service. Only present for AwsBilling connectors.",
+        "maxLength": 2048,
+        "minLength": 1,
+        "pattern": "^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$",
         "type": "string"
       },
       "ConnectorCreatedAt": {
@@ -192,7 +213,8 @@
       "/properties/ConnectorStatus",
       "/properties/ConnectorCreatedAt",
       "/properties/ConnectorLastUpdatedAt",
-      "/properties/AuthorizationUrl"
+      "/properties/AuthorizationUrl",
+      "/properties/AwsBillingIamRoleArn"
     ],
     "required": [
       "PaymentManagerId",

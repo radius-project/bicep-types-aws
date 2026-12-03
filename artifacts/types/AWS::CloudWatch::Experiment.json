@@ -1,0 +1,336 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-CloudWatch-Experiment",
+  "type": "AWS::CloudWatch::Experiment",
+  "time": "2026-12-03T20:28:18.31Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/ExperimentId"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/Target",
+      "/properties/ExperimentType"
+    ],
+    "definitions": {
+      "AgentCoreRuntimeDefinition": {
+        "additionalProperties": false,
+        "description": "An AgentCore Runtime target. Each run specifies one of its endpoints.",
+        "properties": {
+          "RuntimeArn": {
+            "description": "The ARN of the AgentCore Runtime.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "RuntimeArn"
+        ],
+        "type": "object"
+      },
+      "CustomDefinition": {
+        "additionalProperties": false,
+        "description": "Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.",
+        "type": "object"
+      },
+      "DatasetExperimentConfig": {
+        "additionalProperties": false,
+        "description": "Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.",
+        "properties": {
+          "CollectTraceStats": {
+            "description": "Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.",
+            "type": "boolean"
+          },
+          "ExecutionRoleArn": {
+            "description": "The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).",
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:aws[a-z-]*:iam::[0-9]{12}:role/.+$",
+            "type": "string"
+          },
+          "ResultsLogGroup": {
+            "description": "The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.",
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "^/aws/cloudwatch/experiments/[\\.\\-_/#A-Za-z0-9]+$",
+            "type": "string"
+          },
+          "TraceLogGroups": {
+            "description": "The log groups that contain the target's spans, if they are not in aws/spans.",
+            "insertionOrder": false,
+            "items": {
+              "maxLength": 512,
+              "minLength": 1,
+              "pattern": "^[\\.\\-_/#A-Za-z0-9]+$",
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ExecutionRoleArn",
+          "ResultsLogGroup"
+        ],
+        "type": "object"
+      },
+      "ExperimentConfig": {
+        "additionalProperties": false,
+        "description": "The configuration for an experiment's type. Set exactly one member, matching ExperimentType.",
+        "oneOf": [
+          {
+            "required": [
+              "Dataset"
+            ]
+          }
+        ],
+        "properties": {
+          "Dataset": {
+            "$ref": "#/definitions/DatasetExperimentConfig"
+          }
+        },
+        "required": [
+          "Dataset"
+        ],
+        "type": "object"
+      },
+      "ExperimentTarget": {
+        "additionalProperties": false,
+        "description": "The target that an experiment tests. Each run specifies the version of the target it tests.",
+        "properties": {
+          "Definition": {
+            "$ref": "#/definitions/TargetDefinition",
+            "description": "The kind of target and its identity. Cannot be changed after the experiment is created."
+          },
+          "Environment": {
+            "description": "The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.",
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\p{C}'\\\\]+$",
+            "type": "string"
+          },
+          "Name": {
+            "description": "A display name for the target.",
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\p{C}]+$",
+            "type": "string"
+          },
+          "ServiceName": {
+            "description": "The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.",
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[^\\p{C}'\\\\]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ServiceName",
+          "Environment",
+          "Definition"
+        ],
+        "type": "object"
+      },
+      "HttpsEndpointDefinition": {
+        "additionalProperties": false,
+        "description": "A service target reached over HTTPS.",
+        "properties": {
+          "BaseUrl": {
+            "description": "The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "BaseUrl"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The key name of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value for the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "TargetDefinition": {
+        "additionalProperties": false,
+        "description": "The kind of target, with its identity. Set exactly one member.",
+        "oneOf": [
+          {
+            "required": [
+              "AgentCoreRuntime"
+            ]
+          },
+          {
+            "required": [
+              "HttpsEndpoint"
+            ]
+          },
+          {
+            "required": [
+              "Custom"
+            ]
+          }
+        ],
+        "properties": {
+          "AgentCoreRuntime": {
+            "$ref": "#/definitions/AgentCoreRuntimeDefinition"
+          },
+          "Custom": {
+            "$ref": "#/definitions/CustomDefinition"
+          },
+          "HttpsEndpoint": {
+            "$ref": "#/definitions/HttpsEndpointDefinition"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::CloudWatch::Experiment. An experiment evaluates a fixed target, such as an AI agent, over a series of runs. Each run tests a version of the target against a dataset's cases and is scored by evaluators. The experiment fixes the target and the type; its name, description and configuration can be updated.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "cloudwatch:CreateExperiment",
+          "cloudwatch:TagResource",
+          "iam:PassRole"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "cloudwatch:DeleteExperiment",
+          "cloudwatch:GetExperiment",
+          "cloudwatch:ListTagsForResource"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "cloudwatch:ListExperiments"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "cloudwatch:GetExperiment",
+          "cloudwatch:ListTagsForResource"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "cloudwatch:TagResource",
+          "cloudwatch:UntagResource",
+          "cloudwatch:UpdateExperiment",
+          "iam:PassRole"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/Arn"
+    ],
+    "properties": {
+      "Arn": {
+        "description": "The Amazon Resource Name (ARN) of the experiment.",
+        "pattern": "^arn:[^:]+:cloudwatch:[^:]*:[0-9]{12}:experiment/exp-[0-9A-Z]{26}$",
+        "type": "string"
+      },
+      "CreatedAt": {
+        "description": "The time the experiment was created, in ISO 8601 format (UTC).",
+        "format": "date-time",
+        "type": "string"
+      },
+      "Description": {
+        "description": "A description of the experiment. Up to 1,024 characters, with no control characters.",
+        "maxLength": 1024,
+        "pattern": "^[^\\p{C}]*$",
+        "type": "string"
+      },
+      "ExperimentConfig": {
+        "$ref": "#/definitions/ExperimentConfig",
+        "description": "The configuration for the experiment's type. Its member must match ExperimentType: a DATASET experiment takes ExperimentConfig.Dataset."
+      },
+      "ExperimentId": {
+        "description": "The ID of the experiment, generated by the service when the experiment is created: \"exp-\" followed by 26 characters.",
+        "maxLength": 30,
+        "minLength": 30,
+        "pattern": "^exp-[0-9A-Z]{26}$",
+        "type": "string"
+      },
+      "ExperimentType": {
+        "description": "The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.",
+        "enum": [
+          "DATASET"
+        ],
+        "type": "string"
+      },
+      "Name": {
+        "description": "The name of the experiment, 1 to 256 characters with no control characters.",
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^[^\\p{C}]*$",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "An array of key-value pairs to apply to this resource.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 50,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "Target": {
+        "$ref": "#/definitions/ExperimentTarget",
+        "description": "The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created."
+      },
+      "UpdatedAt": {
+        "description": "The time the experiment was last updated, in ISO 8601 format (UTC).",
+        "format": "date-time",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/ExperimentId",
+      "/properties/Arn",
+      "/properties/CreatedAt",
+      "/properties/UpdatedAt"
+    ],
+    "required": [
+      "Target",
+      "ExperimentType",
+      "ExperimentConfig"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "cloudwatch:ListTagsForResource",
+        "cloudwatch:TagResource",
+        "cloudwatch:UntagResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::CloudWatch::Experiment"
+  }
+}

@@ -2483,5 +2483,172 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "HomeDirectoryMapEntry",
+    "properties": {
+      "Entry": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The path the users see."
+      },
+      "Target": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The Amazon S3 or Amazon EFS path the entry shows."
+      },
+      "Type": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "FILE for a target that is a file, or DIRECTORY, AWS's default, for a directory."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PosixProfile",
+    "properties": {
+      "Uid": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 1,
+        "description": "The POSIX user ID."
+      },
+      "Gid": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 1,
+        "description": "The POSIX group ID."
+      },
+      "SecondaryGids": {
+        "type": {
+          "$ref": "#/137"
+        },
+        "flags": 0,
+        "description": "The secondary POSIX group IDs."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/24"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Transfer/AccessProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/135"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Transfer/AccessProperties",
+    "properties": {
+      "ServerId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The ID of the server."
+      },
+      "ExternalId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The security identifier (SID) of the directory group, such as S-1-1-12-1234567890-123456789-1234567890-1234."
+      },
+      "Role": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 5,
+        "description": "The ARN of the IAM role that gives the group's users access to the Amazon S3 bucket or Amazon EFS file system. It is write-only, because DescribeAccess may leave it out."
+      },
+      "HomeDirectory": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The directory the users land in when they sign in, such as /bucket_name/home/mydirectory."
+      },
+      "HomeDirectoryType": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "PATH, AWS's default, to show the users Amazon S3 or Amazon EFS paths as they are, or LOGICAL to show them HomeDirectoryMappings."
+      },
+      "HomeDirectoryMappings": {
+        "type": {
+          "$ref": "#/139"
+        },
+        "flags": 0,
+        "description": "The paths the users see, when HomeDirectoryType is LOGICAL."
+      },
+      "Policy": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "A session policy, as JSON, that scopes down the role's access for the users. Amazon EFS doesn't use it."
+      },
+      "PosixProfile": {
+        "type": {
+          "$ref": "#/136"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Transfer/Access",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/140"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Transfer/Access@default",
+    "body": {
+      "$ref": "#/141"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

@@ -1,0 +1,85 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AmplifyGen3-IntegrationConnection",
+  "type": "AWS::AmplifyGen3::IntegrationConnection",
+  "time": "2026-12-03T20:54:23.981Z",
+  "schema": {
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/IntegrationArn",
+      "/properties/EnvironmentArn"
+    ],
+    "description": "Resource Type definition for AWS::AmplifyGen3::IntegrationConnection. An integration connection connects an AWS Amplify Gen 3 integration configuration to an environment, which gives the environment the integration's environment variables.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "amplifygen3:CreateIntegrationConnection",
+          "amplifygen3:GetIntegrationConnection"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "amplifygen3:DeleteIntegrationConnection",
+          "amplifygen3:GetIntegrationConnection"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "amplifygen3:ListIntegrationConnections"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "amplifygen3:GetIntegrationConnection"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/ConnectionId"
+    ],
+    "properties": {
+      "ConnectionId": {
+        "description": "The ID of the integration connection.",
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+      },
+      "CreatedAt": {
+        "description": "The time the integration connection was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "EnvironmentArn": {
+        "description": "The ARN of the environment to connect the integration configuration to.",
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      },
+      "IntegrationArn": {
+        "description": "The ARN of the integration configuration to connect.",
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string"
+      },
+      "IntegrationName": {
+        "description": "The name of the connected integration configuration.",
+        "maxLength": 140,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/ConnectionId",
+      "/properties/IntegrationName",
+      "/properties/CreatedAt"
+    ],
+    "required": [
+      "IntegrationArn",
+      "EnvironmentArn"
+    ],
+    "tagging": {
+      "taggable": false
+    },
+    "typeName": "AWS::AmplifyGen3::IntegrationConnection"
+  }
+}

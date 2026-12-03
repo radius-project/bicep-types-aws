@@ -1121,5 +1121,156 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Neptune/DBClusterEndpointProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/57"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Neptune/DBClusterEndpointProperties",
+    "properties": {
+      "DBClusterEndpointIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 16,
+        "description": "The name of the endpoint. Neptune stores it in lowercase. Radius generates one when the template leaves it out."
+      },
+      "DBClusterIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The Neptune DB cluster the endpoint belongs to. Neptune stores it in lowercase."
+      },
+      "EndpointType": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "Which DB instances the endpoint can reach: READER, WRITER, or ANY."
+      },
+      "StaticMembers": {
+        "type": {
+          "$ref": "#/59"
+        },
+        "flags": 0,
+        "description": "The DB instances the endpoint reaches. Set this or ExcludedMembers, not both."
+      },
+      "ExcludedMembers": {
+        "type": {
+          "$ref": "#/60"
+        },
+        "flags": 0,
+        "description": "The DB instances the endpoint doesn't reach. It reaches every other eligible instance, including ones added later. Set this or StaticMembers, not both."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/61"
+        },
+        "flags": 0
+      },
+      "DBClusterEndpointArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The ARN of the endpoint."
+      },
+      "DBClusterEndpointResourceIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The ID AWS gives the endpoint, which stays the same for its whole life."
+      },
+      "Endpoint": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The DNS address of the endpoint."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The status of the endpoint: creating, available, deleting, inactive, or modifying."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Neptune/DBClusterEndpoint",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/62"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Neptune/DBClusterEndpoint@default",
+    "body": {
+      "$ref": "#/63"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

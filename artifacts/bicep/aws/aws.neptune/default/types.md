@@ -8,6 +8,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Neptune/DBClusterProperties](#awsneptunedbclusterproperties) (Identifier): properties of the resource
 
+## Resource AWS.Neptune/DBClusterEndpoint@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Neptune/DBClusterEndpointProperties](#awsneptunedbclusterendpointproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Neptune/DBClusterParameterGroup@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -55,6 +63,19 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Neptune/GlobalClusterProperties](#awsneptuneglobalclusterproperties) (Identifier): properties of the resource
+
+## AWS.Neptune/DBClusterEndpointProperties
+### Properties
+* **DBClusterEndpointArn**: string (ReadOnly): The ARN of the endpoint.
+* **DBClusterEndpointIdentifier**: string (Identifier): The name of the endpoint. Neptune stores it in lowercase. Radius generates one when the template leaves it out.
+* **DBClusterEndpointResourceIdentifier**: string (ReadOnly): The ID AWS gives the endpoint, which stays the same for its whole life.
+* **DBClusterIdentifier**: string (Required): The Neptune DB cluster the endpoint belongs to. Neptune stores it in lowercase.
+* **Endpoint**: string (ReadOnly): The DNS address of the endpoint.
+* **EndpointType**: string (Required): Which DB instances the endpoint can reach: READER, WRITER, or ANY.
+* **ExcludedMembers**: string[]: The DB instances the endpoint doesn't reach. It reaches every other eligible instance, including ones added later. Set this or StaticMembers, not both.
+* **StaticMembers**: string[]: The DB instances the endpoint reaches. Set this or ExcludedMembers, not both.
+* **Status**: string (ReadOnly): The status of the endpoint: creating, available, deleting, inactive, or modifying.
+* **Tags**: [Tag](#tag)[]
 
 ## AWS.Neptune/DBClusterParameterGroupProperties
 ### Properties
@@ -226,6 +247,11 @@ Example: mysubnetgroup
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
 * **Value**: string: The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
+
+## Tag
+### Properties
+* **Key**: string (Required)
+* **Value**: string
 
 ## Tag
 ### Properties

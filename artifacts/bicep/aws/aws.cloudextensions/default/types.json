@@ -1,0 +1,844 @@
+[
+  {
+    "$type": "ObjectType",
+    "name": "Authentication",
+    "properties": {
+      "ExtensionKey": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "Clients sign their requests with SigV4 using a key the service issues for the interface."
+      },
+      "None": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "Whether clients may interact with the extension interface without authenticating."
+      },
+      "RuntimeCredentials": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "Clients sign their requests with SigV4 using the AWS credentials the runtime holds."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The key of the tag."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The value of the tag."
+      }
+    }
+  },
+  {
+    "$type": "StringType"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Profile_ExtensionKey_SecretKey",
+    "properties": {
+      "Literal": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 4,
+        "description": "The secret key value supplied inline."
+      },
+      "Reference": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The ARN of a Secrets Manager secret holding the secret key."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Profile_ExtensionKey",
+    "properties": {
+      "AccessKeyId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The service-generated access key id."
+      },
+      "SecretKey": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one."
+      }
+    }
+  },
+  {
+    "$type": "BooleanType"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Profile_RuntimeCredentials",
+    "properties": {}
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.CloudExtensions/ProfileProperties"
+  },
+  {
+    "$type": "IntegerType"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Profile_ExtensionDefaults_InterfaceDefaults_Http",
+    "properties": {
+      "Authentication": {
+        "type": {
+          "$ref": "#/0"
+        },
+        "flags": 0,
+        "description": "How clients authenticate to HTTP interfaces. When omitted, clients sign with the runtime's AWS credentials (RuntimeCredentials)."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Profile_ExtensionDefaults_InterfaceDefaults",
+    "properties": {
+      "Http": {
+        "type": {
+          "$ref": "#/9"
+        },
+        "flags": 0,
+        "description": "Defaults for HTTP interfaces."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Profile_ExtensionDefaults",
+    "properties": {
+      "ExecutionRole": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The IAM role an extension assumes when calling AWS services."
+      },
+      "InterfaceDefaults": {
+        "type": {
+          "$ref": "#/10"
+        },
+        "flags": 0,
+        "description": "Defaults for the interfaces of the profile's entries, by interface type."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudExtensions/ProfileProperties",
+    "properties": {
+      "Arn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the profile."
+      },
+      "Description": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "A human-readable description of the profile's purpose or target environment."
+      },
+      "EntryCount": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 2,
+        "description": "The number of entries in the profile."
+      },
+      "ExtensionDefaults": {
+        "type": {
+          "$ref": "#/11"
+        },
+        "flags": 0,
+        "description": "Defaults for the entries in this profile. An entry inherits each default it does not set."
+      },
+      "Id": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The service-generated profile identifier."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The profile name, unique in the account and Region."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/12"
+        },
+        "flags": 0,
+        "description": "Tags to assign to the profile."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudExtensions/Profile",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.CloudExtensions/Profile@default",
+    "body": {
+      "$ref": "#/14"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Authentication",
+    "properties": {
+      "ExtensionKey": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 0,
+        "description": "Clients sign their requests with SigV4 using a key the service issues for the interface."
+      },
+      "None": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "Whether clients may interact with the extension interface without authenticating."
+      },
+      "RuntimeCredentials": {
+        "type": {
+          "$ref": "#/25"
+        },
+        "flags": 0,
+        "description": "Clients sign their requests with SigV4 using the AWS credentials the runtime holds."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CapabilityDefinition",
+    "properties": {
+      "Aws": {
+        "type": {
+          "$ref": "#/28"
+        },
+        "flags": 0,
+        "description": "Permission to call AWS service APIs."
+      },
+      "Exec": {
+        "type": {
+          "$ref": "#/30"
+        },
+        "flags": 0,
+        "description": "Permission to execute a host command."
+      },
+      "Filesystem": {
+        "type": {
+          "$ref": "#/32"
+        },
+        "flags": 0,
+        "description": "Access to the host filesystem."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "InheritedAuthentication",
+    "properties": {
+      "ExtensionKey": {
+        "type": {
+          "$ref": "#/19"
+        },
+        "flags": 0,
+        "description": "Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned."
+      },
+      "None": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "Whether clients may interact with the extension interface without authenticating."
+      },
+      "RuntimeCredentials": {
+        "type": {
+          "$ref": "#/33"
+        },
+        "flags": 0,
+        "description": "Clients sign their requests with SigV4 using the AWS credentials the runtime holds."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "InheritedExtensionKey",
+    "properties": {
+      "AccessKeyId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The service-generated access key id."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "InheritedHttp",
+    "properties": {
+      "Authentication": {
+        "type": {
+          "$ref": "#/18"
+        },
+        "flags": 0,
+        "description": "The authentication inherited for HTTP interfaces."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Interface",
+    "properties": {
+      "Http": {
+        "type": {
+          "$ref": "#/34"
+        },
+        "flags": 1,
+        "description": "Options for an HTTP interface."
+      },
+      "InterfaceId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The id of an interface the extension declares."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The key of the tag."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The value of the tag."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_ExtensionKey_SecretKey",
+    "properties": {
+      "Literal": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 4,
+        "description": "The secret key value supplied inline."
+      },
+      "Reference": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The ARN of a Secrets Manager secret holding the secret key."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_ExtensionKey",
+    "properties": {
+      "AccessKeyId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The service-generated access key id."
+      },
+      "SecretKey": {
+        "type": {
+          "$ref": "#/23"
+        },
+        "flags": 0,
+        "description": "The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_RuntimeCredentials",
+    "properties": {}
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Aws_Services",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/26"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Aws",
+    "properties": {
+      "Services": {
+        "type": {
+          "$ref": "#/27"
+        },
+        "flags": 1,
+        "description": "A map of AWS service names to the list of API operations the extension is allowed to invoke."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Exec",
+    "properties": {
+      "Args": {
+        "type": {
+          "$ref": "#/29"
+        },
+        "flags": 0,
+        "description": "Arguments passed to the command."
+      },
+      "Command": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The command to execute."
+      },
+      "TimeoutInSeconds": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "Maximum time in seconds the command is allowed to run before being terminated."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Filesystem",
+    "properties": {
+      "AccessMode": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The level of filesystem access requested."
+      },
+      "CreateMode": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Controls the visibility of files created by the extension. Required when AccessMode is READ_WRITE."
+      },
+      "Directory": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "A base directory path. If provided, grants access to this directory and its contents."
+      },
+      "Paths": {
+        "type": {
+          "$ref": "#/31"
+        },
+        "flags": 0,
+        "description": "Specific file paths to grant access to."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_RuntimeCredentials",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Http",
+    "properties": {
+      "Authentication": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "How clients authenticate to the interface. When omitted, the interface uses the profile default."
+      },
+      "BasePath": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The base path the service serves the interface under, one path segment without a slash."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.CloudExtensions/ProfileEntryProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Approved",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/17"
+    }
+  },
+  {
+    "$type": "AnyType"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_EffectiveSettings",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/38"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Inherited_InterfaceDefaults",
+    "properties": {
+      "Http": {
+        "type": {
+          "$ref": "#/20"
+        },
+        "flags": 0,
+        "description": "The defaults for HTTP interfaces."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Inherited",
+    "properties": {
+      "ExecutionRole": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The execution role inherited from the profile."
+      },
+      "InterfaceDefaults": {
+        "type": {
+          "$ref": "#/40"
+        },
+        "flags": 0,
+        "description": "The interface defaults inherited from the profile."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/21"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_Settings",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/38"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/22"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfileEntry_VersionPolicy",
+    "properties": {
+      "UpdateStrategy": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The update strategy to use when a new extension version is available."
+      },
+      "VersionSelector": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "An optional version selector that constrains which extension versions are eligible."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudExtensions/ProfileEntryProperties",
+    "properties": {
+      "Approve": {
+        "type": {
+          "$ref": "#/36"
+        },
+        "flags": 0,
+        "description": "The capability paths to approve. Each must name a capability the extension declares, and every required capability must be approved. The list replaces any earlier approvals."
+      },
+      "Approved": {
+        "type": {
+          "$ref": "#/37"
+        },
+        "flags": 2,
+        "description": "A map of capability paths to their approved specifications."
+      },
+      "Arn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the profile entry."
+      },
+      "Description": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "A description of the entry."
+      },
+      "EffectiveSettings": {
+        "type": {
+          "$ref": "#/39"
+        },
+        "flags": 2,
+        "description": "The setting values in effect for this extension, including any default values applied by the service."
+      },
+      "ExecutionRole": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The IAM role the extension assumes when calling AWS services. When omitted, the entry uses the profile default."
+      },
+      "ExtensionDisplayName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The display name of the extension this entry references."
+      },
+      "ExtensionId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The identifier of the extension this entry references, in the form namespace:name, such as aws:parameterstore."
+      },
+      "Id": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The service-generated profile entry identifier."
+      },
+      "Inherited": {
+        "type": {
+          "$ref": "#/41"
+        },
+        "flags": 2,
+        "description": "The defaults the entry inherits from its profile."
+      },
+      "Interfaces": {
+        "type": {
+          "$ref": "#/42"
+        },
+        "flags": 0,
+        "description": "Options for the interfaces the extension declares, one item per interface id."
+      },
+      "LatestVersion": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The latest released version of the extension."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The name of the entry, unique within its profile. Defaults to the name of the extension."
+      },
+      "ProfileId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The identifier of the profile this entry belongs to."
+      },
+      "ProfileName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The name of the profile this entry belongs to."
+      },
+      "ResolvedVersion": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The extension version the version policy selects."
+      },
+      "Settings": {
+        "type": {
+          "$ref": "#/43"
+        },
+        "flags": 4,
+        "description": "The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated against the extension's settings definitions. Not returned by the service; see EffectiveSettings."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/44"
+        },
+        "flags": 0,
+        "description": "Tags to assign to the profile entry."
+      },
+      "VersionPolicy": {
+        "type": {
+          "$ref": "#/45"
+        },
+        "flags": 0,
+        "description": "Controls which extension version this entry tracks and how it adopts new releases."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudExtensions/ProfileEntry",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/46"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.CloudExtensions/ProfileEntry@default",
+    "body": {
+      "$ref": "#/47"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  }
+]

@@ -1,5 +1,13 @@
 # AWS.RedshiftServerless @ default
 
+## Resource AWS.RedshiftServerless/ExpressConfiguration@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.RedshiftServerless/ExpressConfigurationProperties](#awsredshiftserverlessexpressconfigurationproperties) (Identifier): properties of the resource
+
 ## Resource AWS.RedshiftServerless/Namespace@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -31,6 +39,16 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.RedshiftServerless/WorkgroupProperties](#awsredshiftserverlessworkgroupproperties) (Required, Identifier): properties of the resource
+
+## AWS.RedshiftServerless/ExpressConfigurationProperties
+### Properties
+* **ConfigParameters**: [ConfigParameter](#configparameter)[]: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, use_fips_ssl, and the query monitoring metrics max_io_skew, max_join_row_count, max_nested_loop_join_row_count, max_query_blocks_read, max_query_execution_time, max_query_queue_time, max_query_temp_blocks_to_disk, max_return_row_count, and max_scan_row_count. Parameters you haven't set are returned with their default values.
+* **DbName**: string (ReadOnly): The name of the database. The value is always dev.
+* **Endpoint**: [ExpressConfiguration_Endpoint](#expressconfigurationendpoint) (ReadOnly): The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available.
+* **LoggingConfiguration**: [ExpressConfiguration_LoggingConfiguration](#expressconfigurationloggingconfiguration): The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+* **MaxCapacity**: int: The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries, in Redshift Processing Units (RPUs). To remove a previously set maximum capacity, specify -1. Not returned when no maximum capacity is set.
+* **WorkgroupArn**: string (ReadOnly): The Amazon Resource Name (ARN) of Amazon Redshift Serverless with express configuration.
+* **WorkgroupName**: string (ReadOnly, Identifier): The name of Amazon Redshift Serverless with express configuration. The value is always express-default.
 
 ## AWS.RedshiftServerless/NamespaceProperties
 ### Properties
@@ -97,11 +115,43 @@
 * **ParameterKey**: string
 * **ParameterValue**: string
 
+## ConfigParameter
+### Properties
+* **ParameterKey**: string
+* **ParameterValue**: string
+
 ## Endpoint
 ### Properties
 * **Address**: string (ReadOnly)
 * **Port**: int (ReadOnly)
 * **VpcEndpoints**: [VpcEndpoint](#vpcendpoint)[]
+
+## ExpressConfiguration_Endpoint
+### Properties
+* **Address**: string: The DNS address of the endpoint.
+* **Port**: int: The port that Amazon Redshift Serverless listens on. The value is always 5439.
+
+## ExpressConfiguration_LoggingConfiguration
+### Properties
+* **LogDestinationType**: string (WriteOnly): The destination type for log publishing.
+* **LogExports**: string[]: The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+* **S3TableAction**: string (WriteOnly): Whether to enable or disable S3 Tables log publishing.
+* **S3TableGranularity**: string (WriteOnly): The scope for S3 Tables publishing.
+* **S3TableKmsKeyId**: string (WriteOnly): The KMS key used to encrypt the published S3 Tables.
+* **S3TableNames**: string[] (WriteOnly): The system tables (or "all") to publish to S3 Tables.
+* **S3TablePublishStatus**: [ExpressConfiguration_LoggingConfiguration_S3TablePublishStatus](#expressconfigurationloggingconfigurations3tablepublishstatus) (ReadOnly): The current state of S3 Tables log publishing.
+
+## ExpressConfiguration_LoggingConfiguration_S3TablePublishStatus
+### Properties
+* **EnabledAll**: bool: True when enrolled in every current and future system table rather than an explicit list.
+* **LastIngestionTimes**: [ExpressConfiguration_LoggingConfiguration_S3TablePublishStatus_LastIngestionTimes](#expressconfigurationloggingconfigurations3tablepublishstatuslastingestiontimes): Map of system table name to the last ingestion time (ISO-8601).
+* **S3TableNamespace**: string: The identifier of the namespace in the S3 table bucket that holds the published tables.
+* **S3Tables**: string[]: The system tables currently being published.
+
+## ExpressConfiguration_LoggingConfiguration_S3TablePublishStatus_LastIngestionTimes
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
 
 ## Namespace
 ### Properties

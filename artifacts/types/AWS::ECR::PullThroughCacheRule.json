@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ECR-PullThroughCacheRule",
   "type": "AWS::ECR::PullThroughCacheRule",
-  "time": "2026-10-15T03:52:46.891Z",
+  "time": "2026-11-30T00:15:52.716Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -10,6 +10,7 @@
       "/properties/CredentialArn",
       "/properties/UpstreamRegistry",
       "/properties/CustomRoleArn",
+      "/properties/UpstreamRoleArn",
       "/properties/UpstreamRepositoryPrefix"
     ],
     "definitions": {
@@ -58,6 +59,9 @@
           },
           "UpstreamRepositoryPrefix": {
             "$ref": "#/definitions/UpstreamRepositoryPrefix"
+          },
+          "UpstreamRoleArn": {
+            "$ref": "#/definitions/UpstreamRoleArn"
           }
         },
         "required": [
@@ -84,6 +88,11 @@
         "maxLength": 30,
         "minLength": 2,
         "pattern": "^([a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*\\/?|ROOT)$",
+        "type": "string"
+      },
+      "UpstreamRoleArn": {
+        "description": "The ARN of the IAM role that Amazon ECR assumes through the CustomRoleArn to authenticate to the ECR Public Premium upstream registry. This role can be in a different account from the registry that you are configuring.",
+        "maxLength": 2048,
         "type": "string"
       }
     },
@@ -153,6 +162,10 @@
       "UpstreamRepositoryPrefix": {
         "$ref": "#/definitions/UpstreamRepositoryPrefix",
         "description": "The upstream repository prefix associated with the pull through cache rule."
+      },
+      "UpstreamRoleArn": {
+        "$ref": "#/definitions/UpstreamRoleArn",
+        "description": ""
       }
     },
     "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ecr.git",
@@ -163,7 +176,8 @@
     "writeOnlyProperties": [
       "/properties/CredentialArn",
       "/properties/UpstreamRegistry",
-      "/properties/CustomRoleArn"
+      "/properties/CustomRoleArn",
+      "/properties/UpstreamRoleArn"
     ]
   }
 }
