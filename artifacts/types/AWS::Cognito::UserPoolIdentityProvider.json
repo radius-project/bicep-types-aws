@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Cognito-UserPoolIdentityProvider",
   "type": "AWS::Cognito::UserPoolIdentityProvider",
-  "time": "2026-10-21T03:22:15.313Z",
+  "time": "2026-12-06T03:10:00.702Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -9,6 +9,39 @@
       "/properties/ProviderName",
       "/properties/ProviderType"
     ],
+    "definitions": {
+      "AcrMapping": {
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "Level1": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "[\\x21\\x23-\\x5B\\x5D-\\x7E]+",
+            "type": "string"
+          },
+          "Level2": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "[\\x21\\x23-\\x5B\\x5D-\\x7E]+",
+            "type": "string"
+          },
+          "Level3": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "[\\x21\\x23-\\x5B\\x5D-\\x7E]+",
+            "type": "string"
+          },
+          "Level4": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "[\\x21\\x23-\\x5B\\x5D-\\x7E]+",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
     "description": "Resource Type definition for AWS::Cognito::UserPoolIdentityProvider",
     "handlers": {
       "create": {
@@ -58,6 +91,9 @@
       "/properties/ProviderName"
     ],
     "properties": {
+      "AcrMapping": {
+        "$ref": "#/definitions/AcrMapping"
+      },
       "AttributeMapping": {
         "additionalProperties": false,
         "patternProperties": {

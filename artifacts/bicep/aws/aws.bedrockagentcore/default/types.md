@@ -302,6 +302,10 @@
 * **MerchantId**: string (Required): The Amazon Pay merchant (seller) ID
 * **StoreId**: string (Required): The Amazon Pay store (client) ID
 
+## ApiKeyCredentialProvider
+### Properties
+* **Arn**: string (Required): The ARN of the API key credential provider.
+
 ## ApiKeySecretArn
 ### Properties
 * **SecretArn**: string (Required): The ARN of the secret in AWS Secrets Manager
@@ -732,6 +736,7 @@ Always present in responses.
 * **Name**: string (Required): The customer-assigned immutable name for the policy engine
 * **PolicyEngineArn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the policy engine
 * **PolicyEngineId**: string (ReadOnly): The unique identifier for the policy engine
+* **PolicyInformationProviderConfiguration**: [PolicyInformationProviderConfigurations](#policyinformationproviderconfigurations): The policy information provider configurations associated with the policy engine, keyed by provider template id.
 * **Status**: string (ReadOnly): The current status of the policy engine
 * **StatusReasons**: string[] (ReadOnly): Additional information about the policy engine status
 * **Tags**: [Tag](#tag)[]: A list of tags to assign to the policy engine.
@@ -795,6 +800,7 @@ Always present in responses.
 * **AgentRuntimeVersion**: string (ReadOnly): Version of the Agent
 * **AuthorizerConfiguration**: [AuthorizerConfiguration](#authorizerconfiguration): Authorizer configuration for the agent runtime
 * **CapacityProviderConfiguration**: [CapacityProviderConfiguration](#capacityproviderconfiguration): Capacity provider configuration for the agent runtime
+* **CpuConfigurations**: [CpuConfiguration](#cpuconfiguration)[]: CPU configurations for the agent runtime
 * **CreatedAt**: string (ReadOnly): Timestamp when the Agent was created
 * **Description**: string: Description of the resource
 * **EnvironmentVariables**: [EnvironmentVariablesMap](#environmentvariablesmap): Environment variables for the agent runtime
@@ -812,6 +818,7 @@ Always present in responses.
 * **Status**: string (ReadOnly): Current status of the agent
 * **Tags**: [TagsMap](#tagsmap)
 * **WorkloadIdentityDetails**: [WorkloadIdentityDetails](#workloadidentitydetails) (ReadOnly): Workload identity details for the agent
+* **WorkloadIdentityTemplateArn**: string
 
 ## AWS.BedrockAgentCore/TokenVaultProperties
 ### Properties
@@ -861,6 +868,7 @@ Always present in responses.
 ## CapacityProviderConfiguration
 ### Properties
 * **CapacityProviderArn**: string (Required)
+* **OperatingSystemConfiguration**: [OperatingSystemConfiguration](#operatingsystemconfiguration)
 
 ## CapacityProviderVolumeConfiguration
 ### Properties
@@ -896,6 +904,11 @@ Always present in responses.
 
 ## CertificateConfiguration
 ### Properties
+
+## CertificateConfiguration
+### Properties
+* **S3**: [S3CertificateConfiguration](#s3certificateconfiguration)
+* **SecretsManager**: [SecretsManagerCertificateConfiguration](#secretsmanagercertificateconfiguration)
 
 ## CertificateConfiguration
 ### Properties
@@ -1032,6 +1045,10 @@ Always present in responses.
 * **Level**: string: The level of content detail to deliver
 * **Type**: string (Required): The type of content to deliver
 
+## CpuConfiguration
+### Properties
+* **Architecture**: string (Required)
+
 ## CpuOptions
 ### Properties
 * **NestedVirtualization**: string: Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
@@ -1089,6 +1106,7 @@ Always present in responses.
 * **AllowedClients**: string[]
 * **AllowedScopes**: string[]
 * **AllowedWorkloadConfiguration**: [AllowedWorkloadConfiguration](#allowedworkloadconfiguration)
+* **CertificateConfigurations**: [CertificateConfiguration](#certificateconfiguration)[]
 * **CustomClaims**: [CustomClaimValidationType](#customclaimvalidationtype)[]
 * **DiscoveryUrl**: string (Required)
 * **PrivateEndpoint**: [PrivateEndpoint](#privateendpoint)
@@ -1667,6 +1685,9 @@ Always present in responses.
 * **Region**: string: The AWS Region used for SigV4 signing.
 * **Service**: string (Required): The AWS service name used for SigV4 signing.
 
+## IamCredentials
+### Properties
+
 ## IdpConfig
 ### Properties
 * **Audience**: string
@@ -1800,6 +1821,10 @@ Always present in responses.
 * **ClientSecret**: string
 * **ClientSecretConfig**: [SecretReference](#secretreference)
 * **ClientSecretSource**: string
+
+## LinuxOperatingSystemConfiguration
+### Properties
+* **PrivilegeMode**: string
 
 ## LlmAsAJudgeEvaluatorConfig
 ### Properties
@@ -1961,6 +1986,10 @@ Always present in responses.
 * **Temperature**: int: The sampling temperature between 0 and 2.
 * **TopP**: int: The nucleus sampling probability mass between 0 and 1.
 
+## OperatingSystemConfiguration
+### Properties
+* **Linux**: [LinuxOperatingSystemConfiguration](#linuxoperatingsystemconfiguration)
+
 ## OutputConfig
 ### Properties
 * **CloudWatchConfig**: [CloudWatchOutputConfig](#cloudwatchoutputconfig)
@@ -2013,6 +2042,27 @@ Always present in responses.
 ## PolicyGeneration_Resource
 ### Properties
 * **Arn**: string (Required): The Amazon Resource Name (ARN) of the resource.
+
+## PolicyInformationProviderConfiguration
+### Properties
+* **CredentialProvider**: [PolicyInformationProviderCredentialProvider](#policyinformationprovidercredentialprovider) (Required)
+* **Settings**: [PolicyInformationProviderSettings](#policyinformationprovidersettings)
+* **Url**: string: The HTTPS endpoint the policy information provider calls.
+
+## PolicyInformationProviderConfigurations
+### Properties
+### Additional Properties
+* **Additional Properties Type**: [PolicyInformationProviderConfiguration](#policyinformationproviderconfiguration)
+
+## PolicyInformationProviderCredentialProvider
+### Properties
+* **ApiKey**: [ApiKeyCredentialProvider](#apikeycredentialprovider)
+* **Iam**: [IamCredentials](#iamcredentials)
+
+## PolicyInformationProviderSettings
+### Properties
+### Additional Properties
+* **Additional Properties Type**: any
 
 ## PolicyStatement
 ### Properties
@@ -2127,6 +2177,11 @@ Always present in responses.
 * **BucketOwnerAccountId**: string: The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
 * **Uri**: string (Required): The URI of the Amazon S3 object that contains the PEM-encoded certificate
 
+## S3CertificateConfiguration
+### Properties
+* **BucketOwnerAccountId**: string: The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+* **Uri**: string (Required): The URI of the Amazon S3 object that contains the PEM-encoded certificate
+
 ## S3FilesAccessPointConfiguration
 ### Properties
 * **AccessPointArn**: string (Required)
@@ -2181,6 +2236,10 @@ Always present in responses.
 ### Properties
 * **JsonKey**: string (Required): The JSON key within the secret that contains the credential value
 * **SecretId**: string (Required): The ID or ARN of the secret in AWS Secrets Manager
+
+## SecretsManagerCertificateConfiguration
+### Properties
+* **SecretArn**: string (Required): The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
 
 ## SecretsManagerCertificateConfiguration
 ### Properties

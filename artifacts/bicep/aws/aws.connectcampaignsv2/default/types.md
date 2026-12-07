@@ -8,6 +8,22 @@
 * **name**: string: the resource name
 * **properties**: [AWS.ConnectCampaignsV2/CampaignProperties](#awsconnectcampaignsv2campaignproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.ConnectCampaignsV2/InstanceIntegration@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.ConnectCampaignsV2/InstanceIntegrationProperties](#awsconnectcampaignsv2instanceintegrationproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.ConnectCampaignsV2/InstanceOnboarding@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.ConnectCampaignsV2/InstanceOnboardingProperties](#awsconnectcampaignsv2instanceonboardingproperties) (Required, Identifier): properties of the resource
+
 ## AgentlessConfig
 ### Properties
 
@@ -30,6 +46,19 @@
 * **Source**: [Source](#source)
 * **Tags**: [Tag](#tag)[]: One or more tags.
 * **Type**: string
+
+## AWS.ConnectCampaignsV2/InstanceIntegrationProperties
+### Properties
+* **ConnectInstanceId**: string (Required, Identifier)
+* **IntegrationArn**: string (Required, Identifier)
+* **IntegrationType**: string (Required)
+* **ObjectTypeNames**: [ObjectTypeNames](#objecttypenames)
+
+## AWS.ConnectCampaignsV2/InstanceOnboardingProperties
+### Properties
+* **ConnectInstanceId**: string (Required, Identifier)
+* **EncryptionConfig**: [EncryptionConfig](#encryptionconfig) (Required)
+* **ServiceLinkedRoleArn**: string (ReadOnly)
 
 ## ChannelSubtypeConfig
 ### Properties
@@ -82,6 +111,12 @@
 ### Properties
 * **AgentlessConfig**: [AgentlessConfig](#agentlessconfig)
 
+## EncryptionConfig
+### Properties
+* **Enabled**: bool (Required): Whether custom (KMS) encryption is enabled.
+* **EncryptionType**: string
+* **KeyArn**: string: The KMS key ARN used when custom encryption is enabled.
+
 ## EntryLimitsConfig
 ### Properties
 * **MaxEntryCount**: int (Required): Maximum number of entries per participant. 0 indicates unlimited entries.
@@ -96,6 +131,11 @@
 * **DefaultTimeZone**: string
 * **LocalTimeZoneDetection**: string[]
 * **LocalTimeZoneDetectionScope**: string
+
+## ObjectTypeNames
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
 
 ## OpenHours
 ### Properties

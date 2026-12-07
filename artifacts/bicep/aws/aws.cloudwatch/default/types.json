@@ -552,7 +552,7 @@
           "$ref": "#/34"
         },
         "flags": 0,
-        "description": "Whether the alarm's tags are included in its action notifications and state-change events."
+        "description": "Settings for including the alarm's tags in its action notifications and state-change events."
       }
     }
   },
@@ -592,21 +592,21 @@
           "$ref": "#/45"
         },
         "flags": 1,
-        "description": "Whether the alarm's tags are included in its action notifications and state-change events."
+        "description": "Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.\n When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it."
       },
       "ExcludedTagKeys": {
         "type": {
           "$ref": "#/46"
         },
         "flags": 0,
-        "description": "The tag keys to leave out. Cannot be specified together with IncludedTagKeys."
+        "description": "The tag keys to exclude. All of the alarm's tags except those with these keys are included.\n You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.\n You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``."
       },
       "IncludedTagKeys": {
         "type": {
           "$ref": "#/47"
         },
         "flags": 0,
-        "description": "The only tag keys to include. Cannot be specified together with ExcludedTagKeys."
+        "description": "The tag keys to include. Only the alarm's tags with these keys are included.\n You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.\n You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``."
       }
     }
   },
@@ -910,7 +910,7 @@
           "$ref": "#/32"
         },
         "flags": 0,
-        "description": ""
+        "description": "Settings that change the content of the notifications and events that the alarm sends when its state changes.\n These settings apply to the alarm's actions, whichever state triggers them."
       },
       "ActionsEnabled": {
         "type": {
@@ -5165,6 +5165,118 @@
     "name": "AWS.CloudWatch/AnomalyDetector@default",
     "body": {
       "$ref": "#/262"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.CloudWatch/ManagedInsightRuleProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/264"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudWatch/ManagedInsightRuleProperties",
+    "properties": {
+      "ResourceARN": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 17,
+        "description": "The ARN of the AWS resource the rule collects data for."
+      },
+      "TemplateName": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 17,
+        "description": "The template of the rule, as ListManagedInsightRules returns it for the resource."
+      },
+      "State": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "Whether the rule is enabled. A rule that is enabled analyzes data and incurs costs. The default is ENABLED."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/266"
+        },
+        "flags": 4,
+        "description": "The tags of the rule, set only by the create. They are create-only and write-only, because CloudWatch's tag calls deny every caller on a managed rule, and PutManagedInsightRules sent again leaves them as they are."
+      },
+      "RuleName": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 2,
+        "description": "The name AWS gave the rule."
+      },
+      "Arn": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 2,
+        "description": "The ARN of the rule."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudWatch/ManagedInsightRule",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/267"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.CloudWatch/ManagedInsightRule@default",
+    "body": {
+      "$ref": "#/268"
     },
     "readableScopes": 0,
     "writableScopes": 0

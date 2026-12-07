@@ -8,6 +8,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Grafana/WorkspaceProperties](#awsgrafanaworkspaceproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Grafana/WorkspaceServiceAccount@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Grafana/WorkspaceServiceAccountProperties](#awsgrafanaworkspaceserviceaccountproperties) (Required, Identifier): properties of the resource
+
 ## AssertionAttributes
 ### Properties
 * **Email**: string: Name of the attribute within the SAML assert to use as the users email in Grafana.
@@ -44,6 +52,14 @@
 * **Status**: string (ReadOnly)
 * **Tags**: [Workspace_Tags](#workspacetags)[]: The list of tags associated with the workspace.
 * **VpcConfiguration**: [VpcConfiguration](#vpcconfiguration)
+
+## AWS.Grafana/WorkspaceServiceAccountProperties
+### Properties
+* **GrafanaRole**: string (Required): The permission level of the service account.
+* **Id**: string (ReadOnly, Identifier): The ID AWS gave the service account.
+* **IsDisabled**: string (ReadOnly): "true" when the service account is disabled, which is done in the Amazon Managed Grafana console.
+* **Name**: string (Required): The name of the service account. It must be unique within the workspace.
+* **WorkspaceId**: string (Required, Identifier): The ID of the workspace the service account belongs to.
 
 ## IdpMetadata
 ### Properties

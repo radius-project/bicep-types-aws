@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AgentRegistry-RegistryRecord",
   "type": "AWS::AgentRegistry::RegistryRecord",
-  "time": "2026-12-03T20:45:35.589Z",
+  "time": "2026-12-07T20:51:20.899Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -258,6 +258,15 @@
           }
         },
         "type": "object"
+      },
+      "QuarantineStatus": {
+        "description": "The quarantine status of the workload that the record describes.",
+        "enum": [
+          "QUARANTINING",
+          "QUARANTINED",
+          "UNQUARANTINING"
+        ],
+        "type": "string"
       },
       "RecordType": {
         "description": "The type of the registry record.",
@@ -690,6 +699,22 @@
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_\\-\\.\\/]*$",
         "type": "string"
       },
+      "QuarantineStatus": {
+        "$ref": "#/definitions/QuarantineStatus",
+        "description": "The quarantine status of the workload that the record describes. Absent when the workload is not quarantined."
+      },
+      "QuarantinedAt": {
+        "description": "The timestamp when the workload was quarantined.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "QuarantinedBy": {
+        "description": "The AWS account ID that quarantined the workload.",
+        "maxLength": 12,
+        "minLength": 12,
+        "pattern": "^[0-9]{12}$",
+        "type": "string"
+      },
       "RecordArn": {
         "description": "The Amazon Resource Name (ARN) of the registry record.",
         "maxLength": 2048,
@@ -759,7 +784,10 @@
       "/properties/UpdatedAt",
       "/properties/CreatedBy",
       "/properties/Artifact",
-      "/properties/SynchronizedSource"
+      "/properties/SynchronizedSource",
+      "/properties/QuarantineStatus",
+      "/properties/QuarantinedBy",
+      "/properties/QuarantinedAt"
     ],
     "required": [
       "Name",

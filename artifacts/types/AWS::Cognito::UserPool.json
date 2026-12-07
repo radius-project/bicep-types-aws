@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Cognito-UserPool",
   "type": "AWS::Cognito::UserPool",
-  "time": "2026-11-22T03:06:48.825Z",
+  "time": "2026-12-05T19:21:51.083Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -15,6 +15,39 @@
             "type": "array"
           }
         },
+        "type": "object"
+      },
+      "AcrConfiguration": {
+        "additionalProperties": false,
+        "properties": {
+          "Level1": {
+            "$ref": "#/definitions/AcrLevelConfig"
+          },
+          "Level2": {
+            "$ref": "#/definitions/AcrLevelConfig"
+          },
+          "Level3": {
+            "$ref": "#/definitions/AcrLevelConfig"
+          },
+          "Level4": {
+            "$ref": "#/definitions/AcrLevelConfig"
+          }
+        },
+        "type": "object"
+      },
+      "AcrLevelConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "AcrValue": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "AcrValue"
+        ],
         "type": "object"
       },
       "AdminCreateUserConfig": {
@@ -553,6 +586,9 @@
     "properties": {
       "AccountRecoverySetting": {
         "$ref": "#/definitions/AccountRecoverySetting"
+      },
+      "AcrConfiguration": {
+        "$ref": "#/definitions/AcrConfiguration"
       },
       "AdminCreateUserConfig": {
         "$ref": "#/definitions/AdminCreateUserConfig"

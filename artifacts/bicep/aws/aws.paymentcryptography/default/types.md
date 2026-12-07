@@ -62,8 +62,8 @@
 
 ## ReplicationStatusType
 ### Properties
-* **KmsEncryptionKeyArn**: string: The ARN of the AWS KMS key that protects the replica in this region.
-* **KmsEncryptionKeyId**: string: The AWS KMS key requested for this region, when replication failed before its ARN was known.
+* **KmsEncryptionKeyArn**: string
+* **KmsEncryptionKeyId**: string
 * **Status**: string (Required)
 * **StatusMessage**: string
 

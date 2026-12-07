@@ -10124,5 +10124,72 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Connect/PhoneNumberContactFlowAssociationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Connect/PhoneNumberContactFlowAssociationProperties",
+    "properties": {
+      "PhoneNumberId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The ARN of the phone number, such as the PhoneNumberArn of an AWS::Connect::PhoneNumber. AWS finds a number claimed to a traffic distribution group only by its ARN in the group's other Region."
+      },
+      "InstanceId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The ID of the Amazon Connect instance, such as the Id of an AWS::Connect::Instance. The phone number is claimed to it, or to a traffic distribution group of it."
+      },
+      "ContactFlowId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The ID or ARN of the flow, such as the ContactFlowArn of an AWS::Connect::ContactFlow. It is read as the flow's ARN, which an ARN must match."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Connect/PhoneNumberContactFlowAssociation",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/622"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Connect/PhoneNumberContactFlowAssociation@default",
+    "body": {
+      "$ref": "#/623"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

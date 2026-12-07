@@ -1,5 +1,13 @@
 # AWS.DynamoDB @ default
 
+## Resource AWS.DynamoDB/Backup@default
+* **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.DynamoDB/BackupProperties](#awsdynamodbbackupproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.DynamoDB/Export@default
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
@@ -44,6 +52,17 @@
   +  ``S`` - the attribute is of type String
   +  ``N`` - the attribute is of type Number
   +  ``B`` - the attribute is of type Binary
+
+## AWS.DynamoDB/BackupProperties
+### Properties
+* **BackupArn**: string (Identifier): The ARN associated with the backup.
+* **BackupCreationDateTime**: string (ReadOnly): The time at which the backup was created.
+* **BackupId**: string (ReadOnly): The identifier portion of the backup ARN (server-generated).
+* **BackupName**: string (Required): The name of the backup.
+* **BackupSizeBytes**: int (ReadOnly): The size of the backup in bytes.
+* **BackupStatus**: string (ReadOnly): The current state of the backup.
+* **BackupType**: string (ReadOnly): The type of backup (USER, SYSTEM, or AWS_BACKUP).
+* **TableName**: string (Required): The name of the table that was backed up.
 
 ## AWS.DynamoDB/ExportProperties
 ### Properties

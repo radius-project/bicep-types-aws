@@ -1,5 +1,21 @@
 # AWS.RedshiftServerless @ default
 
+## Resource AWS.RedshiftServerless/CustomDomainAssociation@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.RedshiftServerless/CustomDomainAssociationProperties](#awsredshiftserverlesscustomdomainassociationproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.RedshiftServerless/EndpointAccess@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.RedshiftServerless/EndpointAccessProperties](#awsredshiftserverlessendpointaccessproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.RedshiftServerless/ExpressConfiguration@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -32,6 +48,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.RedshiftServerless/SnapshotProperties](#awsredshiftserverlesssnapshotproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.RedshiftServerless/UsageLimit@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.RedshiftServerless/UsageLimitProperties](#awsredshiftserverlessusagelimitproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.RedshiftServerless/Workgroup@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -39,6 +63,26 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.RedshiftServerless/WorkgroupProperties](#awsredshiftserverlessworkgroupproperties) (Required, Identifier): properties of the resource
+
+## AWS.RedshiftServerless/CustomDomainAssociationProperties
+### Properties
+* **CustomDomainCertificateArn**: string (Required): The ARN of an ACM certificate that Amazon issued for the domain.
+* **CustomDomainCertificateExpiryTime**: string (ReadOnly): When the certificate expires.
+* **CustomDomainName**: string (Required, Identifier): The domain name, in lowercase. A CNAME record for it must point to the workgroup's endpoint.
+* **WorkgroupName**: string (Required, Identifier): The workgroup the domain names.
+
+## AWS.RedshiftServerless/EndpointAccessProperties
+### Properties
+* **Address**: string (ReadOnly): The DNS address of the endpoint.
+* **EndpointArn**: string (ReadOnly): The ARN of the endpoint.
+* **EndpointName**: string (Identifier): The name of the endpoint: lowercase letters, digits, and hyphens, starting with a letter, without two hyphens in a row or a hyphen at the end. Radius generates one when the template leaves it out.
+* **EndpointStatus**: string (ReadOnly): The status of the endpoint, such as CREATING, ACTIVE, MODIFYING, or DELETING.
+* **OwnerAccount**: string (WriteOnly): The account that owns the workgroup, for an endpoint of a workgroup in another account. AWS doesn't return it.
+* **Port**: int (ReadOnly): The port the endpoint listens on.
+* **SubnetIds**: string[] (Required): The subnets Redshift Serverless chooses one from to put the endpoint in.
+* **VpcEndpoint**: [VpcEndpoint](#vpcendpoint) (ReadOnly): The VPC endpoint AWS made, with its network interfaces.
+* **VpcSecurityGroupIds**: string[] (Required): The security groups of the endpoint, which say which traffic can reach it. AWS can't remove the last one, so the template always sets at least one.
+* **WorkgroupName**: string (Required): The workgroup the endpoint reaches.
 
 ## AWS.RedshiftServerless/ExpressConfigurationProperties
 ### Properties
@@ -88,6 +132,16 @@
 * **Snapshot**: [Snapshot](#snapshot) (ReadOnly): Definition for snapshot resource
 * **SnapshotName**: string (Required, Identifier): The name of the snapshot.
 * **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
+
+## AWS.RedshiftServerless/UsageLimitProperties
+### Properties
+* **Amount**: int (Required): The limit: RPU hours for serverless-compute, or terabytes for cross-region-datasharing.
+* **BreachAction**: string: What Redshift Serverless does when the workgroup reaches the limit. AWS uses log when the template leaves it out.
+* **Period**: string: The period the amount applies to. AWS uses monthly when the template leaves it out. A weekly period begins on Sunday.
+* **ResourceArn**: string (Required): The ARN of the workgroup the limit is for.
+* **UsageLimitArn**: string (ReadOnly): The ARN of the usage limit.
+* **UsageLimitId**: string (ReadOnly, Identifier): The ID AWS gives the usage limit.
+* **UsageType**: string (Required): What the limit counts: serverless-compute, in RPU hours, or cross-region-datasharing, in terabytes.
 
 ## AWS.RedshiftServerless/WorkgroupProperties
 ### Properties
@@ -176,6 +230,14 @@
 
 ## NetworkInterface
 ### Properties
+* **AvailabilityZone**: string
+* **Ipv6Address**: string
+* **NetworkInterfaceId**: string
+* **PrivateIpAddress**: string
+* **SubnetId**: string
+
+## NetworkInterface
+### Properties
 * **AvailabilityZone**: string (ReadOnly)
 * **NetworkInterfaceId**: string (ReadOnly)
 * **PrivateIpAddress**: string (ReadOnly)
@@ -224,6 +286,12 @@
 ### Properties
 * **Key**: string (Required)
 * **Value**: string (Required)
+
+## VpcEndpoint
+### Properties
+* **NetworkInterfaces**: [NetworkInterface](#networkinterface)[]
+* **VpcEndpointId**: string
+* **VpcId**: string
 
 ## VpcEndpoint
 ### Properties

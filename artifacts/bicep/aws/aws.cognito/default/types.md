@@ -188,6 +188,24 @@
 * **Actions**: [AccountTakeoverActionsType](#accounttakeoveractionstype) (Required)
 * **NotifyConfiguration**: [NotifyConfigurationType](#notifyconfigurationtype)
 
+## AcrConfiguration
+### Properties
+* **Level1**: [AcrLevelConfig](#acrlevelconfig)
+* **Level2**: [AcrLevelConfig](#acrlevelconfig)
+* **Level3**: [AcrLevelConfig](#acrlevelconfig)
+* **Level4**: [AcrLevelConfig](#acrlevelconfig)
+
+## AcrLevelConfig
+### Properties
+* **AcrValue**: string (Required)
+
+## AcrMapping
+### Properties
+* **Level1**: string
+* **Level2**: string
+* **Level3**: string
+* **Level4**: string
+
 ## AdminCreateUserConfig
 ### Properties
 * **AllowAdminCreateUserOnly**: bool
@@ -296,7 +314,8 @@
 * **CallbackURLs**: string[]
 * **ClientId**: string (ReadOnly, Identifier)
 * **ClientName**: string
-* **ClientSecret**: string (ReadOnly)
+* **ClientSecret**: string (ReadOnly): The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
+* **ClientSecretArn**: string (ReadOnly): The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
 * **DefaultRedirectURI**: string
 * **EnablePropagateAdditionalUserContextData**: bool
 * **EnableTokenRevocation**: bool
@@ -306,6 +325,7 @@
 * **LogoutURLs**: string[]
 * **Name**: string (ReadOnly)
 * **PreventUserExistenceErrors**: string
+* **PublishSecretsInAWSSecretsManager**: bool: When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
 * **ReadAttributes**: string[]
 * **RefreshTokenRotation**: [RefreshTokenRotation](#refreshtokenrotation)
 * **RefreshTokenValidity**: int
@@ -339,6 +359,7 @@
 
 ## AWS.Cognito/UserPoolIdentityProviderProperties
 ### Properties
+* **AcrMapping**: [AcrMapping](#acrmapping)
 * **AttributeMapping**: [UserPoolIdentityProvider_AttributeMapping](#userpoolidentityproviderattributemapping)
 * **IdpIdentifiers**: string[]
 * **ProviderDetails**: [UserPoolIdentityProvider_ProviderDetails](#userpoolidentityproviderproviderdetails) (Required)
@@ -349,6 +370,7 @@
 ## AWS.Cognito/UserPoolProperties
 ### Properties
 * **AccountRecoverySetting**: [AccountRecoverySetting](#accountrecoverysetting)
+* **AcrConfiguration**: [AcrConfiguration](#acrconfiguration)
 * **AdminCreateUserConfig**: [AdminCreateUserConfig](#admincreateuserconfig)
 * **AliasAttributes**: string[]
 * **Arn**: string (ReadOnly)
