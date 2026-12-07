@@ -1,0 +1,103 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-DynamoDB-Backup",
+  "type": "AWS::DynamoDB::Backup",
+  "time": "2026-12-07T21:58:25.462Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/TableName",
+        "/properties/BackupId"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/TableName",
+      "/properties/BackupName"
+    ],
+    "description": "Lists on-demand backups of DynamoDB tables only. SYSTEM backups and AWS Backup recovery points are not included. Read-only: backups are created and deleted outside CloudFormation.",
+    "handlers": {
+      "list": {
+        "permissions": [
+          "dynamodb:ListBackups"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "dynamodb:DescribeBackup"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/BackupArn"
+    ],
+    "properties": {
+      "BackupArn": {
+        "description": "The ARN associated with the backup.",
+        "maxLength": 1024,
+        "minLength": 37,
+        "type": "string"
+      },
+      "BackupCreationDateTime": {
+        "description": "The time at which the backup was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "BackupId": {
+        "description": "The identifier portion of the backup ARN (server-generated).",
+        "type": "string"
+      },
+      "BackupName": {
+        "description": "The name of the backup.",
+        "maxLength": 255,
+        "minLength": 3,
+        "pattern": "^[a-zA-Z0-9_.-]+$",
+        "type": "string"
+      },
+      "BackupSizeBytes": {
+        "description": "The size of the backup in bytes.",
+        "type": "integer"
+      },
+      "BackupStatus": {
+        "description": "The current state of the backup.",
+        "enum": [
+          "CREATING",
+          "DELETED",
+          "AVAILABLE"
+        ],
+        "type": "string"
+      },
+      "BackupType": {
+        "description": "The type of backup (USER, SYSTEM, or AWS_BACKUP).",
+        "enum": [
+          "USER",
+          "SYSTEM",
+          "AWS_BACKUP"
+        ],
+        "type": "string"
+      },
+      "TableName": {
+        "description": "The name of the table that was backed up.",
+        "maxLength": 255,
+        "minLength": 3,
+        "pattern": "^[a-zA-Z0-9_.-]+$",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/BackupArn",
+      "/properties/BackupId",
+      "/properties/BackupStatus",
+      "/properties/BackupType",
+      "/properties/BackupCreationDateTime",
+      "/properties/BackupSizeBytes"
+    ],
+    "required": [
+      "TableName",
+      "BackupName"
+    ],
+    "tagging": {
+      "taggable": false
+    },
+    "typeName": "AWS::DynamoDB::Backup"
+  }
+}

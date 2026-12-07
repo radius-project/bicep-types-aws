@@ -1,11 +1,12 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-BedrockAgentCore-Runtime",
   "type": "AWS::BedrockAgentCore::Runtime",
-  "time": "2026-11-25T04:05:49.295Z",
+  "time": "2026-12-06T01:44:34.432Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
-      "/properties/AgentRuntimeName"
+      "/properties/AgentRuntimeName",
+      "/properties/CpuConfigurations"
     ],
     "definitions": {
       "AgentManagedRuntimeType": {
@@ -165,6 +166,9 @@
         "properties": {
           "CapacityProviderArn": {
             "$ref": "#/definitions/CapacityProviderArn"
+          },
+          "OperatingSystemConfiguration": {
+            "$ref": "#/definitions/OperatingSystemConfiguration"
           }
         },
         "required": [
@@ -195,6 +199,41 @@
         "minLength": 1,
         "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$",
         "type": "string"
+      },
+      "CertificateConfiguration": {
+        "additionalProperties": false,
+        "description": "A reference to a private CA certificate. Specify exactly one certificate source.",
+        "oneOf": [
+          {
+            "required": [
+              "S3"
+            ]
+          },
+          {
+            "required": [
+              "SecretsManager"
+            ]
+          }
+        ],
+        "properties": {
+          "S3": {
+            "$ref": "#/definitions/S3CertificateConfiguration"
+          },
+          "SecretsManager": {
+            "$ref": "#/definitions/SecretsManagerCertificateConfiguration"
+          }
+        },
+        "type": "object"
+      },
+      "CertificateConfigurationsList": {
+        "description": "Private certificate authority (CA) configurations for the identity provider, referenced by Amazon S3 object or AWS Secrets Manager secret",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/CertificateConfiguration"
+        },
+        "maxItems": 1,
+        "minItems": 1,
+        "type": "array"
       },
       "ClaimMatchOperator": {
         "description": "The relationship between the claim field value and the value or values being matched",
@@ -267,6 +306,37 @@
         ],
         "type": "object"
       },
+      "CpuArchitecture": {
+        "description": "CPU architecture for the agent runtime",
+        "enum": [
+          "ARM64",
+          "X86_64"
+        ],
+        "type": "string"
+      },
+      "CpuConfiguration": {
+        "additionalProperties": false,
+        "description": "CPU configuration for the agent runtime",
+        "properties": {
+          "Architecture": {
+            "$ref": "#/definitions/CpuArchitecture"
+          }
+        },
+        "required": [
+          "Architecture"
+        ],
+        "type": "object"
+      },
+      "CpuConfigurations": {
+        "description": "List of CPU configurations for the agent runtime",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/CpuConfiguration"
+        },
+        "maxItems": 1,
+        "minItems": 0,
+        "type": "array"
+      },
       "CreatedAt": {
         "type": "string"
       },
@@ -315,6 +385,9 @@
           },
           "AllowedWorkloadConfiguration": {
             "$ref": "#/definitions/AllowedWorkloadConfiguration"
+          },
+          "CertificateConfigurations": {
+            "$ref": "#/definitions/CertificateConfigurationsList"
           },
           "CustomClaims": {
             "$ref": "#/definitions/CustomClaimsList"
@@ -556,6 +629,16 @@
         "pattern": "^/[A-Za-z0-9._~/-]*$",
         "type": "string"
       },
+      "LinuxOperatingSystemConfiguration": {
+        "additionalProperties": false,
+        "description": "Linux-specific operating system configuration",
+        "properties": {
+          "PrivilegeMode": {
+            "$ref": "#/definitions/PrivilegeMode"
+          }
+        },
+        "type": "object"
+      },
       "ManagedVpcResource": {
         "additionalProperties": false,
         "description": "Managed VPC resource configuration",
@@ -656,6 +739,16 @@
         ],
         "type": "string"
       },
+      "OperatingSystemConfiguration": {
+        "additionalProperties": false,
+        "description": "Operating system configuration for the agent runtime",
+        "properties": {
+          "Linux": {
+            "$ref": "#/definitions/LinuxOperatingSystemConfiguration"
+          }
+        },
+        "type": "object"
+      },
       "PlatformVersion": {
         "maxLength": 128,
         "minLength": 1,
@@ -723,6 +816,14 @@
         "maxItems": 5,
         "minItems": 0,
         "type": "array"
+      },
+      "PrivilegeMode": {
+        "description": "The privilege mode for the operating system",
+        "enum": [
+          "STANDARD",
+          "PRIVILEGED"
+        ],
+        "type": "string"
       },
       "ProtocolConfiguration": {
         "enum": [
@@ -838,6 +939,26 @@
         ],
         "type": "object"
       },
+      "S3CertificateConfiguration": {
+        "additionalProperties": false,
+        "description": "A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object",
+        "properties": {
+          "BucketOwnerAccountId": {
+            "description": "The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket",
+            "pattern": "^[0-9]{12}$",
+            "type": "string"
+          },
+          "Uri": {
+            "description": "The URI of the Amazon S3 object that contains the PEM-encoded certificate",
+            "pattern": "^s3://.{1,2043}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Uri"
+        ],
+        "type": "object"
+      },
       "S3FilesAccessPointArn": {
         "description": "ARN of the S3 Files access point",
         "maxLength": 256,
@@ -886,6 +1007,21 @@
         "required": [
           "Bucket",
           "Prefix"
+        ],
+        "type": "object"
+      },
+      "SecretsManagerCertificateConfiguration": {
+        "additionalProperties": false,
+        "description": "A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret",
+        "properties": {
+          "SecretArn": {
+            "description": "The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate",
+            "pattern": "^arn:aws(-[^:]+)?:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:.+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "SecretArn"
         ],
         "type": "object"
       },
@@ -1010,6 +1146,13 @@
           "WorkloadIdentityArn"
         ],
         "type": "object"
+      },
+      "WorkloadIdentityTemplateArn": {
+        "description": "ARN of the IAM workload identity template that the runtime's workload identity is issued from",
+        "maxLength": 1011,
+        "minLength": 1,
+        "pattern": "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$",
+        "type": "string"
       }
     },
     "description": "Resource Type definition for AWS::BedrockAgentCore::Runtime",
@@ -1026,6 +1169,7 @@
           "bedrock-agentcore:PassCapacityProvider",
           "iam:CreateServiceLinkedRole",
           "iam:PassRole",
+          "iam:PassWorkloadIdentityTemplate",
           "s3:GetObject",
           "s3:GetObjectVersion",
           "kms:Decrypt",
@@ -1079,6 +1223,7 @@
           "bedrock-agentcore:PassCapacityProvider",
           "iam:CreateServiceLinkedRole",
           "iam:PassRole",
+          "iam:PassWorkloadIdentityTemplate",
           "s3:GetObject",
           "s3:GetObjectVersion",
           "kms:Decrypt",
@@ -1128,6 +1273,10 @@
       "CapacityProviderConfiguration": {
         "$ref": "#/definitions/CapacityProviderConfiguration",
         "description": "Capacity provider configuration for the agent runtime"
+      },
+      "CpuConfigurations": {
+        "$ref": "#/definitions/CpuConfigurations",
+        "description": "CPU configurations for the agent runtime"
       },
       "CreatedAt": {
         "$ref": "#/definitions/CreatedAt",
@@ -1195,6 +1344,9 @@
       "WorkloadIdentityDetails": {
         "$ref": "#/definitions/WorkloadIdentityDetails",
         "description": "Workload identity details for the agent"
+      },
+      "WorkloadIdentityTemplateArn": {
+        "$ref": "#/definitions/WorkloadIdentityTemplateArn"
       }
     },
     "readOnlyProperties": [

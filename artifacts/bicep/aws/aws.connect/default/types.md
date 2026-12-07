@@ -168,6 +168,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Connect/PhoneNumberProperties](#awsconnectphonenumberproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Connect/PhoneNumberContactFlowAssociation@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Connect/PhoneNumberContactFlowAssociationProperties](#awsconnectphonenumbercontactflowassociationproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Connect/PredefinedAttribute@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -641,6 +649,12 @@
 * **Priority**: string: The priority of the notification.
 * **Recipients**: string[]: The recipients of the notification.
 * **Tags**: [Tag](#tag)[]: One or more tags.
+
+## AWS.Connect/PhoneNumberContactFlowAssociationProperties
+### Properties
+* **ContactFlowId**: string (Required): The ID or ARN of the flow, such as the ContactFlowArn of an AWS::Connect::ContactFlow. It is read as the flow's ARN, which an ARN must match.
+* **InstanceId**: string (Required, Identifier): The ID of the Amazon Connect instance, such as the Id of an AWS::Connect::Instance. The phone number is claimed to it, or to a traffic distribution group of it.
+* **PhoneNumberId**: string (Required, Identifier): The ARN of the phone number, such as the PhoneNumberArn of an AWS::Connect::PhoneNumber. AWS finds a number claimed to a traffic distribution group only by its ARN in the group's other Region.
 
 ## AWS.Connect/PhoneNumberProperties
 ### Properties

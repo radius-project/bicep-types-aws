@@ -286,7 +286,7 @@
 * **EndpointType**: string: Whether the health check targets a public endpoint or a private endpoint inside a VPC. Defaults to PUBLIC. Adding this property to an existing health check's template replaces the health check; leave it unset for existing public health checks.
 * **FailureThreshold**: int
 * **FullyQualifiedDomainName**: string
-* **HealthCheckSourceId**: string: The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+* **HealthCheckSourceId**: string: The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
 * **HealthThreshold**: int
 * **InsufficientDataHealthStatus**: string
 * **Inverted**: bool

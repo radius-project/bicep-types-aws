@@ -2417,5 +2417,438 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Redshift/AuthenticationProfileProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/AuthenticationProfileProperties",
+    "properties": {
+      "AuthenticationProfileName": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 16,
+        "description": "The name of the profile. It is case sensitive. Radius generates one when the template leaves it out."
+      },
+      "AuthenticationProfileContent": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The connection options, as a JSON object whose values are strings, numbers, or booleans, such as {\"AllowDBUserOverride\": \"1\", \"App_ID\": \"example\"}. AWS stores each value as a string and drops null values."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/AuthenticationProfile",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/111"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Redshift/AuthenticationProfile@default",
+    "body": {
+      "$ref": "#/112"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Redshift/DataShareAuthorizationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/DataShareAuthorizationProperties",
+    "properties": {
+      "DataShareArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The ARN of the data share, such as arn:aws:redshift:us-west-2:123456789012:datashare:<namespace ID>/sales."
+      },
+      "ConsumerIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The AWS account ID of the consumer to authorize."
+      },
+      "AllowWrites": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "Whether the consumer may write to the data share. AWS uses false when it is left out."
+      },
+      "ProducerArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The ARN of the producer namespace."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "AUTHORIZED until the consumer associates the data share, and ACTIVE once it has."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/DataShareAuthorization",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/115"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Redshift/DataShareAuthorization@default",
+    "body": {
+      "$ref": "#/116"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Redshift/DataShareConsumerAssociationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/DataShareConsumerAssociationProperties",
+    "properties": {
+      "DataShareArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The ARN of the data share the producer authorized for this account."
+      },
+      "AssociateEntireAccount": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 16,
+        "description": "Whether to associate the data share with the entire account."
+      },
+      "ConsumerArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 16,
+        "description": "The ARN of the consumer account's Redshift namespace, of a provisioned cluster or Redshift Serverless, to associate the data share with."
+      },
+      "ConsumerRegion": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 16,
+        "description": "The Region whose existing and future namespaces get the data share."
+      },
+      "AllowWrites": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "Whether the consumer accepts writes to the data share. AWS uses false when it is left out."
+      },
+      "ProducerArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The ARN of the producer namespace."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/DataShareConsumerAssociation",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/119"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Redshift/DataShareConsumerAssociation@default",
+    "body": {
+      "$ref": "#/120"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ServerlessIdentifier",
+    "properties": {
+      "NamespaceIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The name of the serverless namespace. It must be the namespace of the workgroup."
+      },
+      "WorkgroupIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The name of a workgroup of the namespace."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProvisionedIdentifier",
+    "properties": {
+      "ClusterIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The cluster identifier, in lowercase."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "NamespaceIdentifier",
+    "properties": {
+      "ServerlessIdentifier": {
+        "type": {
+          "$ref": "#/122"
+        },
+        "flags": 0
+      },
+      "ProvisionedIdentifier": {
+        "type": {
+          "$ref": "#/123"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Redshift/NamespaceRegistrationProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/NamespaceRegistrationProperties",
+    "properties": {
+      "NamespaceIdentifier": {
+        "type": {
+          "$ref": "#/124"
+        },
+        "flags": 17
+      },
+      "ConsumerIdentifiers": {
+        "type": {
+          "$ref": "#/126"
+        },
+        "flags": 17,
+        "description": "The ID of the consumer account whose AWS Glue Data Catalog the namespace is registered to."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/NamespaceRegistration",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/127"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Redshift/NamespaceRegistration@default",
+    "body": {
+      "$ref": "#/128"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Redshift/PartnerIntegrationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/PartnerIntegrationProperties",
+    "properties": {
+      "AccountId": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The ID of the AWS account that owns the cluster."
+      },
+      "ClusterIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The identifier of the cluster that receives data from the partner, in lowercase."
+      },
+      "DatabaseName": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The name of the database that receives data from the partner."
+      },
+      "PartnerName": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The name of the partner, such as Fivetran. It is case sensitive."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The status the partner reports: Active, Inactive, RuntimeFailure, or ConnectionFailure. AWS returns none until the partner reports one."
+      },
+      "StatusMessage": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The message the partner reports with its status."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/PartnerIntegration",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/131"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Redshift/PartnerIntegration@default",
+    "body": {
+      "$ref": "#/132"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

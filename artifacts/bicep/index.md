@@ -51,6 +51,9 @@
 ### aws.amplify/app
 * **Link**: [default](aws/aws.amplify/default/types.md#resource-awsamplifyappdefault)
 
+### aws.amplify/backendenvironment
+* **Link**: [default](aws/aws.amplify/default/types.md#resource-awsamplifybackendenvironmentdefault)
+
 ### aws.amplify/branch
 * **Link**: [default](aws/aws.amplify/default/types.md#resource-awsamplifybranchdefault)
 
@@ -962,6 +965,9 @@
 ### aws.chime/voiceconnectortermination
 * **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectorterminationdefault)
 
+### aws.chime/voiceconnectorterminationcredentials
+* **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectorterminationcredentialsdefault)
+
 ## aws.cleanrooms
 ### aws.cleanrooms/analysistemplate
 * **Link**: [default](aws/aws.cleanrooms/default/types.md#resource-awscleanroomsanalysistemplatedefault)
@@ -1217,6 +1223,9 @@
 
 ### aws.cloudwatch/logalarm
 * **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchlogalarmdefault)
+
+### aws.cloudwatch/managedinsightrule
+* **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchmanagedinsightruledefault)
 
 ### aws.cloudwatch/metricdataquerydefinition
 * **Link**: [default](aws/aws.cloudwatch/default/types.md#resource-awscloudwatchmetricdataquerydefinitiondefault)
@@ -1537,6 +1546,9 @@
 ### aws.connect/phonenumber
 * **Link**: [default](aws/aws.connect/default/types.md#resource-awsconnectphonenumberdefault)
 
+### aws.connect/phonenumbercontactflowassociation
+* **Link**: [default](aws/aws.connect/default/types.md#resource-awsconnectphonenumbercontactflowassociationdefault)
+
 ### aws.connect/predefinedattribute
 * **Link**: [default](aws/aws.connect/default/types.md#resource-awsconnectpredefinedattributedefault)
 
@@ -1601,6 +1613,12 @@
 ## aws.connectcampaignsv2
 ### aws.connectcampaignsv2/campaign
 * **Link**: [default](aws/aws.connectcampaignsv2/default/types.md#resource-awsconnectcampaignsv2campaigndefault)
+
+### aws.connectcampaignsv2/instanceintegration
+* **Link**: [default](aws/aws.connectcampaignsv2/default/types.md#resource-awsconnectcampaignsv2instanceintegrationdefault)
+
+### aws.connectcampaignsv2/instanceonboarding
+* **Link**: [default](aws/aws.connectcampaignsv2/default/types.md#resource-awsconnectcampaignsv2instanceonboardingdefault)
 
 ## aws.controlcatalog
 ### aws.controlcatalog/commoncontrol
@@ -2061,6 +2079,9 @@
 * **Link**: [default](aws/aws.dsql/default/types.md#resource-awsdsqlclusterdefault)
 
 ## aws.dynamodb
+### aws.dynamodb/backup
+* **Link**: [default](aws/aws.dynamodb/default/types.md#resource-awsdynamodbbackupdefault)
+
 ### aws.dynamodb/export
 * **Link**: [default](aws/aws.dynamodb/default/types.md#resource-awsdynamodbexportdefault)
 
@@ -3119,6 +3140,9 @@
 ### aws.grafana/workspace
 * **Link**: [default](aws/aws.grafana/default/types.md#resource-awsgrafanaworkspacedefault)
 
+### aws.grafana/workspaceserviceaccount
+* **Link**: [default](aws/aws.grafana/default/types.md#resource-awsgrafanaworkspaceserviceaccountdefault)
+
 ## aws.greengrassv2
 ### aws.greengrassv2/component
 * **Link**: [default](aws/aws.greengrassv2/default/types.md#resource-awsgreengrassv2componentdefault)
@@ -3725,6 +3749,9 @@
 
 ### aws.lambda/layerversionpermission
 * **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdalayerversionpermissiondefault)
+
+### aws.lambda/microvm
+* **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdamicrovmdefault)
 
 ### aws.lambda/microvmimage
 * **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdamicrovmimagedefault)
@@ -4538,8 +4565,23 @@
 ### aws.opensearchservice/domain
 * **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchservicedomaindefault)
 
+### aws.opensearchservice/outboundconnection
+* **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchserviceoutboundconnectiondefault)
+
+### aws.opensearchservice/package
+* **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchservicepackagedefault)
+
+### aws.opensearchservice/packageassociation
+* **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchservicepackageassociationdefault)
+
 ### aws.opensearchservice/replicationpeer
 * **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchservicereplicationpeerdefault)
+
+### aws.opensearchservice/vpcendpoint
+* **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchservicevpcendpointdefault)
+
+### aws.opensearchservice/vpcendpointaccess
+* **Link**: [default](aws/aws.opensearchservice/default/types.md#resource-awsopensearchservicevpcendpointaccessdefault)
 
 ## aws.organizations
 ### aws.organizations/account
@@ -4775,6 +4817,9 @@
 ### aws.quicksight/folder
 * **Link**: [default](aws/aws.quicksight/default/types.md#resource-awsquicksightfolderdefault)
 
+### aws.quicksight/foldermembership
+* **Link**: [default](aws/aws.quicksight/default/types.md#resource-awsquicksightfoldermembershipdefault)
+
 ### aws.quicksight/ingestion
 * **Link**: [default](aws/aws.quicksight/default/types.md#resource-awsquicksightingestiondefault)
 
@@ -4795,6 +4840,9 @@
 
 ### aws.quicksight/template
 * **Link**: [default](aws/aws.quicksight/default/types.md#resource-awsquicksighttemplatedefault)
+
+### aws.quicksight/templatealias
+* **Link**: [default](aws/aws.quicksight/default/types.md#resource-awsquicksighttemplatealiasdefault)
 
 ### aws.quicksight/theme
 * **Link**: [default](aws/aws.quicksight/default/types.md#resource-awsquicksightthemedefault)
@@ -4905,6 +4953,9 @@
 * **Link**: [default](aws/aws.rds/default/types.md#resource-awsrdstenantdatabasedefault)
 
 ## aws.redshift
+### aws.redshift/authenticationprofile
+* **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftauthenticationprofiledefault)
+
 ### aws.redshift/cluster
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftclusterdefault)
 
@@ -4917,6 +4968,12 @@
 ### aws.redshift/datashare
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftdatasharedefault)
 
+### aws.redshift/datashareauthorization
+* **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftdatashareauthorizationdefault)
+
+### aws.redshift/datashareconsumerassociation
+* **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftdatashareconsumerassociationdefault)
+
 ### aws.redshift/endpointaccess
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftendpointaccessdefault)
 
@@ -4928,6 +4985,12 @@
 
 ### aws.redshift/integration
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftintegrationdefault)
+
+### aws.redshift/namespaceregistration
+* **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftnamespaceregistrationdefault)
+
+### aws.redshift/partnerintegration
+* **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftpartnerintegrationdefault)
 
 ### aws.redshift/scheduledaction
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftscheduledactiondefault)
@@ -4945,6 +5008,12 @@
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftusagelimitdefault)
 
 ## aws.redshiftserverless
+### aws.redshiftserverless/customdomainassociation
+* **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlesscustomdomainassociationdefault)
+
+### aws.redshiftserverless/endpointaccess
+* **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlessendpointaccessdefault)
+
 ### aws.redshiftserverless/expressconfiguration
 * **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlessexpressconfigurationdefault)
 
@@ -4956,6 +5025,9 @@
 
 ### aws.redshiftserverless/snapshot
 * **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlesssnapshotdefault)
+
+### aws.redshiftserverless/usagelimit
+* **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlessusagelimitdefault)
 
 ### aws.redshiftserverless/workgroup
 * **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlessworkgroupdefault)
@@ -5747,6 +5819,9 @@
 ### aws.ses/customverificationemailtemplate
 * **Link**: [default](aws/aws.ses/default/types.md#resource-awssescustomverificationemailtemplatedefault)
 
+### aws.ses/dedicatedipassignment
+* **Link**: [default](aws/aws.ses/default/types.md#resource-awssesdedicatedipassignmentdefault)
+
 ### aws.ses/dedicatedippool
 * **Link**: [default](aws/aws.ses/default/types.md#resource-awssesdedicatedippooldefault)
 
@@ -5755,6 +5830,12 @@
 
 ### aws.ses/emailidentitycertificate
 * **Link**: [default](aws/aws.ses/default/types.md#resource-awssesemailidentitycertificatedefault)
+
+### aws.ses/emailidentitypolicy
+* **Link**: [default](aws/aws.ses/default/types.md#resource-awssesemailidentitypolicydefault)
+
+### aws.ses/identitynotificationtopic
+* **Link**: [default](aws/aws.ses/default/types.md#resource-awssesidentitynotificationtopicdefault)
 
 ### aws.ses/mailmanageraddoninstance
 * **Link**: [default](aws/aws.ses/default/types.md#resource-awssesmailmanageraddoninstancedefault)
@@ -5866,6 +5947,9 @@
 * **Link**: [default](aws/aws.smsvoice/default/types.md#resource-awssmsvoiceverifieddestinationnumberdefault)
 
 ## aws.sns
+### aws.sns/platformapplication
+* **Link**: [default](aws/aws.sns/default/types.md#resource-awssnsplatformapplicationdefault)
+
 ### aws.sns/subscription
 * **Link**: [default](aws/aws.sns/default/types.md#resource-awssnssubscriptiondefault)
 

@@ -548,6 +548,8 @@
 ## FabricConfiguration
 ### Properties
 * **RecoveryLatencyMode**: string (Required)
+* **SwitchingConfiguration**: [RouterOutput_FabricSwitchingConfiguration](#routeroutputfabricswitchingconfiguration)
+* **SwitchingMode**: string
 
 ## FailoverConfig
 ### Properties
@@ -737,6 +739,9 @@
 * **EncryptionKeyType**: string
 
 ## RouterNetworkInterfaceConfiguration
+### Properties
+
+## RouterOutput_FabricSwitchingConfiguration
 ### Properties
 
 ## RouterOutputConfiguration

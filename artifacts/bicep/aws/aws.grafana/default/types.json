@@ -512,5 +512,86 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Grafana/WorkspaceServiceAccountProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Grafana/WorkspaceServiceAccountProperties",
+    "properties": {
+      "WorkspaceId": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 17,
+        "description": "The ID of the workspace the service account belongs to."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1,
+        "description": "The name of the service account. It must be unique within the workspace."
+      },
+      "GrafanaRole": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1,
+        "description": "The permission level of the service account."
+      },
+      "Id": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 18,
+        "description": "The ID AWS gave the service account."
+      },
+      "IsDisabled": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 2,
+        "description": "\"true\" when the service account is disabled, which is done in the Amazon Managed Grafana console."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Grafana/WorkspaceServiceAccount",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/34"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Grafana/WorkspaceServiceAccount@default",
+    "body": {
+      "$ref": "#/35"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

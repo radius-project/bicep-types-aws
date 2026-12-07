@@ -120,6 +120,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.CloudWatch/LogAlarmProperties](#awscloudwatchlogalarmproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.CloudWatch/ManagedInsightRule@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.CloudWatch/ManagedInsightRuleProperties](#awscloudwatchmanagedinsightruleproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.CloudWatch/MetricDataQueryDefinition@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -199,7 +207,7 @@
 
 ## ActionConfiguration
 ### Properties
-* **AlarmTagsPropagation**: [AlarmTagsPropagation](#alarmtagspropagation): Whether the alarm's tags are included in its action notifications and state-change events.
+* **AlarmTagsPropagation**: [AlarmTagsPropagation](#alarmtagspropagation): Settings for including the alarm's tags in its action notifications and state-change events.
 
 ## ActionConfiguration
 ### Properties
@@ -238,9 +246,14 @@
 
 ## AlarmTagsPropagation
 ### Properties
-* **Enabled**: bool (Required): Whether the alarm's tags are included in its action notifications and state-change events.
-* **ExcludedTagKeys**: string[]: The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
-* **IncludedTagKeys**: string[]: The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+* **Enabled**: bool (Required): Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+ When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
+* **ExcludedTagKeys**: string[]: The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+ You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+ You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
+* **IncludedTagKeys**: string[]: The tag keys to include. Only the alarm's tags with these keys are included.
+ You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+ You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 
 ## AlarmTagsPropagation
 ### Properties
@@ -300,7 +313,8 @@
 
 ## AWS.CloudWatch/AlarmProperties
 ### Properties
-* **ActionConfiguration**: [ActionConfiguration](#actionconfiguration)
+* **ActionConfiguration**: [ActionConfiguration](#actionconfiguration): Settings that change the content of the notifications and events that the alarm sends when its state changes.
+ These settings apply to the alarm's actions, whichever state triggers them.
 * **ActionsEnabled**: bool: Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
 * **AlarmActions**: string[]: The list of actions to execute when this alarm transitions into an ALARM state from any other state. Specify each action as an Amazon Resource Name (ARN). For more information about creating alarms and the actions that you can specify, see [PutMetricAlarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html) in the *API Reference*.
 * **AlarmDescription**: string: The description of the alarm.
@@ -499,6 +513,15 @@
 * **Threshold**: int (Required): The value to compare against the results of the scheduled query evaluation.
 * **TreatMissingData**: string: Sets how this alarm is to handle missing data points. Valid values are breaching, notBreaching, ignore, and missing.
 * **WarmUpConfiguration**: [WarmUpConfiguration](#warmupconfiguration): The warm-up configuration for the alarm. During the warm-up period, the alarm stays in INSUFFICIENT_DATA and doesn't perform alarm actions. For more information, see Alarm warm-up periods in the Amazon CloudWatch User Guide.
+
+## AWS.CloudWatch/ManagedInsightRuleProperties
+### Properties
+* **Arn**: string (ReadOnly): The ARN of the rule.
+* **ResourceARN**: string (Required, Identifier): The ARN of the AWS resource the rule collects data for.
+* **RuleName**: string (ReadOnly): The name AWS gave the rule.
+* **State**: string: Whether the rule is enabled. A rule that is enabled analyzes data and incurs costs. The default is ENABLED.
+* **Tags**: [Tag](#tag)[] (WriteOnly): The tags of the rule, set only by the create. They are create-only and write-only, because CloudWatch's tag calls deny every caller on a managed rule, and PutManagedInsightRules sent again leaves them as they are.
+* **TemplateName**: string (Required, Identifier): The template of the rule, as ListManagedInsightRules returns it for the resource.
 
 ## AWS.CloudWatch/MetricDataQueryDefinitionProperties
 ### Properties
@@ -947,6 +970,11 @@
 ### Properties
 * **Key**: string (Required): A unique identifier for the tag. The combination of tag keys and values can help you organize and categorize your resources.
 * **Value**: string (Required): The value for the specified tag key.
+
+## Tag
+### Properties
+* **Key**: string (Required)
+* **Value**: string (Required)
 
 ## Tag
 ### Properties

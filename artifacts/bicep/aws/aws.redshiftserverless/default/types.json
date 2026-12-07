@@ -1398,5 +1398,368 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.RedshiftServerless/CustomDomainAssociationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/CustomDomainAssociationProperties",
+    "properties": {
+      "WorkgroupName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The workgroup the domain names."
+      },
+      "CustomDomainName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The domain name, in lowercase. A CNAME record for it must point to the workgroup's endpoint."
+      },
+      "CustomDomainCertificateArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The ARN of an ACM certificate that Amazon issued for the domain."
+      },
+      "CustomDomainCertificateExpiryTime": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "When the certificate expires."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/CustomDomainAssociation",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/71"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.RedshiftServerless/CustomDomainAssociation@default",
+    "body": {
+      "$ref": "#/72"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "NetworkInterface",
+    "properties": {
+      "AvailabilityZone": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      },
+      "Ipv6Address": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      },
+      "NetworkInterfaceId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      },
+      "PrivateIpAddress": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      },
+      "SubnetId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "VpcEndpoint",
+    "properties": {
+      "NetworkInterfaces": {
+        "type": {
+          "$ref": "#/76"
+        },
+        "flags": 0
+      },
+      "VpcEndpointId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      },
+      "VpcId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/74"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.RedshiftServerless/EndpointAccessProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/EndpointAccessProperties",
+    "properties": {
+      "EndpointName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 16,
+        "description": "The name of the endpoint: lowercase letters, digits, and hyphens, starting with a letter, without two hyphens in a row or a hyphen at the end. Radius generates one when the template leaves it out."
+      },
+      "WorkgroupName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The workgroup the endpoint reaches."
+      },
+      "SubnetIds": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 1,
+        "description": "The subnets Redshift Serverless chooses one from to put the endpoint in."
+      },
+      "VpcSecurityGroupIds": {
+        "type": {
+          "$ref": "#/79"
+        },
+        "flags": 1,
+        "description": "The security groups of the endpoint, which say which traffic can reach it. AWS can't remove the last one, so the template always sets at least one."
+      },
+      "OwnerAccount": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "The account that owns the workgroup, for an endpoint of a workgroup in another account. AWS doesn't return it."
+      },
+      "EndpointArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The ARN of the endpoint."
+      },
+      "EndpointStatus": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The status of the endpoint, such as CREATING, ACTIVE, MODIFYING, or DELETING."
+      },
+      "Address": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The DNS address of the endpoint."
+      },
+      "Port": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The port the endpoint listens on."
+      },
+      "VpcEndpoint": {
+        "type": {
+          "$ref": "#/75"
+        },
+        "flags": 2,
+        "description": "The VPC endpoint AWS made, with its network interfaces."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/EndpointAccess",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/80"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.RedshiftServerless/EndpointAccess@default",
+    "body": {
+      "$ref": "#/81"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.RedshiftServerless/UsageLimitProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/UsageLimitProperties",
+    "properties": {
+      "ResourceArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The ARN of the workgroup the limit is for."
+      },
+      "UsageType": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "What the limit counts: serverless-compute, in RPU hours, or cross-region-datasharing, in terabytes."
+      },
+      "Amount": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The limit: RPU hours for serverless-compute, or terabytes for cross-region-datasharing."
+      },
+      "Period": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The period the amount applies to. AWS uses monthly when the template leaves it out. A weekly period begins on Sunday."
+      },
+      "BreachAction": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "What Redshift Serverless does when the workgroup reaches the limit. AWS uses log when the template leaves it out."
+      },
+      "UsageLimitId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 18,
+        "description": "The ID AWS gives the usage limit."
+      },
+      "UsageLimitArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The ARN of the usage limit."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/UsageLimit",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/84"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.RedshiftServerless/UsageLimit@default",
+    "body": {
+      "$ref": "#/85"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

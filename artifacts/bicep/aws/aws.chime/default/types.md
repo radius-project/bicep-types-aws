@@ -88,6 +88,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Chime/VoiceConnectorTerminationProperties](#awschimevoiceconnectorterminationproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Chime/VoiceConnectorTerminationCredentials@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Chime/VoiceConnectorTerminationCredentialsProperties](#awschimevoiceconnectorterminationcredentialsproperties) (Required, Identifier): properties of the resource
+
 ## ActiveSpeakerOnlyConfiguration
 ### Properties
 * **ActiveSpeakerPosition**: string: The position of the ActiveSpeakerOnly video tile.
@@ -258,6 +266,12 @@
 * **StreamingConfiguration**: [StreamingConfiguration](#streamingconfiguration) (Required)
 * **VoiceConnectorId**: string (Required, Identifier): The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector.
 
+## AWS.Chime/VoiceConnectorTerminationCredentialsProperties
+### Properties
+* **Credentials**: [Credential](#credential)[] (Required): The credentials, each a username and its password. A Voice Connector has at most 10, counting those others added.
+* **Id**: string (ReadOnly, Identifier): VoiceConnectorId and a name Radius generates, joined with "|". The resource is the credentials in Credentials, so other credentials of the Voice Connector stay as they are.
+* **VoiceConnectorId**: string (Required): The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector.
+
 ## AWS.Chime/VoiceConnectorTerminationProperties
 ### Properties
 * **Termination**: [Termination](#termination) (Required)
@@ -318,6 +332,11 @@
 ## ContentConcatenationConfiguration
 ### Properties
 * **State**: string (Required): Enables or disables the configuration object.
+
+## Credential
+### Properties
+* **Password**: string (Required, WriteOnly): The RFC 2617 password, in US-ASCII.
+* **Username**: string (Required): The RFC 2617 user name, in US-ASCII. Names that differ only by case are different credentials.
 
 ## DataChannelConcatenationConfiguration
 ### Properties

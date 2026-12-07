@@ -133,7 +133,7 @@
 
 ## DeleteReplication
 ### Properties
-* **Enabled**: bool (Required): Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+* **Enabled**: bool (Required): Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
 
 ## EncryptionConfiguration
 ### Properties
@@ -188,7 +188,7 @@
 
 ## ReplicationRule
 ### Properties
-* **DeleteReplication**: [DeleteReplication](#deletereplication)
+* **DeleteReplication**: [DeleteReplication](#deletereplication): The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
 * **Destinations**: [ReplicationDestination](#replicationdestination)[] (Required): An array of objects representing the destination for a replication rule.
 * **RepositoryFilters**: [RepositoryFilter](#repositoryfilter)[]: An array of objects representing the filters for a replication rule. Specifying a repository filter for a replication rule provides a method for controlling which repositories in a private registry are replicated.
 

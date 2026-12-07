@@ -5683,6 +5683,18 @@
           "$ref": "#/15"
         },
         "flags": 1
+      },
+      "SwitchingConfiguration": {
+        "type": {
+          "$ref": "#/358"
+        },
+        "flags": 0
+      },
+      "SwitchingMode": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 0
       }
     }
   },
@@ -5693,11 +5705,21 @@
   },
   {
     "$type": "ObjectType",
+    "name": "FabricSwitchingConfiguration",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "FabricSwitchingMode",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
     "name": "FlowTransitEncryption",
     "properties": {
       "EncryptionKeyConfiguration": {
         "type": {
-          "$ref": "#/354"
+          "$ref": "#/359"
         },
         "flags": 1
       },
@@ -5726,6 +5748,24 @@
   },
   {
     "$type": "ObjectType",
+    "name": "ImmediateFabricSwitchingConfiguration",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "KeyFrameFabricSwitchingConfiguration",
+    "properties": {
+      "KeyFrameWaitMilliseconds": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "MaintenanceConfiguration",
     "properties": {}
   },
@@ -5740,7 +5780,7 @@
     "properties": {
       "DestinationTransitEncryption": {
         "type": {
-          "$ref": "#/318"
+          "$ref": "#/320"
         },
         "flags": 1
       },
@@ -5771,7 +5811,7 @@
     "properties": {
       "DestinationTransitEncryption": {
         "type": {
-          "$ref": "#/327"
+          "$ref": "#/331"
         },
         "flags": 1
       },
@@ -5796,7 +5836,7 @@
     "properties": {
       "EncryptionKeyConfiguration": {
         "type": {
-          "$ref": "#/355"
+          "$ref": "#/360"
         },
         "flags": 1
       },
@@ -5936,7 +5976,7 @@
       },
       "TlsEncryption": {
         "type": {
-          "$ref": "#/351"
+          "$ref": "#/355"
         },
         "flags": 0
       }
@@ -6050,7 +6090,7 @@
       },
       "EncryptionConfiguration": {
         "type": {
-          "$ref": "#/347"
+          "$ref": "#/351"
         },
         "flags": 0
       },
@@ -6076,7 +6116,7 @@
     "properties": {
       "EncryptionKey": {
         "type": {
-          "$ref": "#/343"
+          "$ref": "#/347"
         },
         "flags": 1
       }
@@ -6088,7 +6128,7 @@
     "properties": {
       "EncryptionConfiguration": {
         "type": {
-          "$ref": "#/347"
+          "$ref": "#/351"
         },
         "flags": 0
       },
@@ -6127,7 +6167,7 @@
       },
       "ProtocolConfiguration": {
         "type": {
-          "$ref": "#/335"
+          "$ref": "#/339"
         },
         "flags": 1
       }
@@ -6157,7 +6197,7 @@
     "properties": {
       "EncryptionConfiguration": {
         "type": {
-          "$ref": "#/356"
+          "$ref": "#/361"
         },
         "flags": 1
       },
@@ -6177,6 +6217,11 @@
   {
     "$type": "ObjectType",
     "name": "TlsEncryptionType",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RouterOutput_FabricSwitchingConfiguration",
     "properties": {}
   },
   {
@@ -6207,7 +6252,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/350"
+      "$ref": "#/354"
     }
   },
   {
@@ -6222,7 +6267,7 @@
       },
       "AssociatedSourceEndpointArns": {
         "type": {
-          "$ref": "#/358"
+          "$ref": "#/363"
         },
         "flags": 2,
         "description": "The Amazon Resource Names (ARNs) of one or more source endpoints that are associated with this router output."
@@ -6236,7 +6281,7 @@
       },
       "Configuration": {
         "type": {
-          "$ref": "#/333"
+          "$ref": "#/337"
         },
         "flags": 1
       },
@@ -6269,7 +6314,7 @@
       },
       "MaintenanceConfiguration": {
         "type": {
-          "$ref": "#/322"
+          "$ref": "#/326"
         },
         "flags": 0
       },
@@ -6326,7 +6371,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/359"
+          "$ref": "#/364"
         },
         "flags": 0,
         "description": "Key-value pairs that can be used to tag this router output."
@@ -6366,7 +6411,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/360"
+          "$ref": "#/365"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -6377,7 +6422,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaConnect/RouterOutput@default",
     "body": {
-      "$ref": "#/361"
+      "$ref": "#/366"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -6411,7 +6456,7 @@
     "properties": {
       "SourceAllowRules": {
         "type": {
-          "$ref": "#/388"
+          "$ref": "#/393"
         },
         "flags": 1,
         "description": "The rules that specify which CIDR blocks can connect to the source endpoint. You can specify up to 10 rules."
@@ -6562,7 +6607,7 @@
       },
       "EncryptionPassphrase": {
         "type": {
-          "$ref": "#/363"
+          "$ref": "#/368"
         },
         "flags": 0
       },
@@ -6581,7 +6626,7 @@
     "properties": {
       "EncryptionPassphrase": {
         "type": {
-          "$ref": "#/363"
+          "$ref": "#/368"
         },
         "flags": 0
       },
@@ -6639,13 +6684,13 @@
       },
       "ProtocolConfiguration": {
         "type": {
-          "$ref": "#/389"
+          "$ref": "#/394"
         },
         "flags": 1
       },
       "SourceNetworkingConfiguration": {
         "type": {
-          "$ref": "#/390"
+          "$ref": "#/395"
         },
         "flags": 1
       },
@@ -6691,7 +6736,7 @@
     "properties": {
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/391"
+          "$ref": "#/396"
         },
         "flags": 1,
         "description": "The IDs of the security groups to associate with the source endpoint. You can specify from 1 to 5 security groups."
@@ -6708,7 +6753,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/367"
+      "$ref": "#/372"
     }
   },
   {
@@ -6734,7 +6779,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/386"
+      "$ref": "#/391"
     }
   },
   {
@@ -6749,7 +6794,7 @@
       },
       "AssociatedResourceDetails": {
         "type": {
-          "$ref": "#/373"
+          "$ref": "#/378"
         },
         "flags": 2
       },
@@ -6769,7 +6814,7 @@
       },
       "Configuration": {
         "type": {
-          "$ref": "#/374"
+          "$ref": "#/379"
         },
         "flags": 1
       },
@@ -6834,7 +6879,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/393"
+          "$ref": "#/398"
         },
         "flags": 0,
         "description": "The tags associated with the source endpoint. Each tag is a key-value pair."
@@ -6868,7 +6913,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/394"
+          "$ref": "#/399"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -6879,7 +6924,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaConnect/SourceEndpoint@default",
     "body": {
-      "$ref": "#/395"
+      "$ref": "#/400"
     },
     "readableScopes": 0,
     "writableScopes": 0

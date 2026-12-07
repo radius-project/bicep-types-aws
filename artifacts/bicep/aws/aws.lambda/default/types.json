@@ -5102,5 +5102,227 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "IdlePolicy",
+    "properties": {
+      "AutoResumeEnabled": {
+        "type": {
+          "$ref": "#/83"
+        },
+        "flags": 1,
+        "description": "Whether a suspended MicroVM resumes when it receives a request."
+      },
+      "MaxIdleDurationSeconds": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "How long, in seconds, the MicroVM can be idle before AWS suspends it."
+      },
+      "SuspendedDurationSeconds": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "How long, in seconds, the MicroVM can stay suspended before AWS terminates it."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CloudWatchLogging",
+    "properties": {
+      "LogGroup": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "LogStream": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Logging",
+    "properties": {
+      "CloudWatch": {
+        "type": {
+          "$ref": "#/269"
+        },
+        "flags": 0
+      },
+      "Disabled": {
+        "type": {
+          "$ref": "#/271"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Microvm_Disabled",
+    "properties": {}
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Lambda/MicrovmProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/5"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/5"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Lambda/MicrovmProperties",
+    "properties": {
+      "MicrovmId": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 18,
+        "description": "The ID of the MicroVM, which AWS assigns."
+      },
+      "ImageIdentifier": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "The name or ARN of the MicroVM image to run. AWS reports it as the image's ARN."
+      },
+      "ImageVersion": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The version of the image to run. AWS picks one when the template leaves it out."
+      },
+      "ExecutionRoleArn": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The ARN of the IAM role the MicroVM assumes while it runs."
+      },
+      "IdlePolicy": {
+        "type": {
+          "$ref": "#/268"
+        },
+        "flags": 0
+      },
+      "IngressNetworkConnectors": {
+        "type": {
+          "$ref": "#/273"
+        },
+        "flags": 0,
+        "description": "The ARNs of the network connectors that let traffic reach the MicroVM."
+      },
+      "EgressNetworkConnectors": {
+        "type": {
+          "$ref": "#/274"
+        },
+        "flags": 0,
+        "description": "The ARNs of the network connectors the MicroVM can reach out through."
+      },
+      "Logging": {
+        "type": {
+          "$ref": "#/270"
+        },
+        "flags": 4
+      },
+      "MaximumDurationInSeconds": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "How long, in seconds, the MicroVM can exist before AWS terminates it. Radius requires it: a lost create is sent again with the same client token, and AWS doesn't document how long it keeps a token or what it does when the other values differ. If AWS runs a second MicroVM then, the duration ends the one Radius no longer tracks."
+      },
+      "RunHookPayload": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 4,
+        "description": "Data for this MicroVM that AWS sends as the body of the image's /run hook, such as a session ID or a secret reference."
+      },
+      "ImageArn": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 2,
+        "description": "The ARN of the image the MicroVM runs."
+      },
+      "Endpoint": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 2,
+        "description": "The HTTPS endpoint of the MicroVM."
+      },
+      "State": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 2,
+        "description": "The MicroVM's state."
+      },
+      "StateReason": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 2,
+        "description": "Why the MicroVM is in its state."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Lambda/Microvm",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/275"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Lambda/Microvm@default",
+    "body": {
+      "$ref": "#/276"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

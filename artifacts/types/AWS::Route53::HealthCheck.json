@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Route53-HealthCheck",
   "type": "AWS::Route53::HealthCheck",
-  "time": "2026-11-20T20:23:32.83Z",
+  "time": "2026-12-07T20:14:23.233Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -130,13 +130,23 @@
             "type": "string"
           },
           "HealthCheckSourceId": {
-            "description": "The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.",
-            "maxLength": 64,
+            "anyOf": [
+              {
+                "relationshipRef": {
+                  "propertyPath": "/properties/HealthCheckSourceId",
+                  "typeName": "AWS::Route53::HealthCheckSource"
+                }
+              },
+              {
+                "relationshipRef": {
+                  "propertyPath": "/properties/Arn",
+                  "typeName": "AWS::Route53::HealthCheckSource"
+                }
+              }
+            ],
+            "description": "The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.",
+            "maxLength": 128,
             "minLength": 1,
-            "relationshipRef": {
-              "propertyPath": "/properties/HealthCheckSourceId",
-              "typeName": "AWS::Route53::HealthCheckSource"
-            },
             "type": "string"
           },
           "HealthThreshold": {
@@ -225,6 +235,9 @@
         "type": "array",
         "uniqueItems": true
       }
+    },
+    "propertyTransform": {
+      "/properties/HealthCheckConfig/HealthCheckSourceId": "$split(HealthCheckConfig.HealthCheckSourceId, \"/\")[-1] $OR $split(HealthCheckSourceId, \"/\")[-1]"
     },
     "readOnlyProperties": [
       "/properties/HealthCheckId"

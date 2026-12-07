@@ -3126,5 +3126,98 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Credential",
+    "properties": {
+      "Username": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The RFC 2617 user name, in US-ASCII. Names that differ only by case are different credentials."
+      },
+      "Password": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 5,
+        "description": "The RFC 2617 password, in US-ASCII."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Chime/VoiceConnectorTerminationCredentialsProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/154"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorTerminationCredentialsProperties",
+    "properties": {
+      "Id": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 18,
+        "description": "VoiceConnectorId and a name Radius generates, joined with \"|\". The resource is the credentials in Credentials, so other credentials of the Voice Connector stay as they are."
+      },
+      "VoiceConnectorId": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector."
+      },
+      "Credentials": {
+        "type": {
+          "$ref": "#/156"
+        },
+        "flags": 1,
+        "description": "The credentials, each a username and its password. A Voice Connector has at most 10, counting those others added."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorTerminationCredentials",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/157"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Chime/VoiceConnectorTerminationCredentials@default",
+    "body": {
+      "$ref": "#/158"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

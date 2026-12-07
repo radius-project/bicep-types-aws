@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-EC2-VPCEncryptionControl",
   "type": "AWS::EC2::VPCEncryptionControl",
-  "time": "2026-10-20T01:11:11.974Z",
+  "time": "2026-12-07T17:24:32.107Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -11,10 +11,16 @@
       "ResourceExclusions": {
         "additionalProperties": false,
         "properties": {
+          "ApiGatewayV2": {
+            "$ref": "#/definitions/VpcEncryptionControlExclusion"
+          },
           "EgressOnlyInternetGateway": {
             "$ref": "#/definitions/VpcEncryptionControlExclusion"
           },
           "ElasticFileSystem": {
+            "$ref": "#/definitions/VpcEncryptionControlExclusion"
+          },
+          "GlobalAccelerator": {
             "$ref": "#/definitions/VpcEncryptionControlExclusion"
           },
           "InternetGateway": {
@@ -114,6 +120,14 @@
       "/properties/VpcEncryptionControlId"
     ],
     "properties": {
+      "ApiGatewayV2ExclusionInput": {
+        "description": "Used to enable or disable API Gateway V2 exclusion",
+        "enum": [
+          "enable",
+          "disable"
+        ],
+        "type": "string"
+      },
       "EgressOnlyInternetGatewayExclusionInput": {
         "description": "Used to enable or disable EIGW exclusion",
         "enum": [
@@ -124,6 +138,14 @@
       },
       "ElasticFileSystemExclusionInput": {
         "description": "Used to enable or disable EFS exclusion",
+        "enum": [
+          "enable",
+          "disable"
+        ],
+        "type": "string"
+      },
+      "GlobalAcceleratorExclusionInput": {
+        "description": "Used to enable or disable Global Accelerator exclusion",
         "enum": [
           "enable",
           "disable"
@@ -255,7 +277,13 @@
       "/properties/ResourceExclusions/ElasticFileSystem/StateMessage",
       "/properties/ResourceExclusions/Lambda",
       "/properties/ResourceExclusions/Lambda/State",
-      "/properties/ResourceExclusions/Lambda/StateMessage"
+      "/properties/ResourceExclusions/Lambda/StateMessage",
+      "/properties/ResourceExclusions/GlobalAccelerator",
+      "/properties/ResourceExclusions/GlobalAccelerator/State",
+      "/properties/ResourceExclusions/GlobalAccelerator/StateMessage",
+      "/properties/ResourceExclusions/ApiGatewayV2",
+      "/properties/ResourceExclusions/ApiGatewayV2/State",
+      "/properties/ResourceExclusions/ApiGatewayV2/StateMessage"
     ],
     "required": [],
     "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ec2-vpcencryptioncontrol.git",
@@ -279,7 +307,9 @@
       "/properties/VpcPeeringExclusionInput",
       "/properties/VpcLatticeExclusionInput",
       "/properties/ElasticFileSystemExclusionInput",
-      "/properties/LambdaExclusionInput"
+      "/properties/LambdaExclusionInput",
+      "/properties/GlobalAcceleratorExclusionInput",
+      "/properties/ApiGatewayV2ExclusionInput"
     ]
   }
 }

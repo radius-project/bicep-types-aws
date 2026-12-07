@@ -1447,5 +1447,832 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWSDomainInformation",
+    "properties": {
+      "DomainName": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The name of the domain."
+      },
+      "OwnerId": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The ID of the AWS account that owns the domain."
+      },
+      "Region": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The Region of the domain."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "DomainInformationContainer",
+    "properties": {
+      "AWSDomainInformation": {
+        "type": {
+          "$ref": "#/66"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RemoteAWSDomainInformation",
+    "properties": {
+      "DomainName": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The name of the domain."
+      },
+      "OwnerId": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The ID of the AWS account that owns the domain."
+      },
+      "Region": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The Region of the domain. AWS uses the source domain's when it is left out."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RemoteDomainInformationContainer",
+    "properties": {
+      "AWSDomainInformation": {
+        "type": {
+          "$ref": "#/68"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CrossClusterSearchConnectionProperties",
+    "properties": {
+      "SkipUnavailable": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "Whether a cross-cluster query returns partial results when the destination domain is unavailable. AWS uses ENABLED when it is left out."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ConnectionProperties",
+    "properties": {
+      "CrossClusterSearch": {
+        "type": {
+          "$ref": "#/70"
+        },
+        "flags": 0
+      },
+      "Endpoint": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 4,
+        "description": "The endpoint of the destination domain, for the VPC_ENDPOINT connection mode."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "OutboundConnectionStatus",
+    "properties": {
+      "StatusCode": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The status of the connection."
+      },
+      "Message": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "More about the status."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.OpenSearchService/OutboundConnectionProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/OutboundConnectionProperties",
+    "properties": {
+      "ConnectionAlias": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The name of the connection, which queries on the source domain use as the prefix of the destination domain's indexes."
+      },
+      "LocalDomainInfo": {
+        "type": {
+          "$ref": "#/67"
+        },
+        "flags": 1,
+        "description": "The source domain, in this account and Region."
+      },
+      "RemoteDomainInfo": {
+        "type": {
+          "$ref": "#/69"
+        },
+        "flags": 1,
+        "description": "The destination domain."
+      },
+      "ConnectionMode": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "How the source domain reaches the destination domain. AWS uses DIRECT when it is left out."
+      },
+      "ConnectionProperties": {
+        "type": {
+          "$ref": "#/71"
+        },
+        "flags": 0
+      },
+      "ConnectionId": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 18,
+        "description": "The ID AWS assigns to the connection."
+      },
+      "ConnectionStatus": {
+        "type": {
+          "$ref": "#/72"
+        },
+        "flags": 2
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/OutboundConnection",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/74"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.OpenSearchService/OutboundConnection@default",
+    "body": {
+      "$ref": "#/75"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PackageSource",
+    "properties": {
+      "S3BucketName": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The name of the S3 bucket that holds the package."
+      },
+      "S3Key": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The key of the package's S3 object."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PackageConfiguration",
+    "properties": {
+      "ConfigurationRequirement": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "Whether the plugin needs a configuration package."
+      },
+      "LicenseRequirement": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "Whether the plugin needs a license package."
+      },
+      "LicenseFilepath": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The relative path of the plugin's license file, without '..'."
+      },
+      "RequiresRestartForConfigurationUpdate": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "Whether a change of the plugin's configuration needs a blue/green deployment of the domain."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PackageEncryptionOptions",
+    "properties": {
+      "EncryptionEnabled": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1,
+        "description": "Whether the package is encrypted with KmsKeyIdentifier."
+      },
+      "KmsKeyIdentifier": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The KMS key that encrypts the package."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PackageVendingOptions",
+    "properties": {
+      "VendingEnabled": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1,
+        "description": "Whether the package can be shared with other accounts."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.OpenSearchService/PackageProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/PackageProperties",
+    "properties": {
+      "PackageName": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The name of the package, unique in the account and Region."
+      },
+      "PackageType": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The type of the package."
+      },
+      "PackageSource": {
+        "type": {
+          "$ref": "#/77"
+        },
+        "flags": 5
+      },
+      "EngineVersion": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The engine version the plugin works with, such as OpenSearch_2.15. Only for a ZIP-PLUGIN package."
+      },
+      "PackageDescription": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The description of the package."
+      },
+      "PackageConfiguration": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 4
+      },
+      "PackageEncryptionOptions": {
+        "type": {
+          "$ref": "#/79"
+        },
+        "flags": 4
+      },
+      "PackageVendingOptions": {
+        "type": {
+          "$ref": "#/80"
+        },
+        "flags": 4
+      },
+      "PackageID": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 18,
+        "description": "The ID AWS assigns the package, which a PackageAssociation takes."
+      },
+      "PackageOwner": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The owner of the package."
+      },
+      "PackageStatus": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The status of the package."
+      },
+      "AvailablePackageVersion": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The latest version of the package."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/Package",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/82"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.OpenSearchService/Package@default",
+    "body": {
+      "$ref": "#/83"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "KeyStoreAccessOption",
+    "properties": {
+      "KeyStoreAccessEnabled": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1,
+        "description": "Whether the package can access the key store."
+      },
+      "KeyAccessRoleArn": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The IAM role that accesses the key store key."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AssociationConfiguration",
+    "properties": {
+      "KeyStoreAccessOption": {
+        "type": {
+          "$ref": "#/85"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.OpenSearchService/PackageAssociationProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/4"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/PackageAssociationProperties",
+    "properties": {
+      "DomainName": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 17,
+        "description": "The name of the domain to associate the package with."
+      },
+      "PackageID": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 17,
+        "description": "The ID of the package, such as the PackageID of an AWS::OpenSearchService::Package."
+      },
+      "PrerequisitePackageIDList": {
+        "type": {
+          "$ref": "#/88"
+        },
+        "flags": 4,
+        "description": "The IDs of packages that must be associated with the domain first, such as the plugin of a license or configuration package. AWS may not return them, so they are write-only."
+      },
+      "AssociationConfiguration": {
+        "type": {
+          "$ref": "#/86"
+        },
+        "flags": 4
+      },
+      "DomainPackageStatus": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The status of the association."
+      },
+      "PackageName": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The name of the package."
+      },
+      "PackageType": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The type of the package."
+      },
+      "PackageVersion": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The version of the package the domain has."
+      },
+      "ReferencePath": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The path of the package on the domain's nodes, such as the synonyms_path of a dictionary."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/PackageAssociation",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/89"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.OpenSearchService/PackageAssociation@default",
+    "body": {
+      "$ref": "#/90"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "VpcOptions",
+    "properties": {
+      "SubnetIds": {
+        "type": {
+          "$ref": "#/93"
+        },
+        "flags": 0,
+        "description": "The subnets to put the endpoint's network interfaces in. They must be in one VPC."
+      },
+      "SecurityGroupIds": {
+        "type": {
+          "$ref": "#/94"
+        },
+        "flags": 0,
+        "description": "The security groups of the endpoint's network interfaces. When left out, AWS uses the VPC's default security group."
+      },
+      "VPCId": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The VPC of the subnets."
+      },
+      "AvailabilityZones": {
+        "type": {
+          "$ref": "#/95"
+        },
+        "flags": 2,
+        "description": "The Availability Zones of the subnets."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/4"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/4"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/4"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.OpenSearchService/VpcEndpointProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/VpcEndpointProperties",
+    "properties": {
+      "DomainArn": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1,
+        "description": "The ARN of the OpenSearch Service domain the endpoint connects to. It must be a VPC domain in the same Region."
+      },
+      "VpcOptions": {
+        "type": {
+          "$ref": "#/92"
+        },
+        "flags": 1
+      },
+      "VpcEndpointId": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 18,
+        "description": "The ID AWS assigns to the endpoint, such as aos-0123456789abcdef."
+      },
+      "VpcEndpointOwner": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The account that created the endpoint."
+      },
+      "Endpoint": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The endpoint's DNS name, which AWS sets once the endpoint is active."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The status of the endpoint."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/VpcEndpoint",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/97"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.OpenSearchService/VpcEndpoint@default",
+    "body": {
+      "$ref": "#/98"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ServiceOptions",
+    "properties": {
+      "SupportedRegions": {
+        "type": {
+          "$ref": "#/101"
+        },
+        "flags": 0,
+        "description": "The Regions the service can reach the domain from."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/4"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.OpenSearchService/VpcEndpointAccessProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/VpcEndpointAccessProperties",
+    "properties": {
+      "DomainName": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 17,
+        "description": "The name of the domain to give access to."
+      },
+      "Account": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The ID of the AWS account to give access to."
+      },
+      "Service": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The service principal to give access to."
+      },
+      "ServiceOptions": {
+        "type": {
+          "$ref": "#/100"
+        },
+        "flags": 0
+      },
+      "Principal": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 18,
+        "description": "The account ID or the service principal that has access: Account or Service."
+      },
+      "PrincipalType": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "The type of the principal."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.OpenSearchService/VpcEndpointAccess",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/103"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.OpenSearchService/VpcEndpointAccess@default",
+    "body": {
+      "$ref": "#/104"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]
