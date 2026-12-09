@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { describe, expect, test } from '@jest/globals';
+import { describe, expect, test } from "vitest";
 import { convertSchemaRecordToTypes } from './convert'
 import { SchemaRecord } from "./schemarecord";
 import { All, ArrayType, IntegerType, ObjectTypePropertyFlags, ObjectType, ResourceType, ScopeType, BicepType, TypeReference, TypeBaseKind, StringType, BooleanType, ObjectTypeProperty } from "bicep-types";

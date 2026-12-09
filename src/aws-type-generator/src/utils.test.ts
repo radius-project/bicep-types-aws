@@ -1,7 +1,7 @@
 import fs from "fs";
 import os from "os";
 import path from "path";
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterEach, describe, expect, test } from "vitest";
 import { removeStaleNamespaces } from "./utils";
 
 describe('removeStaleNamespaces', () => {
