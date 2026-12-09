@@ -111,6 +111,9 @@
 * **Descriptors**: [Descriptors](#descriptors) (Required)
 * **DisplayName**: string: The human-readable display name of the registry record.
 * **Name**: string (Required): The name of the registry record.
+* **QuarantinedAt**: string (ReadOnly): The timestamp when the workload was quarantined.
+* **QuarantinedBy**: string (ReadOnly): The AWS account ID that quarantined the workload.
+* **QuarantineStatus**: string (ReadOnly): The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
 * **RecordArn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the registry record.
 * **RecordId**: string (ReadOnly): The unique identifier of the registry record.
 * **RecordType**: string (Required)

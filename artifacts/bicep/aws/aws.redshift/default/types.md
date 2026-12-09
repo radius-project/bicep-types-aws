@@ -1,5 +1,13 @@
 # AWS.Redshift @ default
 
+## Resource AWS.Redshift/AuthenticationProfile@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Redshift/AuthenticationProfileProperties](#awsredshiftauthenticationprofileproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Redshift/Cluster@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -32,6 +40,22 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Redshift/DataShareProperties](#awsredshiftdatashareproperties) (Identifier): properties of the resource
 
+## Resource AWS.Redshift/DataShareAuthorization@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Redshift/DataShareAuthorizationProperties](#awsredshiftdatashareauthorizationproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.Redshift/DataShareConsumerAssociation@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Redshift/DataShareConsumerAssociationProperties](#awsredshiftdatashareconsumerassociationproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Redshift/EndpointAccess@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -63,6 +87,22 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Redshift/IntegrationProperties](#awsredshiftintegrationproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.Redshift/NamespaceRegistration@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Redshift/NamespaceRegistrationProperties](#awsredshiftnamespaceregistrationproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.Redshift/PartnerIntegration@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Redshift/PartnerIntegrationProperties](#awsredshiftpartnerintegrationproperties) (Required, Identifier): properties of the resource
 
 ## Resource AWS.Redshift/ScheduledAction@default
 * **Readable Scope(s)**: None
@@ -103,6 +143,11 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Redshift/UsageLimitProperties](#awsredshiftusagelimitproperties) (Required, Identifier): properties of the resource
+
+## AWS.Redshift/AuthenticationProfileProperties
+### Properties
+* **AuthenticationProfileContent**: string (Required): The connection options, as a JSON object whose values are strings, numbers, or booleans, such as {"AllowDBUserOverride": "1", "App_ID": "example"}. AWS stores each value as a string and drops null values.
+* **AuthenticationProfileName**: string (Identifier): The name of the profile. It is case sensitive. Radius generates one when the template leaves it out.
 
 ## AWS.Redshift/ClusterParameterGroupProperties
 ### Properties
@@ -192,6 +237,23 @@ The value must be either -1 or an integer between 1 and 3,653.
 * **SubnetIds**: string[] (Required): The list of VPC subnet IDs
 * **Tags**: [Tag](#tag)[]: The list of tags for the cluster parameter group.
 
+## AWS.Redshift/DataShareAuthorizationProperties
+### Properties
+* **AllowWrites**: bool: Whether the consumer may write to the data share. AWS uses false when it is left out.
+* **ConsumerIdentifier**: string (Required, Identifier): The AWS account ID of the consumer to authorize.
+* **DataShareArn**: string (Required, Identifier): The ARN of the data share, such as arn:aws:redshift:us-west-2:123456789012:datashare:<namespace ID>/sales.
+* **ProducerArn**: string (ReadOnly): The ARN of the producer namespace.
+* **Status**: string (ReadOnly): AUTHORIZED until the consumer associates the data share, and ACTIVE once it has.
+
+## AWS.Redshift/DataShareConsumerAssociationProperties
+### Properties
+* **AllowWrites**: bool: Whether the consumer accepts writes to the data share. AWS uses false when it is left out.
+* **AssociateEntireAccount**: bool (Identifier): Whether to associate the data share with the entire account.
+* **ConsumerArn**: string (Identifier): The ARN of the consumer account's Redshift namespace, of a provisioned cluster or Redshift Serverless, to associate the data share with.
+* **ConsumerRegion**: string (Identifier): The Region whose existing and future namespaces get the data share.
+* **DataShareArn**: string (Required, Identifier): The ARN of the data share the producer authorized for this account.
+* **ProducerArn**: string (ReadOnly): The ARN of the producer namespace.
+
 ## AWS.Redshift/DataShareProperties
 ### Properties
 * **AllowPubliclyAccessibleConsumers**: bool (ReadOnly): Whether the datashare can be shared to a publicly accessible cluster.
@@ -255,6 +317,20 @@ The value must be either -1 or an integer between 1 and 3,653.
 * **SourceArn**: string (Required): The Amazon Resource Name (ARN) of the database to use as the source for replication
 * **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
 * **TargetArn**: string (Required): The Amazon Resource Name (ARN) of the Redshift data warehouse to use as the target for replication
+
+## AWS.Redshift/NamespaceRegistrationProperties
+### Properties
+* **ConsumerIdentifiers**: string[] (Required, Identifier): The ID of the consumer account whose AWS Glue Data Catalog the namespace is registered to.
+* **NamespaceIdentifier**: [NamespaceIdentifier](#namespaceidentifier) (Required, Identifier)
+
+## AWS.Redshift/PartnerIntegrationProperties
+### Properties
+* **AccountId**: string (Required, Identifier): The ID of the AWS account that owns the cluster.
+* **ClusterIdentifier**: string (Required, Identifier): The identifier of the cluster that receives data from the partner, in lowercase.
+* **DatabaseName**: string (Required, Identifier): The name of the database that receives data from the partner.
+* **PartnerName**: string (Required, Identifier): The name of the partner, such as Fivetran. It is case sensitive.
+* **Status**: string (ReadOnly): The status the partner reports: Active, Inactive, RuntimeFailure, or ConnectionFailure. AWS returns none until the partner reports one.
+* **StatusMessage**: string (ReadOnly): The message the partner reports with its status.
 
 ## AWS.Redshift/ScheduledActionProperties
 ### Properties
@@ -359,6 +435,11 @@ The value must be either -1 or an integer between 1 and 3,653.
 * **LogExports**: string[]
 * **S3KeyPrefix**: string
 
+## NamespaceIdentifier
+### Properties
+* **ProvisionedIdentifier**: [ProvisionedIdentifier](#provisionedidentifier)
+* **ServerlessIdentifier**: [ServerlessIdentifier](#serverlessidentifier)
+
 ## NetworkInterface
 ### Properties
 * **AvailabilityZone**: string (ReadOnly): The Availability Zone.
@@ -374,6 +455,10 @@ The value must be either -1 or an integer between 1 and 3,653.
 ## PauseClusterMessage
 ### Properties
 * **ClusterIdentifier**: string (Required)
+
+## ProvisionedIdentifier
+### Properties
+* **ClusterIdentifier**: string (Required): The cluster identifier, in lowercase.
 
 ## ResizeClusterMessage
 ### Properties
@@ -392,6 +477,11 @@ The value must be either -1 or an integer between 1 and 3,653.
 * **PauseCluster**: [PauseClusterMessage](#pauseclustermessage)
 * **ResizeCluster**: [ResizeClusterMessage](#resizeclustermessage)
 * **ResumeCluster**: [ResumeClusterMessage](#resumeclustermessage)
+
+## ServerlessIdentifier
+### Properties
+* **NamespaceIdentifier**: string (Required, Identifier): The name of the serverless namespace. It must be the namespace of the workgroup.
+* **WorkgroupIdentifier**: string (Required): The name of a workgroup of the namespace.
 
 ## Tag
 ### Properties

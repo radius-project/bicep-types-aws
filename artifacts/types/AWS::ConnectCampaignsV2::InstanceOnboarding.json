@@ -1,0 +1,141 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ConnectCampaignsV2-InstanceOnboarding",
+  "type": "AWS::ConnectCampaignsV2::InstanceOnboarding",
+  "time": "2026-12-04T22:27:04.662Z",
+  "schema": {
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/ConnectInstanceId",
+      "/properties/EncryptionConfig"
+    ],
+    "definitions": {
+      "EncryptionConfig": {
+        "additionalProperties": false,
+        "description": "Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.",
+        "properties": {
+          "Enabled": {
+            "description": "Whether custom (KMS) encryption is enabled.",
+            "type": "boolean"
+          },
+          "EncryptionType": {
+            "$ref": "#/definitions/EncryptionType"
+          },
+          "KeyArn": {
+            "description": "The KMS key ARN used when custom encryption is enabled.",
+            "maxLength": 500,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Enabled"
+        ],
+        "type": "object"
+      },
+      "EncryptionType": {
+        "description": "Server-side encryption type. KMS is the only supported type.",
+        "enum": [
+          "KMS"
+        ],
+        "type": "string"
+      },
+      "InstanceId": {
+        "description": "Amazon Connect Instance Id",
+        "maxLength": 256,
+        "minLength": 0,
+        "pattern": "^[a-zA-Z0-9_\\-.]*$",
+        "type": "string"
+      },
+      "ServiceLinkedRoleArn": {
+        "description": "The service-linked role ARN created for the onboarded instance.",
+        "maxLength": 256,
+        "minLength": 0,
+        "type": "string"
+      }
+    },
+    "description": "Resource Type definition for AWS::ConnectCampaignsV2::InstanceOnboarding. Onboards an Amazon Connect instance to Outbound Campaigns, making it ready to host campaigns.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "connect-campaigns:StartInstanceOnboardingJob",
+          "connect-campaigns:GetInstanceOnboardingJobStatus",
+          "connect-campaigns:GetConnectInstanceConfig",
+          "connect-campaigns:DeleteInstanceOnboardingJob",
+          "connect:DescribeInstance",
+          "iam:CreateServiceLinkedRole",
+          "iam:PutRolePolicy",
+          "kms:DescribeKey",
+          "kms:CreateGrant",
+          "events:PutRule",
+          "events:PutTargets"
+        ],
+        "timeoutInMinutes": 30
+      },
+      "delete": {
+        "permissions": [
+          "connect-campaigns:GetInstanceOnboardingJobStatus",
+          "connect-campaigns:DeleteInstanceOnboardingJob",
+          "connect-campaigns:GetConnectInstanceConfig",
+          "connect-campaigns:DeleteConnectInstanceConfig",
+          "connect-campaigns:ListCampaigns",
+          "iam:DeleteServiceLinkedRole",
+          "iam:DeleteRolePolicy",
+          "events:DeleteRule",
+          "events:RemoveTargets",
+          "kms:RetireGrant"
+        ],
+        "timeoutInMinutes": 30
+      },
+      "list": {
+        "handlerSchema": {
+          "properties": {
+            "ConnectInstanceId": {
+              "$ref": "resource-schema.json#/properties/ConnectInstanceId"
+            }
+          },
+          "required": [
+            "ConnectInstanceId"
+          ]
+        },
+        "permissions": [
+          "connect-campaigns:GetConnectInstanceConfig"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "connect-campaigns:GetConnectInstanceConfig"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/ConnectInstanceId"
+    ],
+    "properties": {
+      "ConnectInstanceId": {
+        "$ref": "#/definitions/InstanceId"
+      },
+      "EncryptionConfig": {
+        "$ref": "#/definitions/EncryptionConfig"
+      },
+      "ServiceLinkedRoleArn": {
+        "$ref": "#/definitions/ServiceLinkedRoleArn"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/ServiceLinkedRoleArn"
+    ],
+    "replacementStrategy": "delete_then_create",
+    "required": [
+      "ConnectInstanceId",
+      "EncryptionConfig"
+    ],
+    "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-connect-campaigns",
+    "tagging": {
+      "cloudFormationSystemTags": false,
+      "tagOnCreate": false,
+      "tagUpdatable": false,
+      "taggable": false
+    },
+    "typeName": "AWS::ConnectCampaignsV2::InstanceOnboarding"
+  }
+}

@@ -1,5 +1,13 @@
 # AWS.SNS @ default
 
+## Resource AWS.SNS/PlatformApplication@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.SNS/PlatformApplicationProperties](#awssnsplatformapplicationproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.SNS/Subscription@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -23,6 +31,26 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.SNS/TopicInlinePolicyProperties](#awssnstopicinlinepolicyproperties) (Required, Identifier): properties of the resource
+
+## AWS.SNS/PlatformApplicationProperties
+### Properties
+* **AppleCertificateExpirationDate**: string (ReadOnly): When the APNs certificate expires, for APNs certificate credentials.
+* **ApplePlatformBundleID**: string: The bundle ID of the iOS app, for APNs token credentials.
+* **ApplePlatformTeamID**: string: The Apple developer team ID, for APNs token credentials.
+* **AuthenticationMethod**: string (ReadOnly): How the application authenticates with the push notification service: Token or Certificate for APNs, and Token or Key for Firebase Cloud Messaging.
+* **Enabled**: string (ReadOnly): Whether Amazon SNS sends to the application's endpoints, true or false. Amazon SNS turns it off when the push notification service rejects the credentials.
+* **EventDeliveryFailure**: string: The ARN of the Amazon SNS topic that gets a notification when a direct publish to an endpoint of the application fails permanently.
+* **EventEndpointCreated**: string: The ARN of the Amazon SNS topic that gets a notification when an endpoint is added to the application.
+* **EventEndpointDeleted**: string: The ARN of the Amazon SNS topic that gets a notification when an endpoint is deleted from the application.
+* **EventEndpointUpdated**: string: The ARN of the Amazon SNS topic that gets a notification when an endpoint of the application changes.
+* **FailureFeedbackRoleArn**: string: The ARN of the IAM role Amazon SNS uses to log failed deliveries to Amazon CloudWatch Logs.
+* **Name**: string (Identifier): The name of the application, unique within a platform in a region. Generated when left out.
+* **Platform**: string (Required, Identifier): The push notification service, such as APNS, APNS_SANDBOX, GCM (Firebase Cloud Messaging), or ADM (Amazon Device Messaging).
+* **PlatformApplicationArn**: string (ReadOnly): The ARN of the application.
+* **PlatformCredential**: string (Required, WriteOnly): The credential from the push notification service, such as the private key of an APNs certificate, the signing key of an APNs token, or the Firebase Cloud Messaging service account key in JSON. A secret: AWS never returns it. It can't be empty, and AWS keeps it until the application is deleted.
+* **PlatformPrincipal**: string (WriteOnly): The principal from the push notification service, such as the APNs SSL certificate, or the APNs signing key ID. Firebase Cloud Messaging has none. AWS never returns it. It can't be empty, except on GCM, and AWS keeps it until the application is deleted.
+* **SuccessFeedbackRoleArn**: string: The ARN of the IAM role Amazon SNS uses to log successful deliveries to Amazon CloudWatch Logs.
+* **SuccessFeedbackSampleRate**: string: The percentage of successful deliveries to log, from 0 to 100. AWS can't clear it once set.
 
 ## AWS.SNS/SubscriptionProperties
 ### Properties

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-BedrockAgentCore-PolicyEngine",
   "type": "AWS::BedrockAgentCore::PolicyEngine",
-  "time": "2026-10-21T22:02:12.158Z",
+  "time": "2026-12-06T21:14:29.83Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -14,6 +14,26 @@
       "/properties/EncryptionKeyArn"
     ],
     "definitions": {
+      "ApiKeyCredentialProvider": {
+        "additionalProperties": false,
+        "description": "An API key credential provider used by a policy information provider to authenticate outbound requests.",
+        "properties": {
+          "Arn": {
+            "description": "The ARN of the API key credential provider.",
+            "pattern": "^arn:([^:]*):([^:]*):([^:]*):([0-9]{12})?:(.+)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Arn"
+        ],
+        "type": "object"
+      },
+      "IamCredentials": {
+        "additionalProperties": false,
+        "description": "Marker indicating the policy information provider authenticates using the policy engine's IAM identity.",
+        "type": "object"
+      },
       "PolicyEngineStatus": {
         "enum": [
           "CREATING",
@@ -25,6 +45,74 @@
           "DELETE_FAILED"
         ],
         "type": "string"
+      },
+      "PolicyInformationProviderConfiguration": {
+        "additionalProperties": false,
+        "description": "The configuration for a single policy information provider on the policy engine.",
+        "properties": {
+          "CredentialProvider": {
+            "$ref": "#/definitions/PolicyInformationProviderCredentialProvider"
+          },
+          "Settings": {
+            "$ref": "#/definitions/PolicyInformationProviderSettings"
+          },
+          "Url": {
+            "description": "The HTTPS endpoint the policy information provider calls.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^https://(?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(?::[0-9]+)?(?:[/?#]\\S*)?$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "CredentialProvider"
+        ],
+        "type": "object"
+      },
+      "PolicyInformationProviderConfigurations": {
+        "additionalProperties": false,
+        "description": "The policy information provider configurations on the policy engine, keyed by provider template id.",
+        "maxProperties": 7,
+        "patternProperties": {
+          "^[A-Za-z][A-Za-z0-9_]{0,47}$": {
+            "$ref": "#/definitions/PolicyInformationProviderConfiguration"
+          }
+        },
+        "type": "object"
+      },
+      "PolicyInformationProviderCredentialProvider": {
+        "additionalProperties": false,
+        "description": "The credential provider a policy information provider uses to authenticate outbound requests.",
+        "oneOf": [
+          {
+            "required": [
+              "ApiKey"
+            ]
+          },
+          {
+            "required": [
+              "Iam"
+            ]
+          }
+        ],
+        "properties": {
+          "ApiKey": {
+            "$ref": "#/definitions/ApiKeyCredentialProvider"
+          },
+          "Iam": {
+            "$ref": "#/definitions/IamCredentials"
+          }
+        },
+        "type": "object"
+      },
+      "PolicyInformationProviderSettings": {
+        "additionalProperties": false,
+        "description": "Customer-configurable provider settings. windowSize is managed by the service and cannot be specified.",
+        "maxProperties": 10,
+        "patternProperties": {
+          "^(?!windowSize$)[a-z][A-Za-z0-9]{0,63}$": {}
+        },
+        "type": "object"
       },
       "Tag": {
         "additionalProperties": false,
@@ -57,7 +145,13 @@
           "kms:DescribeKey",
           "kms:GenerateDataKey",
           "kms:CreateGrant",
-          "kms:Decrypt"
+          "kms:Decrypt",
+          "bedrock-agentcore:GetApiKeyCredentialProvider",
+          "bedrock-agentcore:CreateWorkloadIdentity",
+          "bedrock-agentcore:GetWorkloadIdentity",
+          "bedrock-agentcore:GetWorkloadAccessToken",
+          "bedrock-agentcore:GetResourceApiKey",
+          "secretsmanager:GetSecretValue"
         ]
       },
       "delete": {
@@ -65,7 +159,8 @@
           "bedrock-agentcore:DeletePolicyEngine",
           "bedrock-agentcore:GetPolicyEngine",
           "kms:Decrypt",
-          "kms:GenerateDataKey"
+          "kms:GenerateDataKey",
+          "bedrock-agentcore:DeleteWorkloadIdentity"
         ]
       },
       "list": {
@@ -84,12 +179,19 @@
       "update": {
         "permissions": [
           "bedrock-agentcore:UpdatePolicyEngine",
+          "bedrock-agentcore:DeleteWorkloadIdentity",
           "bedrock-agentcore:GetPolicyEngine",
           "bedrock-agentcore:TagResource",
           "bedrock-agentcore:UntagResource",
           "bedrock-agentcore:ListTagsForResource",
           "kms:Decrypt",
-          "kms:GenerateDataKey"
+          "kms:GenerateDataKey",
+          "bedrock-agentcore:GetApiKeyCredentialProvider",
+          "bedrock-agentcore:CreateWorkloadIdentity",
+          "bedrock-agentcore:GetWorkloadIdentity",
+          "bedrock-agentcore:GetWorkloadAccessToken",
+          "bedrock-agentcore:GetResourceApiKey",
+          "secretsmanager:GetSecretValue"
         ]
       }
     },
@@ -135,6 +237,10 @@
         "minLength": 12,
         "pattern": "^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$",
         "type": "string"
+      },
+      "PolicyInformationProviderConfiguration": {
+        "$ref": "#/definitions/PolicyInformationProviderConfigurations",
+        "description": "The policy information provider configurations associated with the policy engine, keyed by provider template id."
       },
       "Status": {
         "$ref": "#/definitions/PolicyEngineStatus",

@@ -8,6 +8,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Amplify/AppProperties](#awsamplifyappproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Amplify/BackendEnvironment@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Amplify/BackendEnvironmentProperties](#awsamplifybackendenvironmentproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Amplify/Branch@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -78,6 +86,14 @@
 * **Platform**: string
 * **Repository**: string
 * **Tags**: [Tag](#tag)[]
+
+## AWS.Amplify/BackendEnvironmentProperties
+### Properties
+* **AppId**: string (Required, Identifier): The ID of the Amplify app.
+* **BackendEnvironmentArn**: string (ReadOnly): The ARN of the backend environment.
+* **DeploymentArtifacts**: string: The name of the deployment artifacts.
+* **EnvironmentName**: string (Required, Identifier): The name of the backend environment.
+* **StackName**: string: The name of the AWS CloudFormation stack of the backend environment.
 
 ## AWS.Amplify/BranchProperties
 ### Properties

@@ -153,6 +153,13 @@
         "flags": 4,
         "description": "The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the alternating users strategy and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key aws/secretsmanager. CloudFormation grants the execution role for the Lambda rotation function Decrypt, DescribeKey, and GenerateDataKey permission to the key in this property."
       },
+      "PermissionsBoundaryArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 4,
+        "description": "The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function."
+      },
       "RotationLambdaName": {
         "type": {
           "$ref": "#/2"

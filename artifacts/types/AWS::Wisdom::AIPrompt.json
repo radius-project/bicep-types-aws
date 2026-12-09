@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Wisdom-AIPrompt",
   "type": "AWS::Wisdom::AIPrompt",
-  "time": "2026-11-19T15:42:15.874Z",
+  "time": "2026-12-06T23:57:39.424Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -14,7 +14,6 @@
       "/properties/ApiFormat",
       "/properties/AssistantId",
       "/properties/Name",
-      "/properties/Tags",
       "/properties/TemplateType",
       "/properties/Type"
     ],
@@ -156,7 +155,10 @@
       },
       "update": {
         "permissions": [
-          "wisdom:UpdateAIPrompt"
+          "wisdom:UpdateAIPrompt",
+          "wisdom:GetAIPrompt",
+          "wisdom:TagResource",
+          "wisdom:UntagResource"
         ]
       }
     },
@@ -235,13 +237,14 @@
     ],
     "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
     "tagging": {
-      "cloudFormationSystemTags": false,
+      "cloudFormationSystemTags": true,
       "permissions": [
-        "wisdom:TagResource"
+        "wisdom:TagResource",
+        "wisdom:UntagResource"
       ],
       "tagOnCreate": true,
       "tagProperty": "/properties/Tags",
-      "tagUpdatable": false,
+      "tagUpdatable": true,
       "taggable": true
     },
     "typeName": "AWS::Wisdom::AIPrompt"

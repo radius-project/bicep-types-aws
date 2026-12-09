@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Wisdom-KnowledgeBase",
   "type": "AWS::Wisdom::KnowledgeBase",
-  "time": "2026-10-20T21:57:25.874Z",
+  "time": "2026-12-06T23:16:50.371Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -14,8 +14,7 @@
       "/properties/KnowledgeBaseType",
       "/properties/Name",
       "/properties/ServerSideEncryptionConfiguration",
-      "/properties/SourceConfiguration",
-      "/properties/Tags"
+      "/properties/SourceConfiguration"
     ],
     "definitions": {
       "AppIntegrationsConfiguration": {
@@ -412,7 +411,11 @@
       },
       "update": {
         "permissions": [
-          "wisdom:GetKnowledgeBase"
+          "wisdom:GetKnowledgeBase",
+          "wisdom:UpdateKnowledgeBaseTemplateUri",
+          "wisdom:RemoveKnowledgeBaseTemplateUri",
+          "wisdom:TagResource",
+          "wisdom:UntagResource"
         ]
       }
     },
@@ -472,13 +475,14 @@
       "Name"
     ],
     "tagging": {
-      "cloudFormationSystemTags": false,
+      "cloudFormationSystemTags": true,
       "permissions": [
-        "wisdom:TagResource"
+        "wisdom:TagResource",
+        "wisdom:UntagResource"
       ],
       "tagOnCreate": true,
       "tagProperty": "/properties/Tags",
-      "tagUpdatable": false,
+      "tagUpdatable": true,
       "taggable": true
     },
     "typeName": "AWS::Wisdom::KnowledgeBase"

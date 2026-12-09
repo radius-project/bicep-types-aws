@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-EC2-Instance",
   "type": "AWS::EC2::Instance",
-  "time": "2026-02-19T00:13:51.595Z",
+  "time": "2026-12-04T17:07:51.492Z",
   "schema": {
     "$schema": "https://schema.cloudformation.us-east-1.amazonaws.com/provider.definition.schema.v1.json",
     "additionalProperties": false,
@@ -21,6 +21,7 @@
     ],
     "createOnlyProperties": [
       "/properties/AvailabilityZone",
+      "/properties/AvailabilityZoneId",
       "/properties/CpuOptions",
       "/properties/ElasticGpuSpecifications",
       "/properties/ElasticInferenceAccelerators",
@@ -109,6 +110,10 @@
           "SnapshotId": {
             "description": "The ID of the snapshot.",
             "type": "string"
+          },
+          "Throughput": {
+            "description": "The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.",
+            "type": "integer"
           },
           "VolumeSize": {
             "description": "The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.",
@@ -471,6 +476,10 @@
         "type": "object"
       }
     },
+    "deprecatedProperties": [
+      "/properties/ElasticGpuSpecifications",
+      "/properties/ElasticInferenceAccelerators"
+    ],
     "description": "Resource Type definition for AWS::EC2::Instance",
     "handlers": {
       "create": {
@@ -488,6 +497,7 @@
           "ec2:DescribeSecurityGroups",
           "ec2:DescribeVpcs",
           "ec2:DescribeInstanceAttribute",
+          "ec2:DescribeInstanceStatus",
           "ec2:DescribeInstanceCreditSpecifications",
           "ec2:DescribeLaunchTemplates",
           "ec2:DescribeLaunchTemplateVersions",
@@ -590,7 +600,11 @@
         "type": "string"
       },
       "AvailabilityZone": {
-        "description": "The Availability Zone of the instance.",
+        "description": "The Availability Zone of the instance. \n\nOn input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.",
+        "type": "string"
+      },
+      "AvailabilityZoneId": {
+        "description": "The ID of the Availability Zone of the instance. \n\nOn input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.",
         "type": "string"
       },
       "BlockDeviceMappings": {
@@ -888,7 +902,7 @@
     "writeOnlyProperties": [
       "/properties/BlockDeviceMappings/*/NoDevice",
       "/properties/BlockDeviceMappings/*/VirtualName",
-      "/properties/LicenseSpecification",
+      "/properties/LicenseSpecifications",
       "/properties/AdditionalInfo",
       "/properties/Ipv6AddressCount",
       "/properties/Ipv6Addresses",

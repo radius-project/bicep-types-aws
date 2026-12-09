@@ -543,5 +543,170 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.SNS/PlatformApplicationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.SNS/PlatformApplicationProperties",
+    "properties": {
+      "Name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 16,
+        "description": "The name of the application, unique within a platform in a region. Generated when left out."
+      },
+      "Platform": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The push notification service, such as APNS, APNS_SANDBOX, GCM (Firebase Cloud Messaging), or ADM (Amazon Device Messaging)."
+      },
+      "PlatformCredential": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 5,
+        "description": "The credential from the push notification service, such as the private key of an APNs certificate, the signing key of an APNs token, or the Firebase Cloud Messaging service account key in JSON. A secret: AWS never returns it. It can't be empty, and AWS keeps it until the application is deleted."
+      },
+      "PlatformPrincipal": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "The principal from the push notification service, such as the APNs SSL certificate, or the APNs signing key ID. Firebase Cloud Messaging has none. AWS never returns it. It can't be empty, except on GCM, and AWS keeps it until the application is deleted."
+      },
+      "ApplePlatformTeamID": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The Apple developer team ID, for APNs token credentials."
+      },
+      "ApplePlatformBundleID": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The bundle ID of the iOS app, for APNs token credentials."
+      },
+      "EventEndpointCreated": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the Amazon SNS topic that gets a notification when an endpoint is added to the application."
+      },
+      "EventEndpointDeleted": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the Amazon SNS topic that gets a notification when an endpoint is deleted from the application."
+      },
+      "EventEndpointUpdated": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the Amazon SNS topic that gets a notification when an endpoint of the application changes."
+      },
+      "EventDeliveryFailure": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the Amazon SNS topic that gets a notification when a direct publish to an endpoint of the application fails permanently."
+      },
+      "SuccessFeedbackRoleArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the IAM role Amazon SNS uses to log successful deliveries to Amazon CloudWatch Logs."
+      },
+      "FailureFeedbackRoleArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the IAM role Amazon SNS uses to log failed deliveries to Amazon CloudWatch Logs."
+      },
+      "SuccessFeedbackSampleRate": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The percentage of successful deliveries to log, from 0 to 100. AWS can't clear it once set."
+      },
+      "PlatformApplicationArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The ARN of the application."
+      },
+      "Enabled": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "Whether Amazon SNS sends to the application's endpoints, true or false. Amazon SNS turns it off when the push notification service rejects the credentials."
+      },
+      "AuthenticationMethod": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "How the application authenticates with the push notification service: Token or Certificate for APNs, and Token or Key for Firebase Cloud Messaging."
+      },
+      "AppleCertificateExpirationDate": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "When the APNs certificate expires, for APNs certificate credentials."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.SNS/PlatformApplication",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/34"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.SNS/PlatformApplication@default",
+    "body": {
+      "$ref": "#/35"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

@@ -13474,8 +13474,85 @@
   },
   {
     "$type": "ObjectType",
+    "name": "ApiKeyCredentialProvider",
+    "properties": {
+      "Arn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The ARN of the API key credential provider."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "IamCredentials",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
     "name": "PolicyEngineStatus",
     "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PolicyInformationProviderConfiguration",
+    "properties": {
+      "CredentialProvider": {
+        "type": {
+          "$ref": "#/791"
+        },
+        "flags": 1
+      },
+      "Settings": {
+        "type": {
+          "$ref": "#/792"
+        },
+        "flags": 0
+      },
+      "Url": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "The HTTPS endpoint the policy information provider calls."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PolicyInformationProviderConfigurations",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/789"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PolicyInformationProviderCredentialProvider",
+    "properties": {
+      "ApiKey": {
+        "type": {
+          "$ref": "#/786"
+        },
+        "flags": 0
+      },
+      "Iam": {
+        "type": {
+          "$ref": "#/787"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PolicyInformationProviderSettings",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/137"
+    }
   },
   {
     "$type": "ObjectType",
@@ -13508,7 +13585,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/787"
+      "$ref": "#/793"
     }
   },
   {
@@ -13557,6 +13634,13 @@
         "flags": 2,
         "description": "The unique identifier for the policy engine"
       },
+      "PolicyInformationProviderConfiguration": {
+        "type": {
+          "$ref": "#/790"
+        },
+        "flags": 0,
+        "description": "The policy information provider configurations associated with the policy engine, keyed by provider template id."
+      },
       "Status": {
         "type": {
           "$ref": "#/3"
@@ -13566,14 +13650,14 @@
       },
       "StatusReasons": {
         "type": {
-          "$ref": "#/789"
+          "$ref": "#/795"
         },
         "flags": 2,
         "description": "Additional information about the policy engine status"
       },
       "Tags": {
         "type": {
-          "$ref": "#/790"
+          "$ref": "#/796"
         },
         "flags": 0,
         "description": "A list of tags to assign to the policy engine."
@@ -13607,7 +13691,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/791"
+          "$ref": "#/797"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -13618,7 +13702,7 @@
     "$type": "ResourceType",
     "name": "AWS.BedrockAgentCore/PolicyEngine@default",
     "body": {
-      "$ref": "#/792"
+      "$ref": "#/798"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -13687,7 +13771,7 @@
       },
       "Resource": {
         "type": {
-          "$ref": "#/795"
+          "$ref": "#/801"
         },
         "flags": 1,
         "description": "The resource information that provides context for policy generation."
@@ -13701,7 +13785,7 @@
       },
       "StatusReasons": {
         "type": {
-          "$ref": "#/796"
+          "$ref": "#/802"
         },
         "flags": 2,
         "description": "Additional information about the generation status."
@@ -13735,7 +13819,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/797"
+          "$ref": "#/803"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -13746,7 +13830,7 @@
     "$type": "ResourceType",
     "name": "AWS.BedrockAgentCore/PolicyGeneration@default",
     "body": {
-      "$ref": "#/798"
+      "$ref": "#/804"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -13795,7 +13879,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/801"
+          "$ref": "#/807"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -13806,7 +13890,7 @@
     "$type": "ResourceType",
     "name": "AWS.BedrockAgentCore/ResourcePolicy@default",
     "body": {
-      "$ref": "#/802"
+      "$ref": "#/808"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -13827,13 +13911,13 @@
     "properties": {
       "CodeConfiguration": {
         "type": {
-          "$ref": "#/829"
+          "$ref": "#/837"
         },
         "flags": 0
       },
       "ContainerConfiguration": {
         "type": {
-          "$ref": "#/830"
+          "$ref": "#/838"
         },
         "flags": 0
       }
@@ -13895,13 +13979,13 @@
     "properties": {
       "HostingEnvironments": {
         "type": {
-          "$ref": "#/892"
+          "$ref": "#/909"
         },
         "flags": 0
       },
       "WorkloadIdentities": {
         "type": {
-          "$ref": "#/893"
+          "$ref": "#/910"
         },
         "flags": 0
       }
@@ -13913,7 +13997,7 @@
     "properties": {
       "CustomJWTAuthorizer": {
         "type": {
-          "$ref": "#/834"
+          "$ref": "#/845"
         },
         "flags": 0
       }
@@ -13931,7 +14015,7 @@
       },
       "ClaimMatchValue": {
         "type": {
-          "$ref": "#/826"
+          "$ref": "#/834"
         },
         "flags": 1
       }
@@ -13943,7 +14027,7 @@
     "properties": {
       "Warmup": {
         "type": {
-          "$ref": "#/853"
+          "$ref": "#/864"
         },
         "flags": 0
       }
@@ -13963,6 +14047,12 @@
           "$ref": "#/3"
         },
         "flags": 1
+      },
+      "OperatingSystemConfiguration": {
+        "type": {
+          "$ref": "#/874"
+        },
+        "flags": 0
       }
     }
   },
@@ -13991,6 +14081,29 @@
   },
   {
     "$type": "ObjectType",
+    "name": "CertificateConfiguration",
+    "properties": {
+      "S3": {
+        "type": {
+          "$ref": "#/889"
+        },
+        "flags": 0
+      },
+      "SecretsManager": {
+        "type": {
+          "$ref": "#/893"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CertificateConfigurationsList",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
     "name": "ClaimMatchOperator",
     "properties": {}
   },
@@ -14006,7 +14119,7 @@
       },
       "MatchValueStringList": {
         "type": {
-          "$ref": "#/894"
+          "$ref": "#/912"
         },
         "flags": 0
       }
@@ -14023,7 +14136,7 @@
     "properties": {
       "S3": {
         "type": {
-          "$ref": "#/877"
+          "$ref": "#/892"
         },
         "flags": 0
       }
@@ -14035,13 +14148,13 @@
     "properties": {
       "Code": {
         "type": {
-          "$ref": "#/828"
+          "$ref": "#/836"
         },
         "flags": 1
       },
       "EntryPoint": {
         "type": {
-          "$ref": "#/895"
+          "$ref": "#/913"
         },
         "flags": 1
       },
@@ -14067,6 +14180,28 @@
   },
   {
     "$type": "ObjectType",
+    "name": "CpuArchitecture",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CpuConfiguration",
+    "properties": {
+      "Architecture": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CpuConfigurations",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
     "name": "CreatedAt",
     "properties": {}
   },
@@ -14076,7 +14211,7 @@
     "properties": {
       "AuthorizingClaimMatchValue": {
         "type": {
-          "$ref": "#/819"
+          "$ref": "#/825"
         },
         "flags": 1
       },
@@ -14105,31 +14240,37 @@
     "properties": {
       "AllowedAudience": {
         "type": {
-          "$ref": "#/897"
+          "$ref": "#/916"
         },
         "flags": 0
       },
       "AllowedClients": {
         "type": {
-          "$ref": "#/898"
+          "$ref": "#/917"
         },
         "flags": 0
       },
       "AllowedScopes": {
         "type": {
-          "$ref": "#/899"
+          "$ref": "#/918"
         },
         "flags": 0
       },
       "AllowedWorkloadConfiguration": {
         "type": {
-          "$ref": "#/817"
+          "$ref": "#/823"
+        },
+        "flags": 0
+      },
+      "CertificateConfigurations": {
+        "type": {
+          "$ref": "#/919"
         },
         "flags": 0
       },
       "CustomClaims": {
         "type": {
-          "$ref": "#/900"
+          "$ref": "#/920"
         },
         "flags": 0
       },
@@ -14141,13 +14282,13 @@
       },
       "PrivateEndpoint": {
         "type": {
-          "$ref": "#/863"
+          "$ref": "#/876"
         },
         "flags": 0
       },
       "PrivateEndpointOverrides": {
         "type": {
-          "$ref": "#/901"
+          "$ref": "#/921"
         },
         "flags": 0
       }
@@ -14215,31 +14356,31 @@
     "properties": {
       "CapacityProviderVolume": {
         "type": {
-          "$ref": "#/823"
+          "$ref": "#/829"
         },
         "flags": 0
       },
       "EfsAccessPoint": {
         "type": {
-          "$ref": "#/838"
+          "$ref": "#/849"
         },
         "flags": 0
       },
       "S3BucketMount": {
         "type": {
-          "$ref": "#/874"
+          "$ref": "#/888"
         },
         "flags": 0
       },
       "S3FilesAccessPoint": {
         "type": {
-          "$ref": "#/876"
+          "$ref": "#/891"
         },
         "flags": 0
       },
       "SessionStorage": {
         "type": {
-          "$ref": "#/881"
+          "$ref": "#/897"
         },
         "flags": 0
       }
@@ -14333,7 +14474,7 @@
     "properties": {
       "Action": {
         "type": {
-          "$ref": "#/854"
+          "$ref": "#/865"
         },
         "flags": 1
       }
@@ -14345,7 +14486,7 @@
     "properties": {
       "HttpPost": {
         "type": {
-          "$ref": "#/848"
+          "$ref": "#/859"
         },
         "flags": 1
       }
@@ -14355,6 +14496,18 @@
     "$type": "ObjectType",
     "name": "LifecycleHookPath",
     "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "LinuxOperatingSystemConfiguration",
+    "properties": {
+      "PrivilegeMode": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      }
+    }
   },
   {
     "$type": "ObjectType",
@@ -14376,21 +14529,21 @@
       },
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/905"
+          "$ref": "#/925"
         },
         "flags": 0,
         "description": "The security group IDs"
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/906"
+          "$ref": "#/926"
         },
         "flags": 1,
         "description": "The subnet IDs"
       },
       "Tags": {
         "type": {
-          "$ref": "#/907"
+          "$ref": "#/927"
         },
         "flags": 0,
         "description": "Tags to apply to the managed VPC Lattice resource gateway"
@@ -14431,7 +14584,7 @@
       },
       "NetworkModeConfig": {
         "type": {
-          "$ref": "#/885"
+          "$ref": "#/901"
         },
         "flags": 0
       }
@@ -14441,6 +14594,18 @@
     "$type": "ObjectType",
     "name": "NetworkMode",
     "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "OperatingSystemConfiguration",
+    "properties": {
+      "Linux": {
+        "type": {
+          "$ref": "#/867"
+        },
+        "flags": 0
+      }
+    }
   },
   {
     "$type": "ObjectType",
@@ -14465,7 +14630,7 @@
       },
       "PrivateEndpoint": {
         "type": {
-          "$ref": "#/863"
+          "$ref": "#/876"
         },
         "flags": 1
       }
@@ -14474,6 +14639,11 @@
   {
     "$type": "ObjectType",
     "name": "PrivateEndpointOverridesList",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PrivilegeMode",
     "properties": {}
   },
   {
@@ -14492,7 +14662,7 @@
     "properties": {
       "RequestHeaderAllowlist": {
         "type": {
-          "$ref": "#/911"
+          "$ref": "#/931"
         },
         "flags": 0
       }
@@ -14532,7 +14702,7 @@
     "properties": {
       "Build": {
         "type": {
-          "$ref": "#/820"
+          "$ref": "#/826"
         },
         "flags": 0
       }
@@ -14575,6 +14745,26 @@
         },
         "flags": 0,
         "description": "Region of the S3 bucket. Defaults to the runtime's region"
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "S3CertificateConfiguration",
+    "properties": {
+      "BucketOwnerAccountId": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket"
+      },
+      "Uri": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The URI of the Amazon S3 object that contains the PEM-encoded certificate"
       }
     }
   },
@@ -14625,6 +14815,19 @@
         },
         "flags": 0,
         "description": "S3 object version ID"
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "SecretsManagerCertificateConfiguration",
+    "properties": {
+      "SecretArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate"
       }
     }
   },
@@ -14687,13 +14890,13 @@
     "properties": {
       "SecurityGroups": {
         "type": {
-          "$ref": "#/915"
+          "$ref": "#/935"
         },
         "flags": 1
       },
       "Subnets": {
         "type": {
-          "$ref": "#/916"
+          "$ref": "#/936"
         },
         "flags": 1
       }
@@ -14722,28 +14925,9 @@
     }
   },
   {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/3"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/3"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/3"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/846"
-    }
+    "$type": "ObjectType",
+    "name": "WorkloadIdentityTemplateArn",
+    "properties": {}
   },
   {
     "$type": "ArrayType",
@@ -14766,7 +14950,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/832"
+      "$ref": "#/857"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/831"
     }
   },
   {
@@ -14784,25 +14980,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/3"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/832"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/864"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/3"
+      "$ref": "#/840"
     }
   },
   {
@@ -14814,7 +14992,55 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/846"
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/831"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/843"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/877"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/854"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/857"
     }
   },
   {
@@ -14846,7 +15072,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/864"
+      "$ref": "#/877"
     }
   },
   {
@@ -14864,7 +15090,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/869"
+      "$ref": "#/883"
     }
   },
   {
@@ -14904,13 +15130,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/843"
+      "$ref": "#/840"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/869"
+      "$ref": "#/854"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/883"
     }
   },
   {
@@ -14926,7 +15158,7 @@
       },
       "AgentRuntimeArtifact": {
         "type": {
-          "$ref": "#/806"
+          "$ref": "#/812"
         },
         "flags": 1,
         "description": "The artifact of the agent"
@@ -14954,17 +15186,24 @@
       },
       "AuthorizerConfiguration": {
         "type": {
-          "$ref": "#/818"
+          "$ref": "#/824"
         },
         "flags": 0,
         "description": "Authorizer configuration for the agent runtime"
       },
       "CapacityProviderConfiguration": {
         "type": {
-          "$ref": "#/822"
+          "$ref": "#/828"
         },
         "flags": 0,
         "description": "Capacity provider configuration for the agent runtime"
+      },
+      "CpuConfigurations": {
+        "type": {
+          "$ref": "#/939"
+        },
+        "flags": 0,
+        "description": "CPU configurations for the agent runtime"
       },
       "CreatedAt": {
         "type": {
@@ -14982,7 +15221,7 @@
       },
       "EnvironmentVariables": {
         "type": {
-          "$ref": "#/842"
+          "$ref": "#/853"
         },
         "flags": 0,
         "description": "Environment variables for the agent runtime"
@@ -14996,14 +15235,14 @@
       },
       "FilesystemConfigurations": {
         "type": {
-          "$ref": "#/919"
+          "$ref": "#/940"
         },
         "flags": 0,
         "description": "Filesystem configurations for the agent runtime"
       },
       "HooksConfiguration": {
         "type": {
-          "$ref": "#/873"
+          "$ref": "#/887"
         },
         "flags": 0,
         "description": "Lifecycle hooks for the agent runtime"
@@ -15017,14 +15256,14 @@
       },
       "LifecycleConfiguration": {
         "type": {
-          "$ref": "#/852"
+          "$ref": "#/863"
         },
         "flags": 0,
         "description": "Lifecycle configuration for managing runtime sessions"
       },
       "NetworkConfiguration": {
         "type": {
-          "$ref": "#/860"
+          "$ref": "#/872"
         },
         "flags": 0,
         "description": "Network access configuration for the Agent"
@@ -15045,14 +15284,14 @@
       },
       "RequestHeaderConfiguration": {
         "type": {
-          "$ref": "#/868"
+          "$ref": "#/882"
         },
         "flags": 0,
         "description": "Configuration for HTTP request headers"
       },
       "ResourceConfigurations": {
         "type": {
-          "$ref": "#/920"
+          "$ref": "#/941"
         },
         "flags": 0,
         "description": "Resource configurations for the agent runtime"
@@ -15073,16 +15312,22 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/884"
+          "$ref": "#/900"
         },
         "flags": 0
       },
       "WorkloadIdentityDetails": {
         "type": {
-          "$ref": "#/888"
+          "$ref": "#/904"
         },
         "flags": 2,
         "description": "Workload identity details for the agent"
+      },
+      "WorkloadIdentityTemplateArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
       }
     }
   },
@@ -15106,7 +15351,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/921"
+          "$ref": "#/942"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -15117,7 +15362,7 @@
     "$type": "ResourceType",
     "name": "AWS.BedrockAgentCore/Runtime@default",
     "body": {
-      "$ref": "#/922"
+      "$ref": "#/943"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -15269,7 +15514,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/933"
+          "$ref": "#/954"
         },
         "flags": 0
       },
@@ -15302,7 +15547,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/935"
+          "$ref": "#/956"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -15313,7 +15558,7 @@
     "$type": "ResourceType",
     "name": "AWS.BedrockAgentCore/RuntimeEndpoint@default",
     "body": {
-      "$ref": "#/936"
+      "$ref": "#/957"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -15355,7 +15600,7 @@
       },
       "KmsConfiguration": {
         "type": {
-          "$ref": "#/938"
+          "$ref": "#/959"
         },
         "flags": 2,
         "description": "The KMS configuration for the token vault."
@@ -15396,7 +15641,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/940"
+          "$ref": "#/961"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -15407,7 +15652,7 @@
     "$type": "ResourceType",
     "name": "AWS.BedrockAgentCore/TokenVault@default",
     "body": {
-      "$ref": "#/941"
+      "$ref": "#/962"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -15443,7 +15688,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/943"
+      "$ref": "#/964"
     }
   },
   {
@@ -15452,7 +15697,7 @@
     "properties": {
       "AllowedResourceOauth2ReturnUrls": {
         "type": {
-          "$ref": "#/945"
+          "$ref": "#/966"
         },
         "flags": 0,
         "description": "The list of allowed OAuth2 return URLs for resources associated with this workload identity."
@@ -15480,7 +15725,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/946"
+          "$ref": "#/967"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -15514,7 +15759,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/947"
+          "$ref": "#/968"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -15525,7 +15770,7 @@
     "$type": "ResourceType",
     "name": "AWS.BedrockAgentCore/WorkloadIdentity@default",
     "body": {
-      "$ref": "#/948"
+      "$ref": "#/969"
     },
     "readableScopes": 0,
     "writableScopes": 0

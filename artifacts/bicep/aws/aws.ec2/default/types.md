@@ -1736,7 +1736,12 @@ Client route enforcement works by monitoring the route table of a connected devi
 ### Properties
 * **AdditionalInfo**: string (WriteOnly): This property is reserved for internal use. If you use it, the stack fails with this error: Bad property set: [Testing this property] (Service: AmazonEC2; Status Code: 400; Error Code: InvalidParameterCombination; Request ID: 0XXXXXX-49c7-4b40-8bcc-76885dcXXXXX).
 * **Affinity**: string: Indicates whether the instance is associated with a dedicated host. If you want the instance to always restart on the same host on which it was launched, specify host. If you want the instance to restart on any available host, but try to launch onto the last host it ran on (on a best-effort basis), specify default.
-* **AvailabilityZone**: string: The Availability Zone of the instance.
+* **AvailabilityZone**: string: The Availability Zone of the instance. 
+
+On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+* **AvailabilityZoneId**: string: The ID of the Availability Zone of the instance. 
+
+On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
 * **BlockDeviceMappings**: [BlockDeviceMapping](#blockdevicemapping)[]: The block device mapping entries that defines the block devices to attach to the instance at launch.
 * **CpuOptions**: [Instance_CpuOptions](#instancecpuoptions): The CPU options for the instance.
 * **CreditSpecification**: [Instance_CreditSpecification](#instancecreditspecification): The credit option for CPU usage of the burstable performance instance. Valid values are standard and unlimited.
@@ -1758,7 +1763,7 @@ Client route enforcement works by monitoring the route table of a connected devi
 * **KernelId**: string: The ID of the kernel.
 * **KeyName**: string: The name of the key pair.
 * **LaunchTemplate**: [Instance_LaunchTemplateSpecification](#instancelaunchtemplatespecification) (WriteOnly): The launch template to use to launch the instances.
-* **LicenseSpecifications**: [LicenseSpecification](#licensespecification)[]: The license configurations.
+* **LicenseSpecifications**: [LicenseSpecification](#licensespecification)[] (WriteOnly): The license configurations.
 * **MetadataOptions**: [Instance_MetadataOptions](#instancemetadataoptions): The metadata options for the instance
 * **Monitoring**: bool: Specifies whether detailed monitoring is enabled for the instance.
 * **NetworkInterfaces**: [NetworkInterface](#networkinterface)[]: The network interfaces to associate with the instance.
@@ -3009,8 +3014,10 @@ Use this for ICMP and any protocol that uses ports.
 
 ## AWS.EC2/VPCEncryptionControlProperties
 ### Properties
+* **ApiGatewayV2ExclusionInput**: string (WriteOnly): Used to enable or disable API Gateway V2 exclusion
 * **EgressOnlyInternetGatewayExclusionInput**: string (WriteOnly): Used to enable or disable EIGW exclusion
 * **ElasticFileSystemExclusionInput**: string (WriteOnly): Used to enable or disable EFS exclusion
+* **GlobalAcceleratorExclusionInput**: string (WriteOnly): Used to enable or disable Global Accelerator exclusion
 * **InternetGatewayExclusionInput**: string (WriteOnly): Used to enable or disable IGW exclusion
 * **LambdaExclusionInput**: string (WriteOnly): Used to enable or disable Lambda exclusion
 * **Mode**: string: The VPC encryption control mode, either monitor or enforce.
@@ -3072,6 +3079,7 @@ Use this for ICMP and any protocol that uses ports.
 * **SubnetIds**: string[]: The IDs of the subnets in which to create endpoint network interfaces. You must specify this property for an interface endpoint or a Gateway Load Balancer endpoint. You can't specify this property for a gateway endpoint. For a Gateway Load Balancer endpoint, you can specify only one subnet.
 * **Tags**: [Tag](#tag)[]: The tags to associate with the endpoint.
 * **VpcEndpointType**: string: The type of endpoint.
+ For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
  Default: Gateway
 * **VpcId**: string (Required): The ID of the VPC.
 
@@ -3464,6 +3472,7 @@ Use this for ICMP and any protocol that uses ports.
 * **Iops**: int: The number of I/O operations per second (IOPS). For gp3, io1, and io2 volumes, this represents the number of IOPS that are provisioned for the volume. For gp2 volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.
 * **KmsKeyId**: string: The identifier of the AWS Key Management Service (AWS KMS) customer managed CMK to use for Amazon EBS encryption. If KmsKeyId is specified, the encrypted state must be true. If the encrypted state is true but you do not specify KmsKeyId, your AWS managed CMK for EBS is used.
 * **SnapshotId**: string: The ID of the snapshot.
+* **Throughput**: int: The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
 * **VolumeSize**: int: The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
 * **VolumeType**: string: The volume type.
 
@@ -4765,8 +4774,10 @@ Use this for ICMP and any protocol that uses ports.
 
 ## ResourceExclusions
 ### Properties
+* **ApiGatewayV2**: [VpcEncryptionControlExclusion](#vpcencryptioncontrolexclusion) (ReadOnly)
 * **EgressOnlyInternetGateway**: [VpcEncryptionControlExclusion](#vpcencryptioncontrolexclusion) (ReadOnly)
 * **ElasticFileSystem**: [VpcEncryptionControlExclusion](#vpcencryptioncontrolexclusion) (ReadOnly)
+* **GlobalAccelerator**: [VpcEncryptionControlExclusion](#vpcencryptioncontrolexclusion) (ReadOnly)
 * **InternetGateway**: [VpcEncryptionControlExclusion](#vpcencryptioncontrolexclusion) (ReadOnly)
 * **Lambda**: [VpcEncryptionControlExclusion](#vpcencryptioncontrolexclusion) (ReadOnly)
 * **NatGateway**: [VpcEncryptionControlExclusion](#vpcencryptioncontrolexclusion) (ReadOnly)
@@ -5704,6 +5715,16 @@ Use this for ICMP and any protocol that uses ports.
 ### Properties
 * **State**: string (ReadOnly): The current state of the exclusion configuration.
 * **StateMessage**: string (ReadOnly): A message providing additional information about the exclusion state.
+
+## VpcEncryptionControlExclusion
+### Properties
+* **State**: string (ReadOnly)
+* **StateMessage**: string (ReadOnly)
+
+## VpcEncryptionControlExclusion
+### Properties
+* **State**: string (ReadOnly)
+* **StateMessage**: string (ReadOnly)
 
 ## VpcEncryptionControlExclusion
 ### Properties

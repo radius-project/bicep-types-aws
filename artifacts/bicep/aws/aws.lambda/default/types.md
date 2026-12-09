@@ -72,6 +72,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Lambda/LayerVersionPermissionProperties](#awslambdalayerversionpermissionproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Lambda/Microvm@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Lambda/MicrovmProperties](#awslambdamicrovmproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Lambda/MicrovmImage@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -397,6 +405,23 @@
 * **Tags**: [Tag](#tag)[]: Key-value pairs to associate with the MicroVM image for organization and management.
 * **UpdatedAt**: string (ReadOnly): Timestamp when the MicroVM image was updated.
 
+## AWS.Lambda/MicrovmProperties
+### Properties
+* **EgressNetworkConnectors**: string[]: The ARNs of the network connectors the MicroVM can reach out through.
+* **Endpoint**: string (ReadOnly): The HTTPS endpoint of the MicroVM.
+* **ExecutionRoleArn**: string: The ARN of the IAM role the MicroVM assumes while it runs.
+* **IdlePolicy**: [IdlePolicy](#idlepolicy)
+* **ImageArn**: string (ReadOnly): The ARN of the image the MicroVM runs.
+* **ImageIdentifier**: string (Required): The name or ARN of the MicroVM image to run. AWS reports it as the image's ARN.
+* **ImageVersion**: string: The version of the image to run. AWS picks one when the template leaves it out.
+* **IngressNetworkConnectors**: string[]: The ARNs of the network connectors that let traffic reach the MicroVM.
+* **Logging**: [Logging](#logging) (WriteOnly)
+* **MaximumDurationInSeconds**: int (Required): How long, in seconds, the MicroVM can exist before AWS terminates it. Radius requires it: a lost create is sent again with the same client token, and AWS doesn't document how long it keeps a token or what it does when the other values differ. If AWS runs a second MicroVM then, the duration ends the one Radius no longer tracks.
+* **MicrovmId**: string (ReadOnly, Identifier): The ID of the MicroVM, which AWS assigns.
+* **RunHookPayload**: string (WriteOnly): Data for this MicroVM that AWS sends as the body of the image's /run hook, such as a session ID or a secret reference.
+* **State**: string (ReadOnly): The MicroVM's state.
+* **StateReason**: string (ReadOnly): Why the MicroVM is in its state.
+
 ## AWS.Lambda/NetworkConnectorProperties
 ### Properties
 * **Arn**: string (ReadOnly, Identifier)
@@ -574,6 +599,11 @@
 * **LogGroup**: string
 * **LogStream**: string
 
+## CloudWatchLogging
+### Properties
+* **LogGroup**: string
+* **LogStream**: string
+
 ## Code
 ### Properties
 * **ImageUri**: string (WriteOnly): URI of a [container image](https://docs.aws.amazon.com/lambda/latest/dg/lambda-images.html) in the Amazon ECR registry.
@@ -714,6 +744,12 @@
 * **MicrovmImageHooks**: [MicrovmImageHooks](#microvmimagehooks)
 * **Port**: int
 
+## IdlePolicy
+### Properties
+* **AutoResumeEnabled**: bool (Required): Whether a suspended MicroVM resumes when it receives a request.
+* **MaxIdleDurationSeconds**: int (Required): How long, in seconds, the MicroVM can be idle before AWS suspends it.
+* **SuspendedDurationSeconds**: int (Required): How long, in seconds, the MicroVM can stay suspended before AWS terminates it.
+
 ## ImageConfig
 ### Properties
 * **Command**: string[]: Specifies parameters that you want to pass in with ENTRYPOINT. You can specify a maximum of 1,500 parameters in the list.
@@ -731,6 +767,11 @@
 * **CapacityProviderArn**: string (Required): The Amazon Resource Name (ARN) of the capacity provider.
 * **ExecutionEnvironmentMemoryGiBPerVCpu**: int: The amount of memory in GiB allocated per vCPU for execution environments.
 * **PerExecutionEnvironmentMaxConcurrency**: int: The maximum number of concurrent executions that can run on each execution environment.
+
+## Logging
+### Properties
+* **CloudWatch**: [CloudWatchLogging](#cloudwatchlogging)
+* **Disabled**: [Microvm_Disabled](#microvmdisabled)
 
 ## Logging
 ### Properties
@@ -762,6 +803,9 @@
   +  ``KafkaMetrics`` (Amazon MSK and self-managed Apache Kafka) to receive metrics related to the Kafka consumers from your event source mapping.
   
   For more information about these metrics, see [Event source mapping metrics](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html#event-source-mapping-metrics).
+
+## Microvm_Disabled
+### Properties
 
 ## MicrovmHooks
 ### Properties

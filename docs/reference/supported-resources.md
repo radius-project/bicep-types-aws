@@ -36,6 +36,7 @@
 | **[AWS::AmazonMQ::Broker](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.amazonmq/default/types.md)** |  |
 | **[AWS::AmazonMQ::Configuration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.amazonmq/default/types.md)** |  |
 | **[AWS::Amplify::App](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.amplify/default/types.md)** |  |
+| **[AWS::Amplify::BackendEnvironment](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.amplify/default/types.md)** |  |
 | **[AWS::Amplify::Branch](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.amplify/default/types.md)** |  |
 | **[AWS::Amplify::Domain](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.amplify/default/types.md)** |  |
 | **[AWS::Amplify::Jobs](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.amplify/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
@@ -304,6 +305,7 @@
 | **[AWS::Chime::VoiceConnectorOrigination](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.chime/default/types.md)** |  |
 | **[AWS::Chime::VoiceConnectorStreamingConfiguration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.chime/default/types.md)** |  |
 | **[AWS::Chime::VoiceConnectorTermination](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.chime/default/types.md)** |  |
+| **[AWS::Chime::VoiceConnectorTerminationCredentials](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.chime/default/types.md)** |  |
 | **[AWS::CleanRooms::AnalysisTemplate](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cleanrooms/default/types.md)** |  |
 | **[AWS::CleanRooms::Collaboration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cleanrooms/default/types.md)** |  |
 | **[AWS::CleanRooms::ConfiguredAudienceModelAssociation](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cleanrooms/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
@@ -386,6 +388,7 @@
 | **[AWS::CloudWatch::InsightRule](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cloudwatch/default/types.md)** |  |
 | **[AWS::CloudWatch::Integration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cloudwatch/default/types.md)** |  |
 | **[AWS::CloudWatch::LogAlarm](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cloudwatch/default/types.md)** |  |
+| **[AWS::CloudWatch::ManagedInsightRule](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cloudwatch/default/types.md)** |  |
 | **[AWS::CloudWatch::MetricDataQueryDefinition](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cloudwatch/default/types.md)** |  |
 | **[AWS::CloudWatch::MetricStream](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cloudwatch/default/types.md)** |  |
 | **[AWS::CloudWatch::OTelEnrichment](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.cloudwatch/default/types.md)** |  |
@@ -487,6 +490,7 @@
 | **[AWS::Connect::Metric](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connect/default/types.md)** |  |
 | **[AWS::Connect::Notification](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connect/default/types.md)** |  |
 | **[AWS::Connect::PhoneNumber](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connect/default/types.md)** |  |
+| **[AWS::Connect::PhoneNumberContactFlowAssociation](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connect/default/types.md)** |  |
 | **[AWS::Connect::PredefinedAttribute](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connect/default/types.md)** |  |
 | **[AWS::Connect::Prompt](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connect/default/types.md)** |  |
 | **[AWS::Connect::Queue](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connect/default/types.md)** |  |
@@ -508,6 +512,8 @@
 | **[AWS::Connect::Workspace](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connect/default/types.md)** |  |
 | **[AWS::ConnectCampaigns::Campaign](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connectcampaigns/default/types.md)** |  |
 | **[AWS::ConnectCampaignsV2::Campaign](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connectcampaignsv2/default/types.md)** |  |
+| **[AWS::ConnectCampaignsV2::InstanceIntegration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connectcampaignsv2/default/types.md)** |  |
+| **[AWS::ConnectCampaignsV2::InstanceOnboarding](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.connectcampaignsv2/default/types.md)** | This resource type can only be created and deleted. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#create-and-delete-only-resource-types) for more information. |
 | **[AWS::ControlCatalog::CommonControl](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.controlcatalog/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
 | **[AWS::ControlCatalog::Control](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.controlcatalog/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
 | **[AWS::ControlCatalog::Objective](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.controlcatalog/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
@@ -653,6 +659,7 @@
 | **[AWS::DocDB::GlobalCluster](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.docdb/default/types.md)** |  |
 | **[AWS::DocDBElastic::Cluster](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.docdbelastic/default/types.md)** |  |
 | **[AWS::DocDBElastic::ClusterSnapshot](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.docdbelastic/default/types.md)** |  |
+| **[AWS::DynamoDB::Backup](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.dynamodb/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
 | **[AWS::DynamoDB::Export](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.dynamodb/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
 | **[AWS::DynamoDB::GlobalTable](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.dynamodb/default/types.md)** |  |
 | **[AWS::DynamoDB::Stream](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.dynamodb/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
@@ -995,6 +1002,7 @@
 | **[AWS::Glue::UserDefinedFunction](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.glue/default/types.md)** |  |
 | **[AWS::Glue::Workflow](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.glue/default/types.md)** |  |
 | **[AWS::Grafana::Workspace](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.grafana/default/types.md)** |  |
+| **[AWS::Grafana::WorkspaceServiceAccount](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.grafana/default/types.md)** |  |
 | **[AWS::GreengrassV2::Component](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.greengrassv2/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
 | **[AWS::GreengrassV2::ComponentVersion](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.greengrassv2/default/types.md)** |  |
 | **[AWS::GreengrassV2::CoreDevice](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.greengrassv2/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
@@ -1186,6 +1194,7 @@
 | **[AWS::Lambda::Function](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.lambda/default/types.md)** |  |
 | **[AWS::Lambda::LayerVersion](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.lambda/default/types.md)** | This resource type can only be created and deleted. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#create-and-delete-only-resource-types) for more information. |
 | **[AWS::Lambda::LayerVersionPermission](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.lambda/default/types.md)** | This resource type can only be created and deleted. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#create-and-delete-only-resource-types) for more information. |
+| **[AWS::Lambda::Microvm](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.lambda/default/types.md)** |  |
 | **[AWS::Lambda::MicrovmImage](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.lambda/default/types.md)** |  |
 | **[AWS::Lambda::NetworkConnector](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.lambda/default/types.md)** |  |
 | **[AWS::Lambda::Permission](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.lambda/default/types.md)** | This resource type can only be created and deleted. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#create-and-delete-only-resource-types) for more information. |
@@ -1447,7 +1456,12 @@
 | **[AWS::OpenSearchServerless::VpcEndpoint](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchserverless/default/types.md)** |  |
 | **[AWS::OpenSearchService::Application](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchservice/default/types.md)** |  |
 | **[AWS::OpenSearchService::Domain](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchservice/default/types.md)** |  |
+| **[AWS::OpenSearchService::OutboundConnection](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchservice/default/types.md)** |  |
+| **[AWS::OpenSearchService::Package](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchservice/default/types.md)** |  |
+| **[AWS::OpenSearchService::PackageAssociation](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchservice/default/types.md)** |  |
 | **[AWS::OpenSearchService::ReplicationPeer](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchservice/default/types.md)** | This resource type can only be created and deleted. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#create-and-delete-only-resource-types) for more information. |
+| **[AWS::OpenSearchService::VpcEndpoint](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchservice/default/types.md)** |  |
+| **[AWS::OpenSearchService::VpcEndpointAccess](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.opensearchservice/default/types.md)** |  |
 | **[AWS::Organizations::Account](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.organizations/default/types.md)** |  |
 | **[AWS::Organizations::Organization](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.organizations/default/types.md)** |  |
 | **[AWS::Organizations::OrganizationalUnit](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.organizations/default/types.md)** |  |
@@ -1517,6 +1531,7 @@
 | **[AWS::QuickSight::DataSource](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::Flow](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::Folder](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
+| **[AWS::QuickSight::FolderMembership](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::Ingestion](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
 | **[AWS::QuickSight::KnowledgeBase](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::LimitsProfile](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
@@ -1524,6 +1539,7 @@
 | **[AWS::QuickSight::RefreshSchedule](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::Space](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::Template](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
+| **[AWS::QuickSight::TemplateAlias](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::Theme](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::Topic](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
 | **[AWS::QuickSight::TopicV2](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.quicksight/default/types.md)** |  |
@@ -1566,23 +1582,31 @@
 | **[AWS::RTBFabric::ResponderGateway](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.rtbfabric/default/types.md)** |  |
 | **[AWS::RUM::AppMonitor](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.rum/default/types.md)** |  |
 | **[AWS::Rbin::Rule](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.rbin/default/types.md)** |  |
+| **[AWS::Redshift::AuthenticationProfile](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::Cluster](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::ClusterParameterGroup](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::ClusterSubnetGroup](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::DataShare](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
+| **[AWS::Redshift::DataShareAuthorization](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
+| **[AWS::Redshift::DataShareConsumerAssociation](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::EndpointAccess](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::EndpointAuthorization](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::EventSubscription](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::Integration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
+| **[AWS::Redshift::NamespaceRegistration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
+| **[AWS::Redshift::PartnerIntegration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::ScheduledAction](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::Snapshot](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::SnapshotCopyGrant](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::SnapshotSchedule](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
 | **[AWS::Redshift::UsageLimit](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshift/default/types.md)** |  |
+| **[AWS::RedshiftServerless::CustomDomainAssociation](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshiftserverless/default/types.md)** |  |
+| **[AWS::RedshiftServerless::EndpointAccess](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshiftserverless/default/types.md)** |  |
 | **[AWS::RedshiftServerless::ExpressConfiguration](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshiftserverless/default/types.md)** |  |
 | **[AWS::RedshiftServerless::Namespace](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshiftserverless/default/types.md)** |  |
 | **[AWS::RedshiftServerless::RecoveryPoint](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshiftserverless/default/types.md)** | This resource type is read-only. Reference it with `existing`. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#read-only-resource-types) for more information. |
 | **[AWS::RedshiftServerless::Snapshot](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshiftserverless/default/types.md)** |  |
+| **[AWS::RedshiftServerless::UsageLimit](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshiftserverless/default/types.md)** |  |
 | **[AWS::RedshiftServerless::Workgroup](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.redshiftserverless/default/types.md)** |  |
 | **[AWS::RefactorSpaces::Application](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.refactorspaces/default/types.md)** | This resource type can only be created and deleted. See [here](https://github.com/radius-project/bicep-types-aws/blob/main/docs/reference/limitations.md#create-and-delete-only-resource-types) for more information. |
 | **[AWS::RefactorSpaces::Environment](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.refactorspaces/default/types.md)** |  |
@@ -1700,9 +1724,12 @@
 | **[AWS::SES::ConfigurationSetEventDestination](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
 | **[AWS::SES::ContactList](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
 | **[AWS::SES::CustomVerificationEmailTemplate](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
+| **[AWS::SES::DedicatedIpAssignment](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
 | **[AWS::SES::DedicatedIpPool](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
 | **[AWS::SES::EmailIdentity](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
 | **[AWS::SES::EmailIdentityCertificate](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
+| **[AWS::SES::EmailIdentityPolicy](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
+| **[AWS::SES::IdentityNotificationTopic](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
 | **[AWS::SES::MailManagerAddonInstance](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
 | **[AWS::SES::MailManagerAddonSubscription](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
 | **[AWS::SES::MailManagerAddressList](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.ses/default/types.md)** |  |
@@ -1730,6 +1757,7 @@
 | **[AWS::SMSVOICE::ResourcePolicy](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.smsvoice/default/types.md)** |  |
 | **[AWS::SMSVOICE::SenderId](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.smsvoice/default/types.md)** |  |
 | **[AWS::SMSVOICE::VerifiedDestinationNumber](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.smsvoice/default/types.md)** |  |
+| **[AWS::SNS::PlatformApplication](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.sns/default/types.md)** |  |
 | **[AWS::SNS::Subscription](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.sns/default/types.md)** |  |
 | **[AWS::SNS::Topic](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.sns/default/types.md)** |  |
 | **[AWS::SNS::TopicInlinePolicy](https://github.com/radius-project/bicep-types-aws/blob/main/artifacts/bicep/aws/aws.sns/default/types.md)** |  |

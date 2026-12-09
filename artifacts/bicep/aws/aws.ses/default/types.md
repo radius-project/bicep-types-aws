@@ -32,6 +32,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.SES/CustomVerificationEmailTemplateProperties](#awssescustomverificationemailtemplateproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.SES/DedicatedIpAssignment@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.SES/DedicatedIpAssignmentProperties](#awssesdedicatedipassignmentproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.SES/DedicatedIpPool@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -55,6 +63,22 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.SES/EmailIdentityCertificateProperties](#awssesemailidentitycertificateproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.SES/EmailIdentityPolicy@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.SES/EmailIdentityPolicyProperties](#awssesemailidentitypolicyproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.SES/IdentityNotificationTopic@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.SES/IdentityNotificationTopicProperties](#awssesidentitynotificationtopicproperties) (Required, Identifier): properties of the resource
 
 ## Resource AWS.SES/MailManagerAddonInstance@default
 * **Readable Scope(s)**: None
@@ -234,6 +258,11 @@
 * **TemplateName**: string (Required, Identifier): The name of the custom verification email template.
 * **TemplateSubject**: string (Required): The subject line of the custom verification email.
 
+## AWS.SES/DedicatedIpAssignmentProperties
+### Properties
+* **DestinationPoolName**: string (Required): The name of the dedicated IP pool to send from.
+* **Ip**: string (Required, Identifier): The dedicated IPv4 address, such as 198.51.100.7.
+
 ## AWS.SES/DedicatedIpPoolProperties
 ### Properties
 * **PoolName**: string (Identifier): The name of the dedicated IP pool.
@@ -245,6 +274,12 @@
 * **CertificateArn**: string (Required): The ARN of the AWS Certificate Manager certificate to associate with the sender.
 * **EmailIdentity**: string (Required, Identifier): The email identity that owns the sender the certificate is associated with.
 * **FromAddress**: string (Required, Identifier): The sender the certificate signs for. For an email address identity this is the identity itself.
+
+## AWS.SES/EmailIdentityPolicyProperties
+### Properties
+* **EmailIdentity**: string (Required, Identifier): The email address or domain of the identity, such as the EmailIdentity of an AWS::SES::EmailIdentity. It is case-sensitive, and SES takes no ARN here.
+* **Policy**: string (Required): The policy, as JSON, up to 4 KB. SES stores it in its own form, such as an account ID as the account's root ARN, a list of one value as the value, and Version 2008-10-17 when the policy has none; a value in either form counts as the same.
+* **PolicyName**: string (Required, Identifier): The name of the policy. Up to 64 letters, digits, dashes, and underscores.
 
 ## AWS.SES/EmailIdentityProperties
 ### Properties
@@ -261,6 +296,13 @@
 * **FeedbackAttributes**: [FeedbackAttributes](#feedbackattributes)
 * **MailFromAttributes**: [MailFromAttributes](#mailfromattributes)
 * **Tags**: [Tag](#tag)[]: The tags (keys and values) associated with the email identity.
+
+## AWS.SES/IdentityNotificationTopicProperties
+### Properties
+* **HeadersInNotificationsEnabled**: bool: Whether the notifications include the original email headers. False when left out.
+* **Identity**: string (Required, Identifier): The email address or domain of the identity, such as the EmailIdentity of an AWS::SES::EmailIdentity. It is case-sensitive. Use the name, not the identity's ARN.
+* **NotificationType**: string (Required, Identifier): The type of notification.
+* **SnsTopic**: string (Required): The ARN of the SNS topic, in the identity's region.
 
 ## AWS.SES/MailManagerAddonInstanceProperties
 ### Properties

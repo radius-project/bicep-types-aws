@@ -104,6 +104,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.QuickSight/FolderProperties](#awsquicksightfolderproperties) (Identifier): properties of the resource
 
+## Resource AWS.QuickSight/FolderMembership@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.QuickSight/FolderMembershipProperties](#awsquicksightfoldermembershipproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.QuickSight/Ingestion@default
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
@@ -159,6 +167,14 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.QuickSight/TemplateProperties](#awsquicksighttemplateproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.QuickSight/TemplateAlias@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.QuickSight/TemplateAliasProperties](#awsquicksighttemplatealiasproperties) (Required, Identifier): properties of the resource
 
 ## Resource AWS.QuickSight/Theme@default
 * **Readable Scope(s)**: None
@@ -714,6 +730,14 @@ At least one asset type is required.
 * **PublishState**: string (ReadOnly)
 * **StepAliases**: [StepAliasMapping](#stepaliasmapping)[] (ReadOnly)
 
+## AWS.QuickSight/FolderMembershipProperties
+### Properties
+* **AwsAccountId**: string (Required, Identifier): The ID of the AWS account that has the folder.
+* **FolderId**: string (Required, Identifier): The ID of the folder.
+* **MemberArn**: string (ReadOnly): The ARN of the asset.
+* **MemberId**: string (Required, Identifier): The ID of the asset.
+* **MemberType**: string (Required, Identifier): The type of the asset. DATASOURCE and TOPIC aren't supported yet, because AWS documents ListFolderMembers only for dashboards, analyses, and datasets.
+
 ## AWS.QuickSight/FolderProperties
 ### Properties
 * **Arn**: string (ReadOnly): <p>The Amazon Resource Name (ARN) for the folder.</p>
@@ -814,6 +838,14 @@ At least one asset type is required.
 * **SpaceId**: string (Required, Identifier): The unique identifier for the space.
 * **Tags**: [Tag](#tag)[]: A list of key-value pairs to associate with the space resource.
 * **UpdatedAt**: string (ReadOnly): The date and time the space was last updated.
+
+## AWS.QuickSight/TemplateAliasProperties
+### Properties
+* **AliasName**: string (Required, Identifier): The name of the alias.
+* **Arn**: string (ReadOnly): The ARN of the alias.
+* **AwsAccountId**: string (Required, Identifier): The ID of the AWS account that has the template.
+* **TemplateId**: string (Required, Identifier): The ID of the template.
+* **TemplateVersionNumber**: int (Required): The version of the template the alias points to.
 
 ## AWS.QuickSight/TemplateProperties
 ### Properties
