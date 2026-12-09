@@ -2,15 +2,14 @@
     "version": "0.2.0",
     "configurations": [
       {
-        "name": "Debug Jest Tests",
+        "name": "Debug Vitest Tests",
         "type": "node",
         "request": "launch",
-        "runtimeArgs": [
-          "--inspect-brk",
-          "${workspaceRoot}/src/aws-type-generator/node_modules/.bin/jest",
-          "--runInBand",
-          "--no-cache"
+        "program": "${workspaceFolder}/src/aws-type-generator/node_modules/vitest/vitest.mjs",
+        "args": [
+          "run"
         ],
+        "autoAttachChildProcesses": true,
         "cwd": "${workspaceFolder}/src/aws-type-generator/",
         "console": "integratedTerminal",
         "internalConsoleOptions": "neverOpen",
