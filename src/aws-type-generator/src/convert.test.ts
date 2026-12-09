@@ -7,7 +7,7 @@ import { All, ArrayType, IntegerType, ObjectTypePropertyFlags, ObjectType, Resou
 
 describe('convert', () => {
     test('AWS::Kinesis::Stream', () => {
-        const file = fs.readFileSync(path.resolve('./testdata/AWS::Kinesis::Stream.json'), { encoding: 'utf8' });
+        const file = fs.readFileSync(path.resolve('./testdata/AWS-Kinesis-Stream.json'), { encoding: 'utf8' });
 
         const schemaRecord: SchemaRecord = JSON.parse(file);
         const types = convertSchemaRecordToTypes([schemaRecord]);
@@ -132,7 +132,7 @@ describe('convert', () => {
     });
 
     test('read-only type AWS::Bedrock::FoundationModel', () => {
-        const file = fs.readFileSync(path.resolve('./testdata/AWS::Bedrock::FoundationModel.json'), { encoding: 'utf8' });
+        const file = fs.readFileSync(path.resolve('./testdata/AWS-Bedrock-FoundationModel.json'), { encoding: 'utf8' });
 
         const schemaRecord: SchemaRecord = JSON.parse(file);
         const types = convertSchemaRecordToTypes([schemaRecord]);
@@ -179,7 +179,7 @@ describe('convert', () => {
     });
 
     test('AWS::Redshift::ScheduledAction', () => {
-        const file = fs.readFileSync(path.resolve('./testdata/AWS::Redshift::ScheduledAction.json'), { encoding: 'utf8' });
+        const file = fs.readFileSync(path.resolve('./testdata/AWS-Redshift-ScheduledAction.json'), { encoding: 'utf8' });
 
         const schemaRecord: SchemaRecord = JSON.parse(file);
         const types = convertSchemaRecordToTypes([schemaRecord]);
@@ -290,7 +290,7 @@ describe('convert', () => {
     });
 
     test('AWS::Evidently::Experiment', () => {
-        const file = fs.readFileSync(path.resolve('./testdata/AWS::Evidently::Experiment.json'), { encoding: 'utf8' });
+        const file = fs.readFileSync(path.resolve('./testdata/AWS-Evidently-Experiment.json'), { encoding: 'utf8' });
 
         const schemaRecord: SchemaRecord = JSON.parse(file);
         const types = convertSchemaRecordToTypes([schemaRecord]);
@@ -420,7 +420,7 @@ describe('convert', () => {
     });
 
     test('AWS::Route53RecoveryControl::SafetyRule', () => {
-        const file = fs.readFileSync(path.resolve('./testdata/AWS::Route53RecoveryControl::SafetyRule.json'), { encoding: 'utf8' });
+        const file = fs.readFileSync(path.resolve('./testdata/AWS-Route53RecoveryControl-SafetyRule.json'), { encoding: 'utf8' });
 
         const schemaRecord: SchemaRecord = JSON.parse(file);
         const types = convertSchemaRecordToTypes([schemaRecord]);
@@ -504,7 +504,7 @@ describe('convert', () => {
     });
 
     test('Regression for radius-project/radius#3688', () => {
-        const file = fs.readFileSync(path.resolve('./testdata/AWS::MemoryDB::ACL.json'), { encoding: 'utf8' });
+        const file = fs.readFileSync(path.resolve('./testdata/AWS-MemoryDB-ACL.json'), { encoding: 'utf8' });
         const schemaRecord: SchemaRecord = JSON.parse(file);
         const types = convertSchemaRecordToTypes([schemaRecord]);
 
@@ -517,7 +517,7 @@ describe('convert', () => {
     });
 
     test('Can convert string definitions properly (radius-project/radius#4823)', () => {
-        const file = fs.readFileSync(path.resolve('./testdata/AWS::Redshift::EndpointAuthorization.json'), { encoding: 'utf8' });
+        const file = fs.readFileSync(path.resolve('./testdata/AWS-Redshift-EndpointAuthorization.json'), { encoding: 'utf8' });
         const schemaRecord: SchemaRecord = JSON.parse(file);
         const types = convertSchemaRecordToTypes([schemaRecord]);
 
@@ -536,7 +536,7 @@ describe('convert', () => {
     });
 
     test('Definition can reference property', () => {
-        const file = fs.readFileSync(path.resolve('./testdata/AWS::OpenSearchService::Application.json'), { encoding: 'utf8' });
+        const file = fs.readFileSync(path.resolve('./testdata/AWS-OpenSearchService-Application.json'), { encoding: 'utf8' });
 
         const schemaRecord: SchemaRecord = JSON.parse(file);
         const types = convertSchemaRecordToTypes([schemaRecord]);

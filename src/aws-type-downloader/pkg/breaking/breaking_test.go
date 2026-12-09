@@ -303,7 +303,7 @@ func TestCompare_SortedOutput(t *testing.T) {
 func TestLoadDir(t *testing.T) {
 	dir := t.TempDir()
 	record := `{"arn": "arn", "type": "AWS::Test::Thing", "time": "2024-01-01T00:00:00Z", "schema": {"properties": {"Name": {"type": "string"}}}}`
-	if err := os.WriteFile(filepath.Join(dir, "AWS::Test::Thing.json"), []byte(record), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "AWS-Test-Thing.json"), []byte(record), 0644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(dir, "README.md"), []byte("ignored"), 0644); err != nil {

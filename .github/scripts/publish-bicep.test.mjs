@@ -395,8 +395,8 @@ test("schema handoff verifies controller job, digest and safe data before extrac
   let extracted = false;
   const run = async (args) => {
     if (args.includes("-xOf")) return JSON.stringify(source);
-    if (args.includes("-tf")) return "source.json\nschemas/\nschemas/AWS::S3::Bucket.json\n";
-    if (args.includes("-tvf")) return "-rw-r--r-- source.json\ndrwxr-xr-x schemas/\n-rw-r--r-- schemas/AWS::S3::Bucket.json\n";
+    if (args.includes("-tf")) return "source.json\nschemas/\nschemas/AWS-S3-Bucket.json\n";
+    if (args.includes("-tvf")) return "-rw-r--r-- source.json\ndrwxr-xr-x schemas/\n-rw-r--r-- schemas/AWS-S3-Bucket.json\n";
     extracted = true;
     return "";
   };
@@ -785,8 +785,8 @@ test("generator CLI preserves legacy dashed arguments and default resource ident
   const directory = await scratch(t);
   const input = join(directory, "schemas");
   await mkdir(input);
-  await cp(resolve("src/aws-type-generator/testdata/AWS::Kinesis::Stream.json"),
-    join(input, "AWS::Kinesis::Stream.json"));
+  await cp(resolve("src/aws-type-generator/testdata/AWS-Kinesis-Stream.json"),
+    join(input, "AWS-Kinesis-Stream.json"));
   for (const version of ["latest", "0.62", "0.62.1-rc.2"]) {
     for (const option of ["--release-version", "--releaseVersion"]) {
       const output = join(directory, `${version}-${option}`);
@@ -823,7 +823,7 @@ test("generator CLI packages the real pinned Radius MSK property; dropping the o
   const directory = await scratch(t);
   const input = join(directory, "input");
   await mkdir(input);
-  await cp(resolve("artifacts/types/AWS::MSK::ServerlessCluster.json"), join(input, "msk.json"));
+  await cp(resolve("artifacts/types/AWS-MSK-ServerlessCluster.json"), join(input, "msk.json"));
   const pinned = resolve("radius");
   assert.equal((await tool(["git", "-C", pinned, "rev-parse", "HEAD"])).trim(),
     (await tool(["git", "rev-parse", "HEAD:radius"])).trim());

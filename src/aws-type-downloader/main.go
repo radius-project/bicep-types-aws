@@ -8,6 +8,7 @@ import (
 	"os/signal"
 	"path"
 	"reflect"
+	"regexp"
 	"strings"
 	"time"
 
@@ -23,6 +24,45 @@ import (
 // Since we do not own AWS schemas, we may have to wait for the proper updates to be made. Any resources added
 // to this map will be skipped during downloads so a previous, working version of that resource schema can be used.
 var skippedResources = map[string]struct{}{}
+
+var resourceTypePattern = regexp.MustCompile(`^AWS::[A-Za-z0-9]+::[A-Za-z0-9]+$`)
+
+func recordFilename(typeName string) (string, error) {
+	if !resourceTypePattern.MatchString(typeName) {
+		return "", fmt.Errorf("invalid AWS resource type %q", typeName)
+	}
+	return strings.ReplaceAll(typeName, "::", "-") + ".json", nil
+}
+
+// migrateLegacyRecords preserves timestamps and skipped schemas from older downloads.
+func migrateLegacyRecords(directory string) error {
+	entries, err := os.ReadDir(directory)
+	if err != nil {
+		return err
+	}
+	for _, entry := range entries {
+		name := entry.Name()
+		if !strings.HasSuffix(name, ".json") || !resourceTypePattern.MatchString(strings.TrimSuffix(name, ".json")) {
+			continue
+		}
+		if !entry.Type().IsRegular() {
+			return fmt.Errorf("legacy record %s is not a regular file", name)
+		}
+		target, err := recordFilename(strings.TrimSuffix(name, ".json"))
+		if err != nil {
+			return err
+		}
+		if _, err := os.Lstat(path.Join(directory, target)); err == nil {
+			return fmt.Errorf("cannot migrate %s: %s already exists", name, target)
+		} else if !os.IsNotExist(err) {
+			return err
+		}
+		if err := os.Rename(path.Join(directory, name), path.Join(directory, target)); err != nil {
+			return fmt.Errorf("migrate %s to %s: %w", name, target, err)
+		}
+	}
+	return nil
+}
 
 func main() {
 	Execute()
@@ -130,6 +170,10 @@ func run(cmd *cobra.Command, args []string) error {
 		return err
 	}
 
+	if err := migrateLegacyRecords(outputDirectory); err != nil {
+		return err
+	}
+
 	entries, err := os.ReadDir(outputDirectory)
 	if err != nil {
 		return err
@@ -196,7 +240,11 @@ func download(ctx context.Context, client registryClient, outputDirectory string
 					return err
 				}
 				if kept {
-					delete(existing, aws.ToString(typeSummary.TypeName)+".json")
+					filename, err := recordFilename(aws.ToString(typeSummary.TypeName))
+					if err != nil {
+						return err
+					}
+					delete(existing, filename)
 				}
 			}
 		}
@@ -221,7 +269,10 @@ func download(ctx context.Context, client registryClient, outputDirectory string
 func downloadType(ctx context.Context, client registryClient, outputDirectory string, typeSummary types.TypeSummary, provisioningType types.ProvisioningType) (bool, error) {
 	typeName := aws.ToString(typeSummary.TypeName)
 	fmt.Printf("Processing Type: %s\n", typeName)
-	filename := typeName + ".json"
+	filename, err := recordFilename(typeName)
+	if err != nil {
+		return false, err
+	}
 
 	content, err := os.ReadFile(path.Join(outputDirectory, filename))
 	if err != nil && !os.IsNotExist(err) {
