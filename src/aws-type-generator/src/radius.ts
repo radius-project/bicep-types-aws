@@ -364,12 +364,11 @@ function realPath(target: string): string {
     return path.join(fs.realpathSync(existing), path.relative(existing, absolute))
 }
 
-// writeRecords writes each record to <directory>/<type with :: replaced by ->.json,
-// in the same form as
-// the downloaded AWS types, so tools that read those, such as the breaking-change
-// report, can read these too. It never deletes or replaces a file: the directory
-// must be new or hold no JSON files, so a type that is gone can't linger, and
-// each file is created only if nothing has that name.
+// writeRecords writes each record to <directory>/<type with :: replaced by ->.json
+// in the same form as the downloaded AWS types, so tools such as the
+// breaking-change report can read these too. It never deletes or replaces a
+// file: the directory must be new or hold no JSON files, so a type that is
+// gone can't linger, and each file is created only if nothing has that name.
 export function writeRecords(directory: string, records: SchemaRecord[]) {
     fs.mkdirSync(directory, { recursive: true })
     const existing = jsonEntries(directory)
