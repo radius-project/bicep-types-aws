@@ -235,6 +235,11 @@ func download(ctx context.Context, client registryClient, outputDirectory string
 			}
 
 			for _, typeSummary := range response.TypeSummaries {
+				typeName := aws.ToString(typeSummary.TypeName)
+				if namespace, _, found := strings.Cut(typeName, "::"); found && namespace != "AWS" {
+					fmt.Printf("Skipping: %s - not an AWS type\n", typeName)
+					continue
+				}
 				kept, err := downloadType(ctx, client, outputDirectory, typeSummary, provisioningType)
 				if err != nil {
 					return err
