@@ -387,6 +387,25 @@ func TestDownload_WithoutClean(t *testing.T) {
 	}
 }
 
+func TestDownload_NonAWSNamespace(t *testing.T) {
+	dir := t.TempDir()
+	registry := newRegistry()
+	registry.summaries[types.ProvisioningTypeNonProvisionable] = append(
+		[]types.TypeSummary{summary("Alexa::ASK::Skill", nil)},
+		registry.summaries[types.ProvisioningTypeNonProvisionable]...,
+	)
+
+	if err := download(context.Background(), registry, dir, existingFiles(t, dir), true); err != nil {
+		t.Fatal(err)
+	}
+	if registry.described["arn:Alexa::ASK::Skill"] != 0 {
+		t.Error("read the schema of a type outside the AWS namespace")
+	}
+	if _, ok := listRecords(t, dir)["AWS::EC2::Image"]; !ok {
+		t.Error("did not process AWS::EC2::Image after skipping Alexa::ASK::Skill")
+	}
+}
+
 func TestDownload_SkippedResource(t *testing.T) {
 	dir := t.TempDir()
 	writeRecord(t, dir, "AWS::Test::Mutable", `{"kept": true}`)
@@ -436,6 +455,14 @@ func TestDownload_Errors(t *testing.T) {
 		setup func(t *testing.T, dir string, registry *fakeRegistry) string
 		want  string
 	}{
+		{
+			name: "invalid AWS type",
+			setup: func(t *testing.T, dir string, registry *fakeRegistry) string {
+				registry.summaries[types.ProvisioningTypeFullyMutable] = []types.TypeSummary{summary("AWS::Test::../Thing", nil)}
+				return dir
+			},
+			want: `invalid AWS resource type "AWS::Test::../Thing"`,
+		},
 		{
 			name: "list fails",
 			setup: func(t *testing.T, dir string, registry *fakeRegistry) string {
