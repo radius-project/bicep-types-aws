@@ -364,11 +364,11 @@ function realPath(target: string): string {
     return path.join(fs.realpathSync(existing), path.relative(existing, absolute))
 }
 
-// writeRecords writes each record to <directory>/<type>.json, in the same form as
-// the downloaded AWS types, so tools that read those, such as the breaking-change
-// report, can read these too. It never deletes or replaces a file: the directory
-// must be new or hold no JSON files, so a type that is gone can't linger, and
-// each file is created only if nothing has that name.
+// writeRecords writes each record to <directory>/<type with :: replaced by ->.json
+// in the same form as the downloaded AWS types, so tools such as the
+// breaking-change report can read these too. It never deletes or replaces a
+// file: the directory must be new or hold no JSON files, so a type that is
+// gone can't linger, and each file is created only if nothing has that name.
 export function writeRecords(directory: string, records: SchemaRecord[]) {
     fs.mkdirSync(directory, { recursive: true })
     const existing = jsonEntries(directory)
@@ -376,7 +376,10 @@ export function writeRecords(directory: string, records: SchemaRecord[]) {
         throw new Error(`${path.resolve(directory)} already has JSON files, such as ${existing[0]}. Use a new or empty directory for each effective output`)
     }
     for (const record of records) {
-        fs.writeFileSync(path.join(directory, `${record.type}.json`), JSON.stringify(record, null, 2) + "\n", { flag: "wx" })
+        if (!/^AWS::[A-Za-z0-9]+::[A-Za-z0-9]+$/.test(record.type)) {
+            throw new Error(`invalid AWS resource type ${record.type}`)
+        }
+        fs.writeFileSync(path.join(directory, `${record.type.replaceAll("::", "-")}.json`), JSON.stringify(record, null, 2) + "\n", { flag: "wx" })
     }
 }
 

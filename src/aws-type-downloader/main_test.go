@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 	"testing"
@@ -24,8 +25,52 @@ func writeRecord(t *testing.T, dir, typeName, schema string) {
 		t.Fatal(err)
 	}
 	record := `{"arn": "arn", "type": "` + typeName + `", "time": "2024-01-01T00:00:00Z", "schema": ` + schema + `}`
-	if err := os.WriteFile(filepath.Join(dir, typeName+".json"), []byte(record), 0644); err != nil {
+	filename, err := recordFilename(typeName)
+	if err != nil {
 		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, filename), []byte(record), 0644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestMigrateLegacyRecords(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("legacy filenames cannot be created on Windows")
+	}
+	dir := t.TempDir()
+	old := filepath.Join(dir, "AWS::Test::Thing.json")
+	target := filepath.Join(dir, "AWS-Test-Thing.json")
+	content := []byte(`{"type":"AWS::Test::Thing","schema":{}}`)
+	if err := os.WriteFile(old, content, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := migrateLegacyRecords(dir); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(target)
+	if err != nil || !bytes.Equal(got, content) {
+		t.Fatalf("migrated record = %q, err = %v", got, err)
+	}
+	if _, err := os.Stat(old); !os.IsNotExist(err) {
+		t.Fatalf("legacy record still exists: %v", err)
+	}
+	if err := os.WriteFile(old, content, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := migrateLegacyRecords(dir); err == nil || !strings.Contains(err.Error(), "already exists") {
+		t.Fatalf("expected collision error, got %v", err)
+	}
+	if _, err := os.Stat(old); err != nil {
+		t.Fatalf("collision removed the legacy record: %v", err)
+	}
+}
+
+func TestRecordFilenameRejectsInvalidType(t *testing.T) {
+	for _, name := range []string{"AWS::Test::../Thing", "AWS::Test::Bad-Name", ""} {
+		if _, err := recordFilename(name); err == nil {
+			t.Errorf("accepted invalid resource type %q", name)
+		}
 	}
 }
 
@@ -271,7 +316,7 @@ func existingFiles(t *testing.T, dir string) map[string]bool {
 func TestDownload(t *testing.T) {
 	dir := t.TempDir()
 	// Up to date with AWS, so it is kept without reading the schema again.
-	if err := os.WriteFile(filepath.Join(dir, "AWS::Test::UpToDate.json"), []byte(`{"arn": "arn:AWS::Test::UpToDate", "type": "AWS::Test::UpToDate", "time": "2026-11-01T00:00:00Z", "schema": {}}`), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "AWS-Test-UpToDate.json"), []byte(`{"arn": "arn:AWS::Test::UpToDate", "type": "AWS::Test::UpToDate", "time": "2026-11-01T00:00:00Z", "schema": {}}`), 0644); err != nil {
 		t.Fatal(err)
 	}
 	// AWS no longer lists it.
@@ -307,17 +352,17 @@ func TestDownload(t *testing.T) {
 
 	// A type with no last updated time is read again, but its unchanged
 	// record is not rewritten.
-	before, err := os.ReadFile(filepath.Join(dir, "AWS::EC2::Image.json"))
+	before, err := os.ReadFile(filepath.Join(dir, "AWS-EC2-Image.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Chmod(filepath.Join(dir, "AWS::EC2::Image.json"), 0444); err != nil {
+	if err := os.Chmod(filepath.Join(dir, "AWS-EC2-Image.json"), 0444); err != nil {
 		t.Fatal(err)
 	}
 	if err := download(context.Background(), registry, dir, existingFiles(t, dir), true); err != nil {
 		t.Fatal(err)
 	}
-	after, err := os.ReadFile(filepath.Join(dir, "AWS::EC2::Image.json"))
+	after, err := os.ReadFile(filepath.Join(dir, "AWS-EC2-Image.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -361,6 +406,30 @@ func TestDownload_SkippedResource(t *testing.T) {
 	}
 }
 
+func TestDownloadMigratedSkippedResource(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("legacy filenames cannot be created on Windows")
+	}
+	dir := t.TempDir()
+	record := []byte(`{"arn":"arn:AWS::Test::Mutable","type":"AWS::Test::Mutable","time":"2026-11-01T00:00:00Z","schema":{"kept":true}}`)
+	if err := os.WriteFile(filepath.Join(dir, "AWS::Test::Mutable.json"), record, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := migrateLegacyRecords(dir); err != nil {
+		t.Fatal(err)
+	}
+	skippedResources["AWS::Test::Mutable"] = struct{}{}
+	defer delete(skippedResources, "AWS::Test::Mutable")
+	registry := newRegistry()
+	if err := download(context.Background(), registry, dir, existingFiles(t, dir), true); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(filepath.Join(dir, "AWS-Test-Mutable.json"))
+	if err != nil || !bytes.Equal(got, record) || registry.described["arn:AWS::Test::Mutable"] != 0 {
+		t.Fatalf("migrated skipped record was not preserved: %q, err = %v", got, err)
+	}
+}
+
 func TestDownload_Errors(t *testing.T) {
 	tests := []struct {
 		name  string
@@ -386,17 +455,17 @@ func TestDownload_Errors(t *testing.T) {
 		{
 			name: "invalid stored record",
 			setup: func(t *testing.T, dir string, registry *fakeRegistry) string {
-				if err := os.WriteFile(filepath.Join(dir, "AWS::Test::Mutable.json"), []byte("{"), 0644); err != nil {
+				if err := os.WriteFile(filepath.Join(dir, "AWS-Test-Mutable.json"), []byte("{"), 0644); err != nil {
 					t.Fatal(err)
 				}
 				return dir
 			},
-			want: "file AWS::Test::Mutable.json has invalid JSON",
+			want: "file AWS-Test-Mutable.json has invalid JSON",
 		},
 		{
 			name: "stored record can't be read",
 			setup: func(t *testing.T, dir string, registry *fakeRegistry) string {
-				if err := os.Mkdir(filepath.Join(dir, "AWS::Test::Mutable.json"), 0755); err != nil {
+				if err := os.Mkdir(filepath.Join(dir, "AWS-Test-Mutable.json"), 0755); err != nil {
 					t.Fatal(err)
 				}
 				return dir
@@ -444,7 +513,7 @@ func TestDownload_CleanFailureDoesNotFail(t *testing.T) {
 	dir := t.TempDir()
 	// The file is listed as existing but is already gone, so the delete fails.
 	// The download still succeeds.
-	existing := map[string]bool{"AWS::Test::Gone.json": true}
+	existing := map[string]bool{"AWS-Test-Gone.json": true}
 	if err := download(context.Background(), newRegistry(), dir, existing, true); err != nil {
 		t.Fatal(err)
 	}

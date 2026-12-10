@@ -19,6 +19,14 @@ Once you have the prerequisites installed, you can build the repository with bel
 
 Note: `npm run --prefix` does not preserve the current working directory, so the extra `../..` is needed.
 
+## Schema filename migration
+
+AWS schema records use portable filenames such as `AWS-S3-Bucket.json`, replacing `::` with `-`. The record's `type`, ARN and schema are unchanged. Generated Bicep resource names and types are unchanged. The generator and reports identify records by their contents and accept either filename format.
+
+The downloader migrates existing legacy `AWS::S3::Bucket.json` files in its output directory before contacting AWS, preserving their contents and timestamps. If both names exist, it stops rather than overwrite either file; reconcile the two records and remove one before retrying. Existing clones with legacy names must be updated on a filesystem that supports colons, or freshly cloned at a migrated revision on Windows. Older commits, tags and previously published schema snapshots still contain legacy filenames and cannot be checked out or extracted directly on Windows.
+
+Schema snapshots published after this migration use the new names. Consumers that construct or hard-code schema paths must switch to the new names or discover JSON records by their `type` field; consumers of the generated Bicep extension do not need to change. Readers processing snapshots from both before and after the migration should use the `type` field instead of relying on the filename.
+
 ## Offline generation and publishing fixtures
 
 Initialize and build the pinned type library before building the generator:

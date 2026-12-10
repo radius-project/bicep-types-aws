@@ -422,23 +422,29 @@ describe('renderClashReport', () => {
 describe('writeRecords', () => {
     const records = () => applyRadius([awsRecord('AWS::MSK::Cluster')], { ...emptyInputs(), extraProperties: { 'AWS::MSK::Cluster': { BrokerString: { type: 'string' } as any } } }).records
 
-    test('writes each record as <type>.json into a new directory', () => {
+    test('writes each record with a portable filename into a new directory', () => {
         const dir = path.join(tempDir(), 'effective')
         writeRecords(dir, records())
-        expect(fs.readdirSync(dir)).toEqual(['AWS::MSK::Cluster.json'])
-        expect(JSON.parse(fs.readFileSync(path.join(dir, 'AWS::MSK::Cluster.json'), 'utf8'))).toEqual(records()[0])
+        expect(fs.readdirSync(dir)).toEqual(['AWS-MSK-Cluster.json'])
+        expect(JSON.parse(fs.readFileSync(path.join(dir, 'AWS-MSK-Cluster.json'), 'utf8'))).toEqual(records()[0])
+    })
+
+    test('rejects invalid resource types rather than writing outside the output', () => {
+        const dir = path.join(tempDir(), 'effective')
+        expect(() => writeRecords(dir, [awsRecord('AWS::Test::../escape')])).toThrow('invalid AWS resource type')
+        expect(fs.readdirSync(dir)).toEqual([])
     })
 
     test('writes into a directory that holds no JSON files and keeps the other files', () => {
         const dir = path.join(tempDir(), 'effective')
         writeJson(path.join(dir, 'notes.txt'), 'keep')
         writeRecords(dir, records())
-        expect(fs.readdirSync(dir).sort()).toEqual(['AWS::MSK::Cluster.json', 'notes.txt'])
+        expect(fs.readdirSync(dir).sort()).toEqual(['AWS-MSK-Cluster.json', 'notes.txt'])
     })
 
     test.each([
-        ['a JSON file', (dir: string) => writeJson(path.join(dir, 'AWS::IoTEvents::Input.json'), {})],
-        ['a dangling link named like a JSON file', (dir: string) => fs.symlinkSync(path.join(dir, 'missing'), path.join(dir, 'AWS::MSK::Cluster.json'))],
+        ['a JSON file', (dir: string) => writeJson(path.join(dir, 'AWS-IoTEvents-Input.json'), {})],
+        ['a dangling link named like a JSON file', (dir: string) => fs.symlinkSync(path.join(dir, 'missing'), path.join(dir, 'AWS-MSK-Cluster.json'))],
         ['a directory named like a JSON file', (dir: string) => fs.mkdirSync(path.join(dir, 'x.json'))],
     ])('refuses a directory that holds %s and changes nothing', (_, add) => {
         const dir = path.join(tempDir(), 'effective')
@@ -457,7 +463,7 @@ describe('writeRecords', () => {
         expect(() => checkEffectiveOutputs([dir, alias], [], [])).not.toThrow()
         writeRecords(dir, records())
         expect(() => writeRecords(alias, records())).toThrow('already has JSON files')
-        expect(JSON.parse(fs.readFileSync(path.join(dir, 'AWS::MSK::Cluster.json'), 'utf8'))).toEqual(records()[0])
+        expect(JSON.parse(fs.readFileSync(path.join(dir, 'AWS-MSK-Cluster.json'), 'utf8'))).toEqual(records()[0])
     })
 })
 
