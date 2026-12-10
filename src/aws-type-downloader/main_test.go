@@ -390,19 +390,19 @@ func TestDownload_WithoutClean(t *testing.T) {
 func TestDownload_NonAWSNamespace(t *testing.T) {
 	dir := t.TempDir()
 	registry := newRegistry()
-	registry.summaries[types.ProvisioningTypeFullyMutable] = append(
+	registry.summaries[types.ProvisioningTypeNonProvisionable] = append(
 		[]types.TypeSummary{summary("Alexa::ASK::Skill", nil)},
-		registry.summaries[types.ProvisioningTypeFullyMutable]...,
+		registry.summaries[types.ProvisioningTypeNonProvisionable]...,
 	)
 
 	if err := download(context.Background(), registry, dir, existingFiles(t, dir), true); err != nil {
 		t.Fatal(err)
 	}
 	if registry.described["arn:Alexa::ASK::Skill"] != 0 {
-		t.Error("read the schema of a non-AWS type")
+		t.Error("read the schema of a type outside the AWS namespace")
 	}
-	if _, ok := listRecords(t, dir)["AWS::Test::Mutable"]; !ok {
-		t.Error("did not process AWS types after the non-AWS type")
+	if _, ok := listRecords(t, dir)["AWS::EC2::Image"]; !ok {
+		t.Error("did not process AWS::EC2::Image after skipping Alexa::ASK::Skill")
 	}
 }
 
