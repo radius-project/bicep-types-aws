@@ -1,26 +1,349 @@
 [
   {
     "$type": "ObjectType",
+    "name": "ServerlessV2ScalingConfiguration",
+    "properties": {
+      "MinCapacity": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1
+      },
+      "MaxCapacity": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Value": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1
+      },
+      "Key": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "IntegerType"
+  },
+  {
+    "$type": "StringType"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.DocDB/DBClusterProperties"
+  },
+  {
+    "$type": "BooleanType"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.DocDB/DBClusterProperties",
+    "properties": {
+      "StorageEncrypted": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "RestoreToTime": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 4
+      },
+      "SnapshotIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 4
+      },
+      "Port": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0
+      },
+      "ServerlessV2PlatformVersion": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2
+      },
+      "DBClusterIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "PreferredBackupWindow": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "ClusterResourceId": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2
+      },
+      "Endpoint": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2
+      },
+      "RotateMasterUserPassword": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 4
+      },
+      "VpcSecurityGroupIds": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0
+      },
+      "NetworkType": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "CopyTagsToSnapshot": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "GlobalClusterIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 4
+      },
+      "RestoreType": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 4
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0
+      },
+      "EngineVersion": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "StorageType": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "KmsKeyId": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 4
+      },
+      "AvailabilityZones": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 4
+      },
+      "ServerlessV2ScalingConfiguration": {
+        "type": {
+          "$ref": "#/0"
+        },
+        "flags": 0
+      },
+      "PreferredMaintenanceWindow": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "MasterUserSecretKmsKeyId": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 4
+      },
+      "DBSubnetGroupName": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "DeletionProtection": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "UseLatestRestorableTime": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 4
+      },
+      "ManageMasterUserPassword": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "MasterUserPassword": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 4
+      },
+      "SourceDBClusterIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 4
+      },
+      "MasterUsername": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "ReadEndpoint": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2
+      },
+      "DBClusterParameterGroupName": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "BackupRetentionPeriod": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0
+      },
+      "Id": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 18,
+        "description": "The cluster identifier, the same as DBClusterIdentifier."
+      },
+      "EnableCloudwatchLogsExports": {
+        "type": {
+          "$ref": "#/9"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.DocDB/DBCluster",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/10"
+        },
+        "flags": 16,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.DocDB/DBCluster@default",
+    "body": {
+      "$ref": "#/11"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
     "name": "Tag",
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1,
         "description": "The key name of the tag."
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1,
         "description": "The value for the tag."
       }
     }
-  },
-  {
-    "$type": "StringType"
   },
   {
     "$type": "StringLiteralType",
@@ -34,13 +357,13 @@
     "name": "DBClusterParameterGroup_Parameters",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/3"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/0"
+      "$ref": "#/13"
     }
   },
   {
@@ -49,35 +372,35 @@
     "properties": {
       "Description": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1,
         "description": "The description for the DB cluster parameter group."
       },
       "Family": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1,
         "description": "The DB cluster parameter group family name (e.g. docdb5.0)."
       },
       "Name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 16,
         "description": "The name of the DB cluster parameter group. If omitted, CloudFormation generates a unique name. The name is stored as lowercase."
       },
       "Parameters": {
         "type": {
-          "$ref": "#/4"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "An object containing key-value pairs of parameters to set for the DB cluster parameter group."
       },
       "Tags": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/17"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -90,21 +413,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/6"
+          "$ref": "#/18"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -115,7 +438,7 @@
     "$type": "ResourceType",
     "name": "AWS.DocDB/DBClusterParameterGroup@default",
     "body": {
-      "$ref": "#/7"
+      "$ref": "#/19"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -126,13 +449,13 @@
     "properties": {
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1
       },
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1
       }
@@ -143,12 +466,9 @@
     "value": "AWS.DocDB/DBInstanceProperties"
   },
   {
-    "$type": "BooleanType"
-  },
-  {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/9"
+      "$ref": "#/21"
     }
   },
   {
@@ -157,80 +477,80 @@
     "properties": {
       "DBInstanceClass": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1
       },
       "Port": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 2
       },
       "DBClusterIdentifier": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1
       },
       "AvailabilityZone": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0
       },
       "PreferredMaintenanceWindow": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0
       },
       "EnablePerformanceInsights": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/5"
         },
         "flags": 0
       },
       "AutoMinorVersionUpgrade": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/5"
         },
         "flags": 0
       },
       "DBInstanceIdentifier": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0
       },
       "CACertificateIdentifier": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0
       },
       "CertificateRotationRestart": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/5"
         },
         "flags": 4
       },
       "Endpoint": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 2
       },
       "Id": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 18,
         "description": "The instance identifier, the same as DBInstanceIdentifier."
       },
       "Tags": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/23"
         },
         "flags": 0
       }
@@ -242,21 +562,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/13"
+          "$ref": "#/24"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -267,7 +587,7 @@
     "$type": "ResourceType",
     "name": "AWS.DocDB/DBInstance@default",
     "body": {
-      "$ref": "#/14"
+      "$ref": "#/25"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -278,13 +598,13 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1
       }
@@ -297,13 +617,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/3"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/16"
+      "$ref": "#/27"
     }
   },
   {
@@ -312,28 +632,28 @@
     "properties": {
       "DBSubnetGroupDescription": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1,
         "description": "The description for the subnet group."
       },
       "DBSubnetGroupName": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 16,
         "description": "The name for the db subnet group. This value is stored as a lowercase string."
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/18"
+          "$ref": "#/29"
         },
         "flags": 1,
         "description": "One or more subnet IDs to be assigned to the db subnet group."
       },
       "Tags": {
         "type": {
-          "$ref": "#/19"
+          "$ref": "#/30"
         },
         "flags": 0,
         "description": "One or more tags to be assigned to the db subnet group"
@@ -346,21 +666,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/20"
+          "$ref": "#/31"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -371,7 +691,7 @@
     "$type": "ResourceType",
     "name": "AWS.DocDB/DBSubnetGroup@default",
     "body": {
-      "$ref": "#/21"
+      "$ref": "#/32"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -383,13 +703,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/3"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/3"
     }
   },
   {
@@ -398,42 +718,42 @@
     "properties": {
       "Enabled": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "A Boolean value; set to true to activate the subscription, set to false to create the subscription but not active it."
       },
       "EventCategories": {
         "type": {
-          "$ref": "#/24"
+          "$ref": "#/35"
         },
         "flags": 0,
         "description": "A list of event categories for a SourceType that you want to subscribe to."
       },
       "SnsTopicArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1,
         "description": "The Amazon Resource Name (ARN) of the SNS topic created for event notification. Amazon SNS creates the ARN when you create a topic and subscribe to it."
       },
       "SourceIds": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/36"
         },
         "flags": 0,
         "description": "The list of identifiers of the event sources for which events are returned"
       },
       "SourceType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0,
         "description": "The type of source that is generating the events."
       },
       "SubscriptionName": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 16,
         "description": "The name of the subscription."
@@ -446,21 +766,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/26"
+          "$ref": "#/37"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -471,7 +791,7 @@
     "$type": "ResourceType",
     "name": "AWS.DocDB/EventSubscription@default",
     "body": {
-      "$ref": "#/27"
+      "$ref": "#/38"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -482,14 +802,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. "
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 1,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. "
@@ -503,7 +823,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/29"
+      "$ref": "#/40"
     }
   },
   {
@@ -512,63 +832,63 @@
     "properties": {
       "DeletionProtection": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "Indicates whether the global cluster has deletion protection enabled. The global cluster can't be deleted when deletion protection is enabled."
       },
       "Engine": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0,
         "description": "The database engine to use for this global cluster."
       },
       "EngineVersion": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0,
         "description": "The engine version to use for this global cluster."
       },
       "GlobalClusterArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 2,
         "description": "The Amazon Resource Name (ARN) for the global cluster."
       },
       "GlobalClusterIdentifier": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 17,
         "description": "The cluster identifier of the global cluster."
       },
       "GlobalClusterResourceId": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 2,
         "description": "The AWS Region-unique, immutable identifier for the global database cluster. This identifier is found in AWS CloudTrail log entries whenever the AWS KMS key for the DB cluster is accessed."
       },
       "SourceDBClusterIdentifier": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 4,
         "description": "The Amazon Resource Name (ARN) to use as the primary cluster of the global cluster. You may also choose to instead specify the DBClusterIdentifier. If you provide a value for this parameter, don't specify values for the following settings because Amazon DocumentDB uses the values from the specified source DB cluster: Engine, EngineVersion, StorageEncrypted"
       },
       "StorageEncrypted": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "Indicates whether the global cluster has storage encryption enabled."
       },
       "Tags": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/42"
         },
         "flags": 0,
         "description": "The tags to be assigned to the Amazon DocumentDB resource."
@@ -581,21 +901,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/3"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/32"
+          "$ref": "#/43"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -605,326 +925,6 @@
   {
     "$type": "ResourceType",
     "name": "AWS.DocDB/GlobalCluster@default",
-    "body": {
-      "$ref": "#/33"
-    },
-    "readableScopes": 0,
-    "writableScopes": 0
-  },
-  {
-    "$type": "ObjectType",
-    "name": "ServerlessV2ScalingConfiguration",
-    "properties": {
-      "MinCapacity": {
-        "type": {
-          "$ref": "#/37"
-        },
-        "flags": 1
-      },
-      "MaxCapacity": {
-        "type": {
-          "$ref": "#/37"
-        },
-        "flags": 1
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "Tag",
-    "properties": {
-      "Value": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 1
-      },
-      "Key": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 1
-      }
-    }
-  },
-  {
-    "$type": "IntegerType"
-  },
-  {
-    "$type": "StringLiteralType",
-    "value": "AWS.DocDB/DBClusterProperties"
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/1"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/36"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/1"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/1"
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "AWS.DocDB/DBClusterProperties",
-    "properties": {
-      "StorageEncrypted": {
-        "type": {
-          "$ref": "#/11"
-        },
-        "flags": 0
-      },
-      "RestoreToTime": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 4
-      },
-      "SnapshotIdentifier": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 4
-      },
-      "Port": {
-        "type": {
-          "$ref": "#/37"
-        },
-        "flags": 0
-      },
-      "ServerlessV2PlatformVersion": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 2
-      },
-      "DBClusterIdentifier": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "PreferredBackupWindow": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "ClusterResourceId": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 2
-      },
-      "Endpoint": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 2
-      },
-      "RotateMasterUserPassword": {
-        "type": {
-          "$ref": "#/11"
-        },
-        "flags": 4
-      },
-      "VpcSecurityGroupIds": {
-        "type": {
-          "$ref": "#/39"
-        },
-        "flags": 0
-      },
-      "NetworkType": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "CopyTagsToSnapshot": {
-        "type": {
-          "$ref": "#/11"
-        },
-        "flags": 0
-      },
-      "GlobalClusterIdentifier": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 4
-      },
-      "RestoreType": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 4
-      },
-      "Tags": {
-        "type": {
-          "$ref": "#/40"
-        },
-        "flags": 0
-      },
-      "EngineVersion": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "StorageType": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "KmsKeyId": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 4
-      },
-      "AvailabilityZones": {
-        "type": {
-          "$ref": "#/41"
-        },
-        "flags": 4
-      },
-      "ServerlessV2ScalingConfiguration": {
-        "type": {
-          "$ref": "#/35"
-        },
-        "flags": 0
-      },
-      "PreferredMaintenanceWindow": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "MasterUserSecretKmsKeyId": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 4
-      },
-      "DBSubnetGroupName": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "DeletionProtection": {
-        "type": {
-          "$ref": "#/11"
-        },
-        "flags": 0
-      },
-      "UseLatestRestorableTime": {
-        "type": {
-          "$ref": "#/11"
-        },
-        "flags": 4
-      },
-      "ManageMasterUserPassword": {
-        "type": {
-          "$ref": "#/11"
-        },
-        "flags": 0
-      },
-      "MasterUserPassword": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 4
-      },
-      "SourceDBClusterIdentifier": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 4
-      },
-      "MasterUsername": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "ReadEndpoint": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 2
-      },
-      "DBClusterParameterGroupName": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0
-      },
-      "BackupRetentionPeriod": {
-        "type": {
-          "$ref": "#/37"
-        },
-        "flags": 0
-      },
-      "Id": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 18,
-        "description": "The cluster identifier, the same as DBClusterIdentifier."
-      },
-      "EnableCloudwatchLogsExports": {
-        "type": {
-          "$ref": "#/42"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "AWS.DocDB/DBCluster",
-    "properties": {
-      "name": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 0,
-        "description": "the resource name"
-      },
-      "alias": {
-        "type": {
-          "$ref": "#/1"
-        },
-        "flags": 17,
-        "description": "the resource alias"
-      },
-      "properties": {
-        "type": {
-          "$ref": "#/43"
-        },
-        "flags": 16,
-        "description": "properties of the resource"
-      }
-    }
-  },
-  {
-    "$type": "ResourceType",
-    "name": "AWS.DocDB/DBCluster@default",
     "body": {
       "$ref": "#/44"
     },

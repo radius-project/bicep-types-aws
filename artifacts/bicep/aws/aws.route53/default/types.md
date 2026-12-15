@@ -168,9 +168,10 @@
 
 ## AWS.Route53/HostedZoneProperties
 ### Properties
-* **DelegationSetId**: string
-* **HostedZoneConfig**: [HostedZoneConfig](#hostedzoneconfig): A complex type that contains an optional comment.
- If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+* **DelegationSetId**: string: If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+ If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
+* **HostedZoneConfig**: [HostedZoneConfig](#hostedzoneconfig): A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+ If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
 * **HostedZoneFeatures**: [HostedZoneFeatures](#hostedzonefeatures): The features configuration for the hosted zone, including accelerated recovery settings and status information.
 * **HostedZoneTags**: [HostedZoneTag](#hostedzonetag)[]: Adds, edits, or deletes tags for a health check or a hosted zone.
  For information about using tags for cost allocation, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) in the *User Guide*.
@@ -259,13 +260,13 @@
 
 ## ChangeGuardrail
 ### Properties
-* **Name**: string (Required): The name of the Change Guardrail.
-* **Status**: string (Required): The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+* **Name**: string (Required): The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
+* **Status**: string (Required): The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
 
 ## ChangeHistory
 ### Properties
-* **RetentionStartsAt**: string: The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
-* **Status**: string: Whether change history is enabled for the hosted zone.
+* **RetentionStartsAt**: string: The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
+* **Status**: string: Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
 
 ## CidrRoutingConfig
 ### Properties
@@ -313,14 +314,15 @@
 ## HostedZoneConfig
 ### Properties
 * **Comment**: string: Any comments that you want to include about the hosted zone.
-* **HostedZoneTier**: string
+* **HostedZoneTier**: string: The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
 
 ## HostedZoneFeatures
 ### Properties
-* **ChangeGuardrails**: [ChangeGuardrail](#changeguardrail)[]
-* **ChangeHistory**: [ChangeHistory](#changehistory) (ReadOnly)
+* **ChangeGuardrails**: [ChangeGuardrail](#changeguardrail)[]: The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+* **ChangeHistory**: [ChangeHistory](#changehistory) (ReadOnly): The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
 * **EnableAcceleratedRecovery**: bool
-* **EnablePublicDNSFallback**: bool
+* **EnablePublicDNSFallback**: bool: Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+ Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
 
 ## HostedZoneTag
 ### Properties

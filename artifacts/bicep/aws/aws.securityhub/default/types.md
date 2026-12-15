@@ -407,6 +407,7 @@
 ### Properties
 * **HubV2Arn**: string (ReadOnly, Identifier): The Amazon Resource Name of the Security Hub V2 resource.
 * **NetworkScanning**: [NetworkScanning](#networkscanning)
+* **SecurityHubPlan**: string
 * **SubscribedAt**: string (ReadOnly)
 * **Tags**: [Tags](#tags)
 

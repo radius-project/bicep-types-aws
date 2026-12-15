@@ -88,6 +88,7 @@
 * **LaunchIntoSourceInstance**: bool: DRS will set the 'launch into instance ID' of any source server when performing a drill, recovery or failback to the previous region or availability zone, using the instance ID of the source instance.
 * **Licensing**: [Licensing](#licensing)
 * **PostLaunchEnabled**: bool: Whether we want to activate post-launch actions.
+* **RecoveryMode**: string: Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
 * **Tags**: [Tag](#tag)[]: A set of tags associated with the Launch Configuration Template.
 * **TargetInstanceTypeRightSizingMethod**: string: Target instance type right-sizing method.
 

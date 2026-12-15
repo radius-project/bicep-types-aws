@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-SecurityHub-Connector",
   "type": "AWS::SecurityHub::Connector",
-  "time": "2026-11-19T15:13:06.143Z",
+  "time": "2026-12-15T17:19:30.845Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -83,11 +83,11 @@
         "description": "",
         "properties": {
           "AWSConfigConnectorArn": {
-            "description": "The ARN of the AWS Config connector used for the GCP integration",
+            "description": "",
             "type": "string"
           },
           "GCPRegions": {
-            "description": "The list of GCP regions to include in the connector scope",
+            "description": "",
             "insertionOrder": false,
             "items": {
               "type": "string"
@@ -98,7 +98,8 @@
             "uniqueItems": true
           },
           "ScopeConfiguration": {
-            "$ref": "#/definitions/GcpScopeConfiguration"
+            "$ref": "#/definitions/GcpScopeConfiguration",
+            "description": ""
           }
         },
         "required": [
@@ -113,7 +114,7 @@
         "description": "",
         "properties": {
           "ScopeType": {
-            "description": "The scope type for the GCP connector",
+            "description": "",
             "enum": [
               "PROJECT",
               "ORGANIZATION"
@@ -121,7 +122,7 @@
             "type": "string"
           },
           "ScopeValues": {
-            "description": "The list of scope values for the GCP connector",
+            "description": "",
             "insertionOrder": false,
             "items": {
               "type": "string"
@@ -253,7 +254,7 @@
     "properties": {
       "ConnectorArn": {
         "description": "",
-        "pattern": "^arn:aws\\S*:securityhub:[a-z0-9-]+:[0-9]{12}:connector/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+        "pattern": "^arn:aws\\S*:securityhub:[a-z0-9-]+:[0-9]{12}:connector/(aws-service-connector/[^/\\s]+/)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
         "type": "string"
       },
       "ConnectorId": {

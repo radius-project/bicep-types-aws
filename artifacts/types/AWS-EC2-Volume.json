@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-EC2-Volume",
   "type": "AWS::EC2::Volume",
-  "time": "2026-09-02T23:29:20.263Z",
+  "time": "2026-12-09T02:26:06.936Z",
   "schema": {
     "additionalProperties": false,
     "anyOf": [
@@ -41,6 +41,49 @@
       }
     ],
     "definitions": {
+      "MultiAvailabilityZoneConfiguration": {
+        "additionalProperties": false,
+        "description": "",
+        "properties": {
+          "ConfigurationType": {
+            "description": "The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.",
+            "type": "string"
+          },
+          "ForceDetachStandby": {
+            "description": "Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.",
+            "type": "boolean"
+          },
+          "StandbyAvailabilityZones": {
+            "description": "The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/StandbyAvailabilityZone"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": false
+          }
+        },
+        "type": "object"
+      },
+      "StandbyAvailabilityZone": {
+        "additionalProperties": false,
+        "description": "",
+        "properties": {
+          "AvailabilityZone": {
+            "description": "The name of the standby Availability Zone. For example, us-east-1a.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "AvailabilityZoneId": {
+            "description": "The ID of the standby Availability Zone. For example, use1-az1.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "Tag": {
         "additionalProperties": false,
         "description": "Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).",
@@ -146,6 +189,10 @@
         "description": "Indicates whether Amazon EBS Multi-Attach is enabled.\n CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.",
         "type": "boolean"
       },
+      "MultiAvailabilityZoneConfiguration": {
+        "$ref": "#/definitions/MultiAvailabilityZoneConfiguration",
+        "description": ""
+      },
       "OutpostArn": {
         "description": "The Amazon Resource Name (ARN) of the Outpost on which to create the volume.\n If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.",
         "type": "string"
@@ -174,6 +221,10 @@
       "Throughput": {
         "description": "The throughput to provision for a volume, with a maximum of 2,000 MiB/s.\n This parameter is valid only for ``gp3`` volumes. The default value is 125.\n Valid Range: Minimum value of 125. Maximum value of 2000.\n The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).",
         "type": "integer"
+      },
+      "TrimOnAttach": {
+        "description": "",
+        "type": "string"
       },
       "VolumeId": {
         "description": "",
@@ -206,7 +257,8 @@
     },
     "typeName": "AWS::EC2::Volume",
     "writeOnlyProperties": [
-      "/properties/OutpostArn"
+      "/properties/OutpostArn",
+      "/properties/MultiAvailabilityZoneConfiguration/ForceDetachStandby"
     ]
   }
 }

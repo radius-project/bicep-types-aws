@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RDS-Integration",
   "type": "AWS::RDS::Integration",
-  "time": "2024-07-24T21:00:45.963Z",
+  "time": "2026-12-10T20:40:00.362Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -13,7 +13,7 @@
     "definitions": {
       "EncryptionContextMap": {
         "additionalProperties": false,
-        "description": "An optional set of non-secret key?value pairs that contains additional contextual information about the data.",
+        "description": "An optional set of non-secret key-value pairs that contains additional contextual information about the data.",
         "patternProperties": {
           "^[\\s\\S]*$": {
             "maxLength": 131072,
@@ -23,9 +23,36 @@
         },
         "type": "object"
       },
+      "IntegrationStatistics": {
+        "additionalProperties": false,
+        "description": "",
+        "properties": {
+          "ReplicationLagMilliseconds": {
+            "description": "The replication lag of the integration, in milliseconds.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "TablesDropped": {
+            "description": "The number of tables that have been dropped from replication.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "TablesErrored": {
+            "description": "The number of tables that are in an error state.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "TablesReplicating": {
+            "description": "The number of tables that are replicating.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
       "Tag": {
         "additionalProperties": false,
-        "description": "Metadata assigned to an Amazon RDS resource consisting of a key-value pair.\n For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.",
+        "description": "Metadata assigned to an Amazon RDS resource consisting of a key-value pair.\n For more information, see [Tagging Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.",
         "properties": {
           "Key": {
             "description": "A key is the required name of the tag. The string value can be from 1 to 128 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").",
@@ -65,13 +92,18 @@
           "rds:AddTagsToResource",
           "kms:CreateGrant",
           "kms:DescribeKey",
-          "redshift:CreateInboundIntegration"
+          "redshift:CreateInboundIntegration",
+          "s3tables:GetTableBucket",
+          "s3tables:CreateNamespace",
+          "s3tables:DeleteNamespace"
         ]
       },
       "delete": {
         "permissions": [
           "rds:DeleteIntegration",
-          "rds:DescribeIntegrations"
+          "rds:DescribeIntegrations",
+          "s3tables:GetTableBucket",
+          "s3tables:DeleteNamespace"
         ]
       },
       "list": {
@@ -89,7 +121,10 @@
           "rds:DescribeIntegrations",
           "rds:AddTagsToResource",
           "rds:RemoveTagsFromResource",
-          "rds:ModifyIntegration"
+          "rds:ModifyIntegration",
+          "s3tables:GetTableBucket",
+          "s3tables:CreateNamespace",
+          "s3tables:DeleteNamespace"
         ]
       }
     },
@@ -110,6 +145,12 @@
         "maxLength": 25600,
         "minLength": 1,
         "pattern": "[a-zA-Z0-9_ \"\\\\\\-$,*.:?+\\/]*",
+        "type": "string"
+      },
+      "DataRules": {
+        "description": "",
+        "maxLength": 2097152,
+        "minLength": 1,
         "type": "string"
       },
       "Description": {
@@ -136,8 +177,12 @@
         "description": "The Amazon Resource Name (ARN) of the database to use as the source for replication.",
         "type": "string"
       },
+      "Statistics": {
+        "$ref": "#/definitions/IntegrationStatistics",
+        "description": ""
+      },
       "Tags": {
-        "description": "A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.",
+        "description": "An optional array of key-value pairs to apply to this integration.",
         "insertionOrder": false,
         "items": {
           "$ref": "#/definitions/Tag"
@@ -157,7 +202,12 @@
     },
     "readOnlyProperties": [
       "/properties/IntegrationArn",
-      "/properties/CreateTime"
+      "/properties/CreateTime",
+      "/properties/Statistics",
+      "/properties/Statistics/ReplicationLagMilliseconds",
+      "/properties/Statistics/TablesReplicating",
+      "/properties/Statistics/TablesErrored",
+      "/properties/Statistics/TablesDropped"
     ],
     "required": [
       "SourceArn",
@@ -165,6 +215,7 @@
     ],
     "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
     "tagging": {
+      "cloudFormationSystemTags": true,
       "permissions": [
         "rds:AddTagsToResource",
         "rds:RemoveTagsFromResource"

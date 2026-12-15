@@ -1,0 +1,704 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-BackupExternal-ResourceProvider",
+  "type": "AWS::BackupExternal::ResourceProvider",
+  "time": "2026-12-09T23:01:47.516Z",
+  "schema": {
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/ProviderType",
+      "/properties/ApplianceArn",
+      "/properties/ProviderConfiguration/NasShare"
+    ],
+    "definitions": {
+      "MssqlDatabaseTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for Microsoft SQL Server database targets discovered by this provider.",
+        "properties": {
+          "BackupStreamCount": {
+            "description": "Number of parallel streams to use for the backup.",
+            "maximum": 8,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "FullBackupAfterDays": {
+            "description": "Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.",
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "FullBackupAfterScheduleExpression": {
+            "description": "Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).",
+            "maxLength": 50,
+            "minLength": 1,
+            "pattern": "^cron\\([^()]+\\)$",
+            "type": "string"
+          },
+          "IsCopyOnlyFull": {
+            "description": "Whether to take a copy-only backup, which does not disturb the normal backup sequence. Used during migration from another backup solution.",
+            "type": "boolean"
+          },
+          "LogBackupFrequencyInMinutes": {
+            "description": "If log backup is enabled, the frequency for log backup in minutes.",
+            "maximum": 720,
+            "minimum": 15,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "FullBackupAfterDays",
+          "IsCopyOnlyFull"
+        ],
+        "type": "object"
+      },
+      "MssqlServerConfiguration": {
+        "additionalProperties": false,
+        "description": "Provider configuration for a Microsoft SQL Server resource.",
+        "properties": {
+          "Endpoint": {
+            "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the SQL Server.",
+            "maxLength": 260,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:\\[\\]-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Endpoint"
+        ],
+        "type": "object"
+      },
+      "NasFilesystemTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for NAS filesystem targets discovered by this provider.",
+        "properties": {
+          "AllowUnencryptedDataTransfer": {
+            "description": "Whether to allow unencrypted data transfer when backing up the filesystem.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "AllowUnencryptedDataTransfer"
+        ],
+        "type": "object"
+      },
+      "NasShareConfiguration": {
+        "additionalProperties": false,
+        "description": "Provider configuration for a NAS share resource.",
+        "properties": {
+          "Protocol": {
+            "description": "The protocol used to connect to the NAS share.",
+            "enum": [
+              "NFS_3",
+              "NFS_4_1",
+              "SMB"
+            ],
+            "type": "string"
+          },
+          "SharePath": {
+            "description": "NAS share path (e.g. \"10.0.0.1:/nfs_share\" or \"//10.0.0.1/smb_share\").",
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "SharePath",
+          "Protocol"
+        ],
+        "type": "object"
+      },
+      "OracledbClusterConfiguration": {
+        "additionalProperties": false,
+        "description": "Provider configuration for an Oracle RAC cluster resource.",
+        "properties": {
+          "AlternativeEndpoint": {
+            "description": "Alternative endpoint used if the SCAN endpoint is not directly reachable.",
+            "maxLength": 260,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:\\[\\]-]+$",
+            "type": "string"
+          },
+          "Endpoint": {
+            "description": "The SCAN endpoint used to connect to the cluster.",
+            "maxLength": 260,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:\\[\\]-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Endpoint"
+        ],
+        "type": "object"
+      },
+      "OracledbDatabaseTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for Oracle Database targets discovered by this provider.",
+        "properties": {
+          "BackupChannelCount": {
+            "description": "Number of parallel channels to use for the backup.",
+            "maximum": 255,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "BackupNodeHostName": {
+            "description": "Hostname of the node to use as the backup leader.",
+            "maxLength": 253,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          },
+          "FullBackupAfterDays": {
+            "description": "Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.",
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "FullBackupAfterScheduleExpression": {
+            "description": "Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).",
+            "maxLength": 50,
+            "minLength": 1,
+            "pattern": "^cron\\([^()]+\\)$",
+            "type": "string"
+          },
+          "LogBackupFrequencyInMinutes": {
+            "description": "If log backup is enabled, the frequency for log backup in minutes.",
+            "maximum": 720,
+            "minimum": 15,
+            "type": "integer"
+          },
+          "LogRetentionOnHostInHours": {
+            "description": "The log retention period for the host in hours.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "FullBackupAfterDays"
+        ],
+        "type": "object"
+      },
+      "OracledbServerConfiguration": {
+        "additionalProperties": false,
+        "description": "Provider configuration for a standalone Oracle Database server resource.",
+        "properties": {
+          "Endpoint": {
+            "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the Oracle Database server.",
+            "maxLength": 260,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:\\[\\]-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Endpoint"
+        ],
+        "type": "object"
+      },
+      "PostBackupScript": {
+        "additionalProperties": false,
+        "description": "A script to run after a backup.",
+        "properties": {
+          "ScriptParams": {
+            "description": "Parameters passed to the script.",
+            "maxLength": 256,
+            "type": "string"
+          },
+          "ScriptPath": {
+            "description": "A relative path to a script within the user_scripts folder in the agent installation directory on the server.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "TimeoutInMinutes": {
+            "description": "The timeout for the script in minutes.",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ScriptPath"
+        ],
+        "type": "object"
+      },
+      "PreBackupScript": {
+        "additionalProperties": false,
+        "description": "A script to run before a backup.",
+        "properties": {
+          "ContinueBackupOnScriptFailure": {
+            "description": "Whether to continue the backup even if the pre-backup script fails.",
+            "type": "boolean"
+          },
+          "ScriptParams": {
+            "description": "Parameters passed to the script.",
+            "maxLength": 256,
+            "type": "string"
+          },
+          "ScriptPath": {
+            "description": "A relative path to a script within the user_scripts folder in the agent installation directory on the server.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "TimeoutInMinutes": {
+            "description": "The timeout for the script in minutes.",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ContinueBackupOnScriptFailure",
+          "ScriptPath"
+        ],
+        "type": "object"
+      },
+      "ResourceProviderConfiguration": {
+        "additionalProperties": false,
+        "description": "The provider configuration. Exactly one member must be set, matching ProviderType.",
+        "oneOf": [
+          {
+            "required": [
+              "MssqlServer"
+            ]
+          },
+          {
+            "required": [
+              "NasShare"
+            ]
+          },
+          {
+            "required": [
+              "OracledbServer"
+            ]
+          },
+          {
+            "required": [
+              "OracledbCluster"
+            ]
+          },
+          {
+            "required": [
+              "ServerHost"
+            ]
+          },
+          {
+            "required": [
+              "VmwareVcenter"
+            ]
+          },
+          {
+            "required": [
+              "VmwareEsxi"
+            ]
+          }
+        ],
+        "properties": {
+          "MssqlServer": {
+            "$ref": "#/definitions/MssqlServerConfiguration"
+          },
+          "NasShare": {
+            "$ref": "#/definitions/NasShareConfiguration"
+          },
+          "OracledbCluster": {
+            "$ref": "#/definitions/OracledbClusterConfiguration"
+          },
+          "OracledbServer": {
+            "$ref": "#/definitions/OracledbServerConfiguration"
+          },
+          "ServerHost": {
+            "$ref": "#/definitions/ServerHostConfiguration"
+          },
+          "VmwareEsxi": {
+            "$ref": "#/definitions/VmwareEsxiConfiguration"
+          },
+          "VmwareVcenter": {
+            "$ref": "#/definitions/VmwareVcenterConfiguration"
+          }
+        },
+        "type": "object"
+      },
+      "ResourceTargetConfigurations": {
+        "additionalProperties": false,
+        "description": "Per-target-type configuration applied to targets this provider discovers.",
+        "properties": {
+          "MssqlDatabase": {
+            "$ref": "#/definitions/MssqlDatabaseTargetConfiguration"
+          },
+          "NasFilesystem": {
+            "$ref": "#/definitions/NasFilesystemTargetConfiguration"
+          },
+          "OracledbDatabase": {
+            "$ref": "#/definitions/OracledbDatabaseTargetConfiguration"
+          },
+          "ServerFilesystem": {
+            "$ref": "#/definitions/ServerFilesystemTargetConfiguration"
+          },
+          "VmwareVm": {
+            "$ref": "#/definitions/VmwareVmTargetConfiguration"
+          }
+        },
+        "type": "object"
+      },
+      "ServerFilesystemTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for server filesystem targets discovered by this provider.",
+        "properties": {
+          "BackupConsistency": {
+            "description": "The backup consistency level to use for server filesystem targets.",
+            "enum": [
+              "CRASH_CONSISTENT",
+              "CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT",
+              "NON_CONSISTENT"
+            ],
+            "type": "string"
+          },
+          "PostBackupScript": {
+            "$ref": "#/definitions/PostBackupScript"
+          },
+          "PreBackupScript": {
+            "$ref": "#/definitions/PreBackupScript"
+          }
+        },
+        "type": "object"
+      },
+      "ServerHostConfiguration": {
+        "additionalProperties": false,
+        "description": "Provider configuration for a server host resource (Windows or Linux).",
+        "properties": {
+          "Endpoint": {
+            "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the server host.",
+            "maxLength": 260,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._:\\[\\]-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Endpoint"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with the resource provider.",
+        "properties": {
+          "Key": {
+            "description": "The key of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value of the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "VmwareEsxiConfiguration": {
+        "additionalProperties": false,
+        "description": "Provider configuration for a VMware ESXi resource.",
+        "properties": {
+          "Endpoint": {
+            "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the ESXi host.",
+            "maxLength": 260,
+            "minLength": 1,
+            "type": "string"
+          },
+          "MaxConcurrentStreamsPerDatastore": {
+            "description": "Maximum number of concurrent backup streams per datastore.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "MinFreeDatastoreSpaceForBackupGB": {
+            "description": "Minimum GB of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "MinFreeDatastoreSpaceForBackupPercentage": {
+            "description": "Minimum percentage of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "Endpoint"
+        ],
+        "type": "object"
+      },
+      "VmwareVcenterConfiguration": {
+        "additionalProperties": false,
+        "description": "Provider configuration for a VMware vCenter resource.",
+        "properties": {
+          "Endpoint": {
+            "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the vCenter.",
+            "maxLength": 260,
+            "minLength": 1,
+            "type": "string"
+          },
+          "MaxConcurrentStreamsPerDatastore": {
+            "description": "Maximum number of concurrent backup streams per datastore.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "MaxConcurrentVmBackups": {
+            "description": "Maximum number of VMs that can be backed up concurrently from a vCenter.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "MinFreeDatastoreSpaceForBackupGB": {
+            "description": "Minimum GB of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "MinFreeDatastoreSpaceForBackupPercentage": {
+            "description": "Minimum percentage of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "Endpoint"
+        ],
+        "type": "object"
+      },
+      "VmwareVmTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for VMware VM targets discovered by this provider.",
+        "properties": {
+          "BackupConsistency": {
+            "description": "The backup consistency level to use for VMware VM targets.",
+            "enum": [
+              "APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT",
+              "APP_CONSISTENT",
+              "CRASH_CONSISTENT"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::BackupExternal::ResourceProvider. An AWS Backup external resource provider: a resource (e.g. a VMware vCenter) that an appliance connects to in order to discover and back up resource targets.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "backup-external:CreateResourceProvider",
+          "backup-external:GetResourceProvider",
+          "backup-external:ListTags",
+          "backup-external:TagResource"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "backup-external:GetResourceProvider",
+          "backup-external:DeleteResourceProvider",
+          "backup-external:ListTags"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "backup-external:ListResourceProviders"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "backup-external:GetResourceProvider",
+          "backup-external:ListTags"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "backup-external:GetResourceProvider",
+          "backup-external:UpdateResourceProvider",
+          "backup-external:ListTags",
+          "backup-external:TagResource",
+          "backup-external:UntagResource"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/Arn"
+    ],
+    "properties": {
+      "AgentComplianceStatus": {
+        "description": "The compliance status of the provider's backup agent.",
+        "type": "string"
+      },
+      "AgentUpgradeStatus": {
+        "description": "The upgrade status of the provider's backup agent.",
+        "type": "string"
+      },
+      "AgentUpgradeStatusMessage": {
+        "description": "A human-readable message describing the agent upgrade status.",
+        "type": "string"
+      },
+      "AgentVersionCurrent": {
+        "description": "The currently installed backup agent version.",
+        "type": "string"
+      },
+      "AgentVersionLatest": {
+        "description": "The latest available backup agent version.",
+        "type": "string"
+      },
+      "ApplianceArn": {
+        "description": "The ARN of the appliance that connects to this resource provider. Changing this migrates the provider to the new appliance.",
+        "maxLength": 256,
+        "pattern": "^arn:aws[a-z0-9-]{0,30}:backup-external:[a-z0-9-]{1,30}:[0-9]{12}:appliance:[a-zA-Z0-9-]{36}$",
+        "type": "string"
+      },
+      "Arn": {
+        "description": "The Amazon Resource Name (ARN) of the resource provider.",
+        "maxLength": 256,
+        "pattern": "^arn:aws[a-z0-9-]{0,30}:backup-external:[a-z0-9-]{1,30}:[0-9]{12}:resource-provider:[a-z0-9-]{1,30}/[a-z0-9]{1,36}$",
+        "type": "string"
+      },
+      "AutoDeleteNotFoundTargetsAfterDays": {
+        "description": "Number of days after which a target no longer found at the resource is automatically deleted. -1 disables automatic deletion.",
+        "minimum": -1,
+        "type": "integer"
+      },
+      "CreatedAt": {
+        "description": "The time the resource provider was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "LastSyncCompletedAt": {
+        "description": "The time the most recent sync completed.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "LastSyncStartedAt": {
+        "description": "The time the most recent sync started.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "Name": {
+        "description": "A human-readable name for the resource provider.",
+        "maxLength": 64,
+        "type": "string"
+      },
+      "ProviderConfiguration": {
+        "$ref": "#/definitions/ResourceProviderConfiguration"
+      },
+      "ProviderType": {
+        "description": "The type of resource this provider represents. Set at create time and immutable.",
+        "enum": [
+          "MSSQL_SERVER",
+          "NAS_SHARE",
+          "ORACLEDB_CLUSTER",
+          "ORACLEDB_SERVER",
+          "SERVER_HOST",
+          "VMWARE_ESXI",
+          "VMWARE_VCENTER"
+        ],
+        "type": "string"
+      },
+      "SecretConfigurationArn": {
+        "description": "The ARN of the secret holding credentials used to connect to the resource.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "pattern": "^arn:aws[a-z0-9-]{0,30}:secretsmanager:[a-z0-9-]{1,30}:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]{1,512}$",
+        "type": "string"
+      },
+      "Status": {
+        "description": "The lifecycle/sync status of the resource provider.",
+        "enum": [
+          "DELETING",
+          "DELETION_FAILED",
+          "MIGRATING",
+          "MIGRATION_FAILED",
+          "SYNCING",
+          "SYNC_COMPLETED",
+          "SYNC_FAILED"
+        ],
+        "type": "string"
+      },
+      "StatusMessage": {
+        "description": "A human-readable message describing the current status.",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "The tags to associate with the resource provider. Applied at create time and reconciled on update.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 200,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "TargetConfiguration": {
+        "$ref": "#/definitions/ResourceTargetConfigurations"
+      },
+      "TargetTagKeysToSync": {
+        "description": "Native resource tag keys to sync onto the discovered resource targets.",
+        "insertionOrder": false,
+        "items": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "TargetTagsOnCreate": {
+        "description": "Tags applied to each resource target at the time the target is created.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "UpdatedAt": {
+        "description": "The time the resource provider was last updated.",
+        "format": "date-time",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/Arn",
+      "/properties/Status",
+      "/properties/StatusMessage",
+      "/properties/AgentComplianceStatus",
+      "/properties/AgentUpgradeStatus",
+      "/properties/AgentUpgradeStatusMessage",
+      "/properties/AgentVersionCurrent",
+      "/properties/AgentVersionLatest",
+      "/properties/LastSyncStartedAt",
+      "/properties/LastSyncCompletedAt",
+      "/properties/CreatedAt",
+      "/properties/UpdatedAt"
+    ],
+    "required": [
+      "ApplianceArn",
+      "ProviderType",
+      "ProviderConfiguration",
+      "TargetConfiguration"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "backup-external:UntagResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::BackupExternal::ResourceProvider"
+  }
+}

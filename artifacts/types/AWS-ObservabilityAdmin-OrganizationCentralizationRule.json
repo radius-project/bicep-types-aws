@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ObservabilityAdmin-OrganizationCentralizationRule",
   "type": "AWS::ObservabilityAdmin::OrganizationCentralizationRule",
-  "time": "2026-09-03T16:05:22.586Z",
+  "time": "2026-12-15T11:13:15.444Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -47,6 +47,9 @@
           "DestinationMetricsConfiguration": {
             "$ref": "#/definitions/DestinationMetricsConfiguration"
           },
+          "DestinationProfilesConfiguration": {
+            "$ref": "#/definitions/DestinationProfilesConfiguration"
+          },
           "Region": {
             "$ref": "#/definitions/Region"
           }
@@ -72,6 +75,9 @@
           },
           "SourceMetricsConfiguration": {
             "$ref": "#/definitions/SourceMetricsConfiguration"
+          },
+          "SourceProfilesConfiguration": {
+            "$ref": "#/definitions/SourceProfilesConfiguration"
           }
         },
         "required": [
@@ -84,6 +90,13 @@
         "properties": {
           "BackupConfiguration": {
             "$ref": "#/definitions/LogsBackupConfiguration"
+          },
+          "LogGroupDeletionProtection": {
+            "description": "Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.",
+            "enum": [
+              "ENABLED"
+            ],
+            "type": "string"
           },
           "LogGroupNameConfiguration": {
             "$ref": "#/definitions/LogGroupNameConfiguration"
@@ -102,6 +115,15 @@
         "properties": {
           "BackupConfiguration": {
             "$ref": "#/definitions/MetricsBackupConfiguration"
+          }
+        },
+        "type": "object"
+      },
+      "DestinationProfilesConfiguration": {
+        "additionalProperties": false,
+        "properties": {
+          "BackupConfiguration": {
+            "$ref": "#/definitions/ProfilesBackupConfiguration"
           }
         },
         "type": "object"
@@ -181,6 +203,18 @@
         ],
         "type": "object"
       },
+      "ProfilesBackupConfiguration": {
+        "additionalProperties": false,
+        "properties": {
+          "Region": {
+            "$ref": "#/definitions/Region"
+          }
+        },
+        "required": [
+          "Region"
+        ],
+        "type": "object"
+      },
       "Region": {
         "minLength": 1,
         "type": "string"
@@ -203,6 +237,14 @@
       "SourceLogsConfiguration": {
         "additionalProperties": false,
         "properties": {
+          "CentralizeWithDataProtection": {
+            "description": "Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.",
+            "enum": [
+              "ENABLED",
+              "DISABLED"
+            ],
+            "type": "string"
+          },
           "DataSourceSelectionCriteria": {
             "maxLength": 2000,
             "minLength": 1,
@@ -230,6 +272,17 @@
         "additionalProperties": false,
         "properties": {
           "MetricsSelectionCriteria": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SourceProfilesConfiguration": {
+        "additionalProperties": false,
+        "properties": {
+          "ProfilesSelectionCriteria": {
             "maxLength": 2000,
             "minLength": 1,
             "type": "string"

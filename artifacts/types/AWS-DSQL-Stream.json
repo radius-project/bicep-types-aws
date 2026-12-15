@@ -1,0 +1,225 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-DSQL-Stream",
+  "type": "AWS::DSQL::Stream",
+  "time": "2026-12-15T02:02:23.255Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/ClusterIdentifier",
+        "/properties/StreamIdentifier"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/ClusterIdentifier",
+      "/properties/TargetDefinition",
+      "/properties/Ordering",
+      "/properties/Format"
+    ],
+    "definitions": {
+      "KinesisTargetDefinition": {
+        "additionalProperties": false,
+        "description": "Kinesis stream target configuration.",
+        "properties": {
+          "RoleArn": {
+            "description": "The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.",
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role(/[a-zA-Z0-9+=,.@_-]+)+$",
+            "type": "string"
+          },
+          "StreamArn": {
+            "description": "The ARN of the Kinesis stream.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^arn:aws[a-zA-Z-]*:kinesis:[a-z0-9-]*:[0-9]{12}:stream/[a-zA-Z0-9+=,.@_/\\-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "StreamArn",
+          "RoleArn"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "Unique tag key, maximum 128 Unicode characters in UTF-8.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.:/=+\\-@ ]*$",
+            "type": "string"
+          },
+          "Value": {
+            "description": "Tag value, maximum 256 Unicode characters in UTF-8.",
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9_.:/=+\\-@ ]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "TargetDefinition": {
+        "additionalProperties": false,
+        "description": "The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.",
+        "properties": {
+          "Kinesis": {
+            "$ref": "#/definitions/KinesisTargetDefinition",
+            "description": "The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it."
+          }
+        },
+        "required": [
+          "Kinesis"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::DSQL::Stream. A change data capture (CDC) stream for an Amazon Aurora DSQL cluster, delivering database changes to a target destination such as Amazon Kinesis Data Streams.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "dsql:CreateStream",
+          "dsql:GetStream",
+          "iam:PassRole",
+          "kms:Decrypt",
+          "dsql:TagResource",
+          "dsql:ListTagsForResource"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "dsql:DeleteStream",
+          "dsql:GetStream"
+        ]
+      },
+      "list": {
+        "handlerSchema": {
+          "properties": {
+            "ClusterIdentifier": {
+              "pattern": "^[a-z0-9]{26}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ClusterIdentifier"
+          ]
+        },
+        "permissions": [
+          "dsql:ListStreams"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "dsql:GetStream",
+          "dsql:ListTagsForResource"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "dsql:GetStream",
+          "dsql:TagResource",
+          "dsql:UntagResource",
+          "dsql:ListTagsForResource"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/Arn"
+    ],
+    "properties": {
+      "Arn": {
+        "description": "The Amazon Resource Name (ARN) of the stream.",
+        "pattern": "^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}/stream/[a-z0-9]{26}$",
+        "type": "string"
+      },
+      "ClusterIdentifier": {
+        "description": "The ID of the cluster for which to create the stream.",
+        "pattern": "^[a-z0-9]{26}$",
+        "type": "string"
+      },
+      "CreationTime": {
+        "description": "The timestamp when the stream was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "Format": {
+        "description": "The format of the stream records.",
+        "enum": [
+          "JSON"
+        ],
+        "type": "string"
+      },
+      "Ordering": {
+        "description": "The ordering mode for the stream. Determines how change events are ordered when delivered to the target.",
+        "enum": [
+          "UNORDERED"
+        ],
+        "type": "string"
+      },
+      "Status": {
+        "description": "The current status of the stream.",
+        "enum": [
+          "CREATING",
+          "ACTIVE",
+          "DELETING",
+          "DELETED",
+          "FAILED",
+          "IMPAIRED"
+        ],
+        "type": "string"
+      },
+      "StreamIdentifier": {
+        "description": "The ID of the stream.",
+        "pattern": "^[a-z0-9]{26}$",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "An array of key-value pairs to apply to this stream.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 50,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "TargetDefinition": {
+        "$ref": "#/definitions/TargetDefinition",
+        "description": "The target for the stream's change data capture records. The target is an Amazon Kinesis data stream."
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/Arn",
+      "/properties/StreamIdentifier",
+      "/properties/Status",
+      "/properties/CreationTime"
+    ],
+    "required": [
+      "ClusterIdentifier",
+      "TargetDefinition",
+      "Ordering",
+      "Format"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "dsql:TagResource",
+        "dsql:UntagResource",
+        "dsql:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::DSQL::Stream"
+  }
+}

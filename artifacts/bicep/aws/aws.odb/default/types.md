@@ -1,5 +1,21 @@
 # AWS.ODB @ default
 
+## Resource AWS.ODB/AutonomousDatabase@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.ODB/AutonomousDatabaseProperties](#awsodbautonomousdatabaseproperties) (Identifier): properties of the resource
+
+## Resource AWS.ODB/AutonomousDatabaseBackup@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.ODB/AutonomousDatabaseBackupProperties](#awsodbautonomousdatabasebackupproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.ODB/CloudAutonomousVmCluster@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -39,6 +55,136 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ODB/OdbPeeringConnectionProperties](#awsodbodbpeeringconnectionproperties) (Identifier): properties of the resource
+
+## AdminPasswordSourceConfiguration
+### Properties
+* **ExternalIdType**: string: The type of external ID used for the role assumption.
+* **IamRoleArn**: string: The ARN of the IAM role that grants access to the secret.
+* **SecretArn**: string (Required): The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+
+## AutonomousDatabaseApex
+### Properties
+* **ApexVersion**: string: The Oracle APEX version.
+* **OrdsVersion**: string: The Oracle REST Data Services (ORDS) version.
+
+## AutonomousDatabaseConnectionStrings
+### Properties
+* **Dedicated**: string: The dedicated connection string.
+* **High**: string: The high connection string.
+* **Low**: string: The low connection string.
+* **Medium**: string: The medium connection string.
+
+## AutonomousDatabaseConnectionUrls
+### Properties
+* **ApexUrl**: string: The Oracle Application Express (APEX) URL.
+* **GraphStudioUrl**: string: The Graph Studio URL.
+* **MachineLearningNotebookUrl**: string: The Machine Learning Notebook URL.
+* **MongoDbUrl**: string: The MongoDB API URL.
+* **OrdsUrl**: string: The Oracle REST Data Services (ORDS) URL.
+* **SqlDevWebUrl**: string: The SQL Developer Web URL.
+
+## AWS.ODB/AutonomousDatabaseBackupProperties
+### Properties
+* **AutonomousDatabaseBackupArn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the Autonomous Database backup.
+* **AutonomousDatabaseBackupId**: string (ReadOnly): The unique identifier of the Autonomous Database backup.
+* **AutonomousDatabaseId**: string (Required): The unique identifier of the Autonomous Database that the backup was created from.
+* **DbVersion**: string (ReadOnly): The Oracle Database software version of the Autonomous Database backup.
+* **DisplayName**: string: The user-friendly name of the Autonomous Database backup.
+* **IsAutomatic**: bool (ReadOnly): Indicates whether the backup was created automatically.
+* **Ocid**: string (ReadOnly): The Oracle Cloud Identifier (OCID) of the Autonomous Database backup.
+* **RetentionPeriodInDays**: int: The retention period, in days, for the Autonomous Database backup.
+* **SizeInTBs**: int (ReadOnly): The size of the Autonomous Database backup, in terabytes (TB).
+* **Status**: string (ReadOnly): The current status of the Autonomous Database backup.
+* **Tags**: [Tag](#tag)[]: The list of resource tags applied to the Autonomous Database backup.
+* **TimeAvailableTill**: string (ReadOnly): The date and time until which the Autonomous Database backup is available for restore.
+* **TimeEnded**: string (ReadOnly): The date and time when the Autonomous Database backup ended.
+* **TimeStarted**: string (ReadOnly): The date and time when the Autonomous Database backup started.
+* **Type**: string (ReadOnly): The type of the Autonomous Database backup.
+
+## AWS.ODB/AutonomousDatabaseProperties
+### Properties
+* **ActualUsedDataStorageSizeInTBs**: int (ReadOnly): The actual amount of storage used, in terabytes.
+* **AdminPasswordSource**: string: The source of the ADMIN password. Only passwords stored in AWS Secrets Manager are supported through CloudFormation.
+* **AdminPasswordSourceConfiguration**: [AdminPasswordSourceConfiguration](#adminpasswordsourceconfiguration) (WriteOnly): The AWS Secrets Manager configuration for the ADMIN password.
+* **AllocatedStorageSizeInTBs**: int (ReadOnly): The amount of storage allocated, in terabytes.
+* **AllowlistedIps**: string[]: The client IP access control list (ACL).
+* **ApexDetails**: [AutonomousDatabaseApex](#autonomousdatabaseapex) (ReadOnly): Oracle APEX Application Development details.
+* **AutonomousDatabaseArn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the Autonomous Database.
+* **AutonomousDatabaseId**: string (ReadOnly): The unique identifier of the Autonomous Database.
+* **AutonomousMaintenanceScheduleType**: string: The maintenance schedule type.
+* **AvailabilityZone**: string (ReadOnly): The Availability Zone of the Autonomous Database.
+* **AvailabilityZoneId**: string (ReadOnly): The Availability Zone ID of the Autonomous Database.
+* **BackupRetentionPeriodInDays**: int: The retention period for automatic backups, in days.
+* **ByolComputeCountLimit**: int: The maximum compute count that can be used with a bring-your-own-license model.
+* **CharacterSet**: string: The character set for the Autonomous Database.
+* **ComputeCount**: int: The compute amount (ECPUs) available to the database.
+* **ComputeModel**: string (ReadOnly): The compute model of the Autonomous Database.
+* **ConnectionStringDetails**: [AutonomousDatabaseConnectionStrings](#autonomousdatabaseconnectionstrings) (ReadOnly): The connection strings for the Autonomous Database.
+* **ConnectionUrls**: [AutonomousDatabaseConnectionUrls](#autonomousdatabaseconnectionurls) (ReadOnly): The connection URLs for the Autonomous Database.
+* **CpuCoreCount**: int: The number of CPU cores (OCPUs) available to the database.
+* **CreatedAt**: string (ReadOnly): The date and time when the Autonomous Database was created.
+* **CustomerContactsToSendToOCI**: [CustomerContact](#customercontact)[]: The contacts that receive maintenance notifications from Oracle.
+* **DatabaseEdition**: string: The Oracle Database edition that applies to the Autonomous Database.
+* **DatabaseManagementStatus**: string (ReadOnly): The status of Database Management.
+* **DatabaseType**: string (ReadOnly): The type of the Autonomous Database.
+* **DataSafeStatus**: string (ReadOnly): The status of the Data Safe registration.
+* **DataStorageSizeInGBs**: int: The quantity of data in the database, in gigabytes.
+* **DataStorageSizeInTBs**: int: The quantity of data in the database, in terabytes.
+* **DbName**: string: The database name.
+* **DbToolsDetails**: [DatabaseTool](#databasetool)[]: The database tools configuration.
+* **DbVersion**: string: A valid Oracle Database version for Autonomous Database.
+* **DbWorkload**: string: The Autonomous Database workload type.
+* **DisplayName**: string: The user-friendly name for the Autonomous Database.
+* **EncryptionKeyConfiguration**: [EncryptionKeyConfiguration](#encryptionkeyconfiguration) (WriteOnly): The customer-managed encryption key configuration. Required when EncryptionKeyProvider is AWS_KMS.
+* **EncryptionKeyProvider**: string (WriteOnly): The provider of the encryption key for the Autonomous Database.
+* **FailedDataRecoveryInSeconds**: int (ReadOnly): The amount of data loss, in seconds, during the last failover.
+* **InMemoryAreaInGBs**: int (ReadOnly): The size of the in-memory area, in GB.
+* **IsAutoScalingEnabled**: bool: Indicates whether compute auto scaling is enabled.
+* **IsAutoScalingForStorageEnabled**: bool: Indicates whether storage auto scaling is enabled.
+* **IsBackupRetentionLocked**: bool: Indicates whether the backup retention period is locked.
+* **IsLocalDataGuardEnabled**: bool: Indicates whether local Autonomous Data Guard is enabled.
+* **IsMtlsConnectionRequired**: bool: Indicates whether the Autonomous Database requires mTLS connections.
+* **IsRefreshableClone**: bool (ReadOnly): Indicates whether the Autonomous Database is a refreshable clone. A refreshable clone is created with Source CLONE_TO_REFRESHABLE.
+* **IsRemoteDataGuardEnabled**: bool (ReadOnly): Indicates whether remote Autonomous Data Guard is enabled.
+* **LicenseModel**: string: The Oracle license model that applies to the Autonomous Database.
+* **LocalAdgAutoFailoverMaxDataLossLimit**: int: The maximum data loss limit, in seconds, for local Autonomous Data Guard automatic failover.
+* **LocalDisasterRecoveryType**: string (ReadOnly): The local disaster recovery type.
+* **LongTermBackupSchedule**: [LongTermBackupSchedule](#longtermbackupschedule): The long-term backup schedule for the Autonomous Database.
+* **MemoryPerOracleComputeUnitInGBs**: int (ReadOnly): The amount of memory per Oracle Compute Unit, in GB.
+* **NcharacterSet**: string: The national character set for the Autonomous Database.
+* **NetServicesArchitecture**: string (ReadOnly): The net services architecture.
+* **Ocid**: string (ReadOnly): The Oracle Cloud Identifier (OCID) of the Autonomous Database.
+* **OciResourceAnchorName**: string (ReadOnly): The name of the OCI resource anchor.
+* **OciUrl**: string (ReadOnly): The HTTPS link to the Autonomous Database in OCI.
+* **OdbNetworkArn**: string (ReadOnly): The ARN of the ODB network.
+* **OdbNetworkId**: string: The ID or ARN of the ODB network for the Autonomous Database.
+* **OpenMode**: string: The open mode of the Autonomous Database.
+* **OperationsInsightsStatus**: string (ReadOnly): The status of Operations Insights.
+* **PeerDbIds**: string[] (ReadOnly): The IDs of the peer databases.
+* **PercentProgress**: int (ReadOnly): The progress of the current operation, as a percentage.
+* **PermissionLevel**: string: The permission level of the Autonomous Database.
+* **PrivateEndpoint**: string (ReadOnly): The private endpoint of the Autonomous Database.
+* **PrivateEndpointIp**: string: The private endpoint IP address for the Autonomous Database.
+* **PrivateEndpointLabel**: string: The private endpoint label for the Autonomous Database.
+* **RefreshableMode**: string (ReadOnly): The refresh mode of a refreshable clone, set through SourceConfiguration.CloneToRefreshable.
+* **RefreshableStatus**: string (ReadOnly): The refresh status of a refreshable clone.
+* **RemoteDisasterRecoveryConfiguration**: [DisasterRecoveryConfiguration](#disasterrecoveryconfiguration) (ReadOnly): The remote disaster recovery configuration.
+* **ResourcePoolLeaderId**: string: The ID or ARN of the elastic resource pool leader.
+* **ResourcePoolSummary**: [ResourcePoolSummary](#resourcepoolsummary): The elastic resource pool configuration, when this database is a resource pool leader.
+* **Role**: string (ReadOnly): The Data Guard role of the Autonomous Database.
+* **ScheduledOperations**: [ScheduledOperationDetails](#scheduledoperationdetails)[]: The scheduled start and stop times for the Autonomous Database.
+* **ServiceConsoleUrl**: string (ReadOnly): The URL of the Service Console for the Autonomous Database.
+* **Source**: string (WriteOnly): The source from which to create the Autonomous Database. NONE creates an empty database.
+* **SourceConfiguration**: [SourceConfiguration](#sourceconfiguration) (WriteOnly): The configuration for the source specified by Source.
+* **StandbyAllowlistedIps**: string[]: The client IP access control list for the standby database.
+* **StandbyAllowlistedIpsSource**: string: The source of the standby access control list.
+* **StandbyDb**: [DatabaseStandbySummary](#databasestandbysummary) (ReadOnly): Summary information about the standby database.
+* **Status**: string (ReadOnly): The current status of the Autonomous Database.
+* **StatusReason**: string (ReadOnly): Additional information about the current status.
+* **Tags**: [Tag](#tag)[]: The list of resource tags applied to the Autonomous Database.
+* **TotalBackupStorageSizeInGBs**: int (ReadOnly): The total backup storage used, in gigabytes.
+* **UsedDataStorageSizeInGBs**: int (ReadOnly): The amount of storage used, in gigabytes.
+* **UsedDataStorageSizeInTBs**: int (ReadOnly): The amount of storage used, in terabytes.
 
 ## AWS.ODB/CloudAutonomousVmClusterProperties
 ### Properties
@@ -204,6 +350,32 @@
 * **PeerNetworkRouteTableIds**: string[] (WriteOnly): The unique identifier of the VPC route table for which a route to the ODB network is automatically created during peering connection establishment.
 * **Tags**: [Tag](#tag)[]: Tags to assign to the Odb peering connection.
 
+## AwsEncryptionKeyConfiguration
+### Properties
+* **ExternalIdType**: string: The type of external ID used for the role assumption.
+* **IamRoleArn**: string: The ARN of the IAM role that grants access to the AWS KMS key.
+* **KmsKeyId**: string: The ID or ARN of the AWS KMS key.
+
+## CloneToRefreshableConfiguration
+### Properties
+* **AutoRefreshFrequencyInSeconds**: int: The frequency of automatic refresh, in seconds.
+* **AutoRefreshPointLagInSeconds**: int: The maximum lag for automatic refresh, in seconds.
+* **CloneType**: string: The type of clone to create.
+* **OpenMode**: string: The open mode of the clone.
+* **RefreshableMode**: string: The refresh mode of the clone.
+* **SourceAutonomousDatabaseId**: string (Required): The ID or ARN of the source Autonomous Database.
+* **TimeOfAutoRefreshStart**: string: The time at which automatic refresh starts.
+
+## CrossRegionDataGuardConfiguration
+### Properties
+* **SourceAutonomousDatabaseArn**: string (Required): The ARN of the source Autonomous Database.
+
+## CrossRegionDisasterRecoveryConfiguration
+### Properties
+* **IsReplicateAutomaticBackups**: bool: Indicates whether automatic backups are replicated to the peer.
+* **RemoteDisasterRecoveryType**: string (Required): The type of disaster recovery.
+* **SourceAutonomousDatabaseArn**: string (Required): The ARN of the source Autonomous Database.
+
 ## CrossRegionS3RestoreSourcesAccess
 ### Properties
 * **Ipv4Addresses**: string[]: The IPv4 addresses allowed for cross-Region Amazon S3 restore access.
@@ -213,6 +385,28 @@
 ## CustomerContact
 ### Properties
 * **Email**: string: The email address of the contact.
+
+## CustomerContact
+### Properties
+* **Email**: string: The email address of the contact.
+
+## DatabaseCloneConfiguration
+### Properties
+* **CloneType**: string (Required): The type of clone to create.
+* **SourceAutonomousDatabaseId**: string (Required): The ID or ARN of the source Autonomous Database to clone from.
+
+## DatabaseStandbySummary
+### Properties
+* **LagTimeInSeconds**: int: The lag time, in seconds.
+* **Status**: string: The current status of the standby database.
+* **StatusReason**: string: Additional information about the status.
+
+## DatabaseTool
+### Properties
+* **ComputeCount**: int: The compute count for the tool.
+* **IsEnabled**: bool: Indicates whether the tool is enabled.
+* **MaxIdleTimeInMinutes**: int: The maximum idle time, in minutes.
+* **Name**: string: The name of the database tool.
 
 ## DataCollectionOptions
 ### Properties
@@ -239,6 +433,16 @@
 * **Vnic2Id**: string (ReadOnly): The OCID of the second VNIC.
 * **VnicId**: string (ReadOnly): The OCID of the VNIC.
 
+## DisasterRecoveryConfiguration
+### Properties
+* **DisasterRecoveryType**: string: The type of disaster recovery.
+* **IsReplicateAutomaticBackups**: bool: Indicates whether automatic backups are replicated.
+* **IsSnapshotStandby**: bool: Indicates whether the standby is a snapshot standby.
+
+## EncryptionKeyConfiguration
+### Properties
+* **AwsEncryptionKey**: [AwsEncryptionKeyConfiguration](#awsencryptionkeyconfiguration): The AWS KMS encryption key configuration.
+
 ## IamRole
 ### Properties
 * **AwsIntegration**: string: The AWS integration configuration settings for the AWS Identity and Access Management (IAM) service role.
@@ -250,6 +454,13 @@
 * **AwsIntegration**: string: The AWS integration configuration settings for the AWS Identity and Access Management (IAM) service role.
 * **IamRoleArn**: string: The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) service role.
 * **Status**: string (ReadOnly): The current status of the AWS Identity and Access Management (IAM) service role.
+
+## LongTermBackupSchedule
+### Properties
+* **IsDisabled**: bool: Indicates whether the long-term backup schedule is disabled.
+* **RepeatCadence**: string: The repeat cadence of the long-term backup schedule.
+* **RetentionPeriodInDays**: int: The retention period, in days, for long-term backups.
+* **TimeOfBackup**: string: The time of the backup.
 
 ## MaintenanceWindow
 ### Properties
@@ -321,28 +532,72 @@
 * **Cidr**: string: The CIDR block for the Zero-ETL access.
 * **Status**: string: The status of the Zero-ETL access.
 
+## PointInTimeRestoreConfiguration
+### Properties
+* **CloneTableSpaceList**: int[]: The list of tablespace numbers to clone.
+* **CloneType**: string (Required): The type of clone to create.
+* **SourceAutonomousDatabaseId**: string (Required): The ID or ARN of the source Autonomous Database.
+* **Timestamp**: string: The point in time to which the Autonomous Database is restored.
+* **UseLatestAvailableBackupTimestamp**: bool: Indicates whether to restore to the latest available backup timestamp.
+
+## ResourcePoolSummary
+### Properties
+* **IsDisabled**: bool: Indicates whether the resource pool is disabled.
+* **PoolSize**: int: The size of the resource pool.
+
+## RestoreFromBackupConfiguration
+### Properties
+* **AutonomousDatabaseBackupId**: string (Required): The ID or ARN of the Autonomous Database backup to restore from.
+* **CloneTableSpaceList**: int[]: The list of tablespace numbers to clone.
+* **CloneType**: string (Required): The type of clone to create.
+
+## ScheduledOperationDetails
+### Properties
+* **DayOfWeek**: string (Required): The day of the week for the scheduled operation.
+* **ScheduledStartTime**: string: The scheduled start time, in hh:mm format.
+* **ScheduledStopTime**: string: The scheduled stop time, in hh:mm format.
+
+## SourceConfiguration
+### Properties
+* **CloneToRefreshable**: [CloneToRefreshableConfiguration](#clonetorefreshableconfiguration): Configuration for creating a refreshable clone.
+* **CrossRegionDataGuard**: [CrossRegionDataGuardConfiguration](#crossregiondataguardconfiguration): Configuration for creating a cross-Region Autonomous Data Guard standby.
+* **CrossRegionDisasterRecovery**: [CrossRegionDisasterRecoveryConfiguration](#crossregiondisasterrecoveryconfiguration): Configuration for creating a cross-Region disaster recovery peer.
+* **DatabaseClone**: [DatabaseCloneConfiguration](#databasecloneconfiguration): Configuration for cloning an existing Autonomous Database.
+* **PointInTimeRestore**: [PointInTimeRestoreConfiguration](#pointintimerestoreconfiguration): Configuration for creating an Autonomous Database from a point in time.
+* **RestoreFromBackup**: [RestoreFromBackupConfiguration](#restorefrombackupconfiguration): Configuration for creating an Autonomous Database from a backup.
+
 ## Tag
 ### Properties
-* **Key**: string (Required): The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
-* **Value**: string: The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+* **Key**: string (Required): The key of the tag.
+* **Value**: string (Required): The value of the tag.
+
+## Tag
+### Properties
+* **Key**: string (Required): The key of the tag.
+* **Value**: string (Required): The value of the tag.
 
 ## Tag
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
-* **Value**: string: The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+* **Value**: string (Required): The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 
 ## Tag
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
-* **Value**: string: The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+* **Value**: string (Required): The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 
 ## Tag
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
-* **Value**: string: The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+* **Value**: string (Required): The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
+* **Value**: string (Required): The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 
 ## Tag
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
-* **Value**: string: The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+* **Value**: string (Required): The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 

@@ -1481,12 +1481,14 @@ If you specify the SourceDBClusterIdentifier property, don't specify this proper
  You can only include this parameter if you specify the ``KMSKeyId`` parameter.
 * **CreateTime**: string (ReadOnly)
 * **DataFilter**: string: Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
+* **DataRules**: string
 * **Description**: string: A description of the integration.
 * **IntegrationArn**: string (ReadOnly, Identifier)
 * **IntegrationName**: string: The name of the integration.
 * **KMSKeyId**: string: The AWS Key Management System (AWS KMS) key identifier for the key to use to encrypt the integration. If you don't specify an encryption key, RDS uses a default AWS owned key.
 * **SourceArn**: string (Required): The Amazon Resource Name (ARN) of the database to use as the source for replication.
-* **Tags**: [Tag](#tag)[]: A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+* **Statistics**: [IntegrationStatistics](#integrationstatistics) (ReadOnly)
+* **Tags**: [Tag](#tag)[]: An optional array of key-value pairs to apply to this integration.
 * **TargetArn**: string (Required): The ARN of the Redshift data warehouse to use as the target for replication.
 
 ## AWS.RDS/OptionGroupProperties
@@ -1623,6 +1625,13 @@ If you specify the SourceDBClusterIdentifier property, don't specify this proper
 ## GlobalEndpoint
 ### Properties
 * **Address**: string: The writer endpoint for the global database cluster. This endpoint always points to the writer DB instance in the current primary cluster.
+
+## IntegrationStatistics
+### Properties
+* **ReplicationLagMilliseconds**: int (ReadOnly): The replication lag of the integration, in milliseconds.
+* **TablesDropped**: int (ReadOnly): The number of tables that have been dropped from replication.
+* **TablesErrored**: int (ReadOnly): The number of tables that are in an error state.
+* **TablesReplicating**: int (ReadOnly): The number of tables that are replicating.
 
 ## MasterUserSecret
 ### Properties

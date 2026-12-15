@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ECS-Service",
   "type": "AWS::ECS::Service",
-  "time": "2026-11-19T23:24:23.596Z",
+  "time": "2026-12-15T14:47:20.145Z",
   "schema": {
     "additionalProperties": false,
     "conditionalCreateOnlyProperties": [
@@ -370,18 +370,22 @@
       },
       "GatewayConnector": {
         "additionalProperties": false,
-        "description": "",
+        "description": "A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.",
         "properties": {
           "DeregistrationDelay": {
-            "$ref": "#/definitions/GatewayConnectorDeregistrationDelay"
+            "$ref": "#/definitions/GatewayConnectorDeregistrationDelay",
+            "description": "The deregistration delay settings for the targets of this connector."
           },
           "Filters": {
-            "$ref": "#/definitions/GatewayConnectorFilters"
+            "$ref": "#/definitions/GatewayConnectorFilters",
+            "description": "The filters that control which gateway ingress paths the connector applies to."
           },
           "HealthCheck": {
-            "$ref": "#/definitions/GatewayConnectorHealthCheck"
+            "$ref": "#/definitions/GatewayConnectorHealthCheck",
+            "description": "The health check that the gateway uses to determine whether the targets for this connector are healthy."
           },
           "PortName": {
+            "description": "The name of the service port that the gateway routes ingress traffic to.",
             "type": "string"
           }
         },
@@ -392,9 +396,10 @@
       },
       "GatewayConnectorDeregistrationDelay": {
         "additionalProperties": false,
-        "description": "",
+        "description": "The amount of time to allow in-flight requests to complete before a deregistering target is removed.",
         "properties": {
           "TimeoutSeconds": {
+            "description": "The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.",
             "maximum": 3600,
             "minimum": 0,
             "type": "integer"
@@ -404,9 +409,10 @@
       },
       "GatewayConnectorFilters": {
         "additionalProperties": false,
-        "description": "",
+        "description": "The filters that determine which gateway ingress paths a connector applies to.",
         "properties": {
           "AccessTypes": {
+            "description": "The access types of the gateway ingress paths that the connector applies to.\n The access type can be one of the following values:\n  +  ``PUBLIC`` - The ingress path is publicly accessible.\n  +  ``PRIVATE`` - The ingress path is only accessible privately.",
             "insertionOrder": false,
             "items": {
               "enum": [
@@ -422,18 +428,22 @@
       },
       "GatewayConnectorHealthCheck": {
         "additionalProperties": false,
-        "description": "",
+        "description": "The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.",
         "properties": {
           "HealthCheckIntervalSeconds": {
+            "description": "The approximate amount of time, in seconds, between health checks of an individual target.",
             "type": "integer"
           },
           "HealthCheckPath": {
+            "description": "The destination path for health check requests.",
             "type": "string"
           },
           "HealthCheckPort": {
+            "description": "The port that the gateway uses to perform health checks on the targets.",
             "type": "integer"
           },
           "HealthCheckProtocol": {
+            "description": "The protocol that the gateway uses to perform health checks.\n Valid values:\n  +  ``HTTP`` - Health checks are performed over HTTP.\n  +  ``HTTPS`` - Health checks are performed over HTTPS.",
             "enum": [
               "HTTP",
               "HTTPS"
@@ -441,15 +451,19 @@
             "type": "string"
           },
           "HealthCheckTimeoutSeconds": {
+            "description": "The amount of time, in seconds, during which no response from a target means a failed health check.",
             "type": "integer"
           },
           "HealthyThresholdCount": {
+            "description": "The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.",
             "type": "integer"
           },
           "Matcher": {
-            "$ref": "#/definitions/GatewayConnectorHealthCheckMatcher"
+            "$ref": "#/definitions/GatewayConnectorHealthCheckMatcher",
+            "description": "The HTTP or gRPC codes that indicate a successful health check response from a target."
           },
           "UnhealthyThresholdCount": {
+            "description": "The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.",
             "type": "integer"
           }
         },
@@ -457,12 +471,14 @@
       },
       "GatewayConnectorHealthCheckMatcher": {
         "additionalProperties": false,
-        "description": "",
+        "description": "The codes that indicate a successful health check response from a target.",
         "properties": {
           "GrpcCode": {
+            "description": "The gRPC codes that indicate a successful response from a target.",
             "type": "string"
           },
           "HttpCode": {
+            "description": "The HTTP codes that indicate a successful response from a target.",
             "type": "string"
           }
         },
@@ -538,10 +554,10 @@
       },
       "LogConfiguration": {
         "additionalProperties": false,
-        "description": "The log configuration for the container. This parameter maps to ``LogConfig`` in the docker container create command and the ``--log-driver`` option to docker run.\n By default, containers use the same logging driver that the Docker daemon uses. However, the container might use a different logging driver than the Docker daemon by specifying a log driver configuration in the container definition.\n Understand the following when specifying a log configuration for your containers.\n  +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.\n For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.\n For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.\n  +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.\n  +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.\n  +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.",
+        "description": "The log configuration for the container. This parameter maps to ``LogConfig`` in the docker container create command and the ``--log-driver`` option to docker run.\n By default, containers use the same logging driver that the Docker daemon uses. However, the container might use a different logging driver than the Docker daemon by specifying a log driver configuration in the container definition.\n Understand the following when specifying a log configuration for your containers.\n  +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.\n For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.\n For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.\n For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.\n  +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.\n  +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.\n  +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.",
         "properties": {
           "LogDriver": {
-            "description": "The log driver to use for the container.\n For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.\n For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.\n For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.\n For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).\n  If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.",
+            "description": "The log driver to use for the container.\n For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.\n For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.\n For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.\n For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.\n For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).\n  If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.",
             "type": "string"
           },
           "Options": {
@@ -749,7 +765,7 @@
             "description": "The configuration for Service Connect access logging. Access logs capture detailed information about requests made to your service, including request patterns, response codes, and timing data. They can be useful for debugging connectivity issues, monitoring service performance, and auditing service-to-service communication for security and compliance purposes.\n  To enable access logs, you must also specify a ``logConfiguration`` in the ``serviceConnectConfiguration``."
           },
           "ContainerConfigurations": {
-            "description": "",
+            "description": "The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.\n Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.",
             "items": {
               "$ref": "#/definitions/ServiceConnectContainerConfiguration"
             },
@@ -763,7 +779,7 @@
           },
           "LogConfiguration": {
             "$ref": "#/definitions/LogConfiguration",
-            "description": "The log configuration for the container. This parameter maps to ``LogConfig`` in the docker container create command and the ``--log-driver`` option to docker run.\n By default, containers use the same logging driver that the Docker daemon uses. However, the container might use a different logging driver than the Docker daemon by specifying a log driver configuration in the container definition.\n Understand the following when specifying a log configuration for your containers.\n  +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.\n For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.\n For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.\n  +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.\n  +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.\n  +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to."
+            "description": "The log configuration for the container. This parameter maps to ``LogConfig`` in the docker container create command and the ``--log-driver`` option to docker run.\n By default, containers use the same logging driver that the Docker daemon uses. However, the container might use a different logging driver than the Docker daemon by specifying a log driver configuration in the container definition.\n Understand the following when specifying a log configuration for your containers.\n  +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.\n For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.\n For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.\n For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.\n  +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.\n  +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.\n  +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to."
           },
           "Namespace": {
             "description": "The namespace name or full Amazon Resource Name (ARN) of the CMAPlong namespace for use with Service Connect. The namespace must be in the same AWS Region as the Amazon ECS service and cluster. The type of namespace doesn't affect Service Connect. For more information about CMAPlong, see [Working with Services](https://docs.aws.amazon.com/cloud-map/latest/dg/working-with-services.html) in the *Developer Guide*.",
@@ -784,11 +800,12 @@
       },
       "ServiceConnectContainerConfiguration": {
         "additionalProperties": false,
-        "description": "",
+        "description": "Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.",
         "maxProperties": 1,
         "minProperties": 1,
         "properties": {
           "LogLevel": {
+            "description": "The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.",
             "enum": [
               "debug",
               "info"
@@ -1210,7 +1227,7 @@
         "description": "Determines whether to force a new deployment of the service. By default, deployments aren't forced. You can use this option to start a new deployment with no service definition changes. For example, you can update a service's tasks to use a newer Docker image with the same image/tag combination (``my_image:latest``) or to roll Fargate tasks onto a newer platform version."
       },
       "GatewayConnectors": {
-        "description": "",
+        "description": "The gateway connectors that attach the service to a gateway ingress path. You can specify at most one gateway connector.",
         "items": {
           "$ref": "#/definitions/GatewayConnector"
         },

@@ -1,0 +1,1476 @@
+[
+  {
+    "$type": "ObjectType",
+    "name": "NetworkConfiguration",
+    "properties": {
+      "DnsServers": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "The DNS servers for the appliance."
+      },
+      "DomainName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The DNS domain name for the appliance."
+      },
+      "NtpServers": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The NTP servers for the appliance."
+      },
+      "SearchDomains": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The DNS search domains for the appliance."
+      },
+      "SubnetGateway": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The gateway of the subnet the appliance nodes are attached to. Set at create time and immutable."
+      },
+      "SubnetMask": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The subnet mask of the subnet the appliance nodes are attached to. Set at create time and immutable."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The key of the tag."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The value of the tag."
+      }
+    }
+  },
+  {
+    "$type": "StringType"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.BackupExternal/ApplianceProperties"
+  },
+  {
+    "$type": "IntegerType"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.BackupExternal/ApplianceProperties",
+    "properties": {
+      "ApplianceArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the appliance."
+      },
+      "ApplianceIamRoleArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The ARN of the IAM role the appliance assumes. Unlike NetworkConfiguration, a role change is applied synchronously and needs no stabilization."
+      },
+      "ApplianceId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The unique identifier of the appliance (the ID segment of the appliance ARN)."
+      },
+      "ApplianceManagementStatus": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The management (lifecycle) status of the appliance."
+      },
+      "ApplianceName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The name of the appliance."
+      },
+      "ApplianceOperationMode": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The operation mode of the appliance."
+      },
+      "CreatedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the appliance was created."
+      },
+      "EnvironmentType": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The environment the appliance runs in."
+      },
+      "HealthStatus": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The health status of the appliance."
+      },
+      "NetworkConfiguration": {
+        "type": {
+          "$ref": "#/0"
+        },
+        "flags": 1
+      },
+      "NodeFaultTolerance": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 1,
+        "description": "The number of node failures the appliance can tolerate. Changing this value requires replacement, because the matching EC2 node instances are provisioned by separate stack resources."
+      },
+      "PatchedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the appliance software was last patched. Absent until the first patch."
+      },
+      "SoftwareVersion": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The appliance software version. Absent until the appliance reports one."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "The tags to associate with the appliance. Applied at create time and reconciled on update."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.BackupExternal/Appliance",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/9"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.BackupExternal/Appliance@default",
+    "body": {
+      "$ref": "#/10"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The key of the tag."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The value of the tag."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.BackupExternal/ApplianceNodeProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/12"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.BackupExternal/ApplianceNodeProperties",
+    "properties": {
+      "ApplianceArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "The Amazon Resource Name (ARN) of the appliance whose cluster this node joins. Required to identify and operate on the node (GetNode/DeleteNode are scoped by appliance)."
+      },
+      "CreatedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the node was created."
+      },
+      "EnvironmentType": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The environment the node runs in."
+      },
+      "HealthStatus": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The health status of the node."
+      },
+      "InstanceId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 5,
+        "description": "The ID of the EC2 instance that backs this node. Used only at create time to discover the service-generated node (by matching the instance's private IP); the service never stores or returns it."
+      },
+      "IpAddress": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The private IP address of the node, resolved live per call. May be absent shortly after the node boots."
+      },
+      "NodeArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the node. Generated by the service when the instance self-registers; discovered by the create handler."
+      },
+      "NodeId": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The unique identifier of the node (the ID segment of the node ARN)."
+      },
+      "NodeManagementStatus": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The management (lifecycle) status of the node."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/14"
+        },
+        "flags": 0,
+        "description": "The tags to associate with the node. A node has no create API of its own, so tags are applied once the node has been verified into the cluster rather than as part of a create call."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.BackupExternal/ApplianceNode",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.BackupExternal/ApplianceNode@default",
+    "body": {
+      "$ref": "#/16"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MssqlDatabaseTargetConfiguration",
+    "properties": {
+      "BackupStreamCount": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Number of parallel streams to use for the backup."
+      },
+      "FullBackupAfterDays": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 1,
+        "description": "Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days."
+      },
+      "FullBackupAfterScheduleExpression": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *)."
+      },
+      "IsCopyOnlyFull": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 1,
+        "description": "Whether to take a copy-only backup, which does not disturb the normal backup sequence. Used during migration from another backup solution."
+      },
+      "LogBackupFrequencyInMinutes": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "If log backup is enabled, the frequency for log backup in minutes."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MssqlServerConfiguration",
+    "properties": {
+      "Endpoint": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the SQL Server."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "NasFilesystemTargetConfiguration",
+    "properties": {
+      "AllowUnencryptedDataTransfer": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 1,
+        "description": "Whether to allow unencrypted data transfer when backing up the filesystem."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "NasShareConfiguration",
+    "properties": {
+      "Protocol": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The protocol used to connect to the NAS share."
+      },
+      "SharePath": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "NAS share path (e.g. \"10.0.0.1:/nfs_share\" or \"//10.0.0.1/smb_share\")."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "OracledbClusterConfiguration",
+    "properties": {
+      "AlternativeEndpoint": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Alternative endpoint used if the SCAN endpoint is not directly reachable."
+      },
+      "Endpoint": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The SCAN endpoint used to connect to the cluster."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "OracledbDatabaseTargetConfiguration",
+    "properties": {
+      "BackupChannelCount": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Number of parallel channels to use for the backup."
+      },
+      "BackupNodeHostName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Hostname of the node to use as the backup leader."
+      },
+      "FullBackupAfterDays": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 1,
+        "description": "Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days."
+      },
+      "FullBackupAfterScheduleExpression": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *)."
+      },
+      "LogBackupFrequencyInMinutes": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "If log backup is enabled, the frequency for log backup in minutes."
+      },
+      "LogRetentionOnHostInHours": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "The log retention period for the host in hours."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "OracledbServerConfiguration",
+    "properties": {
+      "Endpoint": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the Oracle Database server."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PostBackupScript",
+    "properties": {
+      "ScriptParams": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Parameters passed to the script."
+      },
+      "ScriptPath": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "A relative path to a script within the user_scripts folder in the agent installation directory on the server."
+      },
+      "TimeoutInMinutes": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "The timeout for the script in minutes."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PreBackupScript",
+    "properties": {
+      "ContinueBackupOnScriptFailure": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 1,
+        "description": "Whether to continue the backup even if the pre-backup script fails."
+      },
+      "ScriptParams": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Parameters passed to the script."
+      },
+      "ScriptPath": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "A relative path to a script within the user_scripts folder in the agent installation directory on the server."
+      },
+      "TimeoutInMinutes": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "The timeout for the script in minutes."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ResourceProviderConfiguration",
+    "properties": {
+      "MssqlServer": {
+        "type": {
+          "$ref": "#/19"
+        },
+        "flags": 0
+      },
+      "NasShare": {
+        "type": {
+          "$ref": "#/21"
+        },
+        "flags": 0
+      },
+      "OracledbCluster": {
+        "type": {
+          "$ref": "#/22"
+        },
+        "flags": 0
+      },
+      "OracledbServer": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 0
+      },
+      "ServerHost": {
+        "type": {
+          "$ref": "#/30"
+        },
+        "flags": 0
+      },
+      "VmwareEsxi": {
+        "type": {
+          "$ref": "#/32"
+        },
+        "flags": 0
+      },
+      "VmwareVcenter": {
+        "type": {
+          "$ref": "#/33"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ResourceTargetConfigurations",
+    "properties": {
+      "MssqlDatabase": {
+        "type": {
+          "$ref": "#/18"
+        },
+        "flags": 0
+      },
+      "NasFilesystem": {
+        "type": {
+          "$ref": "#/20"
+        },
+        "flags": 0
+      },
+      "OracledbDatabase": {
+        "type": {
+          "$ref": "#/23"
+        },
+        "flags": 0
+      },
+      "ServerFilesystem": {
+        "type": {
+          "$ref": "#/29"
+        },
+        "flags": 0
+      },
+      "VmwareVm": {
+        "type": {
+          "$ref": "#/34"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ServerFilesystemTargetConfiguration",
+    "properties": {
+      "BackupConsistency": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The backup consistency level to use for server filesystem targets."
+      },
+      "PostBackupScript": {
+        "type": {
+          "$ref": "#/25"
+        },
+        "flags": 0
+      },
+      "PreBackupScript": {
+        "type": {
+          "$ref": "#/26"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ServerHostConfiguration",
+    "properties": {
+      "Endpoint": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the server host."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The key of the tag."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The value of the tag."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "VmwareEsxiConfiguration",
+    "properties": {
+      "Endpoint": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the ESXi host."
+      },
+      "MaxConcurrentStreamsPerDatastore": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Maximum number of concurrent backup streams per datastore."
+      },
+      "MinFreeDatastoreSpaceForBackupGB": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Minimum GB of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set."
+      },
+      "MinFreeDatastoreSpaceForBackupPercentage": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Minimum percentage of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "VmwareVcenterConfiguration",
+    "properties": {
+      "Endpoint": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The network endpoint (IP address, hostname, or FQDN) used to connect to the vCenter."
+      },
+      "MaxConcurrentStreamsPerDatastore": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Maximum number of concurrent backup streams per datastore."
+      },
+      "MaxConcurrentVmBackups": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Maximum number of VMs that can be backed up concurrently from a vCenter."
+      },
+      "MinFreeDatastoreSpaceForBackupGB": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Minimum GB of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set."
+      },
+      "MinFreeDatastoreSpaceForBackupPercentage": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Minimum percentage of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "VmwareVmTargetConfiguration",
+    "properties": {
+      "BackupConsistency": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The backup consistency level to use for VMware VM targets."
+      }
+    }
+  },
+  {
+    "$type": "BooleanType"
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.BackupExternal/ResourceProviderProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/31"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/31"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.BackupExternal/ResourceProviderProperties",
+    "properties": {
+      "AgentComplianceStatus": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The compliance status of the provider's backup agent."
+      },
+      "AgentUpgradeStatus": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The upgrade status of the provider's backup agent."
+      },
+      "AgentUpgradeStatusMessage": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "A human-readable message describing the agent upgrade status."
+      },
+      "AgentVersionCurrent": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The currently installed backup agent version."
+      },
+      "AgentVersionLatest": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The latest available backup agent version."
+      },
+      "ApplianceArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The ARN of the appliance that connects to this resource provider. Changing this migrates the provider to the new appliance."
+      },
+      "Arn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the resource provider."
+      },
+      "AutoDeleteNotFoundTargetsAfterDays": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Number of days after which a target no longer found at the resource is automatically deleted. -1 disables automatic deletion."
+      },
+      "CreatedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the resource provider was created."
+      },
+      "LastSyncCompletedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the most recent sync completed."
+      },
+      "LastSyncStartedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the most recent sync started."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "A human-readable name for the resource provider."
+      },
+      "ProviderConfiguration": {
+        "type": {
+          "$ref": "#/27"
+        },
+        "flags": 1
+      },
+      "ProviderType": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The type of resource this provider represents. Set at create time and immutable."
+      },
+      "SecretConfigurationArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The ARN of the secret holding credentials used to connect to the resource."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The lifecycle/sync status of the resource provider."
+      },
+      "StatusMessage": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "A human-readable message describing the current status."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/37"
+        },
+        "flags": 0,
+        "description": "The tags to associate with the resource provider. Applied at create time and reconciled on update."
+      },
+      "TargetConfiguration": {
+        "type": {
+          "$ref": "#/28"
+        },
+        "flags": 1
+      },
+      "TargetTagKeysToSync": {
+        "type": {
+          "$ref": "#/38"
+        },
+        "flags": 0,
+        "description": "Native resource tag keys to sync onto the discovered resource targets."
+      },
+      "TargetTagsOnCreate": {
+        "type": {
+          "$ref": "#/39"
+        },
+        "flags": 0,
+        "description": "Tags applied to each resource target at the time the target is created."
+      },
+      "UpdatedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the resource provider was last updated."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.BackupExternal/ResourceProvider",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/40"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.BackupExternal/ResourceProvider@default",
+    "body": {
+      "$ref": "#/41"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MssqlDatabaseTargetConfiguration",
+    "properties": {
+      "BackupStreamCount": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Number of parallel streams to use for the backup."
+      },
+      "FullBackupAfterDays": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 1,
+        "description": "Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days."
+      },
+      "FullBackupAfterScheduleExpression": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *)."
+      },
+      "IsCopyOnlyFull": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 1,
+        "description": "Whether to take a copy-only backup, which does not disturb the normal backup sequence. Used during migration from another backup solution."
+      },
+      "LogBackupFrequencyInMinutes": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "If log backup is enabled, the frequency for log backup in minutes."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "NasFilesystemTargetConfiguration",
+    "properties": {
+      "AllowUnencryptedDataTransfer": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 1,
+        "description": "Whether to allow unencrypted data transfer when backing up the filesystem."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "OracledbDatabaseTargetConfiguration",
+    "properties": {
+      "BackupChannelCount": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "Number of parallel channels to use for the backup."
+      },
+      "BackupNodeHostName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Hostname of the node to use as the backup leader."
+      },
+      "FullBackupAfterDays": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 1,
+        "description": "Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days."
+      },
+      "FullBackupAfterScheduleExpression": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *)."
+      },
+      "LogBackupFrequencyInMinutes": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "If log backup is enabled, the frequency for log backup in minutes."
+      },
+      "LogRetentionOnHostInHours": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "The log retention period for the host in hours."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PostBackupScript",
+    "properties": {
+      "ScriptParams": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Parameters passed to the script."
+      },
+      "ScriptPath": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "A relative path to a script within the user_scripts folder in the agent installation directory on the server."
+      },
+      "TimeoutInMinutes": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "The timeout for the script in minutes."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PreBackupScript",
+    "properties": {
+      "ContinueBackupOnScriptFailure": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 1,
+        "description": "Whether to continue the backup even if the pre-backup script fails."
+      },
+      "ScriptParams": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Parameters passed to the script."
+      },
+      "ScriptPath": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "A relative path to a script within the user_scripts folder in the agent installation directory on the server."
+      },
+      "TimeoutInMinutes": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "The timeout for the script in minutes."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ResourceTargetConfiguration",
+    "properties": {
+      "MssqlDatabase": {
+        "type": {
+          "$ref": "#/43"
+        },
+        "flags": 0
+      },
+      "NasFilesystem": {
+        "type": {
+          "$ref": "#/44"
+        },
+        "flags": 0
+      },
+      "OracledbDatabase": {
+        "type": {
+          "$ref": "#/45"
+        },
+        "flags": 0
+      },
+      "ServerFilesystem": {
+        "type": {
+          "$ref": "#/49"
+        },
+        "flags": 0
+      },
+      "VmwareVm": {
+        "type": {
+          "$ref": "#/51"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ServerFilesystemTargetConfiguration",
+    "properties": {
+      "BackupConsistency": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The backup consistency level to use for server filesystem targets."
+      },
+      "PostBackupScript": {
+        "type": {
+          "$ref": "#/46"
+        },
+        "flags": 0
+      },
+      "PreBackupScript": {
+        "type": {
+          "$ref": "#/47"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The key of the tag."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The value of the tag."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "VmwareVmTargetConfiguration",
+    "properties": {
+      "BackupConsistency": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The backup consistency level to use for VMware VM targets."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.BackupExternal/ResourceTargetProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/50"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.BackupExternal/ResourceTargetProperties",
+    "properties": {
+      "Arn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "The ARN of the resource target. Supplied to adopt an existing discovered target."
+      },
+      "CreatedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the target was discovered."
+      },
+      "ExternalIdentifier": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The identifier of the target in the external system that the provider discovered it from."
+      },
+      "ExternalName": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The name of the target in the external system that the provider discovered it from."
+      },
+      "LastSyncedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the target was last synced by its provider."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "A customer-assigned name for the resource target."
+      },
+      "ProviderArn": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The ARN of the resource provider that discovered this target."
+      },
+      "ProviderType": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The type of the resource provider that discovered this target."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The lifecycle status of the resource target."
+      },
+      "StatusMessage": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "A human-readable message describing the current status."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/53"
+        },
+        "flags": 0,
+        "description": "The tags associated with the resource target."
+      },
+      "TargetConfiguration": {
+        "type": {
+          "$ref": "#/48"
+        },
+        "flags": 0
+      },
+      "TargetConfigurationSource": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "Whether the target's backup configuration is inherited from its provider or set on the target itself."
+      },
+      "TargetType": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The type of the resource target."
+      },
+      "UpdatedAt": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 2,
+        "description": "The time the target was last updated."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.BackupExternal/ResourceTarget",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/54"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.BackupExternal/ResourceTarget@default",
+    "body": {
+      "$ref": "#/55"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  }
+]

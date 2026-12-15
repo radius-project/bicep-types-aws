@@ -1,13 +1,14 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-CodeConnections-Connection",
   "type": "AWS::CodeConnections::Connection",
-  "time": "2026-10-12T12:40:22.786Z",
+  "time": "2026-12-14T14:37:53.727Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
       "/properties/ConnectionName",
       "/properties/ProviderType",
-      "/properties/HostArn"
+      "/properties/HostArn",
+      "/properties/ProviderEndpoint"
     ],
     "definitions": {
       "Tag": {
@@ -102,6 +103,12 @@
         "pattern": "[0-9]{12}",
         "type": "string"
       },
+      "ProviderEndpoint": {
+        "description": "The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.",
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      },
       "ProviderType": {
         "description": "The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.",
         "type": "string"
@@ -114,6 +121,9 @@
         },
         "type": "array"
       }
+    },
+    "propertyTransform": {
+      "/properties/ProviderEndpoint": "'https://' \u0026 $substringAfter($substringAfter('/' \u0026 $lowercase($substringBefore($substringAfter($substringBefore($substringBefore($substringBefore($substringAfter(ProviderEndpoint, '://'), '/'), '?'), '#'), '@'), ':')), '/api.'), '/')"
     },
     "readOnlyProperties": [
       "/properties/ConnectionArn",

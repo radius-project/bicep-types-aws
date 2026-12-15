@@ -1,0 +1,82 @@
+[
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.CDK/MetadataProperties"
+  },
+  {
+    "$type": "StringType"
+  },
+  {
+    "$type": "BooleanType"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CDK/MetadataProperties",
+    "properties": {
+      "Analytics": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "CDK v2 analytics payload. Contains compressed construct FQNs and versions in the format v2:deflate64:<base64-data>."
+      },
+      "Id": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 18,
+        "description": "The physical resource identifier, derived from the CloudFormation stack ID."
+      },
+      "IsCanary": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 4,
+        "description": "Flag used by the CDK analytics canary infrastructure to identify canary deployments."
+      },
+      "Modules": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "CDK v1 legacy module list. Comma-separated name=version pairs of CDK constructs used in the stack."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CDK/Metadata",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 16,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.CDK/Metadata@default",
+    "body": {
+      "$ref": "#/4"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  }
+]

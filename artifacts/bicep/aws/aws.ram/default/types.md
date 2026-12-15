@@ -55,6 +55,7 @@
 * **IsDefault**: bool (ReadOnly): Indicates whether the associated resource share is using the default version of the permission.
 * **LastUpdatedTime**: string (ReadOnly): The date and time when the association between the permission and the resource share was last updated.
 * **PermissionArn**: string (Required, Identifier): Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
+* **PermissionTemplateParameters**: [PermissionTemplateParameter](#permissiontemplateparameter)[] (WriteOnly): Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
 * **PermissionVersion**: string (ReadOnly): The version of the permission currently associated with the resource share.
 * **Replace**: bool (WriteOnly): Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.
 * **ResourceShareArn**: string (Required, Identifier): Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the resource share.
@@ -65,9 +66,11 @@
 * **Arn**: string (ReadOnly, Identifier)
 * **IsResourceTypeDefault**: bool (ReadOnly): Set to true to use this as the default permission.
 * **Name**: string (Required): The name of the permission.
+* **PermissionTemplateParameters**: [PermissionTemplateParameterDeclaration](#permissiontemplateparameterdeclaration)[] (WriteOnly): The template parameters declared by the permission's policy template, each with a name, type, and description.
 * **PermissionType**: string (ReadOnly)
 * **PolicyTemplate**: [Permission_PolicyTemplate](#permissionpolicytemplate) (Required): Policy template for the permission.
 * **ResourceType**: string (Required): The resource type this permission can be used with.
+* **Status**: string: The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
 * **Tags**: [Tag](#tag)[]
 * **Version**: string (ReadOnly): Version of the permission.
 
@@ -111,6 +114,7 @@
 * **Name**: string (Required): Specifies the name of the resource share.
 * **OwningAccountId**: string (ReadOnly): The ID of the AWS account that owns the resource share.
 * **PermissionArns**: string[] (WriteOnly): Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
+* **PermissionTemplateParameters**: [PermissionArnTemplateParameters](#permissionarntemplateparameters)[] (WriteOnly): Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
 * **Principals**: string[] (WriteOnly): Specifies the principals to associate with the resource share. The possible values are:
 
 - An AWS account ID
@@ -141,6 +145,27 @@
 ### Properties
 ### Additional Properties
 * **Additional Properties Type**: any
+
+## PermissionArnTemplateParameters
+### Properties
+* **PermissionArn**: string (Required): The Amazon Resource Name (ARN) of the permission.
+* **PermissionTemplateParameters**: [PermissionTemplateParameter](#permissiontemplateparameter)[]: The template parameters for the permission.
+
+## PermissionTemplateParameter
+### Properties
+* **Name**: string (Required): The name of the template parameter.
+* **Values**: string[] (Required): The values for the template parameter.
+
+## PermissionTemplateParameter
+### Properties
+* **Name**: string (Required): The name of the template parameter.
+* **Values**: string[] (Required): The values for the template parameter.
+
+## PermissionTemplateParameterDeclaration
+### Properties
+* **Description**: string (Required): A description of the template parameter that helps consumers understand what value to provide.
+* **Name**: string (Required): The name of the template parameter.
+* **Type**: string (Required): The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
 
 ## ResourceShareConfiguration
 ### Properties

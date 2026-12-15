@@ -357,7 +357,7 @@
       },
       "Selections": {
         "type": {
-          "$ref": "#/51"
+          "$ref": "#/54"
         },
         "flags": 1
       }
@@ -515,7 +515,7 @@
       },
       "AcceleratorTypes": {
         "type": {
-          "$ref": "#/52"
+          "$ref": "#/55"
         },
         "flags": 0
       },
@@ -527,13 +527,13 @@
       },
       "CustomAmounts": {
         "type": {
-          "$ref": "#/53"
+          "$ref": "#/56"
         },
         "flags": 0
       },
       "CustomAttributes": {
         "type": {
-          "$ref": "#/54"
+          "$ref": "#/57"
         },
         "flags": 0
       },
@@ -551,7 +551,7 @@
       },
       "VCpuCount": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/52"
         },
         "flags": 1
       }
@@ -622,7 +622,7 @@
       },
       "Values": {
         "type": {
-          "$ref": "#/55"
+          "$ref": "#/58"
         },
         "flags": 1
       }
@@ -634,13 +634,13 @@
     "properties": {
       "Amounts": {
         "type": {
-          "$ref": "#/56"
+          "$ref": "#/59"
         },
         "flags": 0
       },
       "Attributes": {
         "type": {
-          "$ref": "#/57"
+          "$ref": "#/60"
         },
         "flags": 0
       }
@@ -711,6 +711,18 @@
   },
   {
     "$type": "ObjectType",
+    "name": "MultiRegionConfiguration",
+    "properties": {
+      "RegionSelection": {
+        "type": {
+          "$ref": "#/44"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "PersistentVolumeConfiguration",
     "properties": {
       "Iops": {
@@ -747,6 +759,30 @@
   },
   {
     "$type": "ObjectType",
+    "name": "RegionConfiguration",
+    "properties": {
+      "Region": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RegionSelectionConfiguration",
+    "properties": {
+      "Regions": {
+        "type": {
+          "$ref": "#/61"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "ServiceManagedEc2AutoScalingConfiguration",
     "properties": {
       "ScaleOutWorkersPerMinute": {
@@ -775,25 +811,31 @@
     "properties": {
       "AutoScalingConfiguration": {
         "type": {
-          "$ref": "#/42"
+          "$ref": "#/45"
         },
         "flags": 0
       },
       "InstanceCapabilities": {
         "type": {
-          "$ref": "#/44"
+          "$ref": "#/47"
         },
         "flags": 1
       },
       "InstanceMarketOptions": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/48"
         },
         "flags": 1
       },
-      "PersistentVolumeConfiguration": {
+      "MultiRegionConfiguration": {
         "type": {
           "$ref": "#/41"
+        },
+        "flags": 0
+      },
+      "PersistentVolumeConfiguration": {
+        "type": {
+          "$ref": "#/42"
         },
         "flags": 0
       },
@@ -805,7 +847,7 @@
       },
       "VpcConfiguration": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/53"
         },
         "flags": 0
       }
@@ -823,7 +865,7 @@
       },
       "AllowedInstanceTypes": {
         "type": {
-          "$ref": "#/58"
+          "$ref": "#/62"
         },
         "flags": 0
       },
@@ -835,19 +877,19 @@
       },
       "CustomAmounts": {
         "type": {
-          "$ref": "#/59"
+          "$ref": "#/63"
         },
         "flags": 0
       },
       "CustomAttributes": {
         "type": {
-          "$ref": "#/60"
+          "$ref": "#/64"
         },
         "flags": 0
       },
       "ExcludedInstanceTypes": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/65"
         },
         "flags": 0
       },
@@ -871,13 +913,13 @@
       },
       "SoftwareAddOns": {
         "type": {
-          "$ref": "#/62"
+          "$ref": "#/66"
         },
         "flags": 0
       },
       "VCpuCount": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/52"
         },
         "flags": 1
       }
@@ -949,7 +991,7 @@
     "properties": {
       "ResourceConfigurationArns": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/67"
         },
         "flags": 0
       }
@@ -1000,6 +1042,12 @@
   {
     "$type": "ArrayType",
     "itemType": {
+      "$ref": "#/43"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
       "$ref": "#/5"
     }
   },
@@ -1040,7 +1088,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/47"
+      "$ref": "#/50"
     }
   },
   {
@@ -1127,7 +1175,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/65"
+          "$ref": "#/69"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -1160,7 +1208,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/66"
+          "$ref": "#/70"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1171,7 +1219,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/Fleet@default",
     "body": {
-      "$ref": "#/67"
+      "$ref": "#/71"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1201,7 +1249,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/69"
+      "$ref": "#/73"
     }
   },
   {
@@ -1301,7 +1349,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/71"
+          "$ref": "#/75"
         },
         "flags": 0,
         "description": "The tags associated with the job."
@@ -1335,7 +1383,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/72"
+          "$ref": "#/76"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -1346,7 +1394,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/Job@default",
     "body": {
-      "$ref": "#/73"
+      "$ref": "#/77"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -1395,7 +1443,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/76"
+      "$ref": "#/80"
     }
   },
   {
@@ -1422,7 +1470,7 @@
       },
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/78"
+          "$ref": "#/82"
         },
         "flags": 1
       },
@@ -1440,13 +1488,13 @@
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/79"
+          "$ref": "#/83"
         },
         "flags": 1
       },
       "Tags": {
         "type": {
-          "$ref": "#/80"
+          "$ref": "#/84"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -1479,7 +1527,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/85"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1490,7 +1538,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/LicenseEndpoint@default",
     "body": {
-      "$ref": "#/82"
+      "$ref": "#/86"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1567,7 +1615,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/89"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1578,7 +1626,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/Limit@default",
     "body": {
-      "$ref": "#/86"
+      "$ref": "#/90"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1649,7 +1697,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/89"
+          "$ref": "#/93"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -1660,7 +1708,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/MeteredProduct@default",
     "body": {
-      "$ref": "#/90"
+      "$ref": "#/94"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1692,7 +1740,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/92"
+      "$ref": "#/96"
     }
   },
   {
@@ -1750,7 +1798,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/94"
+          "$ref": "#/98"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -1783,7 +1831,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/95"
+          "$ref": "#/99"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1794,7 +1842,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/Monitor@default",
     "body": {
-      "$ref": "#/96"
+      "$ref": "#/100"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1808,6 +1856,12 @@
     "$type": "ObjectType",
     "name": "JobAttachmentSettings",
     "properties": {
+      "MultiRegionSettings": {
+        "type": {
+          "$ref": "#/105"
+        },
+        "flags": 0
+      },
       "RootPrefix": {
         "type": {
           "$ref": "#/5"
@@ -1828,7 +1882,7 @@
     "properties": {
       "Posix": {
         "type": {
-          "$ref": "#/101"
+          "$ref": "#/106"
         },
         "flags": 0
       },
@@ -1840,9 +1894,21 @@
       },
       "Windows": {
         "type": {
-          "$ref": "#/112"
+          "$ref": "#/118"
         },
         "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MultiRegionJobAttachmentSettings",
+    "properties": {
+      "Regions": {
+        "type": {
+          "$ref": "#/119"
+        },
+        "flags": 1
       }
     }
   },
@@ -1880,6 +1946,30 @@
     "$type": "ObjectType",
     "name": "PriorityFifoSchedulingConfiguration",
     "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RegionalJobAttachmentSetting",
+    "properties": {
+      "Region": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1
+      },
+      "RootPrefix": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1
+      },
+      "S3BucketName": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1
+      }
+    }
   },
   {
     "$type": "ObjectType",
@@ -1943,13 +2033,13 @@
       },
       "MaxPriorityOverride": {
         "type": {
-          "$ref": "#/106"
+          "$ref": "#/112"
         },
         "flags": 0
       },
       "MinPriorityOverride": {
         "type": {
-          "$ref": "#/108"
+          "$ref": "#/114"
         },
         "flags": 0
       },
@@ -1998,6 +2088,12 @@
     }
   },
   {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/109"
+    }
+  },
+  {
     "$type": "StringLiteralType",
     "value": "AWS.Deadline/QueueProperties"
   },
@@ -2016,7 +2112,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/110"
+      "$ref": "#/116"
     }
   },
   {
@@ -2025,7 +2121,7 @@
     "properties": {
       "AllowedStorageProfileIds": {
         "type": {
-          "$ref": "#/114"
+          "$ref": "#/121"
         },
         "flags": 0
       },
@@ -2061,13 +2157,13 @@
       },
       "JobAttachmentSettings": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/103"
         },
         "flags": 0
       },
       "JobRunAsUser": {
         "type": {
-          "$ref": "#/100"
+          "$ref": "#/104"
         },
         "flags": 0
       },
@@ -2079,7 +2175,7 @@
       },
       "RequiredFileSystemLocationNames": {
         "type": {
-          "$ref": "#/115"
+          "$ref": "#/122"
         },
         "flags": 0
       },
@@ -2091,13 +2187,13 @@
       },
       "SchedulingConfiguration": {
         "type": {
-          "$ref": "#/105"
+          "$ref": "#/111"
         },
         "flags": 0
       },
       "Tags": {
         "type": {
-          "$ref": "#/116"
+          "$ref": "#/123"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -2124,7 +2220,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/117"
+          "$ref": "#/124"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2135,7 +2231,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/Queue@default",
     "body": {
-      "$ref": "#/118"
+      "$ref": "#/125"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2217,7 +2313,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/122"
+          "$ref": "#/129"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2228,7 +2324,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/QueueEnvironment@default",
     "body": {
-      "$ref": "#/123"
+      "$ref": "#/130"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2281,7 +2377,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/126"
+          "$ref": "#/133"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2292,7 +2388,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/QueueFleetAssociation@default",
     "body": {
-      "$ref": "#/127"
+      "$ref": "#/134"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2345,7 +2441,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/130"
+          "$ref": "#/137"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2356,7 +2452,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/QueueLimitAssociation@default",
     "body": {
-      "$ref": "#/131"
+      "$ref": "#/138"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2402,7 +2498,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/133"
+      "$ref": "#/140"
     }
   },
   {
@@ -2423,7 +2519,7 @@
       },
       "FileSystemLocations": {
         "type": {
-          "$ref": "#/137"
+          "$ref": "#/144"
         },
         "flags": 0
       },
@@ -2461,7 +2557,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/138"
+          "$ref": "#/145"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2472,7 +2568,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/StorageProfile@default",
     "body": {
-      "$ref": "#/139"
+      "$ref": "#/146"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2502,7 +2598,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/142"
+      "$ref": "#/149"
     }
   },
   {
@@ -2595,7 +2691,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/143"
+          "$ref": "#/150"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -2643,7 +2739,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/144"
+          "$ref": "#/151"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -2654,7 +2750,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/Volume@default",
     "body": {
-      "$ref": "#/145"
+      "$ref": "#/152"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -2672,7 +2768,7 @@
       },
       "IpAddresses": {
         "type": {
-          "$ref": "#/148"
+          "$ref": "#/155"
         },
         "flags": 0
       }
@@ -2684,14 +2780,14 @@
     "properties": {
       "IpV4Addresses": {
         "type": {
-          "$ref": "#/149"
+          "$ref": "#/156"
         },
         "flags": 0,
         "description": "The IpV4 address of the network."
       },
       "IpV6Addresses": {
         "type": {
-          "$ref": "#/150"
+          "$ref": "#/157"
         },
         "flags": 0,
         "description": "The IpV6 address for the network and node component."
@@ -2735,7 +2831,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/152"
+      "$ref": "#/159"
     }
   },
   {
@@ -2779,7 +2875,7 @@
       },
       "HostProperties": {
         "type": {
-          "$ref": "#/147"
+          "$ref": "#/154"
         },
         "flags": 0,
         "description": "The IP address and host name of the worker."
@@ -2793,7 +2889,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/153"
+          "$ref": "#/160"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -2827,7 +2923,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/154"
+          "$ref": "#/161"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2838,7 +2934,7 @@
     "$type": "ResourceType",
     "name": "AWS.Deadline/Worker@default",
     "body": {
-      "$ref": "#/155"
+      "$ref": "#/162"
     },
     "readableScopes": 0,
     "writableScopes": 0

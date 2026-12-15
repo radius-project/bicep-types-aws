@@ -1,0 +1,262 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-BackupExternal-Appliance",
+  "type": "AWS::BackupExternal::Appliance",
+  "time": "2026-12-09T23:01:41.09Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/ApplianceId"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/ApplianceName",
+      "/properties/EnvironmentType",
+      "/properties/NodeFaultTolerance",
+      "/properties/NetworkConfiguration/SubnetGateway",
+      "/properties/NetworkConfiguration/SubnetMask"
+    ],
+    "definitions": {
+      "NetworkConfiguration": {
+        "additionalProperties": false,
+        "description": "Network configuration for the appliance. Subnet-level settings are fixed at create time; DNS, NTP, and domain settings can be updated.",
+        "properties": {
+          "DnsServers": {
+            "description": "The DNS servers for the appliance.",
+            "insertionOrder": false,
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "DomainName": {
+            "description": "The DNS domain name for the appliance.",
+            "type": "string"
+          },
+          "NtpServers": {
+            "description": "The NTP servers for the appliance.",
+            "insertionOrder": false,
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "SearchDomains": {
+            "description": "The DNS search domains for the appliance.",
+            "insertionOrder": false,
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "SubnetGateway": {
+            "description": "The gateway of the subnet the appliance nodes are attached to. Set at create time and immutable.",
+            "type": "string"
+          },
+          "SubnetMask": {
+            "description": "The subnet mask of the subnet the appliance nodes are attached to. Set at create time and immutable.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "SubnetGateway",
+          "SubnetMask"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with the appliance.",
+        "properties": {
+          "Key": {
+            "description": "The key of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value of the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::BackupExternal::Appliance. An AWS Backup external appliance. Created in a PENDING state; it becomes AVAILABLE once its nodes are verified by AWS::BackupExternal::ApplianceNode resources.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "backup-external:CreateAppliance",
+          "backup-external:GetAppliance",
+          "backup-external:ListTags",
+          "backup-external:TagResource",
+          "iam:PassRole"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "backup-external:GetAppliance",
+          "backup-external:DeleteAppliance",
+          "backup-external:ListTags"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "backup-external:ListAppliances"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "backup-external:GetAppliance",
+          "backup-external:ListTags"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "backup-external:GetAppliance",
+          "backup-external:UpdateAppliance",
+          "backup-external:ListTags",
+          "backup-external:TagResource",
+          "backup-external:UntagResource",
+          "iam:PassRole"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/ApplianceArn"
+    ],
+    "properties": {
+      "ApplianceArn": {
+        "description": "The Amazon Resource Name (ARN) of the appliance.",
+        "maxLength": 256,
+        "pattern": "^arn:aws[a-z0-9-]{0,30}:backup-external:[a-z0-9-]{1,30}:[0-9]{12}:appliance:[a-zA-Z0-9-]{36}$",
+        "type": "string"
+      },
+      "ApplianceIamRoleArn": {
+        "description": "The ARN of the IAM role the appliance assumes. Unlike NetworkConfiguration, a role change is applied synchronously and needs no stabilization.",
+        "maxLength": 256,
+        "pattern": "^arn:aws[a-z0-9-]{0,30}:iam::[0-9]{12}:role/[a-zA-Z0-9+=,.@_/-]+$",
+        "type": "string"
+      },
+      "ApplianceId": {
+        "description": "The unique identifier of the appliance (the ID segment of the appliance ARN).",
+        "pattern": "^[a-zA-Z0-9-]{36}$",
+        "type": "string"
+      },
+      "ApplianceManagementStatus": {
+        "description": "The management (lifecycle) status of the appliance.",
+        "enum": [
+          "PENDING",
+          "AVAILABLE",
+          "DELETING",
+          "DELETED",
+          "UPDATING",
+          "DELETE_FAILED",
+          "DISCONNECTED",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "ApplianceName": {
+        "description": "The name of the appliance.",
+        "type": "string"
+      },
+      "ApplianceOperationMode": {
+        "description": "The operation mode of the appliance.",
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "PAUSED"
+        ],
+        "type": "string"
+      },
+      "CreatedAt": {
+        "description": "The time the appliance was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "EnvironmentType": {
+        "description": "The environment the appliance runs in.",
+        "enum": [
+          "EC2",
+          "VMWARE"
+        ],
+        "type": "string"
+      },
+      "HealthStatus": {
+        "description": "The health status of the appliance.",
+        "enum": [
+          "UNKNOWN",
+          "HEALTHY",
+          "WARNING",
+          "CRITICAL"
+        ],
+        "type": "string"
+      },
+      "NetworkConfiguration": {
+        "$ref": "#/definitions/NetworkConfiguration"
+      },
+      "NodeFaultTolerance": {
+        "description": "The number of node failures the appliance can tolerate. Changing this value requires replacement, because the matching EC2 node instances are provisioned by separate stack resources.",
+        "maximum": 2,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "PatchedAt": {
+        "description": "The time the appliance software was last patched. Absent until the first patch.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "SoftwareVersion": {
+        "description": "The appliance software version. Absent until the appliance reports one.",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "The tags to associate with the appliance. Applied at create time and reconciled on update.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 200,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/ApplianceArn",
+      "/properties/ApplianceId",
+      "/properties/ApplianceManagementStatus",
+      "/properties/ApplianceOperationMode",
+      "/properties/HealthStatus",
+      "/properties/CreatedAt",
+      "/properties/PatchedAt",
+      "/properties/SoftwareVersion"
+    ],
+    "required": [
+      "ApplianceName",
+      "EnvironmentType",
+      "ApplianceIamRoleArn",
+      "NodeFaultTolerance",
+      "NetworkConfiguration"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "backup-external:UntagResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::BackupExternal::Appliance"
+  }
+}

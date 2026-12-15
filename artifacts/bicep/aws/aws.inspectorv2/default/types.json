@@ -293,13 +293,79 @@
   },
   {
     "$type": "ObjectType",
-    "name": "CreateDetails",
+    "name": "CodeSecurityIntegrationVpcConfiguration",
     "properties": {
-      "gitlabSelfManaged": {
+      "codeConnectionsHostArn": {
         "type": {
-          "$ref": "#/27"
+          "$ref": "#/13"
+        },
+        "flags": 0
+      },
+      "securityGroups": {
+        "type": {
+          "$ref": "#/39"
+        },
+        "flags": 0
+      },
+      "subnetIds": {
+        "type": {
+          "$ref": "#/40"
+        },
+        "flags": 0
+      },
+      "tlsCertificate": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0
+      },
+      "vpcEndpointId": {
+        "type": {
+          "$ref": "#/13"
         },
         "flags": 1
+      },
+      "vpcId": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CreateDetails",
+    "properties": {
+      "githubEnterprise": {
+        "type": {
+          "$ref": "#/28"
+        },
+        "flags": 0
+      },
+      "gitlabSelfManaged": {
+        "type": {
+          "$ref": "#/29"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CreateGitHubEnterpriseIntegrationDetail",
+    "properties": {
+      "instanceUrl": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      },
+      "vpcConfiguration": {
+        "type": {
+          "$ref": "#/26"
+        },
+        "flags": 0
       }
     }
   },
@@ -314,6 +380,24 @@
         "flags": 1
       },
       "instanceUrl": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      },
+      "vpcConfiguration": {
+        "type": {
+          "$ref": "#/26"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "GitHubEnterpriseServerAppRegistrationDetail",
+    "properties": {
+      "manifestCode": {
         "type": {
           "$ref": "#/13"
         },
@@ -345,13 +429,61 @@
     "properties": {
       "github": {
         "type": {
-          "$ref": "#/32"
+          "$ref": "#/37"
+        },
+        "flags": 0
+      },
+      "githubEnterpriseServer": {
+        "type": {
+          "$ref": "#/36"
         },
         "flags": 0
       },
       "gitlabSelfManaged": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/38"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "UpdateGitHubEnterpriseServerAppInstallationDetail",
+    "properties": {
+      "code": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      },
+      "installationId": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      },
+      "stateToken": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "UpdateGitHubEnterpriseServerIntegrationDetail",
+    "properties": {
+      "appInstallation": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 0
+      },
+      "appRegistration": {
+        "type": {
+          "$ref": "#/30"
         },
         "flags": 0
       }
@@ -372,6 +504,12 @@
           "$ref": "#/13"
         },
         "flags": 1
+      },
+      "stateToken": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0
       }
     }
   },
@@ -384,7 +522,25 @@
           "$ref": "#/13"
         },
         "flags": 1
+      },
+      "stateToken": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0
       }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/13"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/13"
     }
   },
   {
@@ -411,7 +567,7 @@
       },
       "CreateIntegrationDetails": {
         "type": {
-          "$ref": "#/26"
+          "$ref": "#/27"
         },
         "flags": 4,
         "description": "Create Integration Details"
@@ -453,7 +609,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/30"
+          "$ref": "#/33"
         },
         "flags": 0
       },
@@ -466,7 +622,7 @@
       },
       "UpdateIntegrationDetails": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/34"
         },
         "flags": 4,
         "description": "Update Integration Details"
@@ -493,7 +649,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/42"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -504,7 +660,7 @@
     "$type": "ResourceType",
     "name": "AWS.InspectorV2/CodeSecurityIntegration@default",
     "body": {
-      "$ref": "#/36"
+      "$ref": "#/43"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -515,19 +671,19 @@
     "properties": {
       "continuousIntegrationScanConfiguration": {
         "type": {
-          "$ref": "#/40"
+          "$ref": "#/47"
         },
         "flags": 0
       },
       "periodicScanConfiguration": {
         "type": {
-          "$ref": "#/42"
+          "$ref": "#/49"
         },
         "flags": 0
       },
       "ruleSetCategories": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/55"
         },
         "flags": 1
       }
@@ -544,7 +700,7 @@
     "properties": {
       "supportedEvents": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/56"
         },
         "flags": 1
       }
@@ -637,7 +793,7 @@
       },
       "Configuration": {
         "type": {
-          "$ref": "#/38"
+          "$ref": "#/45"
         },
         "flags": 0,
         "description": "Code Security Scan Configuration"
@@ -658,14 +814,14 @@
       },
       "ScopeSettings": {
         "type": {
-          "$ref": "#/46"
+          "$ref": "#/53"
         },
         "flags": 0,
         "description": "Scope Settings"
       },
       "Tags": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/54"
         },
         "flags": 0
       }
@@ -691,7 +847,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/51"
+          "$ref": "#/58"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -702,7 +858,7 @@
     "$type": "ResourceType",
     "name": "AWS.InspectorV2/CodeSecurityScanConfiguration@default",
     "body": {
-      "$ref": "#/52"
+      "$ref": "#/59"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -713,7 +869,7 @@
     "properties": {
       "AutoInstallVMScanner": {
         "type": {
-          "$ref": "#/67"
+          "$ref": "#/74"
         },
         "flags": 0,
         "description": "Whether to automatically install the VM scanner. Defaults to true."
@@ -727,14 +883,14 @@
       },
       "AzureRegions": {
         "type": {
-          "$ref": "#/68"
+          "$ref": "#/75"
         },
         "flags": 1,
         "description": "List of Azure regions to scan."
       },
       "ScopeConfiguration": {
         "type": {
-          "$ref": "#/55"
+          "$ref": "#/62"
         },
         "flags": 1
       }
@@ -746,19 +902,19 @@
     "properties": {
       "ContainerImageScanning": {
         "type": {
-          "$ref": "#/75"
+          "$ref": "#/82"
         },
         "flags": 0
       },
       "ServerlessScanning": {
         "type": {
-          "$ref": "#/76"
+          "$ref": "#/83"
         },
         "flags": 0
       },
       "VmScanning": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/81"
         },
         "flags": 0
       }
@@ -809,7 +965,7 @@
     "properties": {
       "AutoInstallVMScanner": {
         "type": {
-          "$ref": "#/67"
+          "$ref": "#/74"
         },
         "flags": 0,
         "description": "Whether to automatically install the VM scanner. Defaults to true."
@@ -823,14 +979,14 @@
       },
       "GcpRegions": {
         "type": {
-          "$ref": "#/69"
+          "$ref": "#/76"
         },
         "flags": 1,
         "description": "List of GCP regions to scan (e.g. us-central1)."
       },
       "ScopeConfiguration": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/68"
         },
         "flags": 1
       }
@@ -842,19 +998,19 @@
     "properties": {
       "ContainerImageScanning": {
         "type": {
-          "$ref": "#/78"
+          "$ref": "#/85"
         },
         "flags": 0
       },
       "ServerlessScanning": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/70"
         },
         "flags": 0
       },
       "VmScanning": {
         "type": {
-          "$ref": "#/77"
+          "$ref": "#/84"
         },
         "flags": 0
       }
@@ -866,13 +1022,13 @@
     "properties": {
       "Azure": {
         "type": {
-          "$ref": "#/54"
+          "$ref": "#/61"
         },
         "flags": 0
       },
       "Gcp": {
         "type": {
-          "$ref": "#/60"
+          "$ref": "#/67"
         },
         "flags": 0
       }
@@ -890,7 +1046,7 @@
       },
       "ScopeValues": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/77"
         },
         "flags": 0,
         "description": "List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope)."
@@ -966,7 +1122,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/66"
+      "$ref": "#/73"
     }
   },
   {
@@ -1010,7 +1166,7 @@
       },
       "Health": {
         "type": {
-          "$ref": "#/57"
+          "$ref": "#/64"
         },
         "flags": 2,
         "description": "Health status of the connector."
@@ -1038,14 +1194,14 @@
       },
       "ProviderConfiguration": {
         "type": {
-          "$ref": "#/62"
+          "$ref": "#/69"
         },
         "flags": 1,
         "description": "Provider-specific configuration including regions and scope."
       },
       "Tags": {
         "type": {
-          "$ref": "#/72"
+          "$ref": "#/79"
         },
         "flags": 0,
         "description": "Tags to apply to the connector."
@@ -1064,7 +1220,7 @@
       },
       "ScopeValues": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/77"
         },
         "flags": 0,
         "description": "List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope)."
@@ -1096,7 +1252,7 @@
       },
       "ScopeValues": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/77"
         },
         "flags": 0,
         "description": "List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope)."
@@ -1128,7 +1284,7 @@
       },
       "ScopeValues": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/77"
         },
         "flags": 0,
         "description": "List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope)."
@@ -1160,7 +1316,7 @@
       },
       "ScopeValues": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/77"
         },
         "flags": 0,
         "description": "List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope)."
@@ -1192,7 +1348,7 @@
       },
       "ScopeValues": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/77"
         },
         "flags": 0,
         "description": "List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope)."
@@ -1232,7 +1388,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/80"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1243,7 +1399,7 @@
     "$type": "ResourceType",
     "name": "AWS.InspectorV2/Connector@default",
     "body": {
-      "$ref": "#/79"
+      "$ref": "#/86"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1254,13 +1410,13 @@
     "properties": {
       "EndInclusive": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/117"
         },
         "flags": 0
       },
       "StartInclusive": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/117"
         },
         "flags": 0
       }
@@ -1282,259 +1438,259 @@
     "properties": {
       "AwsAccountId": {
         "type": {
-          "$ref": "#/105"
+          "$ref": "#/119"
         },
         "flags": 0
       },
       "CodeVulnerabilityDetectorName": {
         "type": {
-          "$ref": "#/106"
+          "$ref": "#/120"
         },
         "flags": 0
       },
       "CodeVulnerabilityDetectorTags": {
         "type": {
-          "$ref": "#/107"
+          "$ref": "#/121"
         },
         "flags": 0
       },
       "CodeVulnerabilityFilePath": {
         "type": {
-          "$ref": "#/108"
+          "$ref": "#/122"
         },
         "flags": 0
       },
       "ComponentId": {
         "type": {
-          "$ref": "#/109"
+          "$ref": "#/123"
         },
         "flags": 0
       },
       "ComponentType": {
         "type": {
-          "$ref": "#/110"
+          "$ref": "#/124"
         },
         "flags": 0
       },
       "Ec2InstanceImageId": {
         "type": {
-          "$ref": "#/111"
+          "$ref": "#/125"
         },
         "flags": 0
       },
       "Ec2InstanceSubnetId": {
         "type": {
-          "$ref": "#/112"
+          "$ref": "#/126"
         },
         "flags": 0
       },
       "Ec2InstanceVpcId": {
         "type": {
-          "$ref": "#/113"
+          "$ref": "#/127"
         },
         "flags": 0
       },
       "EcrImageArchitecture": {
         "type": {
-          "$ref": "#/114"
+          "$ref": "#/128"
         },
         "flags": 0
       },
       "EcrImageHash": {
         "type": {
-          "$ref": "#/115"
+          "$ref": "#/129"
         },
         "flags": 0
       },
       "EcrImageInUseCount": {
         "type": {
-          "$ref": "#/116"
+          "$ref": "#/130"
         },
         "flags": 0
       },
       "EcrImagePushedAt": {
         "type": {
-          "$ref": "#/117"
+          "$ref": "#/131"
         },
         "flags": 0
       },
       "EcrImageRegistry": {
         "type": {
-          "$ref": "#/118"
+          "$ref": "#/132"
         },
         "flags": 0
       },
       "EcrImageRepositoryName": {
         "type": {
-          "$ref": "#/119"
+          "$ref": "#/133"
         },
         "flags": 0
       },
       "EcrImageTags": {
         "type": {
-          "$ref": "#/120"
+          "$ref": "#/134"
         },
         "flags": 0
       },
       "EpssScore": {
         "type": {
-          "$ref": "#/121"
+          "$ref": "#/135"
         },
         "flags": 0
       },
       "ExploitAvailable": {
         "type": {
-          "$ref": "#/122"
+          "$ref": "#/136"
         },
         "flags": 0
       },
       "FindingArn": {
         "type": {
-          "$ref": "#/123"
+          "$ref": "#/137"
         },
         "flags": 0
       },
       "FindingStatus": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/138"
         },
         "flags": 0
       },
       "FindingType": {
         "type": {
-          "$ref": "#/125"
+          "$ref": "#/139"
         },
         "flags": 0
       },
       "FirstObservedAt": {
         "type": {
-          "$ref": "#/126"
+          "$ref": "#/140"
         },
         "flags": 0
       },
       "FixAvailable": {
         "type": {
-          "$ref": "#/127"
+          "$ref": "#/141"
         },
         "flags": 0
       },
       "InspectorScore": {
         "type": {
-          "$ref": "#/128"
+          "$ref": "#/142"
         },
         "flags": 0
       },
       "LambdaFunctionExecutionRoleArn": {
         "type": {
-          "$ref": "#/129"
+          "$ref": "#/143"
         },
         "flags": 0
       },
       "LambdaFunctionLastModifiedAt": {
         "type": {
-          "$ref": "#/130"
+          "$ref": "#/144"
         },
         "flags": 0
       },
       "LambdaFunctionLayers": {
         "type": {
-          "$ref": "#/131"
+          "$ref": "#/145"
         },
         "flags": 0
       },
       "LambdaFunctionName": {
         "type": {
-          "$ref": "#/132"
+          "$ref": "#/146"
         },
         "flags": 0
       },
       "LambdaFunctionRuntime": {
         "type": {
-          "$ref": "#/133"
+          "$ref": "#/147"
         },
         "flags": 0
       },
       "LastObservedAt": {
         "type": {
-          "$ref": "#/134"
+          "$ref": "#/148"
         },
         "flags": 0
       },
       "NetworkProtocol": {
         "type": {
-          "$ref": "#/135"
+          "$ref": "#/149"
         },
         "flags": 0
       },
       "PortRange": {
         "type": {
-          "$ref": "#/136"
+          "$ref": "#/150"
         },
         "flags": 0
       },
       "RelatedVulnerabilities": {
         "type": {
-          "$ref": "#/137"
+          "$ref": "#/151"
         },
         "flags": 0
       },
       "ResourceId": {
         "type": {
-          "$ref": "#/138"
+          "$ref": "#/152"
         },
         "flags": 0
       },
       "ResourceTags": {
         "type": {
-          "$ref": "#/139"
+          "$ref": "#/153"
         },
         "flags": 0
       },
       "ResourceType": {
         "type": {
-          "$ref": "#/140"
+          "$ref": "#/154"
         },
         "flags": 0
       },
       "Severity": {
         "type": {
-          "$ref": "#/141"
+          "$ref": "#/155"
         },
         "flags": 0
       },
       "Title": {
         "type": {
-          "$ref": "#/142"
+          "$ref": "#/156"
         },
         "flags": 0
       },
       "UpdatedAt": {
         "type": {
-          "$ref": "#/143"
+          "$ref": "#/157"
         },
         "flags": 0
       },
       "VendorSeverity": {
         "type": {
-          "$ref": "#/144"
+          "$ref": "#/158"
         },
         "flags": 0
       },
       "VulnerabilityId": {
         "type": {
-          "$ref": "#/145"
+          "$ref": "#/159"
         },
         "flags": 0
       },
       "VulnerabilitySource": {
         "type": {
-          "$ref": "#/146"
+          "$ref": "#/160"
         },
         "flags": 0
       },
       "VulnerablePackages": {
         "type": {
-          "$ref": "#/147"
+          "$ref": "#/161"
         },
         "flags": 0
       }
@@ -1598,13 +1754,13 @@
     "properties": {
       "LowerInclusive": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/117"
         },
         "flags": 0
       },
       "UpperInclusive": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/117"
         },
         "flags": 0
       }
@@ -1621,49 +1777,67 @@
     "properties": {
       "Architecture": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "Epoch": {
         "type": {
-          "$ref": "#/91"
+          "$ref": "#/98"
         },
         "flags": 0
       },
       "FilePath": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "Name": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/113"
+        },
+        "flags": 0
+      },
+      "PurlQualifier": {
+        "type": {
+          "$ref": "#/105"
         },
         "flags": 0
       },
       "Release": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/113"
+        },
+        "flags": 0
+      },
+      "RuntimeReachability": {
+        "type": {
+          "$ref": "#/109"
+        },
+        "flags": 0
+      },
+      "RuntimeReachabilityReason": {
+        "type": {
+          "$ref": "#/111"
         },
         "flags": 0
       },
       "SourceLambdaLayerArn": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "SourceLayerHash": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "Version": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/113"
         },
         "flags": 0
       }
@@ -1685,13 +1859,13 @@
     "properties": {
       "BeginInclusive": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/117"
         },
         "flags": 0
       },
       "EndInclusive": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/117"
         },
         "flags": 0
       }
@@ -1701,6 +1875,86 @@
     "$type": "ObjectType",
     "name": "PortRangeFilterList",
     "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PurlQualifierFilter",
+    "properties": {
+      "Comparison": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      },
+      "Key": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PurlQualifierKey",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuntimeReachability",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuntimeReachabilityComparison",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuntimeReachabilityFilter",
+    "properties": {
+      "Comparison": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuntimeReachabilityReason",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuntimeReachabilityReasonFilter",
+    "properties": {
+      "Comparison": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1
+      }
+    }
   },
   {
     "$type": "ObjectType",
@@ -1746,295 +2000,295 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/81"
+      "$ref": "#/88"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/91"
+      "$ref": "#/98"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/81"
+      "$ref": "#/88"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/91"
+      "$ref": "#/98"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/81"
+      "$ref": "#/88"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/91"
+      "$ref": "#/98"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/81"
+      "$ref": "#/88"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/81"
+      "$ref": "#/88"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/96"
+      "$ref": "#/103"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/87"
+      "$ref": "#/94"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/81"
+      "$ref": "#/88"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/93"
+      "$ref": "#/100"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/87"
+      "$ref": "#/94"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/91"
+      "$ref": "#/98"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/93"
+      "$ref": "#/100"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/96"
+      "$ref": "#/103"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/99"
+      "$ref": "#/113"
     }
   },
   {
@@ -2068,7 +2322,7 @@
       },
       "FilterCriteria": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/91"
         },
         "flags": 1,
         "description": "Findings filter criteria."
@@ -2082,7 +2336,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/92"
         },
         "flags": 0
       }
@@ -2108,7 +2362,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/154"
+          "$ref": "#/168"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2119,7 +2373,7 @@
     "$type": "ResourceType",
     "name": "AWS.InspectorV2/Filter@default",
     "body": {
-      "$ref": "#/155"
+      "$ref": "#/169"
     },
     "readableScopes": 0,
     "writableScopes": 0

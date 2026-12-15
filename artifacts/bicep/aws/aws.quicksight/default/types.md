@@ -729,6 +729,7 @@ At least one asset type is required.
 * **Permissions**: [Permission](#permission)[] (WriteOnly)
 * **PublishState**: string (ReadOnly)
 * **StepAliases**: [StepAliasMapping](#stepaliasmapping)[] (ReadOnly)
+* **Tags**: [FlowTag](#flowtag)[]: A list of key-value pairs to associate with the flow resource.
 
 ## AWS.QuickSight/FolderMembershipProperties
 ### Properties
@@ -3637,7 +3638,7 @@ At least one asset type is required.
 ## DataSetReference
 ### Properties
 * **DataSetArn**: string (Required)
-* **DataSetName**: string (WriteOnly)
+* **DataSetName**: string
 
 ## DataSetRefreshProperties
 ### Properties
@@ -5196,6 +5197,11 @@ At least one asset type is required.
 ### Properties
 ### Additional Properties
 * **Additional Properties Type**: any
+
+## FlowTag
+### Properties
+* **Key**: string (Required): The key name of the tag.
+* **Value**: string (Required): The value for the tag.
 
 ## Font
 ### Properties
@@ -10179,10 +10185,10 @@ At least one asset type is required.
             following:</p>
          <ul>
             <li>
-               <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+               <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
             </li>
             <li>
-               <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+               <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
             </li>
             <li>
                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -10198,10 +10204,10 @@ At least one asset type is required.
             following:</p>
          <ul>
             <li>
-               <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+               <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
             </li>
             <li>
-               <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+               <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
             </li>
             <li>
                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -10300,10 +10306,10 @@ At least one asset type is required.
             following:</p>
          <ul>
             <li>
-               <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+               <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
             </li>
             <li>
-               <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+               <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
             </li>
             <li>
                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -10319,10 +10325,10 @@ At least one asset type is required.
             following:</p>
          <ul>
             <li>
-               <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+               <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
             </li>
             <li>
-               <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+               <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
             </li>
             <li>
                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -12313,7 +12319,7 @@ At least one asset type is required.
 ## ThemeVersion
 ### Properties
 * **Arn**: string: <p>The Amazon Resource Name (ARN) of the resource.</p>
-* **BaseThemeId**: string: <p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All
+* **BaseThemeId**: string: <p>The Quick-defined ID of the theme that a custom theme inherits from. All
             themes initially inherit from a default Quick theme.</p>
 * **Configuration**: [ThemeConfiguration](#themeconfiguration)
 * **CreatedTime**: string: <p>The date and time that this theme version was created.</p>

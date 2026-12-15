@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-NetworkFirewall-RuleGroup",
   "type": "AWS::NetworkFirewall::RuleGroup",
-  "time": "2026-10-29T11:53:56.254Z",
+  "time": "2026-12-10T22:14:32.693Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -31,6 +31,31 @@
         },
         "required": [
           "AddressDefinition"
+        ],
+        "type": "object"
+      },
+      "ContextDefinition": {
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^.*$",
+        "type": "string"
+      },
+      "ContextSet": {
+        "additionalProperties": false,
+        "properties": {
+          "Definition": {
+            "insertionOrder": true,
+            "items": {
+              "$ref": "#/definitions/ContextDefinition"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": false
+          }
+        },
+        "required": [
+          "Definition"
         ],
         "type": "object"
       },
@@ -377,6 +402,16 @@
       "RuleVariables": {
         "additionalProperties": false,
         "properties": {
+          "ContextSets": {
+            "additionalProperties": false,
+            "maxProperties": 100,
+            "patternProperties": {
+              "^[A-Za-z0-9_]{1,32}$": {
+                "$ref": "#/definitions/ContextSet"
+              }
+            },
+            "type": "object"
+          },
           "IPSets": {
             "additionalProperties": false,
             "patternProperties": {

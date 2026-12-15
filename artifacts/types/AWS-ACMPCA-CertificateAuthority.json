@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ACMPCA-CertificateAuthority",
   "type": "AWS::ACMPCA::CertificateAuthority",
-  "time": "2026-10-19T17:08:44.402Z",
+  "time": "2026-12-11T12:56:26.509Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -11,7 +11,8 @@
       "/properties/Subject",
       "/properties/CsrExtensions",
       "/properties/KeyStorageSecurityStandard",
-      "/properties/UsageMode"
+      "/properties/UsageMode",
+      "/properties/ServiceAffiliation"
     ],
     "definitions": {
       "AccessDescription": {
@@ -287,6 +288,20 @@
         "description": "String that contains X.509 Rfc822Name information.",
         "type": "string"
       },
+      "ServiceAffiliation": {
+        "additionalProperties": false,
+        "description": "The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.",
+        "properties": {
+          "ServiceAffiliationCode": {
+            "description": "The token that names the single AWS service permitted to issue from the CA.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ServiceAffiliationCode"
+        ],
+        "type": "object"
+      },
       "Subject": {
         "additionalProperties": false,
         "description": "Structure that contains X.500 distinguished name information for your CA.",
@@ -433,6 +448,10 @@
         "$ref": "#/definitions/RevocationConfiguration",
         "description": "Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions."
       },
+      "ServiceAffiliation": {
+        "$ref": "#/definitions/ServiceAffiliation",
+        "description": "The service affiliation of a service-affiliated certificate authority (SACA)."
+      },
       "SigningAlgorithm": {
         "description": "Algorithm your CA uses to sign certificate requests.",
         "type": "string"
@@ -452,7 +471,7 @@
         "type": "string"
       },
       "UsageMode": {
-        "description": "Usage mode of the ceritificate authority.",
+        "description": "Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.",
         "type": "string"
       }
     },
@@ -484,7 +503,8 @@
       "/properties/Subject",
       "/properties/CsrExtensions",
       "/properties/RevocationConfiguration",
-      "/properties/KeyStorageSecurityStandard"
+      "/properties/KeyStorageSecurityStandard",
+      "/properties/ServiceAffiliation"
     ]
   }
 }

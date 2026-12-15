@@ -1,0 +1,1264 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ODB-AutonomousDatabase",
+  "type": "AWS::ODB::AutonomousDatabase",
+  "time": "2026-12-14T23:09:52.665Z",
+  "schema": {
+    "additionalIdentifiers": [
+      [
+        "/properties/AutonomousDatabaseId"
+      ]
+    ],
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/OdbNetworkId",
+      "/properties/CharacterSet",
+      "/properties/NcharacterSet",
+      "/properties/Source",
+      "/properties/SourceConfiguration"
+    ],
+    "definitions": {
+      "AdminPasswordSourceConfiguration": {
+        "additionalProperties": false,
+        "description": "The AWS Secrets Manager configuration for the ADMIN password.",
+        "properties": {
+          "ExternalIdType": {
+            "description": "The type of external ID used for the role assumption.",
+            "enum": [
+              "database_ocid",
+              "compartment_ocid",
+              "tenant_ocid"
+            ],
+            "type": "string"
+          },
+          "IamRoleArn": {
+            "description": "The ARN of the IAM role that grants access to the secret.",
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):iam::[0-9]{12}:role/.+$",
+            "type": "string"
+          },
+          "SecretArn": {
+            "description": "The ARN of the AWS Secrets Manager secret that contains the ADMIN password.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "SecretArn"
+        ],
+        "type": "object"
+      },
+      "AutonomousDatabaseApex": {
+        "additionalProperties": false,
+        "description": "Oracle APEX Application Development details.",
+        "properties": {
+          "ApexVersion": {
+            "description": "The Oracle APEX version.",
+            "type": "string"
+          },
+          "OrdsVersion": {
+            "description": "The Oracle REST Data Services (ORDS) version.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AutonomousDatabaseConnectionStrings": {
+        "additionalProperties": false,
+        "description": "The connection strings for the Autonomous Database.",
+        "properties": {
+          "Dedicated": {
+            "description": "The dedicated connection string.",
+            "type": "string"
+          },
+          "High": {
+            "description": "The high connection string.",
+            "type": "string"
+          },
+          "Low": {
+            "description": "The low connection string.",
+            "type": "string"
+          },
+          "Medium": {
+            "description": "The medium connection string.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AutonomousDatabaseConnectionUrls": {
+        "additionalProperties": false,
+        "description": "The connection URLs for the Autonomous Database.",
+        "properties": {
+          "ApexUrl": {
+            "description": "The Oracle Application Express (APEX) URL.",
+            "type": "string"
+          },
+          "GraphStudioUrl": {
+            "description": "The Graph Studio URL.",
+            "type": "string"
+          },
+          "MachineLearningNotebookUrl": {
+            "description": "The Machine Learning Notebook URL.",
+            "type": "string"
+          },
+          "MongoDbUrl": {
+            "description": "The MongoDB API URL.",
+            "type": "string"
+          },
+          "OrdsUrl": {
+            "description": "The Oracle REST Data Services (ORDS) URL.",
+            "type": "string"
+          },
+          "SqlDevWebUrl": {
+            "description": "The SQL Developer Web URL.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AwsEncryptionKeyConfiguration": {
+        "additionalProperties": false,
+        "description": "The AWS KMS encryption key configuration for the Autonomous Database.",
+        "properties": {
+          "ExternalIdType": {
+            "description": "The type of external ID used for the role assumption.",
+            "enum": [
+              "database_ocid",
+              "compartment_ocid",
+              "tenant_ocid"
+            ],
+            "type": "string"
+          },
+          "IamRoleArn": {
+            "description": "The ARN of the IAM role that grants access to the AWS KMS key.",
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):iam::[0-9]{12}:role/.+$",
+            "type": "string"
+          },
+          "KmsKeyId": {
+            "description": "The ID or ARN of the AWS KMS key.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_:./-]+$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "CloneToRefreshableConfiguration": {
+        "additionalProperties": false,
+        "description": "Configuration for creating a refreshable clone.",
+        "properties": {
+          "AutoRefreshFrequencyInSeconds": {
+            "description": "The frequency of automatic refresh, in seconds.",
+            "maximum": 604800,
+            "minimum": 3600,
+            "type": "integer"
+          },
+          "AutoRefreshPointLagInSeconds": {
+            "description": "The maximum lag for automatic refresh, in seconds.",
+            "maximum": 604800,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "CloneType": {
+            "description": "The type of clone to create.",
+            "enum": [
+              "FULL",
+              "METADATA",
+              "PARTIAL"
+            ],
+            "type": "string"
+          },
+          "OpenMode": {
+            "description": "The open mode of the clone.",
+            "enum": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ],
+            "type": "string"
+          },
+          "RefreshableMode": {
+            "description": "The refresh mode of the clone.",
+            "enum": [
+              "AUTOMATIC",
+              "MANUAL"
+            ],
+            "type": "string"
+          },
+          "SourceAutonomousDatabaseId": {
+            "description": "The ID or ARN of the source Autonomous Database.",
+            "maxLength": 2048,
+            "minLength": 6,
+            "pattern": "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
+            "type": "string"
+          },
+          "TimeOfAutoRefreshStart": {
+            "description": "The time at which automatic refresh starts.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "SourceAutonomousDatabaseId"
+        ],
+        "type": "object"
+      },
+      "CrossRegionDataGuardConfiguration": {
+        "additionalProperties": false,
+        "description": "Configuration for creating a cross-Region Autonomous Data Guard standby.",
+        "properties": {
+          "SourceAutonomousDatabaseArn": {
+            "description": "The ARN of the source Autonomous Database.",
+            "maxLength": 2048,
+            "minLength": 20,
+            "type": "string"
+          }
+        },
+        "required": [
+          "SourceAutonomousDatabaseArn"
+        ],
+        "type": "object"
+      },
+      "CrossRegionDisasterRecoveryConfiguration": {
+        "additionalProperties": false,
+        "description": "Configuration for creating a cross-Region disaster recovery peer.",
+        "properties": {
+          "IsReplicateAutomaticBackups": {
+            "description": "Indicates whether automatic backups are replicated to the peer.",
+            "type": "boolean"
+          },
+          "RemoteDisasterRecoveryType": {
+            "description": "The type of disaster recovery.",
+            "enum": [
+              "ADG",
+              "BACKUP_BASED"
+            ],
+            "type": "string"
+          },
+          "SourceAutonomousDatabaseArn": {
+            "description": "The ARN of the source Autonomous Database.",
+            "maxLength": 2048,
+            "minLength": 20,
+            "type": "string"
+          }
+        },
+        "required": [
+          "SourceAutonomousDatabaseArn",
+          "RemoteDisasterRecoveryType"
+        ],
+        "type": "object"
+      },
+      "CustomerContact": {
+        "additionalProperties": false,
+        "description": "A contact to receive notification from Oracle about maintenance updates.",
+        "properties": {
+          "Email": {
+            "description": "The email address of the contact.",
+            "maxLength": 320,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DatabaseCloneConfiguration": {
+        "additionalProperties": false,
+        "description": "Configuration for cloning an existing Autonomous Database.",
+        "properties": {
+          "CloneType": {
+            "description": "The type of clone to create.",
+            "enum": [
+              "FULL",
+              "METADATA",
+              "PARTIAL"
+            ],
+            "type": "string"
+          },
+          "SourceAutonomousDatabaseId": {
+            "description": "The ID or ARN of the source Autonomous Database to clone from.",
+            "maxLength": 2048,
+            "minLength": 6,
+            "pattern": "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "SourceAutonomousDatabaseId",
+          "CloneType"
+        ],
+        "type": "object"
+      },
+      "DatabaseStandbySummary": {
+        "additionalProperties": false,
+        "description": "Summary information about the standby database.",
+        "properties": {
+          "LagTimeInSeconds": {
+            "description": "The lag time, in seconds.",
+            "type": "integer"
+          },
+          "Status": {
+            "description": "The current status of the standby database.",
+            "enum": [
+              "AVAILABLE",
+              "FAILED",
+              "PROVISIONING",
+              "TERMINATED",
+              "TERMINATING",
+              "UPDATING",
+              "MAINTENANCE_IN_PROGRESS",
+              "STOPPING",
+              "STOPPED",
+              "STARTING",
+              "UNAVAILABLE",
+              "RESTORE_IN_PROGRESS",
+              "RESTORE_FAILED",
+              "BACKUP_IN_PROGRESS",
+              "SCALE_IN_PROGRESS",
+              "AVAILABLE_NEEDS_ATTENTION",
+              "RESTARTING",
+              "RECREATING",
+              "ROLE_CHANGE_IN_PROGRESS",
+              "UPGRADING",
+              "INACCESSIBLE",
+              "STANDBY"
+            ],
+            "type": "string"
+          },
+          "StatusReason": {
+            "description": "Additional information about the status.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DatabaseTool": {
+        "additionalProperties": false,
+        "description": "Information about a database tool.",
+        "properties": {
+          "ComputeCount": {
+            "description": "The compute count for the tool.",
+            "type": "number"
+          },
+          "IsEnabled": {
+            "description": "Indicates whether the tool is enabled.",
+            "type": "boolean"
+          },
+          "MaxIdleTimeInMinutes": {
+            "description": "The maximum idle time, in minutes.",
+            "type": "integer"
+          },
+          "Name": {
+            "description": "The name of the database tool.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DisasterRecoveryConfiguration": {
+        "additionalProperties": false,
+        "description": "The disaster recovery configuration.",
+        "properties": {
+          "DisasterRecoveryType": {
+            "description": "The type of disaster recovery.",
+            "enum": [
+              "ADG",
+              "BACKUP_BASED"
+            ],
+            "type": "string"
+          },
+          "IsReplicateAutomaticBackups": {
+            "description": "Indicates whether automatic backups are replicated.",
+            "type": "boolean"
+          },
+          "IsSnapshotStandby": {
+            "description": "Indicates whether the standby is a snapshot standby.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "EncryptionKeyConfiguration": {
+        "additionalProperties": false,
+        "description": "The customer-managed encryption key configuration for the Autonomous Database.",
+        "properties": {
+          "AwsEncryptionKey": {
+            "$ref": "#/definitions/AwsEncryptionKeyConfiguration",
+            "description": "The AWS KMS encryption key configuration."
+          }
+        },
+        "type": "object"
+      },
+      "LongTermBackupSchedule": {
+        "additionalProperties": false,
+        "description": "The long-term backup schedule configuration.",
+        "properties": {
+          "IsDisabled": {
+            "description": "Indicates whether the long-term backup schedule is disabled.",
+            "type": "boolean"
+          },
+          "RepeatCadence": {
+            "description": "The repeat cadence of the long-term backup schedule.",
+            "enum": [
+              "ONE_TIME",
+              "WEEKLY",
+              "MONTHLY",
+              "YEARLY"
+            ],
+            "type": "string"
+          },
+          "RetentionPeriodInDays": {
+            "description": "The retention period, in days, for long-term backups.",
+            "maximum": 3650,
+            "minimum": 90,
+            "type": "integer"
+          },
+          "TimeOfBackup": {
+            "description": "The time of the backup.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PointInTimeRestoreConfiguration": {
+        "additionalProperties": false,
+        "description": "Configuration for creating an Autonomous Database from a point in time.",
+        "properties": {
+          "CloneTableSpaceList": {
+            "description": "The list of tablespace numbers to clone.",
+            "insertionOrder": false,
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "uniqueItems": false
+          },
+          "CloneType": {
+            "description": "The type of clone to create.",
+            "enum": [
+              "FULL",
+              "METADATA",
+              "PARTIAL"
+            ],
+            "type": "string"
+          },
+          "SourceAutonomousDatabaseId": {
+            "description": "The ID or ARN of the source Autonomous Database.",
+            "maxLength": 2048,
+            "minLength": 6,
+            "pattern": "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
+            "type": "string"
+          },
+          "Timestamp": {
+            "description": "The point in time to which the Autonomous Database is restored.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "UseLatestAvailableBackupTimestamp": {
+            "description": "Indicates whether to restore to the latest available backup timestamp.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "SourceAutonomousDatabaseId",
+          "CloneType"
+        ],
+        "type": "object"
+      },
+      "ResourcePoolSummary": {
+        "additionalProperties": false,
+        "description": "Summary information about the elastic resource pool.",
+        "properties": {
+          "IsDisabled": {
+            "description": "Indicates whether the resource pool is disabled.",
+            "type": "boolean"
+          },
+          "PoolSize": {
+            "description": "The size of the resource pool.",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "RestoreFromBackupConfiguration": {
+        "additionalProperties": false,
+        "description": "Configuration for creating an Autonomous Database from a backup.",
+        "properties": {
+          "AutonomousDatabaseBackupId": {
+            "description": "The ID or ARN of the Autonomous Database backup to restore from.",
+            "maxLength": 2048,
+            "minLength": 6,
+            "pattern": "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
+            "type": "string"
+          },
+          "CloneTableSpaceList": {
+            "description": "The list of tablespace numbers to clone.",
+            "insertionOrder": false,
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "uniqueItems": false
+          },
+          "CloneType": {
+            "description": "The type of clone to create.",
+            "enum": [
+              "FULL",
+              "METADATA",
+              "PARTIAL"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "AutonomousDatabaseBackupId",
+          "CloneType"
+        ],
+        "type": "object"
+      },
+      "ScheduledOperationDetails": {
+        "additionalProperties": false,
+        "description": "The scheduling details for a scheduled start or stop of the Autonomous Database.",
+        "properties": {
+          "DayOfWeek": {
+            "description": "The day of the week for the scheduled operation.",
+            "enum": [
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY",
+              "SATURDAY",
+              "SUNDAY"
+            ],
+            "type": "string"
+          },
+          "ScheduledStartTime": {
+            "description": "The scheduled start time, in hh:mm format.",
+            "type": "string"
+          },
+          "ScheduledStopTime": {
+            "description": "The scheduled stop time, in hh:mm format.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "DayOfWeek"
+        ],
+        "type": "object"
+      },
+      "SourceConfiguration": {
+        "additionalProperties": false,
+        "description": "The source configuration used to create the Autonomous Database from an existing database, a backup, or a cross-Region peer. Specify exactly one member, matching the Source property.",
+        "properties": {
+          "CloneToRefreshable": {
+            "$ref": "#/definitions/CloneToRefreshableConfiguration",
+            "description": "Configuration for creating a refreshable clone."
+          },
+          "CrossRegionDataGuard": {
+            "$ref": "#/definitions/CrossRegionDataGuardConfiguration",
+            "description": "Configuration for creating a cross-Region Autonomous Data Guard standby."
+          },
+          "CrossRegionDisasterRecovery": {
+            "$ref": "#/definitions/CrossRegionDisasterRecoveryConfiguration",
+            "description": "Configuration for creating a cross-Region disaster recovery peer."
+          },
+          "DatabaseClone": {
+            "$ref": "#/definitions/DatabaseCloneConfiguration",
+            "description": "Configuration for cloning an existing Autonomous Database."
+          },
+          "PointInTimeRestore": {
+            "$ref": "#/definitions/PointInTimeRestoreConfiguration",
+            "description": "Configuration for creating an Autonomous Database from a point in time."
+          },
+          "RestoreFromBackup": {
+            "$ref": "#/definitions/RestoreFromBackupConfiguration",
+            "description": "Configuration for creating an Autonomous Database from a backup."
+          }
+        },
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The key of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value of the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "The AWS::ODB::AutonomousDatabase resource creates an Oracle Database@AWS Autonomous Database.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "odb:CreateAutonomousDatabase",
+          "odb:GetAutonomousDatabase",
+          "odb:UpdateAutonomousDatabase",
+          "odb:GetAutonomousDatabaseBackup",
+          "odb:TagResource",
+          "odb:ListTagsForResource",
+          "iam:CreateServiceLinkedRole",
+          "iam:PassRole",
+          "kms:DescribeKey",
+          "secretsmanager:DescribeSecret"
+        ],
+        "timeoutInMinutes": 1140
+      },
+      "delete": {
+        "permissions": [
+          "odb:DeleteAutonomousDatabase",
+          "odb:GetAutonomousDatabase",
+          "odb:ListTagsForResource"
+        ],
+        "timeoutInMinutes": 180
+      },
+      "list": {
+        "permissions": [
+          "odb:ListAutonomousDatabases"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "odb:GetAutonomousDatabase",
+          "odb:ListTagsForResource"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "odb:UpdateAutonomousDatabase",
+          "odb:GetAutonomousDatabase",
+          "odb:TagResource",
+          "odb:UntagResource",
+          "odb:ListTagsForResource",
+          "iam:PassRole",
+          "kms:DescribeKey",
+          "secretsmanager:DescribeSecret"
+        ],
+        "timeoutInMinutes": 2160
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/AutonomousDatabaseArn"
+    ],
+    "properties": {
+      "ActualUsedDataStorageSizeInTBs": {
+        "description": "The actual amount of storage used, in terabytes.",
+        "type": "number"
+      },
+      "AdminPasswordSource": {
+        "description": "The source of the ADMIN password. Only passwords stored in AWS Secrets Manager are supported through CloudFormation.",
+        "enum": [
+          "CUSTOMER_MANAGED_AWS_SECRET"
+        ],
+        "type": "string"
+      },
+      "AdminPasswordSourceConfiguration": {
+        "$ref": "#/definitions/AdminPasswordSourceConfiguration",
+        "description": "The AWS Secrets Manager configuration for the ADMIN password."
+      },
+      "AllocatedStorageSizeInTBs": {
+        "description": "The amount of storage allocated, in terabytes.",
+        "type": "number"
+      },
+      "AllowlistedIps": {
+        "description": "The client IP access control list (ACL).",
+        "insertionOrder": false,
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 1024,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": false
+      },
+      "ApexDetails": {
+        "$ref": "#/definitions/AutonomousDatabaseApex",
+        "description": "Oracle APEX Application Development details."
+      },
+      "AutonomousDatabaseArn": {
+        "description": "The Amazon Resource Name (ARN) of the Autonomous Database.",
+        "maxLength": 2048,
+        "minLength": 20,
+        "pattern": "^arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}$",
+        "type": "string"
+      },
+      "AutonomousDatabaseId": {
+        "description": "The unique identifier of the Autonomous Database.",
+        "maxLength": 64,
+        "minLength": 6,
+        "pattern": "^[a-zA-Z0-9_~.-]+$",
+        "type": "string"
+      },
+      "AutonomousMaintenanceScheduleType": {
+        "description": "The maintenance schedule type.",
+        "enum": [
+          "EARLY",
+          "REGULAR"
+        ],
+        "type": "string"
+      },
+      "AvailabilityZone": {
+        "description": "The Availability Zone of the Autonomous Database.",
+        "type": "string"
+      },
+      "AvailabilityZoneId": {
+        "description": "The Availability Zone ID of the Autonomous Database.",
+        "type": "string"
+      },
+      "BackupRetentionPeriodInDays": {
+        "description": "The retention period for automatic backups, in days.",
+        "maximum": 60,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "ByolComputeCountLimit": {
+        "description": "The maximum compute count that can be used with a bring-your-own-license model.",
+        "minimum": 2,
+        "type": "number"
+      },
+      "CharacterSet": {
+        "description": "The character set for the Autonomous Database.",
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+      },
+      "ComputeCount": {
+        "description": "The compute amount (ECPUs) available to the database.",
+        "maximum": 512,
+        "minimum": 0.1,
+        "type": "number"
+      },
+      "ComputeModel": {
+        "description": "The compute model of the Autonomous Database.",
+        "enum": [
+          "ECPU",
+          "OCPU"
+        ],
+        "type": "string"
+      },
+      "ConnectionStringDetails": {
+        "$ref": "#/definitions/AutonomousDatabaseConnectionStrings",
+        "description": "The connection strings for the Autonomous Database."
+      },
+      "ConnectionUrls": {
+        "$ref": "#/definitions/AutonomousDatabaseConnectionUrls",
+        "description": "The connection URLs for the Autonomous Database."
+      },
+      "CpuCoreCount": {
+        "description": "The number of CPU cores (OCPUs) available to the database.",
+        "maximum": 128,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "CreatedAt": {
+        "description": "The date and time when the Autonomous Database was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "CustomerContactsToSendToOCI": {
+        "description": "The contacts that receive maintenance notifications from Oracle.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/CustomerContact"
+        },
+        "type": "array",
+        "uniqueItems": false
+      },
+      "DataSafeStatus": {
+        "description": "The status of the Data Safe registration.",
+        "enum": [
+          "REGISTERING",
+          "REGISTERED",
+          "DEREGISTERING",
+          "NOT_REGISTERED",
+          "FAILED"
+        ],
+        "type": "string"
+      },
+      "DataStorageSizeInGBs": {
+        "description": "The quantity of data in the database, in gigabytes.",
+        "maximum": 393216,
+        "minimum": 20,
+        "type": "integer"
+      },
+      "DataStorageSizeInTBs": {
+        "description": "The quantity of data in the database, in terabytes.",
+        "maximum": 384,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "DatabaseEdition": {
+        "description": "The Oracle Database edition that applies to the Autonomous Database.",
+        "enum": [
+          "STANDARD_EDITION",
+          "ENTERPRISE_EDITION"
+        ],
+        "type": "string"
+      },
+      "DatabaseManagementStatus": {
+        "description": "The status of Database Management.",
+        "enum": [
+          "ENABLING",
+          "ENABLED",
+          "DISABLING",
+          "NOT_ENABLED",
+          "FAILED_ENABLING",
+          "FAILED_DISABLING"
+        ],
+        "type": "string"
+      },
+      "DatabaseType": {
+        "description": "The type of the Autonomous Database.",
+        "enum": [
+          "REGULAR",
+          "CLONE"
+        ],
+        "type": "string"
+      },
+      "DbName": {
+        "description": "The database name.",
+        "maxLength": 30,
+        "minLength": 1,
+        "type": "string"
+      },
+      "DbToolsDetails": {
+        "description": "The database tools configuration.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/DatabaseTool"
+        },
+        "type": "array",
+        "uniqueItems": false
+      },
+      "DbVersion": {
+        "description": "A valid Oracle Database version for Autonomous Database.",
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+      },
+      "DbWorkload": {
+        "description": "The Autonomous Database workload type.",
+        "enum": [
+          "OLTP",
+          "AJD",
+          "APEX",
+          "LH"
+        ],
+        "type": "string"
+      },
+      "DisplayName": {
+        "description": "The user-friendly name for the Autonomous Database.",
+        "maxLength": 255,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z_](?!.*--)[a-zA-Z0-9_-]*$",
+        "type": "string"
+      },
+      "EncryptionKeyConfiguration": {
+        "$ref": "#/definitions/EncryptionKeyConfiguration",
+        "description": "The customer-managed encryption key configuration. Required when EncryptionKeyProvider is AWS_KMS."
+      },
+      "EncryptionKeyProvider": {
+        "description": "The provider of the encryption key for the Autonomous Database.",
+        "enum": [
+          "ORACLE_MANAGED",
+          "AWS_KMS"
+        ],
+        "type": "string"
+      },
+      "FailedDataRecoveryInSeconds": {
+        "description": "The amount of data loss, in seconds, during the last failover.",
+        "type": "integer"
+      },
+      "InMemoryAreaInGBs": {
+        "description": "The size of the in-memory area, in GB.",
+        "type": "integer"
+      },
+      "IsAutoScalingEnabled": {
+        "description": "Indicates whether compute auto scaling is enabled.",
+        "type": "boolean"
+      },
+      "IsAutoScalingForStorageEnabled": {
+        "description": "Indicates whether storage auto scaling is enabled.",
+        "type": "boolean"
+      },
+      "IsBackupRetentionLocked": {
+        "description": "Indicates whether the backup retention period is locked.",
+        "type": "boolean"
+      },
+      "IsLocalDataGuardEnabled": {
+        "description": "Indicates whether local Autonomous Data Guard is enabled.",
+        "type": "boolean"
+      },
+      "IsMtlsConnectionRequired": {
+        "description": "Indicates whether the Autonomous Database requires mTLS connections.",
+        "type": "boolean"
+      },
+      "IsRefreshableClone": {
+        "description": "Indicates whether the Autonomous Database is a refreshable clone. A refreshable clone is created with Source CLONE_TO_REFRESHABLE.",
+        "type": "boolean"
+      },
+      "IsRemoteDataGuardEnabled": {
+        "description": "Indicates whether remote Autonomous Data Guard is enabled.",
+        "type": "boolean"
+      },
+      "LicenseModel": {
+        "description": "The Oracle license model that applies to the Autonomous Database.",
+        "enum": [
+          "BRING_YOUR_OWN_LICENSE",
+          "LICENSE_INCLUDED"
+        ],
+        "type": "string"
+      },
+      "LocalAdgAutoFailoverMaxDataLossLimit": {
+        "description": "The maximum data loss limit, in seconds, for local Autonomous Data Guard automatic failover.",
+        "maximum": 3600,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "LocalDisasterRecoveryType": {
+        "description": "The local disaster recovery type.",
+        "enum": [
+          "ADG",
+          "BACKUP_BASED"
+        ],
+        "type": "string"
+      },
+      "LongTermBackupSchedule": {
+        "$ref": "#/definitions/LongTermBackupSchedule",
+        "description": "The long-term backup schedule for the Autonomous Database."
+      },
+      "MemoryPerOracleComputeUnitInGBs": {
+        "description": "The amount of memory per Oracle Compute Unit, in GB.",
+        "type": "integer"
+      },
+      "NcharacterSet": {
+        "description": "The national character set for the Autonomous Database.",
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+      },
+      "NetServicesArchitecture": {
+        "description": "The net services architecture.",
+        "enum": [
+          "DEDICATED",
+          "SHARED"
+        ],
+        "type": "string"
+      },
+      "OciResourceAnchorName": {
+        "description": "The name of the OCI resource anchor.",
+        "type": "string"
+      },
+      "OciUrl": {
+        "description": "The HTTPS link to the Autonomous Database in OCI.",
+        "type": "string"
+      },
+      "Ocid": {
+        "description": "The Oracle Cloud Identifier (OCID) of the Autonomous Database.",
+        "type": "string"
+      },
+      "OdbNetworkArn": {
+        "description": "The ARN of the ODB network.",
+        "maxLength": 2048,
+        "minLength": 20,
+        "type": "string"
+      },
+      "OdbNetworkId": {
+        "description": "The ID or ARN of the ODB network for the Autonomous Database.",
+        "maxLength": 2048,
+        "minLength": 6,
+        "pattern": "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
+        "type": "string"
+      },
+      "OpenMode": {
+        "description": "The open mode of the Autonomous Database.",
+        "enum": [
+          "READ_ONLY",
+          "READ_WRITE"
+        ],
+        "type": "string"
+      },
+      "OperationsInsightsStatus": {
+        "description": "The status of Operations Insights.",
+        "enum": [
+          "ENABLING",
+          "ENABLED",
+          "DISABLING",
+          "NOT_ENABLED",
+          "FAILED_ENABLING",
+          "FAILED_DISABLING"
+        ],
+        "type": "string"
+      },
+      "PeerDbIds": {
+        "description": "The IDs of the peer databases.",
+        "insertionOrder": false,
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": false
+      },
+      "PercentProgress": {
+        "description": "The progress of the current operation, as a percentage.",
+        "type": "number"
+      },
+      "PermissionLevel": {
+        "description": "The permission level of the Autonomous Database.",
+        "enum": [
+          "RESTRICTED",
+          "UNRESTRICTED"
+        ],
+        "type": "string"
+      },
+      "PrivateEndpoint": {
+        "description": "The private endpoint of the Autonomous Database.",
+        "type": "string"
+      },
+      "PrivateEndpointIp": {
+        "description": "The private endpoint IP address for the Autonomous Database.",
+        "type": "string"
+      },
+      "PrivateEndpointLabel": {
+        "description": "The private endpoint label for the Autonomous Database.",
+        "type": "string"
+      },
+      "RefreshableMode": {
+        "description": "The refresh mode of a refreshable clone, set through SourceConfiguration.CloneToRefreshable.",
+        "enum": [
+          "AUTOMATIC",
+          "MANUAL"
+        ],
+        "type": "string"
+      },
+      "RefreshableStatus": {
+        "description": "The refresh status of a refreshable clone.",
+        "enum": [
+          "REFRESHING",
+          "NOT_REFRESHING"
+        ],
+        "type": "string"
+      },
+      "RemoteDisasterRecoveryConfiguration": {
+        "$ref": "#/definitions/DisasterRecoveryConfiguration",
+        "description": "The remote disaster recovery configuration."
+      },
+      "ResourcePoolLeaderId": {
+        "description": "The ID or ARN of the elastic resource pool leader.",
+        "maxLength": 2048,
+        "minLength": 6,
+        "pattern": "^(arn:(?:aws|aws-cn|aws-us-gov|aws-iso-{0,1}[a-z]{0,1}):[a-z0-9-]+:[a-z0-9-]*:[0-9]+:[a-z0-9-]+/[a-zA-Z0-9_~.-]{6,64}|[a-zA-Z0-9_~.-]{6,64})$",
+        "type": "string"
+      },
+      "ResourcePoolSummary": {
+        "$ref": "#/definitions/ResourcePoolSummary",
+        "description": "The elastic resource pool configuration, when this database is a resource pool leader."
+      },
+      "Role": {
+        "description": "The Data Guard role of the Autonomous Database.",
+        "enum": [
+          "PRIMARY",
+          "STANDBY",
+          "DISABLED_STANDBY",
+          "BACKUP_COPY",
+          "SNAPSHOT_STANDBY"
+        ],
+        "type": "string"
+      },
+      "ScheduledOperations": {
+        "description": "The scheduled start and stop times for the Autonomous Database.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/ScheduledOperationDetails"
+        },
+        "type": "array",
+        "uniqueItems": false
+      },
+      "ServiceConsoleUrl": {
+        "description": "The URL of the Service Console for the Autonomous Database.",
+        "type": "string"
+      },
+      "Source": {
+        "description": "The source from which to create the Autonomous Database. NONE creates an empty database.",
+        "enum": [
+          "NONE",
+          "DATABASE",
+          "BACKUP_FROM_ID",
+          "BACKUP_FROM_TIMESTAMP",
+          "CROSS_REGION_DATAGUARD",
+          "CROSS_REGION_DISASTER_RECOVERY",
+          "CLONE_TO_REFRESHABLE"
+        ],
+        "type": "string"
+      },
+      "SourceConfiguration": {
+        "$ref": "#/definitions/SourceConfiguration",
+        "description": "The configuration for the source specified by Source."
+      },
+      "StandbyAllowlistedIps": {
+        "description": "The client IP access control list for the standby database.",
+        "insertionOrder": false,
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 1024,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": false
+      },
+      "StandbyAllowlistedIpsSource": {
+        "description": "The source of the standby access control list.",
+        "enum": [
+          "PRIMARY",
+          "SEPARATE",
+          "NOT_APPLICABLE"
+        ],
+        "type": "string"
+      },
+      "StandbyDb": {
+        "$ref": "#/definitions/DatabaseStandbySummary",
+        "description": "Summary information about the standby database."
+      },
+      "Status": {
+        "description": "The current status of the Autonomous Database.",
+        "enum": [
+          "AVAILABLE",
+          "FAILED",
+          "PROVISIONING",
+          "TERMINATED",
+          "TERMINATING",
+          "UPDATING",
+          "MAINTENANCE_IN_PROGRESS",
+          "STOPPING",
+          "STOPPED",
+          "STARTING",
+          "UNAVAILABLE",
+          "RESTORE_IN_PROGRESS",
+          "RESTORE_FAILED",
+          "BACKUP_IN_PROGRESS",
+          "SCALE_IN_PROGRESS",
+          "AVAILABLE_NEEDS_ATTENTION",
+          "RESTARTING",
+          "RECREATING",
+          "ROLE_CHANGE_IN_PROGRESS",
+          "UPGRADING",
+          "INACCESSIBLE",
+          "STANDBY"
+        ],
+        "type": "string"
+      },
+      "StatusReason": {
+        "description": "Additional information about the current status.",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "The list of resource tags applied to the Autonomous Database.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 200,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "TotalBackupStorageSizeInGBs": {
+        "description": "The total backup storage used, in gigabytes.",
+        "type": "number"
+      },
+      "UsedDataStorageSizeInGBs": {
+        "description": "The amount of storage used, in gigabytes.",
+        "type": "integer"
+      },
+      "UsedDataStorageSizeInTBs": {
+        "description": "The amount of storage used, in terabytes.",
+        "type": "number"
+      }
+    },
+    "propertyTransform": {
+      "/properties/OdbNetworkId": "$split(OdbNetworkId, \"odb-network/\")[-1] $OR OdbNetworkId"
+    },
+    "readOnlyProperties": [
+      "/properties/AutonomousDatabaseArn",
+      "/properties/AutonomousDatabaseId",
+      "/properties/Status",
+      "/properties/StatusReason",
+      "/properties/DatabaseType",
+      "/properties/OciResourceAnchorName",
+      "/properties/Ocid",
+      "/properties/OciUrl",
+      "/properties/PercentProgress",
+      "/properties/ComputeModel",
+      "/properties/ConnectionStringDetails",
+      "/properties/ConnectionUrls",
+      "/properties/ApexDetails",
+      "/properties/StandbyDb",
+      "/properties/ServiceConsoleUrl",
+      "/properties/AvailabilityZone",
+      "/properties/AvailabilityZoneId",
+      "/properties/NetServicesArchitecture",
+      "/properties/PrivateEndpoint",
+      "/properties/MemoryPerOracleComputeUnitInGBs",
+      "/properties/UsedDataStorageSizeInTBs",
+      "/properties/UsedDataStorageSizeInGBs",
+      "/properties/ActualUsedDataStorageSizeInTBs",
+      "/properties/AllocatedStorageSizeInTBs",
+      "/properties/InMemoryAreaInGBs",
+      "/properties/IsRemoteDataGuardEnabled",
+      "/properties/LocalDisasterRecoveryType",
+      "/properties/RemoteDisasterRecoveryConfiguration",
+      "/properties/Role",
+      "/properties/PeerDbIds",
+      "/properties/FailedDataRecoveryInSeconds",
+      "/properties/IsRefreshableClone",
+      "/properties/RefreshableMode",
+      "/properties/RefreshableStatus",
+      "/properties/DataSafeStatus",
+      "/properties/DatabaseManagementStatus",
+      "/properties/OperationsInsightsStatus",
+      "/properties/TotalBackupStorageSizeInGBs",
+      "/properties/OdbNetworkArn",
+      "/properties/CreatedAt"
+    ],
+    "replacementStrategy": "delete_then_create",
+    "sourceUrl": "https://docs.aws.amazon.com/odb/latest/APIReference/API_CreateAutonomousDatabase.html",
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "odb:TagResource",
+        "odb:UntagResource",
+        "odb:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::ODB::AutonomousDatabase",
+    "writeOnlyProperties": [
+      "/properties/Source",
+      "/properties/SourceConfiguration",
+      "/properties/EncryptionKeyProvider",
+      "/properties/EncryptionKeyConfiguration",
+      "/properties/AdminPasswordSourceConfiguration"
+    ]
+  }
+}

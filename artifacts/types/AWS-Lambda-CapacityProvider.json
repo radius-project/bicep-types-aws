@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Lambda-CapacityProvider",
   "type": "AWS::Lambda::CapacityProvider",
-  "time": "2026-11-04T17:15:49.415Z",
+  "time": "2026-12-11T19:45:38.417Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -166,7 +166,7 @@
         "description": "Specifications that define the characteristics and constraints for compute instances used by the capacity provider.",
         "properties": {
           "AllowedInstanceTypes": {
-            "description": "A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.",
+            "description": "A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.",
             "insertionOrder": false,
             "items": {
               "maxLength": 30,
@@ -189,7 +189,7 @@
             "type": "array"
           },
           "ExcludedInstanceTypes": {
-            "description": "A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.",
+            "description": "A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.",
             "insertionOrder": false,
             "items": {
               "maxLength": 30,
@@ -262,7 +262,7 @@
         "properties": {
           "PredefinedMetricType": {
             "$ref": "#/definitions/CapacityProviderPredefinedMetricType",
-            "description": "The predefined metric type to track for scaling decisions."
+            "description": "The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances."
           },
           "TargetValue": {
             "description": "The target value for the metric that the scaling policy attempts to maintain through scaling actions.",
@@ -277,7 +277,7 @@
         "type": "object"
       }
     },
-    "description": "Creates a capacity provider that manages compute resources for Lambda functions",
+    "description": "Creates a capacity provider that manages compute resources for Lambda Event Functions",
     "handlers": {
       "create": {
         "permissions": [

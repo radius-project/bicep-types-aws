@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-IAM-SAMLProvider",
   "type": "AWS::IAM::SAMLProvider",
-  "time": "2026-10-21T20:11:22.165Z",
+  "time": "2026-12-14T20:05:02.994Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -10,6 +10,65 @@
       "/properties/RemovePrivateKey"
     ],
     "definitions": {
+      "ContextProvider": {
+        "additionalProperties": false,
+        "description": "The context provider configuration for the SAML provider (Trusted Context Injection).",
+        "properties": {
+          "KeyDefinitionList": {
+            "description": "A list of source-to-target key mappings, up to 10. Order is not significant.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/ContextProviderKeyDefinition"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          "SubjectSourceKey": {
+            "description": "The source key from the identity provider assertion used to derive the subject.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "SubjectTypeSourceKey": {
+            "description": "The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "SubjectTypeValue": {
+            "description": "The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.",
+            "maxLength": 128,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "SubjectSourceKey"
+        ],
+        "type": "object"
+      },
+      "ContextProviderKeyDefinition": {
+        "additionalProperties": false,
+        "description": "A source-to-target key mapping for the context provider.",
+        "properties": {
+          "SourceKey": {
+            "description": "The source key in the identity provider assertion.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "TargetKey": {
+            "description": "The target key to map the source key to.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "SourceKey"
+        ],
+        "type": "object"
+      },
       "SAMLPrivateKey": {
         "additionalProperties": false,
         "description": "The private key metadata for the SAML provider",
@@ -63,7 +122,8 @@
         "permissions": [
           "iam:CreateSAMLProvider",
           "iam:GetSAMLProvider",
-          "iam:TagSAMLProvider"
+          "iam:TagSAMLProvider",
+          "sso:ListInstances"
         ]
       },
       "delete": {
@@ -88,7 +148,8 @@
           "iam:GetSAMLProvider",
           "iam:TagSAMLProvider",
           "iam:ListSAMLProviderTags",
-          "iam:UntagSAMLProvider"
+          "iam:UntagSAMLProvider",
+          "sso:ListInstances"
         ]
       }
     },
@@ -115,6 +176,22 @@
           "Allowed",
           "Required"
         ],
+        "type": "string"
+      },
+      "ContextProvider": {
+        "$ref": "#/definitions/ContextProvider",
+        "description": "The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context."
+      },
+      "IdentityCenterInstanceArn": {
+        "description": "The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.",
+        "maxLength": 1224,
+        "minLength": 10,
+        "type": "string"
+      },
+      "IdentityStoreArn": {
+        "description": "The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.",
+        "maxLength": 93,
+        "minLength": 62,
         "type": "string"
       },
       "Name": {
@@ -161,7 +238,8 @@
     },
     "readOnlyProperties": [
       "/properties/Arn",
-      "/properties/SamlProviderUUID"
+      "/properties/SamlProviderUUID",
+      "/properties/IdentityStoreArn"
     ],
     "tagging": {
       "cloudFormationSystemTags": false,

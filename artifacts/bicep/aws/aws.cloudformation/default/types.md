@@ -136,6 +136,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.CloudFormation/TypeActivationProperties](#awscloudformationtypeactivationproperties) (Identifier): properties of the resource
 
+## Resource AWS.CloudFormation/TypePolicy@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.CloudFormation/TypePolicyProperties](#awscloudformationtypepolicyproperties) (Required, Identifier): properties of the resource
+
 ## AutoDeployment
 ### Properties
 * **DependsOn**: string[]: A list of StackSet ARNs that this StackSet depends on for auto-deployment operations. When auto-deployment is triggered, operations will be sequenced to ensure all dependencies complete successfully before this StackSet's operation begins.
@@ -393,6 +401,14 @@ We recommend that type names adhere to the following pattern: company_or_organiz
 * **TypeNameAlias**: string: An alias to assign to the public extension in this account and region. If you specify an alias for the extension, you must then use the alias to refer to the extension in your templates.
 * **VersionBump**: string (WriteOnly): Manually updates a previously-enabled type to a new major or minor version, if available. You can also use this parameter to update the value of AutoUpdateEnabled
 
+## AWS.CloudFormation/TypePolicyProperties
+### Properties
+* **OrganizationId**: string (ReadOnly): The ID of the organization that owns the type.
+* **OwnerAccountId**: string (ReadOnly): The ID of the account that owns the type.
+* **PolicyDocument**: [TypePolicy_PolicyDocument](#typepolicypolicydocument) (Required): The type policy document, as a JSON object. Each statement must allow or deny the cloudformation:DescribeType action on the type's unversioned ARN, to principals in your organization (account IDs, account root ARNs, or "*" with an aws:PrincipalOrgID or aws:PrincipalOrgPaths condition). The policy can have at most 25 statements and 8,192 characters. The service stores the document in a canonical form, so keep the form the service returns, to avoid drift.
+* **TypeArn**: string (Required, Identifier): The Amazon Resource Name (ARN) of the private resource type the policy is attached to, without a version, for example arn:aws:cloudformation:us-east-1:111122223333:type/resource/MyOrg-MyService-MyResource.
+* **UpdatedAt**: string (ReadOnly): When the type policy was last updated.
+
 ## ChangeSet_Tags
 ### Properties
 * **Key**: string (Required)
@@ -542,4 +558,9 @@ We recommend that type names adhere to the following pattern: company_or_organiz
 * **ResourcesPending**: int: The number of resources that are still pending the template generation.
 * **ResourcesProcessing**: int: The number of resources that are in-process for the template generation.
 * **ResourcesSucceeded**: int: The number of resources that succeeded the template generation.
+
+## TypePolicy_PolicyDocument
+### Properties
+### Additional Properties
+* **Additional Properties Type**: any
 

@@ -1,13 +1,72 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-IAM-OIDCProvider",
   "type": "AWS::IAM::OIDCProvider",
-  "time": "2026-10-21T20:08:29.995Z",
+  "time": "2026-12-14T19:53:57.969Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
       "/properties/Url"
     ],
     "definitions": {
+      "ContextProvider": {
+        "additionalProperties": false,
+        "description": "Configuration that maps claims from an OIDC identity provider token into trusted context.",
+        "properties": {
+          "KeyDefinitionList": {
+            "description": "The list of key definitions that map source keys from the identity provider to target context keys.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/ContextProviderKeyDefinition"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          "SubjectSourceKey": {
+            "description": "The source key from the identity provider token used to derive the subject.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "SubjectTypeSourceKey": {
+            "description": "The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "SubjectTypeValue": {
+            "description": "The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.",
+            "maxLength": 128,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "SubjectSourceKey"
+        ],
+        "type": "object"
+      },
+      "ContextProviderKeyDefinition": {
+        "additionalProperties": false,
+        "description": "A mapping from a source key in the identity provider token to a target context key.",
+        "properties": {
+          "SourceKey": {
+            "description": "The key in the identity provider token.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "TargetKey": {
+            "description": "The target context key the source key maps to.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "SourceKey"
+        ],
+        "type": "object"
+      },
       "Tag": {
         "additionalProperties": false,
         "description": "A key-value pair to associate with a resource.",
@@ -38,7 +97,8 @@
         "permissions": [
           "iam:CreateOpenIDConnectProvider",
           "iam:TagOpenIDConnectProvider",
-          "iam:GetOpenIDConnectProvider"
+          "iam:GetOpenIDConnectProvider",
+          "sso:ListInstances"
         ]
       },
       "delete": {
@@ -60,12 +120,14 @@
       "update": {
         "permissions": [
           "iam:UpdateOpenIDConnectProviderThumbprint",
+          "iam:UpdateOpenIDConnectProvider",
           "iam:RemoveClientIDFromOpenIDConnectProvider",
           "iam:AddClientIDToOpenIDConnectProvider",
           "iam:GetOpenIDConnectProvider",
           "iam:TagOpenIDConnectProvider",
           "iam:UntagOpenIDConnectProvider",
-          "iam:ListOpenIDConnectProviderTags"
+          "iam:ListOpenIDConnectProviderTags",
+          "sso:ListInstances"
         ]
       }
     },
@@ -87,6 +149,22 @@
           "type": "string"
         },
         "type": "array"
+      },
+      "ContextProvider": {
+        "$ref": "#/definitions/ContextProvider",
+        "description": "The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context."
+      },
+      "IdentityCenterInstanceArn": {
+        "description": "The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.",
+        "maxLength": 1224,
+        "minLength": 10,
+        "type": "string"
+      },
+      "IdentityStoreArn": {
+        "description": "The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.",
+        "maxLength": 93,
+        "minLength": 62,
+        "type": "string"
       },
       "Tags": {
         "insertionOrder": false,
@@ -114,7 +192,8 @@
       }
     },
     "readOnlyProperties": [
-      "/properties/Arn"
+      "/properties/Arn",
+      "/properties/IdentityStoreArn"
     ],
     "tagging": {
       "cloudFormationSystemTags": false,

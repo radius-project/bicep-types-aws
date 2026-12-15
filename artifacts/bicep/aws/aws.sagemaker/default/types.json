@@ -26378,5 +26378,138 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 1
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.SageMaker/HubContentReferenceProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1397"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.SageMaker/HubContentReferenceProperties",
+    "properties": {
+      "HubName": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 17,
+        "description": "The name of the private hub to add the reference to."
+      },
+      "SageMakerPublicHubContentArn": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 1,
+        "description": "The ARN of the model in SageMaker's public hub, such as arn:aws:sagemaker:us-west-2:aws:hub-content/SageMakerPublicHub/Model/<model>."
+      },
+      "HubContentName": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 16,
+        "description": "The name of the reference in the hub. It defaults to the public model's name."
+      },
+      "MinVersion": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "The oldest version of the public model the hub's users can deploy, such as 1.0.0. AWS has no call that removes it, so set it to 1.0.0 to allow every version once it has been set."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/1399"
+        },
+        "flags": 0,
+        "description": "The tags of the reference. A SageMaker resource has at most 50 tags."
+      },
+      "HubArn": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 2,
+        "description": "The ARN of the hub."
+      },
+      "HubContentArn": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 2,
+        "description": "The ARN of the reference."
+      },
+      "HubContentStatus": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 2,
+        "description": "The status of the reference, such as Available."
+      },
+      "HubContentVersion": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 2,
+        "description": "The version of the reference."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.SageMaker/HubContentReference",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/7"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/1400"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.SageMaker/HubContentReference@default",
+    "body": {
+      "$ref": "#/1401"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

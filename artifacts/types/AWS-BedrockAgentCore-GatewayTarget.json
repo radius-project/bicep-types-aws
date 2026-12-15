@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-BedrockAgentCore-GatewayTarget",
   "type": "AWS::BedrockAgentCore::GatewayTarget",
-  "time": "2026-11-22T06:37:38.456Z",
+  "time": "2026-12-14T19:10:03.639Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -324,6 +324,19 @@
             ],
             "title": "IamCredentialProvider",
             "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "SvidCredentialProvider": {
+                "$ref": "#/definitions/SvidCredentialProvider"
+              }
+            },
+            "required": [
+              "SvidCredentialProvider"
+            ],
+            "title": "SvidCredentialProvider",
+            "type": "object"
           }
         ]
       },
@@ -348,7 +361,8 @@
           "OAUTH",
           "API_KEY",
           "CALLER_IAM_CREDENTIALS",
-          "JWT_PASSTHROUGH"
+          "JWT_PASSTHROUGH",
+          "JWT_SVID"
         ],
         "type": "string"
       },
@@ -1194,6 +1208,32 @@
           "Identifier"
         ],
         "type": "object"
+      },
+      "SvidCredentialProvider": {
+        "additionalProperties": false,
+        "properties": {
+          "Audiences": {
+            "items": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array"
+          },
+          "SigningAlgorithm": {
+            "$ref": "#/definitions/SvidSigningAlgorithm"
+          }
+        },
+        "type": "object"
+      },
+      "SvidSigningAlgorithm": {
+        "enum": [
+          "RS256",
+          "ES384"
+        ],
+        "type": "string"
       },
       "TagsMap": {
         "additionalProperties": false,

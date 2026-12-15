@@ -208,6 +208,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.SageMaker/HubProperties](#awssagemakerhubproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.SageMaker/HubContentReference@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.SageMaker/HubContentReferenceProperties](#awssagemakerhubcontentreferenceproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.SageMaker/HubContentVersion@default
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
@@ -1137,6 +1145,18 @@
 * **RoleArn**: string: Role Arn
 * **Tags**: [Tag](#tag)[]: An array of key-value pair to apply to this resource.
 * **ThroughputConfig**: [ThroughputConfig](#throughputconfig)
+
+## AWS.SageMaker/HubContentReferenceProperties
+### Properties
+* **HubArn**: string (ReadOnly): The ARN of the hub.
+* **HubContentArn**: string (ReadOnly): The ARN of the reference.
+* **HubContentName**: string (Identifier): The name of the reference in the hub. It defaults to the public model's name.
+* **HubContentStatus**: string (ReadOnly): The status of the reference, such as Available.
+* **HubContentVersion**: string (ReadOnly): The version of the reference.
+* **HubName**: string (Required, Identifier): The name of the private hub to add the reference to.
+* **MinVersion**: string: The oldest version of the public model the hub's users can deploy, such as 1.0.0. AWS has no call that removes it, so set it to 1.0.0 to allow every version once it has been set.
+* **SageMakerPublicHubContentArn**: string (Required): The ARN of the model in SageMaker's public hub, such as arn:aws:sagemaker:us-west-2:aws:hub-content/SageMakerPublicHub/Model/<model>.
+* **Tags**: [Tag](#tag)[]: The tags of the reference. A SageMaker resource has at most 50 tags.
 
 ## AWS.SageMaker/HubContentVersionProperties
 ### Properties
@@ -4473,6 +4493,11 @@ If you provide a value for this parameter, SageMaker uses AWS Security Token Ser
 ### Properties
 * **Key**: string (Required): The tag key. Each key must be unique for the extension.
 * **Value**: string (Required): The tag value.
+
+## Tag
+### Properties
+* **Key**: string (Required)
+* **Value**: string (Required)
 
 ## Tag
 ### Properties

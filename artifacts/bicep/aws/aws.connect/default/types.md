@@ -734,7 +734,7 @@
 * **Function**: string (Required): The conditions of the rule.
 * **InstanceArn**: string (Required): The Amazon Resource Name (ARN) of the instance.
 * **Name**: string (Required): The name of the rule.
-* **PreEvaluationFilters**: [PreEvaluationFilters](#preevaluationfilters)
+* **PreEvaluationFilters**: [PreEvaluationFilters](#preevaluationfilters): The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 * **PublishStatus**: string (Required): The publish status of the rule.
  *Allowed values*: ``DRAFT`` | ``PUBLISHED``
 * **RuleArn**: string (ReadOnly, Identifier)
@@ -1185,6 +1185,7 @@
 
 ## EvaluationFormTargetConfiguration
 ### Properties
+* **AutomatedParticipantRole**: string
 * **ContactInteractionType**: string (Required): The contact interaction type for this evaluation form.
 
 ## EvaluationFormTextQuestionAutomation
@@ -1284,8 +1285,8 @@
 
 ## InAppNotificationRecipientType
 ### Properties
-* **UserArns**: string[]: The list of recipients by user arns.
-* **UserTags**: [Rule_UserTags](#ruleusertags): The collection of recipients who are identified by user tags
+* **UserArns**: string[]
+* **UserTags**: [Rule_UserTags](#ruleusertags)
 
 ## InvisibleFieldInfo
 ### Properties
@@ -1486,15 +1487,17 @@
 
 ## PreEvaluationFilter
 ### Properties
-* **FilterKey**: string (Required): The key of the filter.
-* **FilterType**: string (Required): The type of the filter.
-* **FilterValue**: string (Required): The value of the filter.
-* **Operator**: string (Required): The comparison operator for the filter.
-* **ResourceType**: string (Required): The type of resource the filter applies to.
+* **FilterKey**: string (Required): The key of the attribute to filter on. For tag filters, this is the tag key.
+* **FilterType**: string (Required): The type of filter to apply. Valid values: ``TAG``.
+* **FilterValue**: string (Required): The value to match against. For tag filters, this is the tag value.
+* **Operator**: string (Required): The comparison operator for the filter condition. Valid values: ``EQUALS``.
+* **ResourceType**: string (Required): The type of resource to filter on. Valid values:
+  +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+  +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
 
 ## PreEvaluationFilters
 ### Properties
-* **AndConditions**: [PreEvaluationFilter](#preevaluationfilter)[]: A list of filter conditions that are combined with AND logic.
+* **AndConditions**: [PreEvaluationFilter](#preevaluationfilter)[]: A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
 
 ## PrimaryAttributeAccessControlConfigurationItem
 ### Properties
@@ -1626,7 +1629,7 @@
 ### Properties
 * **Content**: [NotificationContent](#notificationcontent) (Required)
 * **Exclusion**: [InAppNotificationRecipientType](#inappnotificationrecipienttype)
-* **Priority**: string: The priority of the notification.
+* **Priority**: string
 * **Recipient**: [InAppNotificationRecipientType](#inappnotificationrecipienttype) (Required)
 
 ## SendNotificationAction

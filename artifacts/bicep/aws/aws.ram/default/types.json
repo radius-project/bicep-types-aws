@@ -57,6 +57,12 @@
     "$type": "BooleanType"
   },
   {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/0"
+    }
+  },
+  {
     "$type": "AnyType"
   },
   {
@@ -64,7 +70,7 @@
     "name": "Permission_PolicyTemplate",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/5"
+      "$ref": "#/6"
     }
   },
   {
@@ -97,6 +103,13 @@
         "flags": 1,
         "description": "The name of the permission."
       },
+      "PermissionTemplateParameters": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 4,
+        "description": "The template parameters declared by the permission's policy template, each with a name, type, and description."
+      },
       "PermissionType": {
         "type": {
           "$ref": "#/2"
@@ -105,7 +118,7 @@
       },
       "PolicyTemplate": {
         "type": {
-          "$ref": "#/6"
+          "$ref": "#/7"
         },
         "flags": 1,
         "description": "Policy template for the permission."
@@ -117,9 +130,16 @@
         "flags": 1,
         "description": "The resource type this permission can be used with."
       },
+      "Status": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 0,
+        "description": "The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update."
+      },
       "Tags": {
         "type": {
-          "$ref": "#/7"
+          "$ref": "#/8"
         },
         "flags": 0
       },
@@ -152,7 +172,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/9"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -163,7 +183,7 @@
     "$type": "ResourceType",
     "name": "AWS.RAM/Permission@default",
     "body": {
-      "$ref": "#/9"
+      "$ref": "#/10"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -181,7 +201,7 @@
       },
       "Values": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/13"
         },
         "flags": 1,
         "description": "The values for the template parameter."
@@ -197,6 +217,12 @@
   {
     "$type": "StringLiteralType",
     "value": "AWS.RAM/PermissionAssociationProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/12"
+    }
   },
   {
     "$type": "ObjectType",
@@ -236,6 +262,13 @@
         },
         "flags": 17,
         "description": "Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share."
+      },
+      "PermissionTemplateParameters": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 4,
+        "description": "Specifies the template parameter name and value inputs for a managed permission associated with the resource share."
       },
       "PermissionVersion": {
         "type": {
@@ -287,7 +320,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -298,7 +331,7 @@
     "$type": "ResourceType",
     "name": "AWS.RAM/PermissionAssociation@default",
     "body": {
-      "$ref": "#/15"
+      "$ref": "#/17"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -382,7 +415,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/18"
+          "$ref": "#/20"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -393,7 +426,7 @@
     "$type": "ResourceType",
     "name": "AWS.RAM/PrincipalAssociation@default",
     "body": {
-      "$ref": "#/19"
+      "$ref": "#/21"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -477,7 +510,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/22"
+          "$ref": "#/24"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -488,7 +521,7 @@
     "$type": "ResourceType",
     "name": "AWS.RAM/ResourceAssociation@default",
     "body": {
-      "$ref": "#/23"
+      "$ref": "#/25"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -506,7 +539,7 @@
       },
       "PermissionTemplateParameters": {
         "type": {
-          "$ref": "#/29"
+          "$ref": "#/31"
         },
         "flags": 0,
         "description": "The template parameters for the permission."
@@ -526,7 +559,7 @@
       },
       "Values": {
         "type": {
-          "$ref": "#/30"
+          "$ref": "#/32"
         },
         "flags": 1,
         "description": "The values for the template parameter."
@@ -576,7 +609,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/26"
+      "$ref": "#/28"
     }
   },
   {
@@ -598,7 +631,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/2"
+      "$ref": "#/27"
     }
   },
   {
@@ -616,7 +649,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/28"
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/30"
     }
   },
   {
@@ -673,35 +712,42 @@
       },
       "PermissionArns": {
         "type": {
-          "$ref": "#/32"
+          "$ref": "#/34"
         },
         "flags": 4,
         "description": "Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share."
       },
+      "PermissionTemplateParameters": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 4,
+        "description": "Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs."
+      },
       "Principals": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/36"
         },
         "flags": 4,
         "description": "Specifies the principals to associate with the resource share. The possible values are:\n\n- An AWS account ID\n\n- An Amazon Resource Name (ARN) of an organization in AWS Organizations\n\n- An ARN of an organizational unit (OU) in AWS Organizations\n\n- An ARN of an IAM role\n\n- An ARN of an IAM user"
       },
       "ResourceArns": {
         "type": {
-          "$ref": "#/34"
+          "$ref": "#/37"
         },
         "flags": 4,
         "description": "Specifies a list of one or more ARNs of the resources to associate with the resource share."
       },
       "ResourceShareConfiguration": {
         "type": {
-          "$ref": "#/27"
+          "$ref": "#/29"
         },
         "flags": 0,
         "description": "Specifies the configuration for the resource share"
       },
       "Sources": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/38"
         },
         "flags": 4,
         "description": "Specifies from which source accounts the service principal has access to the resources in this resource share."
@@ -715,7 +761,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/39"
         },
         "flags": 0,
         "description": "Specifies one or more tags to attach to the resource share itself. It doesn't attach the tags to the resources associated with the resource share."
@@ -742,7 +788,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/37"
+          "$ref": "#/40"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -753,7 +799,7 @@
     "$type": "ResourceType",
     "name": "AWS.RAM/ResourceShare@default",
     "body": {
-      "$ref": "#/38"
+      "$ref": "#/41"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -830,7 +876,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/41"
+          "$ref": "#/44"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -841,7 +887,7 @@
     "$type": "ResourceType",
     "name": "AWS.RAM/SourceAssociation@default",
     "body": {
-      "$ref": "#/42"
+      "$ref": "#/45"
     },
     "readableScopes": 0,
     "writableScopes": 0

@@ -58,6 +58,7 @@
 * **IamInstanceProfileArn**: string (Required): The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have pcs:RegisterComputeNodeGroupInstance permissions attached to provision instances correctly.
 * **Id**: string (ReadOnly): The generated unique ID of the compute node group.
 * **InstanceConfigs**: [InstanceConfig](#instanceconfig)[] (Required): A list of EC2 instance configurations that AWS PCS can provision in the compute node group.
+* **InstanceHealthChecks**: [InstanceHealthChecks](#instancehealthchecks)
 * **LaunchTemplateMode**: string: How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
 * **Name**: string: The name that identifies the compute node group.
 * **NodeLifecycleActions**: [NodeLifecycleActions](#nodelifecycleactions)
@@ -104,6 +105,7 @@
 * **Accounting**: [Accounting](#accounting)
 * **AuthKey**: [AuthKey](#authkey)
 * **CgroupCustomSettings**: [CgroupCustomSetting](#cgroupcustomsetting)[]: Additional cgroup-specific configuration that directly maps to cgroup.conf settings.
+* **JobSubmitPlugins**: [JobSubmitPlugin](#jobsubmitplugin)[]: Job submit plugins that run at job-submission time.
 * **JwtAuth**: [JwtAuth](#jwtauth)
 * **ScaleDownIdleTimeInSeconds**: int: The time before an idle node is scaled down.
 * **SlurmCustomSettings**: [SlurmCustomSetting](#slurmcustomsetting)[]: Additional Slurm-specific configuration that directly maps to Slurm settings.
@@ -144,6 +146,15 @@
 ### Properties
 * **ComputeNodeGroupId**: string: The compute node group ID for the compute node group configuration.
 
+## DeepHealthCheckOnStart
+### Properties
+* **Profile**: string (Required): The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+* **RepairAction**: string: The action AWS PCS takes on an instance that fails the deep health check.
+
+## DeepHealthChecks
+### Properties
+* **OnStart**: [DeepHealthCheckOnStart](#deephealthcheckonstart) (Required)
+
 ## Endpoint
 ### Properties
 * **Ipv6Address**: string: The endpoint's IPv6 address.
@@ -172,9 +183,31 @@
 ### Additional Properties
 * **Additional Properties Type**: string
 
+## HealthMonitoring
+### Properties
+* **Mode**: string (Required): Whether health monitoring is turned on (STANDARD) or off (NONE).
+* **RepairAction**: string: The action AWS PCS takes on an instance that fails health monitoring.
+
 ## InstanceConfig
 ### Properties
 * **InstanceType**: string: The EC2 instance type that AWS PCS can provision in the compute node group.
+
+## InstanceHealthChecks
+### Properties
+* **DeepHealthChecks**: [DeepHealthChecks](#deephealthchecks)
+* **HealthMonitoring**: [HealthMonitoring](#healthmonitoring)
+
+## JobSubmitPlugin
+### Properties
+* **Name**: string (Required): The name of the plugin. The name must be unique within the cluster, and is also the script's filename on the controller.
+* **ScriptSource**: [JobSubmitScriptSource](#jobsubmitscriptsource) (Required)
+* **Type**: string (Required): The runtime that runs the plugin script. The only supported value is `STARLARK`.
+
+## JobSubmitScriptSource
+### Properties
+* **Checksum**: string: The SHA-256 checksum of the plugin script, as a 64-character hexadecimal string.
+* **S3VersionId**: string: The version ID of the Amazon S3 object that contains the plugin script.
+* **ScriptLocation**: string (Required): The Amazon S3 URI of the plugin script, in the form `s3://bucket/key`. The identity that calls AWS PCS must be able to read this object.
 
 ## JwtAuth
 ### Properties

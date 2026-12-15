@@ -1,5 +1,13 @@
 # AWS.ObservabilityAdmin @ default
 
+## Resource AWS.ObservabilityAdmin/Connector@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.ObservabilityAdmin/ConnectorProperties](#awsobservabilityadminconnectorproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.ObservabilityAdmin/DatasetIntegration@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -94,6 +102,16 @@
 * **NotStartsWith**: string[]: An operator that excludes events that match the first few characters of the event record field specified as the value of Field.
 * **StartsWith**: string[]: An operator that includes events that match the first few characters of the event record field specified as the value of Field.
 
+## AWS.ObservabilityAdmin/ConnectorProperties
+### Properties
+* **Arn**: string (ReadOnly, Identifier): The ARN of the connector.
+* **ConnectorConfiguration**: [ConnectorConfiguration](#connectorconfiguration) (Required)
+* **Name**: string (Required): The name of the connector.
+* **Provider**: string (ReadOnly): The cloud provider of the connector.
+* **RoleArn**: string (Required): The ARN of the IAM role the connector uses.
+* **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource
+* **TelemetryManifest**: [TelemetryManifest](#telemetrymanifest)
+
 ## AWS.ObservabilityAdmin/DatasetIntegrationProperties
 ### Properties
 * **Arn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the dataset integration.
@@ -149,6 +167,55 @@
 * **RuleName**: string (Required): The name of the telemetry rule
 * **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource
 
+## AzureConnectorConfiguration
+### Properties
+* **ClientIdentifier**: string (Required): The client ID of the Azure application.
+* **TenantIdentifier**: string (Required): The Azure tenant ID.
+
+## AzureEventHubConfiguration
+### Properties
+* **PartitionCount**: int (Required): The number of partitions.
+* **Tier**: string (Required): The Event Hubs tier.
+
+## AzureFlowLogsInfrastructure
+### Properties
+* **AwsManaged**: [Connector_AwsManaged](#connectorawsmanaged): Flow logs in storage that AWS manages.
+* **CustomerManaged**: [Connector_CustomerManaged](#connectorcustomermanaged): Flow logs in storage accounts you manage.
+
+## AzureFlowLogStorageAccountScope
+### Properties
+* **Region**: string (Required): An Azure region name, for example eastus.
+* **StorageAccountIds**: string[] (Required): The storage account resource IDs.
+
+## AzureInfrastructure
+### Properties
+* **EventHubs**: [AzureEventHubConfiguration](#azureeventhubconfiguration)[]: The Event Hubs configuration.
+* **FlowLogs**: [AzureFlowLogsInfrastructure](#azureflowlogsinfrastructure)
+* **SubscriptionId**: string: An Azure subscription ID.
+
+## AzureResourceIdScope
+### Properties
+* **Region**: string (Required): An Azure region name, for example eastus.
+* **ResourceIds**: string[] (Required): The Azure resource IDs.
+
+## AzureScope
+### Properties
+* **Regions**: string[]: The Azure regions.
+* **Resources**: [AzureResourceIdScope](#azureresourceidscope)[]: Specific Azure resources, grouped by region.
+* **ResourceTypes**: string[]: The Azure resource types.
+* **Subscriptions**: [AzureSubscriptionScope](#azuresubscriptionscope)
+* **TagFilters**: [TagFilter](#tagfilter)[]: Azure resource tag filters.
+
+## AzureScopeItem
+### Properties
+* **Scope**: [AzureScope](#azurescope) (Required)
+* **TelemetryTypes**: string[] (Required): The Azure telemetry types.
+
+## AzureSubscriptionScope
+### Properties
+* **All**: [Connector_All](#connectorall): Every subscription the connector can access.
+* **Ids**: string[]: The subscription IDs.
+
 ## CentralizationRule
 ### Properties
 * **Destination**: [CentralizationRuleDestination](#centralizationruledestination) (Required)
@@ -159,6 +226,7 @@
 * **Account**: string
 * **DestinationLogsConfiguration**: [DestinationLogsConfiguration](#destinationlogsconfiguration)
 * **DestinationMetricsConfiguration**: [DestinationMetricsConfiguration](#destinationmetricsconfiguration)
+* **DestinationProfilesConfiguration**: [DestinationProfilesConfiguration](#destinationprofilesconfiguration)
 * **Region**: string (Required)
 
 ## CentralizationRuleSource
@@ -167,6 +235,7 @@
 * **Scope**: string
 * **SourceLogsConfiguration**: [SourceLogsConfiguration](#sourcelogsconfiguration)
 * **SourceMetricsConfiguration**: [SourceMetricsConfiguration](#sourcemetricsconfiguration)
+* **SourceProfilesConfiguration**: [SourceProfilesConfiguration](#sourceprofilesconfiguration)
 
 ## CloudtrailParameters
 ### Properties
@@ -185,10 +254,26 @@
 ### Properties
 * **ActionCondition**: [ActionCondition](#actioncondition)
 * **LabelNameCondition**: [LabelNameCondition](#labelnamecondition)
+
+## Connector_All
+### Properties
+
+## Connector_AwsManaged
+### Properties
+* **RetentionDays**: int (Required): How many days to keep the flow logs.
+
+## Connector_CustomerManaged
+### Properties
+* **StorageAccounts**: [AzureFlowLogStorageAccountScope](#azureflowlogstorageaccountscope)[] (Required): The storage accounts, grouped by region.
+
+## ConnectorConfiguration
+### Properties
+* **Azure**: [AzureConnectorConfiguration](#azureconnectorconfiguration) (Required)
 
 ## DestinationLogsConfiguration
 ### Properties
 * **BackupConfiguration**: [LogsBackupConfiguration](#logsbackupconfiguration)
+* **LogGroupDeletionProtection**: string: Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
 * **LogGroupNameConfiguration**: [LogGroupNameConfiguration](#loggroupnameconfiguration)
 * **LogsEncryptionConfiguration**: [LogsEncryptionConfiguration](#logsencryptionconfiguration)
 * **TagPropagationConfiguration**: [TagPropagationConfiguration](#tagpropagationconfiguration)
@@ -196,6 +281,10 @@
 ## DestinationMetricsConfiguration
 ### Properties
 * **BackupConfiguration**: [MetricsBackupConfiguration](#metricsbackupconfiguration)
+
+## DestinationProfilesConfiguration
+### Properties
+* **BackupConfiguration**: [ProfilesBackupConfiguration](#profilesbackupconfiguration)
 
 ## ELBLoadBalancerLoggingParameters
 ### Properties
@@ -294,6 +383,10 @@
 ### Properties
 * **LogTypes**: string[]: Types of logs to deliver
 
+## ProfilesBackupConfiguration
+### Properties
+* **Region**: string (Required)
+
 ## RegionStatus
 ### Properties
 * **Region**: string: The AWS region code
@@ -316,6 +409,7 @@
 
 ## SourceLogsConfiguration
 ### Properties
+* **CentralizeWithDataProtection**: string: Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
 * **DataSourceSelectionCriteria**: string
 * **EncryptedLogGroupStrategy**: string (Required)
 * **LogGroupSelectionCriteria**: string
@@ -324,10 +418,14 @@
 ### Properties
 * **MetricsSelectionCriteria**: string
 
+## SourceProfilesConfiguration
+### Properties
+* **ProfilesSelectionCriteria**: string
+
 ## Tag
 ### Properties
-* **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-* **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+* **Key**: string (Required): The key name of the tag.
+* **Value**: string (Required): The value for the tag.
 
 ## Tag
 ### Properties
@@ -353,6 +451,16 @@
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 * **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+* **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+
+## TagFilter
+### Properties
+* **Key**: string (Required): The tag key.
+* **Values**: string[] (Required): The tag values.
 
 ## TagPropagationConfiguration
 ### Properties
@@ -384,6 +492,19 @@
 * **RetentionInDays**: int
 * **VPCFlowLogParameters**: [VPCFlowLogParameters](#vpcflowlogparameters)
 * **WAFLoggingParameters**: [WAFLoggingParameters](#wafloggingparameters)
+
+## TelemetryManifest
+### Properties
+* **Infrastructure**: [TelemetryManifestInfrastructure](#telemetrymanifestinfrastructure)
+* **Source**: [TelemetryManifestSource](#telemetrymanifestsource) (Required)
+
+## TelemetryManifestInfrastructure
+### Properties
+* **Azure**: [AzureInfrastructure](#azureinfrastructure) (Required)
+
+## TelemetryManifestSource
+### Properties
+* **Azure**: [AzureScopeItem](#azurescopeitem)[] (Required): The Azure telemetry types to collect and the scope to collect them from.
 
 ## TelemetryPipeline
 ### Properties

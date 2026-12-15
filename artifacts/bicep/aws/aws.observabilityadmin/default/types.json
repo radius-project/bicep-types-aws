@@ -1,26 +1,531 @@
 [
   {
     "$type": "ObjectType",
+    "name": "AzureConnectorConfiguration",
+    "properties": {
+      "ClientIdentifier": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The client ID of the Azure application."
+      },
+      "TenantIdentifier": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The Azure tenant ID."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AzureEventHubConfiguration",
+    "properties": {
+      "PartitionCount": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The number of partitions."
+      },
+      "Tier": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The Event Hubs tier."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AzureFlowLogStorageAccountScope",
+    "properties": {
+      "Region": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "An Azure region name, for example eastus."
+      },
+      "StorageAccountIds": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 1,
+        "description": "The storage account resource IDs."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AzureFlowLogsInfrastructure",
+    "properties": {
+      "AwsManaged": {
+        "type": {
+          "$ref": "#/18"
+        },
+        "flags": 0,
+        "description": "Flow logs in storage that AWS manages."
+      },
+      "CustomerManaged": {
+        "type": {
+          "$ref": "#/20"
+        },
+        "flags": 0,
+        "description": "Flow logs in storage accounts you manage."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AzureInfrastructure",
+    "properties": {
+      "EventHubs": {
+        "type": {
+          "$ref": "#/21"
+        },
+        "flags": 0,
+        "description": "The Event Hubs configuration."
+      },
+      "FlowLogs": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0
+      },
+      "SubscriptionId": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 0,
+        "description": "An Azure subscription ID."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AzureResourceIdScope",
+    "properties": {
+      "Region": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "An Azure region name, for example eastus."
+      },
+      "ResourceIds": {
+        "type": {
+          "$ref": "#/22"
+        },
+        "flags": 1,
+        "description": "The Azure resource IDs."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AzureScope",
+    "properties": {
+      "Regions": {
+        "type": {
+          "$ref": "#/23"
+        },
+        "flags": 0,
+        "description": "The Azure regions."
+      },
+      "ResourceTypes": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 0,
+        "description": "The Azure resource types."
+      },
+      "Resources": {
+        "type": {
+          "$ref": "#/25"
+        },
+        "flags": 0,
+        "description": "Specific Azure resources, grouped by region."
+      },
+      "Subscriptions": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "TagFilters": {
+        "type": {
+          "$ref": "#/26"
+        },
+        "flags": 0,
+        "description": "Azure resource tag filters."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AzureScopeItem",
+    "properties": {
+      "Scope": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1
+      },
+      "TelemetryTypes": {
+        "type": {
+          "$ref": "#/27"
+        },
+        "flags": 1,
+        "description": "The Azure telemetry types."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AzureSubscriptionScope",
+    "properties": {
+      "All": {
+        "type": {
+          "$ref": "#/28"
+        },
+        "flags": 0,
+        "description": "Every subscription the connector can access."
+      },
+      "Ids": {
+        "type": {
+          "$ref": "#/29"
+        },
+        "flags": 0,
+        "description": "The subscription IDs."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ConnectorConfiguration",
+    "properties": {
+      "Azure": {
+        "type": {
+          "$ref": "#/0"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "Tag",
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The key name of the tag."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The value for the tag."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TagFilter",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The tag key."
+      },
+      "Values": {
+        "type": {
+          "$ref": "#/30"
+        },
+        "flags": 1,
+        "description": "The tag values."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TelemetryManifest",
+    "properties": {
+      "Infrastructure": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0
+      },
+      "Source": {
+        "type": {
+          "$ref": "#/14"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TelemetryManifestInfrastructure",
+    "properties": {
+      "Azure": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TelemetryManifestSource",
+    "properties": {
+      "Azure": {
+        "type": {
+          "$ref": "#/31"
+        },
+        "flags": 1,
+        "description": "The Azure telemetry types to collect and the scope to collect them from."
+      }
+    }
+  },
+  {
+    "$type": "StringType"
+  },
+  {
+    "$type": "IntegerType"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/15"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Connector_AwsManaged",
+    "properties": {
+      "RetentionDays": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "How many days to keep the flow logs."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Connector_CustomerManaged",
+    "properties": {
+      "StorageAccounts": {
+        "type": {
+          "$ref": "#/19"
+        },
+        "flags": 1,
+        "description": "The storage accounts, grouped by region."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/15"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/15"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/15"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/5"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/11"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/15"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Connector_All",
+    "properties": {}
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/15"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/15"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/7"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.ObservabilityAdmin/ConnectorProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/10"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.ObservabilityAdmin/ConnectorProperties",
+    "properties": {
+      "Arn": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 18,
+        "description": "The ARN of the connector."
+      },
+      "ConnectorConfiguration": {
+        "type": {
+          "$ref": "#/9"
+        },
+        "flags": 1
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The name of the connector."
+      },
+      "Provider": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 2,
+        "description": "The cloud provider of the connector."
+      },
+      "RoleArn": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The ARN of the IAM role the connector uses."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/33"
+        },
+        "flags": 0,
+        "description": "An array of key-value pairs to apply to this resource"
+      },
+      "TelemetryManifest": {
+        "type": {
+          "$ref": "#/12"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.ObservabilityAdmin/Connector",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/34"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.ObservabilityAdmin/Connector@default",
+    "body": {
+      "$ref": "#/35"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
       }
     }
-  },
-  {
-    "$type": "StringType"
   },
   {
     "$type": "StringLiteralType",
@@ -29,7 +534,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/0"
+      "$ref": "#/37"
     }
   },
   {
@@ -38,35 +543,35 @@
     "properties": {
       "Arn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 18,
         "description": "The Amazon Resource Name (ARN) of the dataset integration."
       },
       "CreatedAt": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 2,
         "description": "The ISO 8601 timestamp of when the dataset integration was created."
       },
       "RoleArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The ARN of the IAM role that the service assumes to forward telemetry to the customer's CloudWatch dataset. The role must live in the caller's account."
       },
       "Tags": {
         "type": {
-          "$ref": "#/3"
+          "$ref": "#/39"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
       },
       "UpdatedAt": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 2,
         "description": "The ISO 8601 timestamp of when the dataset integration was last updated."
@@ -79,21 +584,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/4"
+          "$ref": "#/40"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -104,7 +609,7 @@
     "$type": "ResourceType",
     "name": "AWS.ObservabilityAdmin/DatasetIntegration@default",
     "body": {
-      "$ref": "#/5"
+      "$ref": "#/41"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -120,13 +625,13 @@
     "properties": {
       "Destination": {
         "type": {
-          "$ref": "#/9"
+          "$ref": "#/45"
         },
         "flags": 1
       },
       "Source": {
         "type": {
-          "$ref": "#/10"
+          "$ref": "#/46"
         },
         "flags": 1
       }
@@ -138,25 +643,31 @@
     "properties": {
       "Account": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "DestinationLogsConfiguration": {
         "type": {
-          "$ref": "#/11"
+          "$ref": "#/47"
         },
         "flags": 0
       },
       "DestinationMetricsConfiguration": {
         "type": {
-          "$ref": "#/12"
+          "$ref": "#/48"
+        },
+        "flags": 0
+      },
+      "DestinationProfilesConfiguration": {
+        "type": {
+          "$ref": "#/49"
         },
         "flags": 0
       },
       "Region": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       }
@@ -168,25 +679,31 @@
     "properties": {
       "Regions": {
         "type": {
-          "$ref": "#/24"
+          "$ref": "#/63"
         },
         "flags": 1
       },
       "Scope": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "SourceLogsConfiguration": {
         "type": {
-          "$ref": "#/20"
+          "$ref": "#/58"
         },
         "flags": 0
       },
       "SourceMetricsConfiguration": {
         "type": {
-          "$ref": "#/21"
+          "$ref": "#/59"
+        },
+        "flags": 0
+      },
+      "SourceProfilesConfiguration": {
+        "type": {
+          "$ref": "#/60"
         },
         "flags": 0
       }
@@ -198,25 +715,32 @@
     "properties": {
       "BackupConfiguration": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/51"
         },
         "flags": 0
       },
+      "LogGroupDeletionProtection": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 0,
+        "description": "Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled."
+      },
       "LogGroupNameConfiguration": {
         "type": {
-          "$ref": "#/13"
+          "$ref": "#/50"
         },
         "flags": 0
       },
       "LogsEncryptionConfiguration": {
         "type": {
-          "$ref": "#/15"
+          "$ref": "#/52"
         },
         "flags": 0
       },
       "TagPropagationConfiguration": {
         "type": {
-          "$ref": "#/23"
+          "$ref": "#/62"
         },
         "flags": 0
       }
@@ -228,7 +752,19 @@
     "properties": {
       "BackupConfiguration": {
         "type": {
-          "$ref": "#/16"
+          "$ref": "#/53"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "DestinationProfilesConfiguration",
+    "properties": {
+      "BackupConfiguration": {
+        "type": {
+          "$ref": "#/54"
         },
         "flags": 0
       }
@@ -240,7 +776,7 @@
     "properties": {
       "LogGroupNamePattern": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       }
@@ -252,13 +788,13 @@
     "properties": {
       "KmsKeyArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "Region": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       }
@@ -270,25 +806,25 @@
     "properties": {
       "EncryptionConflictResolutionStrategy": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "EncryptionScope": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "EncryptionStrategy": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       },
       "KmsKeyArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -300,7 +836,19 @@
     "properties": {
       "Region": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ProfilesBackupConfiguration",
+    "properties": {
+      "Region": {
+        "type": {
+          "$ref": "#/15"
         },
         "flags": 1
       }
@@ -325,21 +873,28 @@
     "$type": "ObjectType",
     "name": "SourceLogsConfiguration",
     "properties": {
+      "CentralizeWithDataProtection": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 0,
+        "description": "Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it."
+      },
       "DataSourceSelectionCriteria": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "EncryptedLogGroupStrategy": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       },
       "LogGroupSelectionCriteria": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -351,7 +906,19 @@
     "properties": {
       "MetricsSelectionCriteria": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "SourceProfilesConfiguration",
+    "properties": {
+      "ProfilesSelectionCriteria": {
+        "type": {
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -363,14 +930,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
@@ -383,14 +950,14 @@
     "properties": {
       "DestinationRoleArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The ARN of the destination account IAM role used for tag propagation."
       },
       "TagConflictResolutionStrategy": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The strategy to resolve tag conflicts during propagation."
@@ -400,13 +967,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
@@ -416,7 +983,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/22"
+      "$ref": "#/61"
     }
   },
   {
@@ -425,25 +992,25 @@
     "properties": {
       "Rule": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/44"
         },
         "flags": 1
       },
       "RuleArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 18
       },
       "RuleName": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       },
       "Tags": {
         "type": {
-          "$ref": "#/27"
+          "$ref": "#/66"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -456,21 +1023,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/28"
+          "$ref": "#/67"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -481,7 +1048,7 @@
     "$type": "ResourceType",
     "name": "AWS.ObservabilityAdmin/OrganizationCentralizationRule@default",
     "body": {
-      "$ref": "#/29"
+      "$ref": "#/68"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -497,7 +1064,7 @@
     "properties": {
       "Action": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -509,14 +1076,14 @@
     "properties": {
       "FieldSelectors": {
         "type": {
-          "$ref": "#/67"
+          "$ref": "#/106"
         },
         "flags": 1,
         "description": "Contains all selector statements in an advanced event selector."
       },
       "Name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "An optional descriptive name for the advanced event selector"
@@ -529,49 +1096,49 @@
     "properties": {
       "EndsWith": {
         "type": {
-          "$ref": "#/68"
+          "$ref": "#/107"
         },
         "flags": 0,
         "description": "An operator that includes events that match the last few characters of the event record field specified as the value of Field."
       },
       "Equals": {
         "type": {
-          "$ref": "#/69"
+          "$ref": "#/108"
         },
         "flags": 0,
         "description": "An operator that includes events that match the exact value of the event record field specified as the value of Field."
       },
       "Field": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "A field in a CloudTrail event record on which to filter events to be logged"
       },
       "NotEndsWith": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/109"
         },
         "flags": 0,
         "description": "An operator that excludes events that match the last few characters of the event record field specified as the value of Field."
       },
       "NotEquals": {
         "type": {
-          "$ref": "#/71"
+          "$ref": "#/110"
         },
         "flags": 0,
         "description": "An operator that excludes events that match the exact value of the event record field specified as the value of Field."
       },
       "NotStartsWith": {
         "type": {
-          "$ref": "#/72"
+          "$ref": "#/111"
         },
         "flags": 0,
         "description": "An operator that excludes events that match the first few characters of the event record field specified as the value of Field."
       },
       "StartsWith": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/112"
         },
         "flags": 0,
         "description": "An operator that includes events that match the first few characters of the event record field specified as the value of Field."
@@ -589,7 +1156,7 @@
     "properties": {
       "AdvancedEventSelectors": {
         "type": {
-          "$ref": "#/75"
+          "$ref": "#/114"
         },
         "flags": 1,
         "description": "Create fine-grained selectors for AWS CloudTrail management and data."
@@ -602,13 +1169,13 @@
     "properties": {
       "ActionCondition": {
         "type": {
-          "$ref": "#/32"
+          "$ref": "#/71"
         },
         "flags": 0
       },
       "LabelNameCondition": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/87"
         },
         "flags": 0
       }
@@ -635,14 +1202,14 @@
     "properties": {
       "FieldDelimiter": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "A delimiter to delineate log fields"
       },
       "OutputFormat": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -654,27 +1221,27 @@
     "properties": {
       "Method": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The method with which to match this rule."
       },
       "QueryString": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The query string to find the resource to match this field to."
       },
       "SingleHeader": {
         "type": {
-          "$ref": "#/57"
+          "$ref": "#/96"
         },
         "flags": 0
       },
       "UriPath": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "This is the URI path to match this rule to."
@@ -687,19 +1254,19 @@
     "properties": {
       "Behavior": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "Conditions": {
         "type": {
-          "$ref": "#/77"
+          "$ref": "#/116"
         },
         "flags": 0
       },
       "Requirement": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -731,7 +1298,7 @@
     "properties": {
       "LabelName": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The label name of the condition."
@@ -744,13 +1311,13 @@
     "properties": {
       "DefaultBehavior": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "Filters": {
         "type": {
-          "$ref": "#/79"
+          "$ref": "#/118"
         },
         "flags": 0
       }
@@ -762,7 +1329,7 @@
     "properties": {
       "EnhancedMonitoring": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The level of enhanced monitoring for the MSK cluster."
@@ -780,21 +1347,21 @@
     "properties": {
       "Region": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The AWS region code"
       },
       "RuleArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 16,
         "description": "The ARN of the rule in this region"
       },
       "Status": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The replication status of the rule in this region"
@@ -827,7 +1394,7 @@
     "properties": {
       "Name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The name of the header"
@@ -840,14 +1407,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
@@ -860,62 +1427,62 @@
     "properties": {
       "CloudtrailParameters": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/75"
         },
         "flags": 0
       },
       "DestinationPattern": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "DestinationType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "ELBLoadBalancerLoggingParameters": {
         "type": {
-          "$ref": "#/41"
+          "$ref": "#/80"
         },
         "flags": 0
       },
       "KmsKeyArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "LogDeliveryParameters": {
         "type": {
-          "$ref": "#/83"
+          "$ref": "#/121"
         },
         "flags": 0,
         "description": "Parameters for log delivery configuration"
       },
       "MskMonitoringParameters": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/89"
         },
         "flags": 0
       },
       "RetentionInDays": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/16"
         },
         "flags": 0
       },
       "VPCFlowLogParameters": {
         "type": {
-          "$ref": "#/64"
+          "$ref": "#/103"
         },
         "flags": 0
       },
       "WAFLoggingParameters": {
         "type": {
-          "$ref": "#/66"
+          "$ref": "#/105"
         },
         "flags": 0
       }
@@ -927,57 +1494,57 @@
     "properties": {
       "AllRegions": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/113"
         },
         "flags": 0,
         "description": "When true, the rule is replicated to all supported regions"
       },
       "AllowFieldUpdates": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "DestinationConfiguration": {
         "type": {
-          "$ref": "#/59"
+          "$ref": "#/98"
         },
         "flags": 0
       },
       "Regions": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/122"
         },
         "flags": 4,
         "description": "List of AWS region codes where the rule should be replicated"
       },
       "ResourceType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       },
       "Scope": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "SelectionCriteria": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "TelemetrySourceTypes": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/123"
         },
         "flags": 0
       },
       "TelemetryType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       }
@@ -1004,21 +1571,21 @@
     "properties": {
       "LogFormat": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The fields to include in the flow log record. If you omit this parameter, the flow log is created using the default format."
       },
       "MaxAggregationInterval": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The maximum interval of time, in seconds, during which a flow of packets is captured and aggregated into a flow log record. Default is 600s."
       },
       "TrafficType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The type of traffic captured for the flow log. Default is ALL"
@@ -1036,19 +1603,19 @@
     "properties": {
       "LogType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "LoggingFilter": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/88"
         },
         "flags": 0
       },
       "RedactedFields": {
         "type": {
-          "$ref": "#/87"
+          "$ref": "#/125"
         },
         "flags": 0,
         "description": "Fields not to be included in the logs."
@@ -1058,43 +1625,43 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/34"
+      "$ref": "#/73"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
@@ -1103,46 +1670,43 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/33"
+      "$ref": "#/72"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/37"
+      "$ref": "#/76"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/37"
+      "$ref": "#/76"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/43"
+      "$ref": "#/82"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/43"
+      "$ref": "#/82"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/42"
+      "$ref": "#/81"
     }
-  },
-  {
-    "$type": "IntegerType"
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
@@ -1151,7 +1715,7 @@
     "properties": {
       "LogTypes": {
         "type": {
-          "$ref": "#/82"
+          "$ref": "#/120"
         },
         "flags": 0,
         "description": "Types of logs to deliver"
@@ -1161,25 +1725,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/42"
+      "$ref": "#/81"
     }
   },
   {
@@ -1189,13 +1753,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/52"
+      "$ref": "#/91"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/58"
+      "$ref": "#/97"
     }
   },
   {
@@ -1204,34 +1768,34 @@
     "properties": {
       "RegionStatuses": {
         "type": {
-          "$ref": "#/89"
+          "$ref": "#/127"
         },
         "flags": 2,
         "description": "Per-region replication status of the rule"
       },
       "Rule": {
         "type": {
-          "$ref": "#/60"
+          "$ref": "#/99"
         },
         "flags": 1
       },
       "RuleArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 18,
         "description": "The arn of the organization telemetry rule"
       },
       "RuleName": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The name of the organization telemetry rule"
       },
       "Tags": {
         "type": {
-          "$ref": "#/90"
+          "$ref": "#/128"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource"
@@ -1244,21 +1808,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/91"
+          "$ref": "#/129"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1269,7 +1833,7 @@
     "$type": "ResourceType",
     "name": "AWS.ObservabilityAdmin/OrganizationTelemetryRule@default",
     "body": {
-      "$ref": "#/92"
+      "$ref": "#/130"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1280,14 +1844,14 @@
     "properties": {
       "KmsKeyArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The ARN of the KMS key used to encrypt the S3 Table Integration"
       },
       "SseAlgorithm": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The server-side encryption algorithm used to encrypt the S3 Table(s) data"
@@ -1300,21 +1864,21 @@
     "properties": {
       "Identifier": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 2,
         "description": "The ID of the CloudWatch Logs data source association"
       },
       "Name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The name of the CloudWatch Logs data source"
       },
       "Type": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The type of the CloudWatch Logs data source"
@@ -1327,14 +1891,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
@@ -1348,13 +1912,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/95"
+      "$ref": "#/133"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/96"
+      "$ref": "#/134"
     }
   },
   {
@@ -1363,34 +1927,34 @@
     "properties": {
       "Arn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 18,
         "description": "The ARN of the S3 Table Integration"
       },
       "Encryption": {
         "type": {
-          "$ref": "#/94"
+          "$ref": "#/132"
         },
         "flags": 1
       },
       "LogSources": {
         "type": {
-          "$ref": "#/98"
+          "$ref": "#/136"
         },
         "flags": 0,
         "description": "The CloudWatch Logs data sources to associate with the S3 Table Integration"
       },
       "RoleArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The ARN of the role used to access the S3 Table Integration"
       },
       "Tags": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/137"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource"
@@ -1403,21 +1967,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/100"
+          "$ref": "#/138"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1428,7 +1992,7 @@
     "$type": "ResourceType",
     "name": "AWS.ObservabilityAdmin/S3TableIntegration@default",
     "body": {
-      "$ref": "#/101"
+      "$ref": "#/139"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1453,13 +2017,13 @@
     "properties": {
       "Scope": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 17
       },
       "Status": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 2
       }
@@ -1471,21 +2035,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/106"
+          "$ref": "#/144"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1496,7 +2060,7 @@
     "$type": "ResourceType",
     "name": "AWS.ObservabilityAdmin/TelemetryEnrichment@default",
     "body": {
-      "$ref": "#/107"
+      "$ref": "#/145"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1507,14 +2071,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
@@ -1527,49 +2091,49 @@
     "properties": {
       "Arn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "Configuration": {
         "type": {
-          "$ref": "#/111"
+          "$ref": "#/149"
         },
         "flags": 0
       },
       "CreatedTimeStamp": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/16"
         },
         "flags": 0
       },
       "LastUpdateTimeStamp": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/16"
         },
         "flags": 0
       },
       "Name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "Status": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "StatusReason": {
         "type": {
-          "$ref": "#/113"
+          "$ref": "#/151"
         },
         "flags": 0
       },
       "Tags": {
         "type": {
-          "$ref": "#/115"
+          "$ref": "#/153"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource"
@@ -1582,7 +2146,7 @@
     "properties": {
       "Body": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       }
@@ -1599,7 +2163,7 @@
     "properties": {
       "Description": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -1613,7 +2177,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/109"
+      "$ref": "#/147"
     }
   },
   {
@@ -1623,7 +2187,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/109"
+      "$ref": "#/147"
     }
   },
   {
@@ -1632,49 +2196,49 @@
     "properties": {
       "Arn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 2
       },
       "Configuration": {
         "type": {
-          "$ref": "#/111"
+          "$ref": "#/149"
         },
         "flags": 1
       },
       "Name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "Pipeline": {
         "type": {
-          "$ref": "#/110"
+          "$ref": "#/148"
         },
         "flags": 2
       },
       "PipelineIdentifier": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 18
       },
       "Status": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 2
       },
       "StatusReason": {
         "type": {
-          "$ref": "#/113"
+          "$ref": "#/151"
         },
         "flags": 2
       },
       "Tags": {
         "type": {
-          "$ref": "#/117"
+          "$ref": "#/155"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource"
@@ -1687,21 +2251,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/118"
+          "$ref": "#/156"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1712,7 +2276,7 @@
     "$type": "ResourceType",
     "name": "AWS.ObservabilityAdmin/TelemetryPipelines@default",
     "body": {
-      "$ref": "#/119"
+      "$ref": "#/157"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1728,7 +2292,7 @@
     "properties": {
       "Action": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -1740,14 +2304,14 @@
     "properties": {
       "FieldSelectors": {
         "type": {
-          "$ref": "#/157"
+          "$ref": "#/195"
         },
         "flags": 1,
         "description": "Contains all selector statements in an advanced event selector."
       },
       "Name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "An optional descriptive name for the advanced event selector"
@@ -1760,49 +2324,49 @@
     "properties": {
       "EndsWith": {
         "type": {
-          "$ref": "#/158"
+          "$ref": "#/196"
         },
         "flags": 0,
         "description": "An operator that includes events that match the last few characters of the event record field specified as the value of Field."
       },
       "Equals": {
         "type": {
-          "$ref": "#/159"
+          "$ref": "#/197"
         },
         "flags": 0,
         "description": "An operator that includes events that match the exact value of the event record field specified as the value of Field."
       },
       "Field": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "A field in a CloudTrail event record on which to filter events to be logged"
       },
       "NotEndsWith": {
         "type": {
-          "$ref": "#/160"
+          "$ref": "#/198"
         },
         "flags": 0,
         "description": "An operator that excludes events that match the last few characters of the event record field specified as the value of Field."
       },
       "NotEquals": {
         "type": {
-          "$ref": "#/161"
+          "$ref": "#/199"
         },
         "flags": 0,
         "description": "An operator that excludes events that match the exact value of the event record field specified as the value of Field."
       },
       "NotStartsWith": {
         "type": {
-          "$ref": "#/162"
+          "$ref": "#/200"
         },
         "flags": 0,
         "description": "An operator that excludes events that match the first few characters of the event record field specified as the value of Field."
       },
       "StartsWith": {
         "type": {
-          "$ref": "#/163"
+          "$ref": "#/201"
         },
         "flags": 0,
         "description": "An operator that includes events that match the first few characters of the event record field specified as the value of Field."
@@ -1820,7 +2384,7 @@
     "properties": {
       "AdvancedEventSelectors": {
         "type": {
-          "$ref": "#/164"
+          "$ref": "#/202"
         },
         "flags": 1,
         "description": "Create fine-grained selectors for AWS CloudTrail management and data."
@@ -1833,13 +2397,13 @@
     "properties": {
       "ActionCondition": {
         "type": {
-          "$ref": "#/122"
+          "$ref": "#/160"
         },
         "flags": 0
       },
       "LabelNameCondition": {
         "type": {
-          "$ref": "#/138"
+          "$ref": "#/176"
         },
         "flags": 0
       }
@@ -1866,14 +2430,14 @@
     "properties": {
       "FieldDelimiter": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "A delimiter to delineate log fields"
       },
       "OutputFormat": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -1885,27 +2449,27 @@
     "properties": {
       "Method": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The method with which to match this rule."
       },
       "QueryString": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The query string to find the resource to match this field to."
       },
       "SingleHeader": {
         "type": {
-          "$ref": "#/147"
+          "$ref": "#/185"
         },
         "flags": 0
       },
       "UriPath": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "This is the URI path to match this rule to."
@@ -1918,19 +2482,19 @@
     "properties": {
       "Behavior": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "Conditions": {
         "type": {
-          "$ref": "#/166"
+          "$ref": "#/204"
         },
         "flags": 0
       },
       "Requirement": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       }
@@ -1962,7 +2526,7 @@
     "properties": {
       "LabelName": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The label name of the condition."
@@ -1975,13 +2539,13 @@
     "properties": {
       "DefaultBehavior": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "Filters": {
         "type": {
-          "$ref": "#/168"
+          "$ref": "#/206"
         },
         "flags": 0
       }
@@ -1993,7 +2557,7 @@
     "properties": {
       "EnhancedMonitoring": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The level of enhanced monitoring for the MSK cluster."
@@ -2011,21 +2575,21 @@
     "properties": {
       "Region": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The AWS region code"
       },
       "RuleArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 16,
         "description": "The ARN of the rule in this region"
       },
       "Status": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The replication status of the rule in this region"
@@ -2058,7 +2622,7 @@
     "properties": {
       "Name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The name of the header"
@@ -2071,14 +2635,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
       },
       "Value": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
@@ -2091,62 +2655,62 @@
     "properties": {
       "CloudtrailParameters": {
         "type": {
-          "$ref": "#/126"
+          "$ref": "#/164"
         },
         "flags": 0
       },
       "DestinationPattern": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "DestinationType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "ELBLoadBalancerLoggingParameters": {
         "type": {
-          "$ref": "#/131"
+          "$ref": "#/169"
         },
         "flags": 0
       },
       "KmsKeyArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "LogDeliveryParameters": {
         "type": {
-          "$ref": "#/171"
+          "$ref": "#/209"
         },
         "flags": 0,
         "description": "Parameters for log delivery configuration"
       },
       "MskMonitoringParameters": {
         "type": {
-          "$ref": "#/140"
+          "$ref": "#/178"
         },
         "flags": 0
       },
       "RetentionInDays": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/16"
         },
         "flags": 0
       },
       "VPCFlowLogParameters": {
         "type": {
-          "$ref": "#/154"
+          "$ref": "#/192"
         },
         "flags": 0
       },
       "WAFLoggingParameters": {
         "type": {
-          "$ref": "#/156"
+          "$ref": "#/194"
         },
         "flags": 0
       }
@@ -2158,51 +2722,51 @@
     "properties": {
       "AllRegions": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/113"
         },
         "flags": 0,
         "description": "When true, the rule is replicated to all supported regions"
       },
       "AllowFieldUpdates": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "DestinationConfiguration": {
         "type": {
-          "$ref": "#/149"
+          "$ref": "#/187"
         },
         "flags": 0
       },
       "Regions": {
         "type": {
-          "$ref": "#/172"
+          "$ref": "#/210"
         },
         "flags": 4,
         "description": "List of AWS region codes where the rule should be replicated"
       },
       "ResourceType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       },
       "SelectionCriteria": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "TelemetrySourceTypes": {
         "type": {
-          "$ref": "#/173"
+          "$ref": "#/211"
         },
         "flags": 0
       },
       "TelemetryType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1
       }
@@ -2229,21 +2793,21 @@
     "properties": {
       "LogFormat": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The fields to include in the flow log record. If you omit this parameter, the flow log is created using the default format."
       },
       "MaxAggregationInterval": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The maximum interval of time, in seconds, during which a flow of packets is captured and aggregated into a flow log record. Default is 600s."
       },
       "TrafficType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The type of traffic captured for the flow log. Default is ALL"
@@ -2261,19 +2825,19 @@
     "properties": {
       "LogType": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0
       },
       "LoggingFilter": {
         "type": {
-          "$ref": "#/139"
+          "$ref": "#/177"
         },
         "flags": 0
       },
       "RedactedFields": {
         "type": {
-          "$ref": "#/175"
+          "$ref": "#/213"
         },
         "flags": 0,
         "description": "Fields not to be included in the logs."
@@ -2283,85 +2847,85 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/124"
+      "$ref": "#/162"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/123"
+      "$ref": "#/161"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/127"
+      "$ref": "#/165"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/127"
+      "$ref": "#/165"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/133"
+      "$ref": "#/171"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/133"
+      "$ref": "#/171"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/132"
+      "$ref": "#/170"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
@@ -2370,7 +2934,7 @@
     "properties": {
       "LogTypes": {
         "type": {
-          "$ref": "#/170"
+          "$ref": "#/208"
         },
         "flags": 0,
         "description": "Types of logs to deliver"
@@ -2380,25 +2944,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/132"
+      "$ref": "#/170"
     }
   },
   {
@@ -2408,13 +2972,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/142"
+      "$ref": "#/180"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/148"
+      "$ref": "#/186"
     }
   },
   {
@@ -2423,34 +2987,34 @@
     "properties": {
       "RegionStatuses": {
         "type": {
-          "$ref": "#/177"
+          "$ref": "#/215"
         },
         "flags": 2,
         "description": "Per-region replication status of the rule"
       },
       "Rule": {
         "type": {
-          "$ref": "#/150"
+          "$ref": "#/188"
         },
         "flags": 1
       },
       "RuleArn": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 18,
         "description": "The arn of the telemetry rule"
       },
       "RuleName": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 1,
         "description": "The name of the telemetry rule"
       },
       "Tags": {
         "type": {
-          "$ref": "#/178"
+          "$ref": "#/216"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource"
@@ -2463,21 +3027,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/1"
+          "$ref": "#/15"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/179"
+          "$ref": "#/217"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2488,7 +3052,7 @@
     "$type": "ResourceType",
     "name": "AWS.ObservabilityAdmin/TelemetryRule@default",
     "body": {
-      "$ref": "#/180"
+      "$ref": "#/218"
     },
     "readableScopes": 0,
     "writableScopes": 0

@@ -1,0 +1,59 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-CDK-Metadata",
+  "type": "AWS::CDK::Metadata",
+  "time": "2026-12-14T23:37:08.844Z",
+  "schema": {
+    "additionalProperties": false,
+    "description": "Resource Type definition for AWS::CDK::Metadata. Metadata resource automatically created by the AWS CDK. Stores analytics and construct telemetry data for CDK stacks. This resource is a no-op - all CRUD operations succeed immediately without calling any backing service.",
+    "handlers": {
+      "create": {
+        "permissions": []
+      },
+      "delete": {
+        "permissions": []
+      },
+      "list": {
+        "permissions": []
+      },
+      "read": {
+        "permissions": []
+      },
+      "update": {
+        "permissions": []
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/Id"
+    ],
+    "properties": {
+      "Analytics": {
+        "description": "CDK v2 analytics payload. Contains compressed construct FQNs and versions in the format v2:deflate64:\u003cbase64-data\u003e.",
+        "type": "string"
+      },
+      "Id": {
+        "description": "The physical resource identifier, derived from the CloudFormation stack ID.",
+        "type": "string"
+      },
+      "IsCanary": {
+        "description": "Flag used by the CDK analytics canary infrastructure to identify canary deployments.",
+        "type": "boolean"
+      },
+      "Modules": {
+        "description": "CDK v1 legacy module list. Comma-separated name=version pairs of CDK constructs used in the stack.",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/Id"
+    ],
+    "tagging": {
+      "taggable": false
+    },
+    "typeName": "AWS::CDK::Metadata",
+    "writeOnlyProperties": [
+      "/properties/Analytics",
+      "/properties/Modules",
+      "/properties/IsCanary"
+    ]
+  }
+}

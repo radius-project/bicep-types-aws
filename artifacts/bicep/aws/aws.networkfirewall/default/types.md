@@ -104,6 +104,7 @@
 ### Properties
 * **AvailabilityZoneChangeProtection**: bool
 * **AvailabilityZoneMappings**: [AvailabilityZoneMapping](#availabilityzonemapping)[]
+* **DeleteAssociatedNatGateways**: bool (WriteOnly): Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
 * **DeleteProtection**: bool
 * **Description**: string
 * **EnabledAnalysisTypes**: string[]: The types of analysis to enable for the firewall. Can be TLS_SNI, HTTP_HOST, or both.
@@ -113,8 +114,9 @@
 * **FirewallName**: string (Required)
 * **FirewallPolicyArn**: string (Required)
 * **FirewallPolicyChangeProtection**: bool
-* **NatGatewayMappings**: [NatGatewayMapping](#natgatewaymapping)[]: The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
-* **NoSourcePreservation**: bool: Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+* **NatGatewayCreateMappings**: [NatGatewayCreateMapping](#natgatewaycreatemapping)[] (WriteOnly): NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+* **NatGatewayMappings**: [NatGatewayMapping](#natgatewaymapping)[]: Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+* **NoSourcePreservation**: bool: Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
 * **NumberOfAssociations**: int (ReadOnly): The number of VPC endpoint associations attached to the firewall.
 * **ProxySettings**: [ProxySettings](#proxysettings)
 * **SubnetChangeProtection**: bool
@@ -122,6 +124,7 @@
 * **Tags**: [Tag](#tag)[]
 * **TransitGatewayAttachmentId**: string (ReadOnly)
 * **TransitGatewayId**: string
+* **TransparentFilteringNatScope**: string: For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
 * **VpcEndpoint**: [VpcEndpoint](#vpcendpoint)
 * **VpcId**: string
 
@@ -173,6 +176,10 @@
 ### Properties
 * **AttributeFilters**: [ContainerAttribute](#containerattribute)[]: Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
 * **ClusterArn**: string (Required): The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association.
+
+## ContextSet
+### Properties
+* **Definition**: string[] (Required)
 
 ## CustomAction
 ### Properties
@@ -264,6 +271,12 @@
 * **Sources**: [Address](#address)[]
 * **TCPFlags**: [TCPFlagField](#tcpflagfield)[]
 
+## NatGatewayCreateMapping
+### Properties
+* **AllocationIds**: string[] (Required): The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+* **PrivateIps**: string[]: The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+* **SubnetId**: string (Required): The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+
 ## NatGatewayMapping
 ### Properties
 * **NatGatewayId**: string (Required): The unique identifier of a NAT gateway.
@@ -318,6 +331,11 @@
 * **RuleVariables**: [RuleVariables](#rulevariables)
 * **StatefulRuleOptions**: [StatefulRuleOptions](#statefulruleoptions)
 
+## RuleGroup_ContextSets
+### Properties
+### Additional Properties
+* **Additional Properties Type**: [ContextSet](#contextset)
+
 ## RuleGroup_IPSetReferences
 ### Properties
 ### Additional Properties
@@ -362,6 +380,7 @@
 
 ## RuleVariables
 ### Properties
+* **ContextSets**: [RuleGroup_ContextSets](#rulegroupcontextsets)
 * **IPSets**: [RuleGroup_IPSets](#rulegroupipsets)
 * **PortSets**: [RuleGroup_PortSets](#rulegroupportsets)
 
@@ -378,6 +397,7 @@
 
 ## ServerCertificateScope
 ### Properties
+* **DeploymentMode**: string: Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
 * **DestinationPorts**: [PortRange](#portrange)[]
 * **Destinations**: [Address](#address)[]
 * **Protocols**: int[]

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RAM-ResourceShare",
   "type": "AWS::RAM::ResourceShare",
-  "time": "2026-10-20T20:19:44.365Z",
+  "time": "2026-12-15T15:04:49.158Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -173,6 +173,14 @@
         },
         "type": "array"
       },
+      "PermissionTemplateParameters": {
+        "description": "Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/PermissionArnTemplateParameters"
+        },
+        "type": "array"
+      },
       "Principals": {
         "description": "Specifies the principals to associate with the resource share. The possible values are:\n\n- An AWS account ID\n\n- An Amazon Resource Name (ARN) of an organization in AWS Organizations\n\n- An ARN of an organizational unit (OU) in AWS Organizations\n\n- An ARN of an IAM role\n\n- An ARN of an IAM user",
         "insertionOrder": false,
@@ -248,6 +256,7 @@
     "typeName": "AWS::RAM::ResourceShare",
     "writeOnlyProperties": [
       "/properties/PermissionArns",
+      "/properties/PermissionTemplateParameters",
       "/properties/Principals",
       "/properties/ResourceArns",
       "/properties/Sources"

@@ -488,6 +488,60 @@
   },
   {
     "$type": "ObjectType",
+    "name": "ContextProvider",
+    "properties": {
+      "KeyDefinitionList": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 0,
+        "description": "The list of key definitions that map source keys from the identity provider to target context keys."
+      },
+      "SubjectSourceKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The source key from the identity provider token used to derive the subject."
+      },
+      "SubjectTypeSourceKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue."
+      },
+      "SubjectTypeValue": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ContextProviderKeyDefinition",
+    "properties": {
+      "SourceKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The key in the identity provider token."
+      },
+      "TargetKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The target context key the source key maps to."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "Tag",
     "properties": {
       "Key": {
@@ -507,6 +561,12 @@
     }
   },
   {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/33"
+    }
+  },
+  {
     "$type": "StringLiteralType",
     "value": "AWS.IAM/OIDCProviderProperties"
   },
@@ -519,7 +579,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/32"
+      "$ref": "#/34"
     }
   },
   {
@@ -541,19 +601,40 @@
       },
       "ClientIdList": {
         "type": {
-          "$ref": "#/34"
+          "$ref": "#/37"
         },
         "flags": 0
       },
+      "ContextProvider": {
+        "type": {
+          "$ref": "#/32"
+        },
+        "flags": 0,
+        "description": "The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context."
+      },
+      "IdentityCenterInstanceArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider."
+      },
+      "IdentityStoreArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance."
+      },
       "Tags": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/38"
         },
         "flags": 0
       },
       "ThumbprintList": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/39"
         },
         "flags": 0
       },
@@ -585,7 +666,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/37"
+          "$ref": "#/40"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -596,7 +677,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/OIDCProvider@default",
     "body": {
-      "$ref": "#/38"
+      "$ref": "#/41"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -607,7 +688,7 @@
     "properties": {
       "PolicyDocument": {
         "type": {
-          "$ref": "#/43"
+          "$ref": "#/46"
         },
         "flags": 1,
         "description": "The entire contents of the policy that defines permissions. For more information, see [Overview of JSON policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json)."
@@ -656,7 +737,7 @@
         "$ref": "#/1"
       },
       {
-        "$ref": "#/42"
+        "$ref": "#/45"
       }
     ]
   },
@@ -676,7 +757,7 @@
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/45"
+        "$ref": "#/48"
       },
       {
         "$ref": "#/1"
@@ -692,13 +773,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/40"
+      "$ref": "#/43"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/41"
+      "$ref": "#/44"
     }
   },
   {
@@ -714,7 +795,7 @@
       },
       "AssumeRolePolicyDocument": {
         "type": {
-          "$ref": "#/46"
+          "$ref": "#/49"
         },
         "flags": 1,
         "description": "The trust policy that is associated with this role. Trust policies define which entities can assume the role. You can associate only one trust policy with a role. For an example of a policy that can be used to assume a role, see [Template Examples](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#aws-resource-iam-role--examples). For more information about the elements that you can use in an IAM policy, see [Policy Elements Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *User Guide*."
@@ -728,7 +809,7 @@
       },
       "ManagedPolicyArns": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "A list of Amazon Resource Names (ARNs) of the IAM managed policies that you want to attach to the role.\n For more information about ARNs, see [Amazon Resource Names (ARNs) and Service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the *General Reference*."
@@ -739,6 +820,13 @@
         },
         "flags": 0,
         "description": "The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.\n Anyone who assumes the role from the CLI or API can use the ``DurationSeconds`` API parameter or the ``duration-seconds``CLI parameter to request a longer session. The ``MaxSessionDuration`` setting determines the maximum duration that can be requested using the ``DurationSeconds`` parameter. If users don't specify a value for the ``DurationSeconds`` parameter, their security credentials are valid for one hour by default. This applies when you use the ``AssumeRole*`` API operations or the ``assume-role*``CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the *IAM User Guide*."
+      },
+      "MaxSigninSessionDuration": {
+        "type": {
+          "$ref": "#/22"
+        },
+        "flags": 0,
+        "description": ""
       },
       "Path": {
         "type": {
@@ -756,7 +844,7 @@
       },
       "Policies": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Adds or updates an inline policy document that is embedded in the specified IAM role.\n When you embed an inline policy in a role, the inline policy is used as part of the role's access (permissions) policy. The role's trust policy is created at the same time as the role. You can update a role's trust policy later. For more information about IAM roles, go to [Using Roles to Delegate Permissions and Federate Identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-toplevel.html).\n A role can also have an attached managed policy. For information about policies, see [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.\n For information about limits on the number of inline policies that you can embed with a role, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*.\n  If an external policy (such as ``AWS::IAM::Policy`` or ``AWS::IAM::ManagedPolicy``) has a ``Ref`` to a role and if a resource (such as ``AWS::ECS::Service``) also has a ``Ref`` to the same role, add a ``DependsOn`` attribute to the resource to make the resource depend on the external policy. This dependency ensures that the role's policy is available throughout the resource's lifecycle. For example, when you delete a stack with an ``AWS::ECS::Service`` resource, the ``DependsOn`` attribute ensures that CFN deletes the ``AWS::ECS::Service`` resource before deleting its role's policy."
@@ -777,7 +865,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/52"
         },
         "flags": 0,
         "description": "A list of tags that are attached to the role. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*."
@@ -804,7 +892,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/53"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -815,7 +903,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/Role@default",
     "body": {
-      "$ref": "#/51"
+      "$ref": "#/54"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -838,7 +926,7 @@
     "properties": {
       "PolicyDocument": {
         "type": {
-          "$ref": "#/54"
+          "$ref": "#/57"
         },
         "flags": 0,
         "description": "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)"
@@ -879,7 +967,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/55"
+          "$ref": "#/58"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -890,10 +978,64 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/RolePolicy@default",
     "body": {
-      "$ref": "#/56"
+      "$ref": "#/59"
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ContextProvider",
+    "properties": {
+      "KeyDefinitionList": {
+        "type": {
+          "$ref": "#/65"
+        },
+        "flags": 0,
+        "description": "A list of source-to-target key mappings, up to 10. Order is not significant."
+      },
+      "SubjectSourceKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The source key from the identity provider assertion used to derive the subject."
+      },
+      "SubjectTypeSourceKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue."
+      },
+      "SubjectTypeValue": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ContextProviderKeyDefinition",
+    "properties": {
+      "SourceKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The source key in the identity provider assertion."
+      },
+      "TargetKey": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The target key to map the source key to."
+      }
+    }
   },
   {
     "$type": "ObjectType",
@@ -936,19 +1078,25 @@
     }
   },
   {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/62"
+    }
+  },
+  {
     "$type": "StringLiteralType",
     "value": "AWS.IAM/SAMLProviderProperties"
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/58"
+      "$ref": "#/63"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/59"
+      "$ref": "#/64"
     }
   },
   {
@@ -976,6 +1124,27 @@
         "flags": 0,
         "description": "The encryption setting for the SAML provider"
       },
+      "ContextProvider": {
+        "type": {
+          "$ref": "#/61"
+        },
+        "flags": 0,
+        "description": "The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context."
+      },
+      "IdentityCenterInstanceArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider."
+      },
+      "IdentityStoreArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only."
+      },
       "Name": {
         "type": {
           "$ref": "#/1"
@@ -984,7 +1153,7 @@
       },
       "PrivateKeyList": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/67"
         },
         "flags": 0
       },
@@ -1010,7 +1179,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/62"
+          "$ref": "#/68"
         },
         "flags": 0
       }
@@ -1036,7 +1205,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/69"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -1047,7 +1216,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/SAMLProvider@default",
     "body": {
-      "$ref": "#/64"
+      "$ref": "#/70"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1079,7 +1248,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/66"
+      "$ref": "#/72"
     }
   },
   {
@@ -1125,7 +1294,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/68"
+          "$ref": "#/74"
         },
         "flags": 0
       }
@@ -1151,7 +1320,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/69"
+          "$ref": "#/75"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -1162,7 +1331,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/ServerCertificate@default",
     "body": {
-      "$ref": "#/70"
+      "$ref": "#/76"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1225,7 +1394,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/79"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -1236,7 +1405,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/ServiceLinkedRole@default",
     "body": {
-      "$ref": "#/74"
+      "$ref": "#/80"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1245,6 +1414,13 @@
     "$type": "ObjectType",
     "name": "LoginProfile",
     "properties": {
+      "MaxSigninSessionDuration": {
+        "type": {
+          "$ref": "#/22"
+        },
+        "flags": 0,
+        "description": ""
+      },
       "Password": {
         "type": {
           "$ref": "#/1"
@@ -1267,7 +1443,7 @@
     "properties": {
       "PolicyDocument": {
         "type": {
-          "$ref": "#/80"
+          "$ref": "#/86"
         },
         "flags": 1,
         "description": "The entire contents of the policy that defines permissions. For more information, see [Overview of JSON policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json)."
@@ -1313,7 +1489,7 @@
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/79"
+        "$ref": "#/85"
       },
       {
         "$ref": "#/1"
@@ -1339,13 +1515,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/77"
+      "$ref": "#/83"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/78"
+      "$ref": "#/84"
     }
   },
   {
@@ -1361,21 +1537,21 @@
       },
       "Groups": {
         "type": {
-          "$ref": "#/82"
+          "$ref": "#/88"
         },
         "flags": 0,
         "description": "A list of group names to which you want to add the user."
       },
       "LoginProfile": {
         "type": {
-          "$ref": "#/76"
+          "$ref": "#/82"
         },
         "flags": 0,
         "description": "Creates a password for the specified IAM user. A password allows an IAM user to access AWS services through the console.\n You can use the CLI, the AWS API, or the *Users* page in the IAM console to create a password for any IAM user. Use [ChangePassword](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ChangePassword.html) to update your own existing password in the *My Security Credentials* page in the console.\n For more information about managing passwords, see [Managing passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*."
       },
       "ManagedPolicyArns": {
         "type": {
-          "$ref": "#/83"
+          "$ref": "#/89"
         },
         "flags": 0,
         "description": "A list of Amazon Resource Names (ARNs) of the IAM managed policies that you want to attach to the user.\n For more information about ARNs, see [Amazon Resource Names (ARNs) and Service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the *General Reference*."
@@ -1396,14 +1572,14 @@
       },
       "Policies": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/90"
         },
         "flags": 0,
         "description": "Adds or updates an inline policy document that is embedded in the specified IAM user. To view AWS::IAM::User snippets, see [Declaring an User Resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-iam.html#scenario-iam-user).\n  The name of each policy for a role, user, or group must be unique. If you don't choose unique names, updates to the IAM identity will fail. \n  For information about limits on the number of inline policies that you can embed in a user, see [Limitations on Entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/LimitationsOnEntities.html) in the *User Guide*."
       },
       "Tags": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/91"
         },
         "flags": 0,
         "description": "A list of tags that you want to attach to the new user. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.\n  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created."
@@ -1437,7 +1613,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/86"
+          "$ref": "#/92"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -1448,7 +1624,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/User@default",
     "body": {
-      "$ref": "#/87"
+      "$ref": "#/93"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1471,7 +1647,7 @@
     "properties": {
       "PolicyDocument": {
         "type": {
-          "$ref": "#/90"
+          "$ref": "#/96"
         },
         "flags": 0,
         "description": "The policy document.\n You must provide policies in JSON format in IAM. However, for CFN templates formatted in YAML, you can provide the policy in JSON or YAML format. CFN always converts a YAML policy to JSON format before submitting it to IAM.\n The [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:\n  +  Any printable ASCII character ranging from the space character (``\\u0020``) through the end of the ASCII character range\n  +  The printable characters in the Basic Latin and Latin-1 Supplement character set (through ``\\u00FF``)\n  +  The special characters tab (``\\u0009``), line feed (``\\u000A``), and carriage return (``\\u000D``)"
@@ -1512,7 +1688,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/91"
+          "$ref": "#/97"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1523,7 +1699,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/UserPolicy@default",
     "body": {
-      "$ref": "#/92"
+      "$ref": "#/98"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1555,7 +1731,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/94"
+      "$ref": "#/100"
     }
   },
   {
@@ -1582,13 +1758,13 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/96"
+          "$ref": "#/102"
         },
         "flags": 0
       },
       "Users": {
         "type": {
-          "$ref": "#/97"
+          "$ref": "#/103"
         },
         "flags": 1
       },
@@ -1620,7 +1796,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/98"
+          "$ref": "#/104"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1631,7 +1807,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/VirtualMFADevice@default",
     "body": {
-      "$ref": "#/99"
+      "$ref": "#/105"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1665,7 +1841,7 @@
       },
       "Users": {
         "type": {
-          "$ref": "#/102"
+          "$ref": "#/108"
         },
         "flags": 1
       }
@@ -1691,7 +1867,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/109"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1702,7 +1878,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/UserToGroupAddition@default",
     "body": {
-      "$ref": "#/104"
+      "$ref": "#/110"
     },
     "readableScopes": 0,
     "writableScopes": 0

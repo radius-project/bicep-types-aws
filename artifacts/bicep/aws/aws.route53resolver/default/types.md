@@ -96,6 +96,12 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Route53Resolver/ResolverRuleAssociationProperties](#awsroute53resolverresolverruleassociationproperties) (Required, Identifier): properties of the resource
 
+## AutoAllowlistConfig
+### Properties
+* **AutoAllowlistFirewallDomainListId**: string (ReadOnly): The ID of the managed domain list that DNS Firewall creates for the rule; the rule allows the domains on this list. Read-only.
+* **ImportFromFirewallDomainListId**: string: Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy: the operation stays in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, and fails, rolling the change back, if the copy ends in COMPLETE_IMPORT_FAILED; this needs the route53resolver:GetFirewallDomainList permission. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
+* **InitialDataTimeframeHours**: int (Required): The look-back window, in hours (1 to 168), of DNS traffic that DNS Firewall uses for the initial set of observed domains, from the VPCs associated with the rule group when the rule is created. It does not add domains to the rule's domain list. A rule created together with its rule group has no associated VPCs yet; the stack does not wait for the analysis, so associations created in the same stack are usually included. When the stack creates the rule with ImportFromFirewallDomainListId, it first waits for the copy, so those associations can miss the initial suggestions when the copy takes more than about two minutes, for example for a large list. To be certain, add the rule in a stack update after the rule group is associated. Cannot be changed after creation: because this is not a create-only property, CloudFormation accepts a changed value in a change set and the stack update then fails while it runs.
+
 ## AWS.Route53Resolver/FirewallConfigProperties
 ### Properties
 * **Arn**: string (ReadOnly, Identifier): The ARN of the firewall configuration.
@@ -110,7 +116,7 @@
 * **CreationTime**: string (ReadOnly): Rfc3339TimeString
 * **CreatorRequestId**: string (ReadOnly): The id of the creator request.
 * **DomainCount**: int (ReadOnly): Count
-* **DomainFileUrl**: string (WriteOnly): S3 URL to import domains from.
+* **DomainFileUrl**: string (WriteOnly): S3 URL to import domains from. Each update that includes DomainFileUrl imports the file again, which replaces the list's domains with the file's domains; once the import completes, inline Domains are sent as an ADD. If the file lists one of the inline Domains (ignoring letter case, surrounding spaces and a trailing dot) when it is imported, the service rejects the ADD and the create or update fails after the import has replaced the list's domains. A stack update that removes DomainFileUrl and keeps exactly the same inline Domains (in any order) can leave the file's domains in the list, and it can fail if the list's Status is COMPLETE_IMPORT_FAILED. To remove the file's domains, or to clear that Status, change at least one string in Domains in an update without DomainFileUrl (a change of letter case counts), delete the list, or use the API. In CloudFormation express mode, an update that changes neither Domains nor DomainFileUrl can complete before the import finishes, and the stack then does not report how the import ends. The inline Domains are not added: when the list's Status changes to COMPLETE, the list holds only the file's domains; if the import fails, the Status changes to COMPLETE_IMPORT_FAILED and the list keeps the domains it had before the update.
 * **Domains**: string[] (WriteOnly)
 * **Id**: string (ReadOnly, Identifier): ResourceId
 * **ManagedOwnerName**: string (ReadOnly): ServicePrincipal
@@ -277,6 +283,7 @@
 
 ## FirewallRuleType
 ### Properties
+* **AutoAllowlist**: [AutoAllowlistConfig](#autoallowlistconfig)
 * **FirewallAdvancedContentCategory**: [FirewallAdvancedContentCategoryConfig](#firewalladvancedcontentcategoryconfig)
 * **FirewallAdvancedThreatCategory**: [FirewallAdvancedThreatCategoryConfig](#firewalladvancedthreatcategoryconfig)
 * **PartnerThreatProtection**: [PartnerThreatProtectionConfig](#partnerthreatprotectionconfig)

@@ -566,6 +566,7 @@
 ## AWS.CloudWatch/OTelEnrichmentProperties
 ### Properties
 * **AccountId**: string (ReadOnly, Identifier): The AWS account ID. This is the primary identifier for this singleton resource.
+* **EnableTagEnrichment**: bool: Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
 * **ExcludeFilters**: [OTelEnrichmentMetricSelector](#otelenrichmentmetricselector)[]: Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins.
 * **IncludeFilters**: [OTelEnrichmentMetricSelector](#otelenrichmentmetricselector)[]: Scopes enrichment to a subset of the account's telemetry. Absent or empty means all namespaces are in scope. Present means only these are. The service enforces a combined cap of 100 selectors across IncludeFilters and ExcludeFilters, and rejects more than one selector for the same namespace within a direction.
 * **Status**: string (ReadOnly)

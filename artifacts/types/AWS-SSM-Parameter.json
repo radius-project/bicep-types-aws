@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-SSM-Parameter",
   "type": "AWS::SSM::Parameter",
-  "time": "2026-10-21T22:03:05.097Z",
+  "time": "2026-12-15T01:52:51.646Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -57,10 +57,23 @@
         "type": "string"
       },
       "DataType": {
-        "description": "The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.",
+        "description": "The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.",
         "enum": [
           "text",
-          "aws:ec2:image"
+          "aws:ec2:image",
+          "aws:region",
+          "aws:account:id",
+          "boolean",
+          "integer",
+          "float",
+          "binary",
+          "hostname",
+          "email",
+          "ipv4-address",
+          "ipv6-address",
+          "url",
+          "json",
+          "jsonc"
         ],
         "type": "string"
       },

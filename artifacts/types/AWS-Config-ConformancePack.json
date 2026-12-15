@@ -1,9 +1,23 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Config-ConformancePack",
   "type": "AWS::Config::ConformancePack",
-  "time": "2026-11-22T20:02:32.382Z",
+  "time": "2026-12-09T16:28:12.437Z",
   "schema": {
     "additionalProperties": false,
+    "anyOf": [
+      {
+        "required": [
+          "Source"
+        ]
+      },
+      {
+        "properties": {
+          "ConformancePackInputParameters": {
+            "maxItems": 60
+          }
+        }
+      }
+    ],
     "createOnlyProperties": [
       "/properties/ConformancePackName",
       "/properties/Source"
@@ -170,7 +184,7 @@
         "items": {
           "$ref": "#/definitions/ConformancePackInputParameter"
         },
-        "maxItems": 60,
+        "maxItems": 330,
         "minItems": 0,
         "type": "array"
       },

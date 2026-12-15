@@ -23,6 +23,7 @@
 * **ConnectionStatus**: string (ReadOnly): The current status of the connection.
 * **HostArn**: string: The host arn configured to represent the infrastructure where your third-party provider is installed. You must specify either a ProviderType or a HostArn.
 * **OwnerAccountId**: string (ReadOnly): The name of the external provider where your third-party code repository is configured. For Bitbucket, this is the account ID of the owner of the Bitbucket repository.
+* **ProviderEndpoint**: string: The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
 * **ProviderType**: string: The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
 * **Tags**: [Tag](#tag)[]: Specifies the tags applied to a connection.
 

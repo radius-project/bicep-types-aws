@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ServiceDiscovery-Service",
   "type": "AWS::ServiceDiscovery::Service",
-  "time": "2026-10-13T00:43:37.807Z",
+  "time": "2026-12-14T23:46:16.342Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -219,6 +219,10 @@
         "description": "The type of service. Supported values are HTTP or DNS.",
         "type": "string"
       }
+    },
+    "propertyTransform": {
+      "/properties/DnsConfig/NamespaceId": "$split(DnsConfig.NamespaceId, \"/\")[-1] $OR DnsConfig.NamespaceId",
+      "/properties/NamespaceId": "$split(NamespaceId, \"/\")[-1] $OR NamespaceId"
     },
     "readOnlyProperties": [
       "/properties/Id",

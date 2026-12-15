@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Logs-LogGroup",
   "type": "AWS::Logs::LogGroup",
-  "time": "2026-10-21T16:13:30.639Z",
+  "time": "2026-12-14T17:17:51.229Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -145,13 +145,18 @@
         "pattern": "^arn:[a-z0-9-]+:kms:[a-z0-9-]+:\\d{12}:(key|alias)/.+\\Z",
         "type": "string"
       },
+      "LogGroupArn": {
+        "description": "",
+        "type": "string"
+      },
       "LogGroupClass": {
         "default": "STANDARD",
         "description": "Specifies the log group class for this log group. There are two classes:\n  +  The ``Standard`` log class supports all CWL features.\n  +  The ``Infrequent Access`` log class supports a subset of CWL features and incurs lower costs.\n  \n For details about the features supported by each class, see [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)",
         "enum": [
           "STANDARD",
           "INFREQUENT_ACCESS",
-          "DELIVERY"
+          "DELIVERY",
+          "ESSENTIALS"
         ],
         "type": "string"
       },
@@ -205,7 +210,8 @@
       }
     },
     "readOnlyProperties": [
-      "/properties/Arn"
+      "/properties/Arn",
+      "/properties/LogGroupArn"
     ],
     "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-logs.git",
     "tagging": {

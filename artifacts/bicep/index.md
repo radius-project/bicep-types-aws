@@ -575,6 +575,19 @@
 ### aws.backup/tieringconfiguration
 * **Link**: [default](aws/aws.backup/default/types.md#resource-awsbackuptieringconfigurationdefault)
 
+## aws.backupexternal
+### aws.backupexternal/appliance
+* **Link**: [default](aws/aws.backupexternal/default/types.md#resource-awsbackupexternalappliancedefault)
+
+### aws.backupexternal/appliancenode
+* **Link**: [default](aws/aws.backupexternal/default/types.md#resource-awsbackupexternalappliancenodedefault)
+
+### aws.backupexternal/resourceprovider
+* **Link**: [default](aws/aws.backupexternal/default/types.md#resource-awsbackupexternalresourceproviderdefault)
+
+### aws.backupexternal/resourcetarget
+* **Link**: [default](aws/aws.backupexternal/default/types.md#resource-awsbackupexternalresourcetargetdefault)
+
 ## aws.backupgateway
 ### aws.backupgateway/gateway
 * **Link**: [default](aws/aws.backupgateway/default/types.md#resource-awsbackupgatewaygatewaydefault)
@@ -895,6 +908,10 @@
 ### aws.cassandra/type
 * **Link**: [default](aws/aws.cassandra/default/types.md#resource-awscassandratypedefault)
 
+## aws.cdk
+### aws.cdk/metadata
+* **Link**: [default](aws/aws.cdk/default/types.md#resource-awscdkmetadatadefault)
+
 ## aws.ce
 ### aws.ce/anomalymonitor
 * **Link**: [default](aws/aws.ce/default/types.md#resource-awsceanomalymonitordefault)
@@ -952,6 +969,9 @@
 
 ### aws.chime/mediastreampipeline
 * **Link**: [default](aws/aws.chime/default/types.md#resource-awschimemediastreampipelinedefault)
+
+### aws.chime/sipmediaapplication
+* **Link**: [default](aws/aws.chime/default/types.md#resource-awschimesipmediaapplicationdefault)
 
 ### aws.chime/voiceconnectorloggingconfiguration
 * **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectorloggingconfigurationdefault)
@@ -1089,6 +1109,9 @@
 
 ### aws.cloudformation/typeactivation
 * **Link**: [default](aws/aws.cloudformation/default/types.md#resource-awscloudformationtypeactivationdefault)
+
+### aws.cloudformation/typepolicy
+* **Link**: [default](aws/aws.cloudformation/default/types.md#resource-awscloudformationtypepolicydefault)
 
 ## aws.cloudfront
 ### aws.cloudfront/anycastiplist
@@ -1669,6 +1692,9 @@
 ### aws.customerprofiles/integration
 * **Link**: [default](aws/aws.customerprofiles/default/types.md#resource-awscustomerprofilesintegrationdefault)
 
+### aws.customerprofiles/intentdefinition
+* **Link**: [default](aws/aws.customerprofiles/default/types.md#resource-awscustomerprofilesintentdefinitiondefault)
+
 ### aws.customerprofiles/objecttype
 * **Link**: [default](aws/aws.customerprofiles/default/types.md#resource-awscustomerprofilesobjecttypedefault)
 
@@ -2077,6 +2103,9 @@
 ## aws.dsql
 ### aws.dsql/cluster
 * **Link**: [default](aws/aws.dsql/default/types.md#resource-awsdsqlclusterdefault)
+
+### aws.dsql/stream
+* **Link**: [default](aws/aws.dsql/default/types.md#resource-awsdsqlstreamdefault)
 
 ## aws.dynamodb
 ### aws.dynamodb/backup
@@ -3744,6 +3773,9 @@
 ### aws.lambda/function
 * **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdafunctiondefault)
 
+### aws.lambda/layer
+* **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdalayerdefault)
+
 ### aws.lambda/layerversion
 * **Link**: [default](aws/aws.lambda/default/types.md#resource-awslambdalayerversiondefault)
 
@@ -4442,6 +4474,9 @@
 * **Link**: [default](aws/aws.oam/default/types.md#resource-awsoamsinkdefault)
 
 ## aws.observabilityadmin
+### aws.observabilityadmin/connector
+* **Link**: [default](aws/aws.observabilityadmin/default/types.md#resource-awsobservabilityadminconnectordefault)
+
 ### aws.observabilityadmin/datasetintegration
 * **Link**: [default](aws/aws.observabilityadmin/default/types.md#resource-awsobservabilityadmindatasetintegrationdefault)
 
@@ -4464,6 +4499,12 @@
 * **Link**: [default](aws/aws.observabilityadmin/default/types.md#resource-awsobservabilityadmintelemetryruledefault)
 
 ## aws.odb
+### aws.odb/autonomousdatabase
+* **Link**: [default](aws/aws.odb/default/types.md#resource-awsodbautonomousdatabasedefault)
+
+### aws.odb/autonomousdatabasebackup
+* **Link**: [default](aws/aws.odb/default/types.md#resource-awsodbautonomousdatabasebackupdefault)
+
 ### aws.odb/cloudautonomousvmcluster
 * **Link**: [default](aws/aws.odb/default/types.md#resource-awsodbcloudautonomousvmclusterdefault)
 
@@ -4965,6 +5006,9 @@
 ### aws.redshift/clustersubnetgroup
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftclustersubnetgroupdefault)
 
+### aws.redshift/customdomainassociation
+* **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftcustomdomainassociationdefault)
+
 ### aws.redshift/datashare
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftdatasharedefault)
 
@@ -4992,11 +5036,17 @@
 ### aws.redshift/partnerintegration
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftpartnerintegrationdefault)
 
+### aws.redshift/redshiftidcapplication
+* **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftredshiftidcapplicationdefault)
+
 ### aws.redshift/scheduledaction
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftscheduledactiondefault)
 
 ### aws.redshift/snapshot
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftsnapshotdefault)
+
+### aws.redshift/snapshotauthorization
+* **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftsnapshotauthorizationdefault)
 
 ### aws.redshift/snapshotcopygrant
 * **Link**: [default](aws/aws.redshift/default/types.md#resource-awsredshiftsnapshotcopygrantdefault)
@@ -5022,6 +5072,9 @@
 
 ### aws.redshiftserverless/recoverypoint
 * **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlessrecoverypointdefault)
+
+### aws.redshiftserverless/scheduledaction
+* **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlessscheduledactiondefault)
 
 ### aws.redshiftserverless/snapshot
 * **Link**: [default](aws/aws.redshiftserverless/default/types.md#resource-awsredshiftserverlesssnapshotdefault)
@@ -5487,6 +5540,9 @@
 
 ### aws.sagemaker/hub
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerhubdefault)
+
+### aws.sagemaker/hubcontentreference
+* **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerhubcontentreferencedefault)
 
 ### aws.sagemaker/hubcontentversion
 * **Link**: [default](aws/aws.sagemaker/default/types.md#resource-awssagemakerhubcontentversiondefault)

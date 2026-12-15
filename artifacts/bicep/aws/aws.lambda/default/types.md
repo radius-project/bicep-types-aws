@@ -56,6 +56,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Lambda/FunctionProperties](#awslambdafunctionproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Lambda/Layer@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Lambda/LayerProperties](#awslambdalayerproperties) (Identifier): properties of the resource
+
 ## Resource AWS.Lambda/LayerVersion@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -311,7 +319,7 @@
 
 ## AWS.Lambda/FunctionProperties
 ### Properties
-* **AcceleratorConfig**: [AcceleratorConfig](#acceleratorconfig)
+* **AcceleratorConfig**: [AcceleratorConfig](#acceleratorconfig): The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (``CapacityProviderConfig``) for Lambda Managed Instances.
 * **Architectures**: string[]: The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is ``x86_64``.
 * **Arn**: string (ReadOnly)
 * **CapacityProviderConfig**: [CapacityProviderConfig](#capacityproviderconfig): Configuration for the capacity provider that manages compute resources for Lambda functions.
@@ -324,7 +332,7 @@
 * **Description**: string: A description of the function.
 * **DurableConfig**: [DurableConfig](#durableconfig): Configuration settings for [durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html), including execution timeout, retention period for execution history, and an optional ARN of the KMSlong (KMS) customer managed key that is used to encrypt your durable execution's payload data, including input, output, and error payloads.
 * **Environment**: [Environment](#environment): Environment variables that are accessible from function code during execution.
-* **EphemeralStorage**: [EphemeralStorage](#ephemeralstorage): The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+* **EphemeralStorage**: [EphemeralStorage](#ephemeralstorage): The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use ``AcceleratorConfig``, the maximum is 32,768 MB.
 * **FileSystemConfigs**: [FileSystemConfig](#filesystemconfig)[]: Connection settings for an Amazon EFS or Amazon S3 Files file system. To connect a function to a file system, a mount target must be available in every Availability Zone that your function connects to. If your template contains an [AWS::EFS::MountTarget](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-efs-mounttarget.html) or [AWS::S3Files::MountTarget](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3files-mounttarget.html) resource, you must also specify a ``DependsOn`` attribute to ensure that the mount target is created or updated before the function.
  For more information about using the ``DependsOn`` attribute, see [DependsOn Attribute](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-dependson.html).
 * **FunctionName**: string (Identifier): The name of the Lambda function, up to 64 characters in length. If you don't specify a name, CFN generates one.
@@ -352,16 +360,23 @@
 * **Runtime**: string: The identifier of the function's [runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html). Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image.
  The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see [Runtime use after deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).
  For a list of all currently supported runtimes, see [Supported runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported).
-* **RuntimeConfig**: [RuntimeConfig](#runtimeconfig)
+* **RuntimeConfig**: [RuntimeConfig](#runtimeconfig): The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.
 * **RuntimeManagementConfig**: [RuntimeManagementConfig](#runtimemanagementconfig): Sets the runtime management configuration for a function's version. For more information, see [Runtime updates](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html).
 * **SnapStart**: [SnapStart](#snapstart) (WriteOnly): The function's [SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html) setting.
 * **SnapStartResponse**: [SnapStartResponse](#snapstartresponse) (ReadOnly)
 * **Tags**: [Tag](#tag)[]: A list of [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to apply to the function.
   You must have the ``lambda:TagResource``, ``lambda:UntagResource``, and ``lambda:ListTags`` permissions for your [principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) to manage the CFN stack. If you don't have these permissions, there might be unexpected behavior with stack-level tags propagating to the resource during resource creation and update.
 * **TenancyConfig**: [TenancyConfig](#tenancyconfig): The function's tenant isolation configuration settings. Determines whether the Lambda function runs on a shared or dedicated infrastructure per unique tenant.
-* **Timeout**: int: The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see [Lambda execution environment](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).
+* **Timeout**: int: The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see [Lambda execution environment](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).
 * **TracingConfig**: [TracingConfig](#tracingconfig): Set ``Mode`` to ``Active`` to sample and trace a subset of incoming requests with [X-Ray](https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html).
 * **VpcConfig**: [VpcConfig](#vpcconfig): For network connectivity to AWS resources in a VPC, specify a list of security groups and subnets in the VPC. When you connect a function to a VPC, it can access resources and the internet only through that VPC. For more information, see [Configuring a Lambda function to access resources in a VPC](https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html).
+
+## AWS.Lambda/LayerProperties
+### Properties
+* **Arn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the layer.
+* **Description**: string: The description of the layer.
+* **LayerName**: string: The name or Amazon Resource Name (ARN) of the layer. If you don't specify a name, CloudFormation generates one. An ARN must be for a layer in the stack's account and Region.
+* **Tags**: [Tag](#tag)[]: A list of tags to apply to the layer.
 
 ## AWS.Lambda/LayerVersionPermissionProperties
 ### Properties
@@ -758,9 +773,9 @@
 
 ## InstanceRequirements
 ### Properties
-* **AllowedInstanceTypes**: string[]: A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+* **AllowedInstanceTypes**: string[]: A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
 * **Architectures**: string[]: A list of supported CPU architectures for compute instances. Valid values include ``x86_64`` and ``arm64``.
-* **ExcludedInstanceTypes**: string[]: A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+* **ExcludedInstanceTypes**: string[]: A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
 
 ## LambdaManagedInstancesCapacityProviderConfig
 ### Properties
@@ -907,8 +922,8 @@
 
 ## RuntimeConfig
 ### Properties
-* **RuntimeAlias**: string (Required): The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-* **RuntimeArn**: string (Required): The Amazon Resource Name (ARN) of the runtime that the function uses.
+* **RuntimeAlias**: string (Required)
+* **RuntimeArn**: string (Required)
 
 ## RuntimeManagementConfig
 ### Properties
@@ -980,7 +995,13 @@
 ## SelfManagedKafkaEventSourceConfig
 ### Properties
 * **ConsumerGroupId**: string: The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
-* **ConsumptionMode**: string
+* **ConsumptionMode**: string: The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+  +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+  +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+  
+ If you omit this parameter, Lambda uses ``Stream``.
+ You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+ When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
 * **SchemaRegistryConfig**: [SchemaRegistryConfig](#schemaregistryconfig): Specific configuration settings for a Kafka schema registry.
 
 ## SnapStart
@@ -1035,6 +1056,11 @@
 
 ## Tag
 ### Properties
+* **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, numbers, spaces, _, ., :, /, =, +, -, and @.
+* **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length. You can use any of the following characters: the set of Unicode letters, numbers, spaces, _, ., :, /, =, +, -, and @.
+
+## Tag
+### Properties
 * **Key**: string (Required): The key name of the tag.
 * **Value**: string: The value for the tag.
 
@@ -1055,7 +1081,7 @@
 
 ## TargetTrackingScalingPolicy
 ### Properties
-* **PredefinedMetricType**: string (Required): The predefined metric type to track for scaling decisions.
+* **PredefinedMetricType**: string (Required): The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
 * **TargetValue**: int (Required): The target value for the metric that the scaling policy attempts to maintain through scaling actions.
 
 ## TenancyConfig

@@ -40,6 +40,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.RedshiftServerless/RecoveryPointProperties](#awsredshiftserverlessrecoverypointproperties) (Identifier): properties of the resource
 
+## Resource AWS.RedshiftServerless/ScheduledAction@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.RedshiftServerless/ScheduledActionProperties](#awsredshiftserverlessscheduledactionproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.RedshiftServerless/Snapshot@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -124,6 +132,21 @@
 * **Tags**: [Tag](#tag)[] (ReadOnly): The list of tags associated with the recovery point.
 * **TotalSizeInMegaBytes**: int (ReadOnly): The total size of the data in the recovery point in megabytes.
 
+## AWS.RedshiftServerless/ScheduledActionProperties
+### Properties
+* **Enabled**: bool: Whether the action runs. AWS uses false when it is left out.
+* **EndTime**: string: The time in UTC after which the action doesn't run. AWS has no call that removes it.
+* **NamespaceName**: string (Required): The namespace the scheduled action belongs to.
+* **NextInvocations**: string[] (ReadOnly): When the action runs next, in UTC.
+* **RoleArn**: string (Required): The ARN of the IAM role the Amazon Redshift scheduler (scheduler.redshift.amazonaws.com) assumes to run the action.
+* **Schedule**: [Schedule](#schedule) (Required)
+* **ScheduledActionDescription**: string: The description of the scheduled action.
+* **ScheduledActionName**: string (Identifier): The name of the scheduled action, unique in the account and region.
+* **ScheduledActionUuid**: string (ReadOnly): The UUID AWS gives the scheduled action.
+* **StartTime**: string: The time in UTC before which the action doesn't run. AWS has no call that removes it.
+* **State**: string (ReadOnly): ACTIVE or DISABLED.
+* **TargetAction**: [TargetAction](#targetaction) (Required)
+
 ## AWS.RedshiftServerless/SnapshotProperties
 ### Properties
 * **NamespaceName**: string: The namespace the snapshot is associated with.
@@ -173,6 +196,13 @@
 ### Properties
 * **ParameterKey**: string
 * **ParameterValue**: string
+
+## CreateSnapshot
+### Properties
+* **NamespaceName**: string (Required): The namespace to take a snapshot of.
+* **RetentionPeriod**: int: How many days AWS keeps each snapshot.
+* **SnapshotNamePrefix**: string (Required, WriteOnly): The start of each snapshot's name. AWS adds the date and time the snapshot was taken. AWS doesn't return it.
+* **Tags**: [Tag](#tag)[]: Tags for each snapshot.
 
 ## Endpoint
 ### Properties
@@ -248,6 +278,11 @@
 * **Level**: int
 * **Status**: string
 
+## Schedule
+### Properties
+* **At**: string: The time in UTC to run the action once, such as 2027-03-04T17:27:00Z.
+* **Cron**: string: The cron expression of a recurring action, in UTC, such as 0 10 ? * MON *, the form AWS returns. The handler also takes it in parentheses or in cron(). Runs must be at least an hour apart.
+
 ## Snapshot
 ### Properties
 * **AdminUsername**: string (ReadOnly)
@@ -286,6 +321,15 @@
 ### Properties
 * **Key**: string (Required)
 * **Value**: string (Required)
+
+## Tag
+### Properties
+* **Key**: string (Required)
+* **Value**: string (Required)
+
+## TargetAction
+### Properties
+* **CreateSnapshot**: [CreateSnapshot](#createsnapshot) (Required)
 
 ## VpcEndpoint
 ### Properties
