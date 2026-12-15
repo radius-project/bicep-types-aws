@@ -39,6 +39,8 @@
 
 ## AWS.RolesAnywhere/CRLProperties
 ### Properties
+* **AliasArn**: string (ReadOnly)
+* **AliasName**: string: The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
 * **CrlData**: string (Required)
 * **CrlId**: string (ReadOnly, Identifier)
 * **Enabled**: bool
@@ -49,6 +51,8 @@
 ## AWS.RolesAnywhere/ProfileProperties
 ### Properties
 * **AcceptRoleSessionName**: bool
+* **AliasArn**: string (ReadOnly)
+* **AliasName**: string: The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
 * **AttributeMappings**: [AttributeMapping](#attributemapping)[]
 * **DurationSeconds**: int
 * **Enabled**: bool
@@ -74,6 +78,8 @@
 
 ## AWS.RolesAnywhere/TrustAnchorProperties
 ### Properties
+* **AliasArn**: string (ReadOnly)
+* **AliasName**: string: The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
 * **CrlDpRevocationEnabled**: bool
 * **Enabled**: bool
 * **Name**: string (Required)

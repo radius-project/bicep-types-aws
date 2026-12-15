@@ -1,0 +1,592 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ObservabilityAdmin-Connector",
+  "type": "AWS::ObservabilityAdmin::Connector",
+  "time": "2026-12-14T20:03:31.508Z",
+  "schema": {
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/Name",
+      "/properties/ConnectorConfiguration",
+      "/properties/RoleArn"
+    ],
+    "definitions": {
+      "AzureConnectorConfiguration": {
+        "additionalProperties": false,
+        "description": "The Azure tenant and application the connector authenticates as.",
+        "properties": {
+          "ClientIdentifier": {
+            "description": "The client ID of the Azure application.",
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          },
+          "TenantIdentifier": {
+            "description": "The Azure tenant ID.",
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "TenantIdentifier",
+          "ClientIdentifier"
+        ],
+        "type": "object"
+      },
+      "AzureEventHubConfiguration": {
+        "additionalProperties": false,
+        "description": "An Azure Event Hubs namespace configuration.",
+        "properties": {
+          "PartitionCount": {
+            "description": "The number of partitions.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "Tier": {
+            "description": "The Event Hubs tier.",
+            "enum": [
+              "Standard",
+              "Premium"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "Tier",
+          "PartitionCount"
+        ],
+        "type": "object"
+      },
+      "AzureFlowLogStorageAccountScope": {
+        "additionalProperties": false,
+        "description": "Flow log storage accounts in one region.",
+        "properties": {
+          "Region": {
+            "description": "An Azure region name, for example eastus.",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          },
+          "StorageAccountIds": {
+            "description": "The storage account resource IDs.",
+            "insertionOrder": false,
+            "items": {
+              "description": "An Azure storage account resource ID.",
+              "maxLength": 1024,
+              "minLength": 1,
+              "pattern": "^/[sS][uU][bB][sS][cC][rR][iI][pP][tT][iI][oO][nN][sS]/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/[rR][eE][sS][oO][uU][rR][cC][eE][gG][rR][oO][uU][pP][sS]/[^/${}'\"`\\\\\u003c\u003e%\u0026?#\\s\\u0000-\\u001F\\u007F]+/[pP][rR][oO][vV][iI][dD][eE][rR][sS]/[mM][iI][cC][rR][oO][sS][oO][fF][tT]\\.[sS][tT][oO][rR][aA][gG][eE]/[sS][tT][oO][rR][aA][gG][eE][aA][cC][cC][oO][uU][nN][tT][sS]/[a-z0-9]{3,24}$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "Region",
+          "StorageAccountIds"
+        ],
+        "type": "object"
+      },
+      "AzureFlowLogsInfrastructure": {
+        "additionalProperties": false,
+        "description": "Where Azure flow logs are stored.",
+        "oneOf": [
+          {
+            "required": [
+              "CustomerManaged"
+            ]
+          },
+          {
+            "required": [
+              "AwsManaged"
+            ]
+          }
+        ],
+        "properties": {
+          "AwsManaged": {
+            "additionalProperties": false,
+            "description": "Flow logs in storage that AWS manages.",
+            "properties": {
+              "RetentionDays": {
+                "description": "How many days to keep the flow logs.",
+                "maximum": 365,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "RetentionDays"
+            ],
+            "type": "object"
+          },
+          "CustomerManaged": {
+            "additionalProperties": false,
+            "description": "Flow logs in storage accounts you manage.",
+            "properties": {
+              "StorageAccounts": {
+                "description": "The storage accounts, grouped by region.",
+                "insertionOrder": false,
+                "items": {
+                  "$ref": "#/definitions/AzureFlowLogStorageAccountScope"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "StorageAccounts"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "AzureInfrastructure": {
+        "additionalProperties": false,
+        "description": "The Azure infrastructure that carries the telemetry.",
+        "properties": {
+          "EventHubs": {
+            "description": "The Event Hubs configuration.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/AzureEventHubConfiguration"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array"
+          },
+          "FlowLogs": {
+            "$ref": "#/definitions/AzureFlowLogsInfrastructure"
+          },
+          "SubscriptionId": {
+            "description": "An Azure subscription ID.",
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AzureResourceIdScope": {
+        "additionalProperties": false,
+        "description": "Azure resources in one region.",
+        "properties": {
+          "Region": {
+            "description": "An Azure region name, for example eastus.",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          },
+          "ResourceIds": {
+            "description": "The Azure resource IDs.",
+            "insertionOrder": false,
+            "items": {
+              "description": "An Azure resource ID.",
+              "maxLength": 1024,
+              "minLength": 1,
+              "pattern": "^/[sS][uU][bB][sS][cC][rR][iI][pP][tT][iI][oO][nN][sS]/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(/[rR][eE][sS][oO][uU][rR][cC][eE][gG][rR][oO][uU][pP][sS]/[^/${}'\"`\\\\\u003c\u003e%\u0026?#\\s\\u0000-\\u001F\\u007F]+)?/[pP][rR][oO][vV][iI][dD][eE][rR][sS]/[A-Za-z0-9.]+/[^/${}'\"`\\\\\u003c\u003e%\u0026?#\\s\\u0000-\\u001F\\u007F]+(/[^/${}'\"`\\\\\u003c\u003e%\u0026?#\\s\\u0000-\\u001F\\u007F]+)*$",
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "Region",
+          "ResourceIds"
+        ],
+        "type": "object"
+      },
+      "AzureScope": {
+        "additionalProperties": false,
+        "description": "The Azure resources to collect telemetry from.",
+        "properties": {
+          "Regions": {
+            "description": "The Azure regions.",
+            "insertionOrder": false,
+            "items": {
+              "description": "An Azure region name, for example eastus.",
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "ResourceTypes": {
+            "description": "The Azure resource types.",
+            "insertionOrder": false,
+            "items": {
+              "description": "An Azure resource type, for example Microsoft.Storage/storageAccounts.",
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9]+\\.[A-Za-z0-9]+/[A-Za-z0-9/]+$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "Resources": {
+            "description": "Specific Azure resources, grouped by region.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/AzureResourceIdScope"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "Subscriptions": {
+            "$ref": "#/definitions/AzureSubscriptionScope"
+          },
+          "TagFilters": {
+            "description": "Azure resource tag filters.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/TagFilter"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "type": "object"
+      },
+      "AzureScopeItem": {
+        "additionalProperties": false,
+        "description": "A set of Azure telemetry types and the scope to collect them from.",
+        "properties": {
+          "Scope": {
+            "$ref": "#/definitions/AzureScope"
+          },
+          "TelemetryTypes": {
+            "description": "The Azure telemetry types.",
+            "insertionOrder": false,
+            "items": {
+              "enum": [
+                "ResourceLogs",
+                "Metrics",
+                "FlowLogs"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "TelemetryTypes",
+          "Scope"
+        ],
+        "type": "object"
+      },
+      "AzureSubscriptionScope": {
+        "additionalProperties": false,
+        "description": "All subscriptions, or a list of subscription IDs.",
+        "oneOf": [
+          {
+            "required": [
+              "All"
+            ]
+          },
+          {
+            "required": [
+              "Ids"
+            ]
+          }
+        ],
+        "properties": {
+          "All": {
+            "additionalProperties": false,
+            "description": "Every subscription the connector can access.",
+            "type": "object"
+          },
+          "Ids": {
+            "description": "The subscription IDs.",
+            "insertionOrder": false,
+            "items": {
+              "description": "An Azure subscription ID.",
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "type": "object"
+      },
+      "ConnectorConfiguration": {
+        "additionalProperties": false,
+        "description": "The provider-specific configuration of the connector.",
+        "oneOf": [
+          {
+            "required": [
+              "Azure"
+            ]
+          }
+        ],
+        "properties": {
+          "Azure": {
+            "$ref": "#/definitions/AzureConnectorConfiguration"
+          }
+        },
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource",
+        "properties": {
+          "Key": {
+            "description": "The key name of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value for the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "TagFilter": {
+        "additionalProperties": false,
+        "description": "Matches Azure resources that have a tag key with one of the values.",
+        "properties": {
+          "Key": {
+            "description": "The tag key.",
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "^[^\u003c\u003e%\u0026\\\\?/${}'\"`\\u0000-\\u001F\\u007F]+$",
+            "type": "string"
+          },
+          "Values": {
+            "description": "The tag values.",
+            "insertionOrder": false,
+            "items": {
+              "description": "A tag value.",
+              "maxLength": 256,
+              "minLength": 0,
+              "pattern": "^[^${}'\"`\\\\\u003c\u003e\\u0000-\\u001F\\u007F]*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "Key",
+          "Values"
+        ],
+        "type": "object"
+      },
+      "TelemetryManifest": {
+        "additionalProperties": false,
+        "description": "Which Azure telemetry the connector collects, and the Azure infrastructure that carries it.",
+        "properties": {
+          "Infrastructure": {
+            "$ref": "#/definitions/TelemetryManifestInfrastructure"
+          },
+          "Source": {
+            "$ref": "#/definitions/TelemetryManifestSource"
+          }
+        },
+        "required": [
+          "Source"
+        ],
+        "type": "object"
+      },
+      "TelemetryManifestInfrastructure": {
+        "additionalProperties": false,
+        "description": "The Azure infrastructure for the telemetry.",
+        "oneOf": [
+          {
+            "required": [
+              "Azure"
+            ]
+          }
+        ],
+        "properties": {
+          "Azure": {
+            "$ref": "#/definitions/AzureInfrastructure"
+          }
+        },
+        "type": "object"
+      },
+      "TelemetryManifestSource": {
+        "additionalProperties": false,
+        "description": "The telemetry sources.",
+        "oneOf": [
+          {
+            "required": [
+              "Azure"
+            ]
+          }
+        ],
+        "properties": {
+          "Azure": {
+            "description": "The Azure telemetry types to collect and the scope to collect them from.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/AzureScopeItem"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "description": "Creates a CloudWatch Observability Admin connector, which collects telemetry from another cloud provider into CloudWatch.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "observabilityadmin:CreateConnector",
+          "observabilityadmin:GetConnector",
+          "observabilityadmin:DeleteConnector",
+          "observabilityadmin:PutConnectorTelemetryManifest",
+          "observabilityadmin:GetConnectorTelemetryManifest",
+          "observabilityadmin:TagResource",
+          "observabilityadmin:ListTagsForResource",
+          "iam:PassRole"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "observabilityadmin:DeleteConnector",
+          "observabilityadmin:GetConnector",
+          "observabilityadmin:ListConnectors"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "observabilityadmin:ListConnectors"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "observabilityadmin:GetConnector",
+          "observabilityadmin:GetConnectorTelemetryManifest",
+          "observabilityadmin:ListTagsForResource",
+          "observabilityadmin:ListConnectors"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "observabilityadmin:GetConnector",
+          "observabilityadmin:PutConnectorTelemetryManifest",
+          "observabilityadmin:GetConnectorTelemetryManifest",
+          "observabilityadmin:TagResource",
+          "observabilityadmin:UntagResource",
+          "observabilityadmin:ListTagsForResource",
+          "observabilityadmin:ListConnectors"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/Arn"
+    ],
+    "properties": {
+      "Arn": {
+        "description": "The ARN of the connector.",
+        "maxLength": 1011,
+        "minLength": 1,
+        "pattern": "^arn:aws(-[a-z]+)*:observabilityadmin:[a-z]{2,4}(-[a-z]+)+-[0-9]{1,2}:[0-9]{12}:connector/[a-z]+/[0-9a-z]{1,25}$",
+        "type": "string"
+      },
+      "ConnectorConfiguration": {
+        "$ref": "#/definitions/ConnectorConfiguration"
+      },
+      "Name": {
+        "description": "The name of the connector.",
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z][a-zA-Z0-9\\-_.]*$",
+        "type": "string"
+      },
+      "Provider": {
+        "description": "The cloud provider of the connector.",
+        "enum": [
+          "AZURE"
+        ],
+        "type": "string"
+      },
+      "RoleArn": {
+        "description": "The ARN of the IAM role the connector uses.",
+        "maxLength": 1011,
+        "minLength": 20,
+        "pattern": "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "An array of key-value pairs to apply to this resource",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "TelemetryManifest": {
+        "$ref": "#/definitions/TelemetryManifest"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/Arn",
+      "/properties/Provider"
+    ],
+    "required": [
+      "Name",
+      "ConnectorConfiguration",
+      "RoleArn"
+    ],
+    "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-rpdk.git",
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "observabilityadmin:TagResource",
+        "observabilityadmin:UntagResource",
+        "observabilityadmin:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::ObservabilityAdmin::Connector"
+  }
+}

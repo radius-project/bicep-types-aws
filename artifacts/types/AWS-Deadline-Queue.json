@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Deadline-Queue",
   "type": "AWS::Deadline::Queue",
-  "time": "2026-10-21T20:26:12.688Z",
+  "time": "2026-12-12T07:32:18.889Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -20,6 +20,9 @@
       "JobAttachmentSettings": {
         "additionalProperties": false,
         "properties": {
+          "MultiRegionSettings": {
+            "$ref": "#/definitions/MultiRegionJobAttachmentSettings"
+          },
           "RootPrefix": {
             "maxLength": 63,
             "minLength": 1,
@@ -53,6 +56,25 @@
         },
         "required": [
           "RunAs"
+        ],
+        "type": "object"
+      },
+      "MultiRegionJobAttachmentSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "Regions": {
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/RegionalJobAttachmentSetting"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "Regions"
         ],
         "type": "object"
       },
@@ -92,6 +114,33 @@
       },
       "PriorityFifoSchedulingConfiguration": {
         "additionalProperties": false,
+        "type": "object"
+      },
+      "RegionalJobAttachmentSetting": {
+        "additionalProperties": false,
+        "properties": {
+          "Region": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "RootPrefix": {
+            "maxLength": 63,
+            "minLength": 1,
+            "type": "string"
+          },
+          "S3BucketName": {
+            "maxLength": 63,
+            "minLength": 3,
+            "pattern": "(?!^(\\d+\\.)+\\d+$)(^(([a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])\\.)*([a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])$)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Region",
+          "RootPrefix",
+          "S3BucketName"
+        ],
         "type": "object"
       },
       "RunAs": {

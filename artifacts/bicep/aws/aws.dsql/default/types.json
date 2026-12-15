@@ -5,10 +5,48 @@
     "properties": {
       "MetricGroup": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 1,
         "description": "The name of the metric group. Valid values: STATEMENT_STATISTICS."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PointInTimeSource",
+    "properties": {
+      "SourceClusterIdentifier": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source."
+      },
+      "Target": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PointInTimeTarget",
+    "properties": {
+      "Timespec": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0
+      },
+      "Timestamp": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond."
       }
     }
   },
@@ -18,14 +56,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
       },
       "Value": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 1,
         "description": "The value for the tag. You can specify a value that is 1 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -."
@@ -33,7 +71,30 @@
     }
   },
   {
+    "$type": "ObjectType",
+    "name": "Timespec",
+    "properties": {
+      "Nanoseconds": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0."
+      },
+      "Seconds": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "Whole seconds since 1970-01-01T00:00:00Z."
+      }
+    }
+  },
+  {
     "$type": "StringType"
+  },
+  {
+    "$type": "IntegerType"
   },
   {
     "$type": "StringLiteralType",
@@ -48,21 +109,21 @@
     "properties": {
       "EncryptionStatus": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "The status of encryption for the cluster."
       },
       "EncryptionType": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "The type of encryption that protects data in the cluster."
       },
       "KmsKeyArn": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "The Amazon Resource Name (ARN) of the KMS key that encrypts data in the cluster."
@@ -78,7 +139,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/2"
+      "$ref": "#/5"
     }
   },
   {
@@ -87,13 +148,13 @@
     "properties": {
       "Clusters": {
         "type": {
-          "$ref": "#/7"
+          "$ref": "#/11"
         },
         "flags": 0
       },
       "WitnessRegion": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "The witness region in a multi-region cluster."
@@ -101,9 +162,21 @@
     }
   },
   {
+    "$type": "ObjectType",
+    "name": "Cluster_Source",
+    "properties": {
+      "PointInTime": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1"
+      "$ref": "#/3"
     }
   },
   {
@@ -112,104 +185,118 @@
     "properties": {
       "CreationTime": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 2,
         "description": "The time of when the cluster was created in ISO-8601 format."
       },
       "DeletionProtectionEnabled": {
         "type": {
-          "$ref": "#/4"
+          "$ref": "#/8"
         },
         "flags": 0,
         "description": "Whether deletion protection is enabled in this cluster."
       },
       "EncryptionDetails": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/9"
         },
         "flags": 2,
         "description": "The encryption configuration details for the cluster."
       },
       "Endpoint": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 2,
         "description": "The DSQL cluster endpoint."
       },
       "Identifier": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 18,
         "description": "The ID of the created cluster."
       },
       "KmsEncryptionKey": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 4,
         "description": "The KMS key that encrypts data on the cluster."
       },
       "MetricGroups": {
         "type": {
-          "$ref": "#/6"
+          "$ref": "#/10"
         },
         "flags": 0,
         "description": "The Advanced monitoring metric groups to enable on the cluster. Omit to enable none."
       },
       "MultiRegionProperties": {
         "type": {
-          "$ref": "#/8"
+          "$ref": "#/12"
         },
         "flags": 0,
         "description": "The Multi-region properties associated to this cluster."
       },
       "PolicyDocument": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "The IAM policy applied to the cluster resource."
       },
       "PolicyVersion": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 2,
         "description": "The version number of the cluster's resource based policy"
       },
+      "RecoveryPeriodInDays": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off."
+      },
       "ResourceArn": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 2,
         "description": "The Amazon Resource Name (ARN) for the cluster."
       },
+      "Source": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 4,
+        "description": "Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain."
+      },
       "Status": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 2,
         "description": "The status of the cluster."
       },
       "Tags": {
         "type": {
-          "$ref": "#/9"
+          "$ref": "#/14"
         },
         "flags": 0
       },
       "VpcEndpoint": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 2,
         "description": "The DSQL cluster VPC endpoint."
       },
       "VpcEndpointServiceName": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 2,
         "description": "The VPC endpoint service name."
@@ -222,21 +309,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/2"
+          "$ref": "#/5"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/10"
+          "$ref": "#/15"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -247,7 +334,175 @@
     "$type": "ResourceType",
     "name": "AWS.DSQL/Cluster@default",
     "body": {
-      "$ref": "#/11"
+      "$ref": "#/16"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "KinesisTargetDefinition",
+    "properties": {
+      "RoleArn": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console."
+      },
+      "StreamArn": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "The ARN of the Kinesis stream."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "Unique tag key, maximum 128 Unicode characters in UTF-8."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "Tag value, maximum 256 Unicode characters in UTF-8."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TargetDefinition",
+    "properties": {
+      "Kinesis": {
+        "type": {
+          "$ref": "#/18"
+        },
+        "flags": 1,
+        "description": "The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.DSQL/StreamProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/19"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.DSQL/StreamProperties",
+    "properties": {
+      "Arn": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the stream."
+      },
+      "ClusterIdentifier": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "The ID of the cluster for which to create the stream."
+      },
+      "CreationTime": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 2,
+        "description": "The timestamp when the stream was created."
+      },
+      "Format": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "The format of the stream records."
+      },
+      "Ordering": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 1,
+        "description": "The ordering mode for the stream. Determines how change events are ordered when delivered to the target."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 2,
+        "description": "The current status of the stream."
+      },
+      "StreamIdentifier": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 2,
+        "description": "The ID of the stream."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/22"
+        },
+        "flags": 0,
+        "description": "An array of key-value pairs to apply to this stream."
+      },
+      "TargetDefinition": {
+        "type": {
+          "$ref": "#/20"
+        },
+        "flags": 1,
+        "description": "The target for the stream's change data capture records. The target is an Amazon Kinesis data stream."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.DSQL/Stream",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/23"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.DSQL/Stream@default",
+    "body": {
+      "$ref": "#/24"
     },
     "readableScopes": 0,
     "writableScopes": 0

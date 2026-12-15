@@ -1,13 +1,14 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RAM-Permission",
   "type": "AWS::RAM::Permission",
-  "time": "2026-11-21T18:29:39.55Z",
+  "time": "2026-12-15T15:15:35.658Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
       "/properties/Name",
       "/properties/ResourceType",
-      "/properties/PolicyTemplate"
+      "/properties/PolicyTemplate",
+      "/properties/PermissionTemplateParameters"
     ],
     "definitions": {
       "PermissionTemplateParameterDeclaration": {
@@ -116,6 +117,15 @@
         "description": "The name of the permission.",
         "type": "string"
       },
+      "PermissionTemplateParameters": {
+        "description": "The template parameters declared by the permission's policy template, each with a name, type, and description.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/PermissionTemplateParameterDeclaration"
+        },
+        "maxItems": 100,
+        "type": "array"
+      },
       "PermissionType": {
         "type": "string"
       },
@@ -125,6 +135,10 @@
       },
       "ResourceType": {
         "description": "The resource type this permission can be used with.",
+        "type": "string"
+      },
+      "Status": {
+        "description": "The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.",
         "type": "string"
       },
       "Tags": {
@@ -163,6 +177,9 @@
       "tagUpdatable": true,
       "taggable": true
     },
-    "typeName": "AWS::RAM::Permission"
+    "typeName": "AWS::RAM::Permission",
+    "writeOnlyProperties": [
+      "/properties/PermissionTemplateParameters"
+    ]
   }
 }

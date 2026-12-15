@@ -112,6 +112,7 @@
 * **MasterSecretArn**: string (WriteOnly): The ARN of the secret that contains superuser credentials, if you use the alternating users rotation strategy. CloudFormation grants the execution role for the Lambda rotation function GetSecretValue permission to the secret in this property.
 * **MasterSecretKmsKeyArn**: string (WriteOnly): The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the alternating users strategy and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key aws/secretsmanager. CloudFormation grants the execution role for the Lambda rotation function Decrypt, DescribeKey, and GenerateDataKey permission to the key in this property.
 * **PermissionsBoundaryArn**: string (WriteOnly): The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+* **RoleArn**: string (WriteOnly): The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
 * **RotationLambdaName**: string (WriteOnly): The name of the Lambda rotation function.
 * **RotationType**: string (Required, WriteOnly): The type of rotation template to use
 * **Runtime**: string (WriteOnly): The python runtime associated with the Lambda function

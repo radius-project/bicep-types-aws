@@ -1669,6 +1669,8 @@ Subnet IDs must be mapped to two unique availability zones (AZ).
 
 ## MulticastSource
 ### Properties
+* **SecondarySourceIp**: string: This represents the ip address of the device sending the secondary multicast stream.
+* **SecondaryUrl**: string: This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
 * **SourceIp**: string: This represents the ip address of the device sending the multicast stream.
 * **Url**: string (Required): This represents the customer's source URL where multicast stream is pulled from.
 

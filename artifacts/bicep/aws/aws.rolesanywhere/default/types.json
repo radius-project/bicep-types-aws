@@ -37,6 +37,19 @@
     "$type": "ObjectType",
     "name": "AWS.RolesAnywhere/CRLProperties",
     "properties": {
+      "AliasArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2
+      },
+      "AliasName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates."
+      },
       "CrlData": {
         "type": {
           "$ref": "#/1"
@@ -210,6 +223,19 @@
           "$ref": "#/3"
         },
         "flags": 0
+      },
+      "AliasArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2
+      },
+      "AliasName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates."
       },
       "AttributeMappings": {
         "type": {
@@ -616,6 +642,19 @@
     "$type": "ObjectType",
     "name": "AWS.RolesAnywhere/TrustAnchorProperties",
     "properties": {
+      "AliasArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2
+      },
+      "AliasName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates."
+      },
       "CrlDpRevocationEnabled": {
         "type": {
           "$ref": "#/3"

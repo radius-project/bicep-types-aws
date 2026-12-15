@@ -358,6 +358,7 @@
 
 ## JobAttachmentSettings
 ### Properties
+* **MultiRegionSettings**: [MultiRegionJobAttachmentSettings](#multiregionjobattachmentsettings)
 * **RootPrefix**: string (Required)
 * **S3BucketName**: string (Required)
 
@@ -367,10 +368,20 @@
 * **RunAs**: string (Required)
 * **Windows**: [WindowsUser](#windowsuser)
 
+## MultiRegionJobAttachmentSettings
+### Properties
+* **Regions**: [RegionalJobAttachmentSetting](#regionaljobattachmentsetting)[] (Required)
+
 ## PosixUser
 ### Properties
 * **Group**: string (Required)
 * **User**: string (Required)
+
+## RegionalJobAttachmentSetting
+### Properties
+* **Region**: string (Required)
+* **RootPrefix**: string (Required)
+* **S3BucketName**: string (Required)
 
 ## SchedulingConfiguration
 ### Properties

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-MSK-Replicator",
   "type": "AWS::MSK::Replicator",
-  "time": "2026-11-04T19:25:01.876Z",
+  "time": "2026-12-15T03:26:00.267Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -30,7 +30,7 @@
         "properties": {
           "MskClusterArn": {
             "description": "The ARN of an Amazon MSK cluster.",
-            "pattern": "arn:(aws|aws-us-gov|aws-cn):kafka:.*",
+            "pattern": "arn:(aws|aws-us-gov|aws-cn|aws-eusc):kafka:.*",
             "type": "string"
           }
         },
@@ -100,7 +100,7 @@
               "type": "string"
             },
             "maxItems": 100,
-            "minItems": 1,
+            "minItems": 0,
             "type": "array",
             "uniqueItems": true
           },
@@ -422,7 +422,7 @@
           },
           "SourceKafkaClusterArn": {
             "description": "Amazon Resource Name of the source Kafka cluster.",
-            "pattern": "arn:(aws|aws-us-gov|aws-cn):kafka:.*",
+            "pattern": "arn:(aws|aws-us-gov|aws-cn|aws-eusc):kafka:.*",
             "type": "string"
           },
           "SourceKafkaClusterId": {
@@ -442,7 +442,7 @@
           },
           "TargetKafkaClusterArn": {
             "description": "Amazon Resource Name of the target Kafka cluster.",
-            "pattern": "arn:(aws|aws-us-gov|aws-cn):kafka:.*",
+            "pattern": "arn:(aws|aws-us-gov|aws-cn|aws-eusc):kafka:.*",
             "type": "string"
           },
           "TargetKafkaClusterId": {
@@ -600,7 +600,7 @@
               "type": "string"
             },
             "maxItems": 100,
-            "minItems": 1,
+            "minItems": 0,
             "type": "array",
             "uniqueItems": true
           },
@@ -733,7 +733,7 @@
       },
       "ReplicatorArn": {
         "description": "Amazon Resource Name for the created replicator.",
-        "pattern": "arn:(aws|aws-us-gov|aws-cn):kafka:.*",
+        "pattern": "arn:(aws|aws-us-gov|aws-cn|aws-eusc):kafka:.*",
         "type": "string"
       },
       "ReplicatorName": {
@@ -745,7 +745,7 @@
       },
       "ServiceExecutionRoleArn": {
         "description": "The Amazon Resource Name (ARN) of the IAM role used by the replicator to access external resources.",
-        "pattern": "arn:(aws|aws-us-gov|aws-cn):iam:.*",
+        "pattern": "arn:(aws|aws-us-gov|aws-cn|aws-eusc):iam:.*",
         "type": "string"
       },
       "Tags": {

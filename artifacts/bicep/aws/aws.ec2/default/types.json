@@ -28821,6 +28821,53 @@
   },
   {
     "$type": "ObjectType",
+    "name": "MultiAvailabilityZoneConfiguration",
+    "properties": {
+      "ConfigurationType": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone."
+      },
+      "ForceDetachStandby": {
+        "type": {
+          "$ref": "#/26"
+        },
+        "flags": 4,
+        "description": "Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume."
+      },
+      "StandbyAvailabilityZones": {
+        "type": {
+          "$ref": "#/1344"
+        },
+        "flags": 0,
+        "description": "The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "StandbyAvailabilityZone",
+    "properties": {
+      "AvailabilityZone": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The name of the standby Availability Zone. For example, us-east-1a."
+      },
+      "AvailabilityZoneId": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The ID of the standby Availability Zone. For example, use1-az1."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "Tag",
     "properties": {
       "Key": {
@@ -28840,13 +28887,19 @@
     }
   },
   {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1342"
+    }
+  },
+  {
     "$type": "StringLiteralType",
     "value": "AWS.EC2/VolumeProperties"
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/1341"
+      "$ref": "#/1343"
     }
   },
   {
@@ -28902,6 +28955,13 @@
         "flags": 0,
         "description": "Indicates whether Amazon EBS Multi-Attach is enabled.\n CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume."
       },
+      "MultiAvailabilityZoneConfiguration": {
+        "type": {
+          "$ref": "#/1341"
+        },
+        "flags": 0,
+        "description": ""
+      },
       "OutpostArn": {
         "type": {
           "$ref": "#/5"
@@ -28932,7 +28992,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/1343"
+          "$ref": "#/1346"
         },
         "flags": 0,
         "description": "The tags to apply to the volume during creation."
@@ -28943,6 +29003,13 @@
         },
         "flags": 0,
         "description": "The throughput to provision for a volume, with a maximum of 2,000 MiB/s.\n This parameter is valid only for ``gp3`` volumes. The default value is 125.\n Valid Range: Minimum value of 125. Maximum value of 2000.\n The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25)."
+      },
+      "TrimOnAttach": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": ""
       },
       "VolumeId": {
         "type": {
@@ -28987,7 +29054,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/1344"
+          "$ref": "#/1347"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -28998,7 +29065,7 @@
     "$type": "ResourceType",
     "name": "AWS.EC2/Volume@default",
     "body": {
-      "$ref": "#/1345"
+      "$ref": "#/1348"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -29086,7 +29153,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/1353"
+          "$ref": "#/1356"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -29097,7 +29164,7 @@
     "$type": "ResourceType",
     "name": "AWS.EC2/VolumeAttachment@default",
     "body": {
-      "$ref": "#/1354"
+      "$ref": "#/1357"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -29167,7 +29234,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/1357"
+          "$ref": "#/1360"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -29178,7 +29245,7 @@
     "$type": "ResourceType",
     "name": "AWS.EC2/VpnConnectionDeviceType@default",
     "body": {
-      "$ref": "#/1358"
+      "$ref": "#/1361"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -29227,7 +29294,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/1361"
+          "$ref": "#/1364"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -29238,7 +29305,7 @@
     "$type": "ResourceType",
     "name": "AWS.EC2/InstanceState@default",
     "body": {
-      "$ref": "#/1362"
+      "$ref": "#/1365"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -29289,7 +29356,7 @@
     "properties": {
       "PortRange": {
         "type": {
-          "$ref": "#/1364"
+          "$ref": "#/1367"
         },
         "flags": 0,
         "description": "The IPv4 network range to allow or deny, in CIDR notation (for example 172.16.0.0/24). We modify the specified CIDR block to its canonical form; for example, if you specify 100.68.0.18/18, we modify it to 100.68.0.0/18"
@@ -29352,7 +29419,7 @@
       },
       "Icmp": {
         "type": {
-          "$ref": "#/1365"
+          "$ref": "#/1368"
         },
         "flags": 0,
         "description": "The Internet Control Message Protocol (ICMP) code and type. Requirement is conditional: Required if specifying 1 (ICMP) for the protocol parameter"
@@ -29379,7 +29446,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/1367"
+          "$ref": "#/1370"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -29390,7 +29457,7 @@
     "$type": "ResourceType",
     "name": "AWS.EC2/NetworkAclEntry@default",
     "body": {
-      "$ref": "#/1368"
+      "$ref": "#/1371"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -29450,7 +29517,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/1371"
+          "$ref": "#/1374"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -29461,7 +29528,7 @@
     "$type": "ResourceType",
     "name": "AWS.EC2/NetworkInterfacePermission@default",
     "body": {
-      "$ref": "#/1372"
+      "$ref": "#/1375"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -29489,7 +29556,7 @@
       },
       "RouteTableIds": {
         "type": {
-          "$ref": "#/1375"
+          "$ref": "#/1378"
         },
         "flags": 1,
         "description": "The ID of the route table. The routing table must be associated with the same VPC that the virtual private gateway is attached to"
@@ -29523,7 +29590,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/1376"
+          "$ref": "#/1379"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -29534,7 +29601,7 @@
     "$type": "ResourceType",
     "name": "AWS.EC2/VPNGatewayRoutePropagation@default",
     "body": {
-      "$ref": "#/1377"
+      "$ref": "#/1380"
     },
     "readableScopes": 0,
     "writableScopes": 0

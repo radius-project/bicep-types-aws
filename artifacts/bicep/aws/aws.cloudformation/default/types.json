@@ -2861,5 +2861,94 @@
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.CloudFormation/TypePolicyProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TypePolicy_PolicyDocument",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/115"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudFormation/TypePolicyProperties",
+    "properties": {
+      "OrganizationId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The ID of the organization that owns the type."
+      },
+      "OwnerAccountId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The ID of the account that owns the type."
+      },
+      "PolicyDocument": {
+        "type": {
+          "$ref": "#/158"
+        },
+        "flags": 1,
+        "description": "The type policy document, as a JSON object. Each statement must allow or deny the cloudformation:DescribeType action on the type's unversioned ARN, to principals in your organization (account IDs, account root ARNs, or \"*\" with an aws:PrincipalOrgID or aws:PrincipalOrgPaths condition). The policy can have at most 25 statements and 8,192 characters. The service stores the document in a canonical form, so keep the form the service returns, to avoid drift."
+      },
+      "TypeArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "The Amazon Resource Name (ARN) of the private resource type the policy is attached to, without a version, for example arn:aws:cloudformation:us-east-1:111122223333:type/resource/MyOrg-MyService-MyResource."
+      },
+      "UpdatedAt": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "When the type policy was last updated."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudFormation/TypePolicy",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/159"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.CloudFormation/TypePolicy@default",
+    "body": {
+      "$ref": "#/160"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
   }
 ]

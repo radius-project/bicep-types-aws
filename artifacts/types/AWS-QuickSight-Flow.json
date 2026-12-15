@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-QuickSight-Flow",
   "type": "AWS::QuickSight::Flow",
-  "time": "2026-10-19T20:33:12.765Z",
+  "time": "2026-12-15T00:45:40.538Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -15,6 +15,29 @@
           "PENDING_APPROVAL"
         ],
         "type": "string"
+      },
+      "FlowTag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with the flow resource.",
+        "properties": {
+          "Key": {
+            "description": "The key name of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value for the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
       },
       "Permission": {
         "additionalProperties": false,
@@ -63,7 +86,9 @@
       "create": {
         "permissions": [
           "quicksight:CreateFlow",
-          "quicksight:DescribeFlow"
+          "quicksight:DescribeFlow",
+          "quicksight:TagResource",
+          "quicksight:ListTagsForResource"
         ]
       },
       "delete": {
@@ -80,14 +105,18 @@
       "read": {
         "permissions": [
           "quicksight:DescribeFlow",
-          "quicksight:GetFlowPermissions"
+          "quicksight:GetFlowPermissions",
+          "quicksight:ListTagsForResource"
         ]
       },
       "update": {
         "permissions": [
           "quicksight:UpdateFlow",
           "quicksight:UpdateFlowPermissions",
-          "quicksight:DescribeFlow"
+          "quicksight:DescribeFlow",
+          "quicksight:TagResource",
+          "quicksight:UntagResource",
+          "quicksight:ListTagsForResource"
         ]
       }
     },
@@ -143,6 +172,15 @@
           "$ref": "#/definitions/StepAliasMapping"
         },
         "type": "array"
+      },
+      "Tags": {
+        "description": "A list of key-value pairs to associate with the flow resource.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/FlowTag"
+        },
+        "maxItems": 200,
+        "type": "array"
       }
     },
     "readOnlyProperties": [
@@ -160,9 +198,15 @@
     ],
     "tagging": {
       "cloudFormationSystemTags": false,
-      "tagOnCreate": false,
-      "tagUpdatable": false,
-      "taggable": false
+      "permissions": [
+        "quicksight:TagResource",
+        "quicksight:UntagResource",
+        "quicksight:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
     },
     "typeName": "AWS::QuickSight::Flow",
     "writeOnlyProperties": [

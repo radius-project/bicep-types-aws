@@ -856,7 +856,7 @@
       },
       "SubjectInformationAccess": {
         "type": {
-          "$ref": "#/68"
+          "$ref": "#/69"
         },
         "flags": 0
       }
@@ -919,7 +919,7 @@
     "properties": {
       "DirectoryName": {
         "type": {
-          "$ref": "#/64"
+          "$ref": "#/65"
         },
         "flags": 0
       },
@@ -1093,6 +1093,19 @@
   },
   {
     "$type": "ObjectType",
+    "name": "ServiceAffiliation",
+    "properties": {
+      "ServiceAffiliationCode": {
+        "type": {
+          "$ref": "#/26"
+        },
+        "flags": 1,
+        "description": "The token that names the single AWS service permitted to issue from the CA."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "Subject",
     "properties": {
       "CommonName": {
@@ -1109,7 +1122,7 @@
       },
       "CustomAttributes": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/71"
         },
         "flags": 0
       },
@@ -1246,7 +1259,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/66"
+      "$ref": "#/67"
     }
   },
   {
@@ -1295,6 +1308,13 @@
         "flags": 4,
         "description": "Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions."
       },
+      "ServiceAffiliation": {
+        "type": {
+          "$ref": "#/64"
+        },
+        "flags": 4,
+        "description": "The service affiliation of a service-affiliated certificate authority (SACA)."
+      },
       "SigningAlgorithm": {
         "type": {
           "$ref": "#/26"
@@ -1304,14 +1324,14 @@
       },
       "Subject": {
         "type": {
-          "$ref": "#/64"
+          "$ref": "#/65"
         },
         "flags": 5,
         "description": "Structure that contains X.500 distinguished name information for your CA."
       },
       "Tags": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/74"
         },
         "flags": 0
       },
@@ -1327,7 +1347,7 @@
           "$ref": "#/26"
         },
         "flags": 0,
-        "description": "Usage mode of the ceritificate authority."
+        "description": "Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation."
       }
     }
   },
@@ -1351,7 +1371,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/75"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1362,7 +1382,7 @@
     "$type": "ResourceType",
     "name": "AWS.ACMPCA/CertificateAuthority@default",
     "body": {
-      "$ref": "#/75"
+      "$ref": "#/76"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1432,7 +1452,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/78"
+          "$ref": "#/79"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1443,7 +1463,7 @@
     "$type": "ResourceType",
     "name": "AWS.ACMPCA/CertificateAuthorityActivation@default",
     "body": {
-      "$ref": "#/79"
+      "$ref": "#/80"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1464,7 +1484,7 @@
     "properties": {
       "Actions": {
         "type": {
-          "$ref": "#/82"
+          "$ref": "#/83"
         },
         "flags": 1,
         "description": "The actions that the specified AWS service principal can use. Actions IssueCertificate, GetCertificate and ListPermissions must be provided."
@@ -1512,7 +1532,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/83"
+          "$ref": "#/84"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1523,7 +1543,7 @@
     "$type": "ResourceType",
     "name": "AWS.ACMPCA/Permission@default",
     "body": {
-      "$ref": "#/84"
+      "$ref": "#/85"
     },
     "readableScopes": 0,
     "writableScopes": 0

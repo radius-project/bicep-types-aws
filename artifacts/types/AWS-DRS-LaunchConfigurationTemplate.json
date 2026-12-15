@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-DRS-LaunchConfigurationTemplate",
   "type": "AWS::DRS::LaunchConfigurationTemplate",
-  "time": "2026-10-21T23:04:40.777Z",
+  "time": "2026-12-15T17:37:06.999Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -132,6 +132,14 @@
       "PostLaunchEnabled": {
         "description": "Whether we want to activate post-launch actions.",
         "type": "boolean"
+      },
+      "RecoveryMode": {
+        "description": "Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.",
+        "enum": [
+          "FAST",
+          "OPTIMAL"
+        ],
+        "type": "string"
       },
       "Tags": {
         "description": "A set of tags associated with the Launch Configuration Template.",

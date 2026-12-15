@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-BedrockAgentCore-Gateway",
   "type": "AWS::BedrockAgentCore::Gateway",
-  "time": "2026-11-22T04:04:34.225Z",
+  "time": "2026-12-14T19:10:03.037Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -209,7 +209,7 @@
             "type": "array"
           },
           "DiscoveryUrl": {
-            "pattern": "^.+/\\.well-known/openid-configuration$",
+            "pattern": "^[^\\s?#]+/\\.well-known/(openid-configuration|oauth-authorization-server)(/[^\\s?#]+)?$",
             "type": "string"
           },
           "PrivateEndpoint": {
@@ -709,6 +709,7 @@
           "ec2:DescribeVpcs",
           "iam:CreateServiceLinkedRole",
           "iam:PassRole",
+          "iam:PassWorkloadIdentityTemplate",
           "kms:CreateGrant",
           "kms:Decrypt",
           "kms:DescribeKey",
@@ -761,6 +762,7 @@
           "ec2:DescribeVpcs",
           "iam:CreateServiceLinkedRole",
           "iam:PassRole",
+          "iam:PassWorkloadIdentityTemplate",
           "kms:Decrypt",
           "kms:DescribeKey",
           "kms:GenerateDataKey",
@@ -887,6 +889,12 @@
       },
       "WorkloadIdentityDetails": {
         "$ref": "#/definitions/WorkloadIdentityDetails"
+      },
+      "WorkloadIdentityTemplateArn": {
+        "maxLength": 1011,
+        "minLength": 1,
+        "pattern": "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$",
+        "type": "string"
       }
     },
     "readOnlyProperties": [

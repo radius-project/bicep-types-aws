@@ -5,14 +5,14 @@
     "properties": {
       "DefaultPurgeTimeInDays": {
         "type": {
-          "$ref": "#/13"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The default value for all purge settings for `slurmdbd.conf`. For more information, see the [slurmdbd.conf documentation at SchedMD](https://slurm.schedmd.com/slurmdbd.conf.html). The default value is `-1`. A value of `-1` means there is no purge time and records persist as long as the cluster exists."
       },
       "Mode": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The default value is `NONE`. A value of `STANDARD` means that Slurm accounting is enabled."
@@ -25,14 +25,14 @@
     "properties": {
       "SecretArn": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The Amazon Resource Name (ARN) of the the shared Slurm key."
       },
       "SecretVersion": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The version of the shared Slurm key."
@@ -45,14 +45,14 @@
     "properties": {
       "ParameterName": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The cgroup.conf parameter name."
       },
       "ParameterValue": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The value for the cgroup.conf parameter."
@@ -65,35 +65,35 @@
     "properties": {
       "Ipv6Address": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The endpoint's IPv6 address."
       },
       "Port": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The endpoint's connection port number."
       },
       "PrivateIpAddress": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The endpoint's private IP address."
       },
       "PublicIpAddress": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The endpoint's public IP address."
       },
       "Type": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "Indicates the type of endpoint running at the specific IP address."
@@ -106,17 +106,70 @@
     "properties": {
       "Code": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The short-form error code."
       },
       "Message": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The detailed error information."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "JobSubmitPlugin",
+    "properties": {
+      "Name": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The name of the plugin. The name must be unique within the cluster, and is also the script's filename on the controller."
+      },
+      "ScriptSource": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1
+      },
+      "Type": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The runtime that runs the plugin script. The only supported value is `STARLARK`."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "JobSubmitScriptSource",
+    "properties": {
+      "Checksum": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The SHA-256 checksum of the plugin script, as a 64-character hexadecimal string."
+      },
+      "S3VersionId": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The version ID of the Amazon S3 object that contains the plugin script."
+      },
+      "ScriptLocation": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The Amazon S3 URI of the plugin script, in the form `s3://bucket/key`. The identity that calls AWS PCS must be able to read this object."
       }
     }
   },
@@ -126,7 +179,7 @@
     "properties": {
       "JwtKey": {
         "type": {
-          "$ref": "#/6"
+          "$ref": "#/8"
         },
         "flags": 0
       }
@@ -138,14 +191,14 @@
     "properties": {
       "SecretArn": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The Amazon Resource Name (ARN) of the JWT key secret."
       },
       "SecretVersion": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The version of the JWT key secret."
@@ -163,14 +216,14 @@
     "properties": {
       "ParameterName": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "AWS PCS supports configuration of the following Slurm parameters for clusters: Prolog, Epilog, and SelectTypeParameters."
       },
       "ParameterValue": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The value for the configured Slurm setting."
@@ -183,7 +236,7 @@
     "properties": {
       "Mode": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The default value is `NONE`. A value of `STANDARD` means that Slurm Rest is enabled."
@@ -196,14 +249,14 @@
     "properties": {
       "ParameterName": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The slurmdbd.conf parameter name."
       },
       "ParameterValue": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The value for the slurmdbd.conf parameter."
@@ -221,14 +274,14 @@
     "properties": {
       "Key": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. "
       },
       "Value": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. "
@@ -260,13 +313,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/14"
+      "$ref": "#/16"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/14"
+      "$ref": "#/16"
     }
   },
   {
@@ -275,21 +328,21 @@
     "properties": {
       "NetworkType": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The IP of the cluster (IPV4 or IPV6)"
       },
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/18"
+          "$ref": "#/20"
         },
         "flags": 0,
         "description": "The list of security group IDs associated with the Elastic Network Interface (ENI) created in subnets."
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/19"
+          "$ref": "#/21"
         },
         "flags": 0,
         "description": "The list of subnet IDs where AWS PCS creates an Elastic Network Interface (ENI) to enable communication between managed controllers and AWS PCS resources. The subnet must have an available IP address, cannot reside in AWS Outposts, AWS Wavelength, or an AWS Local Zone. AWS PCS currently supports only 1 subnet in this list."
@@ -302,14 +355,14 @@
     "properties": {
       "Type": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The software AWS PCS uses to manage cluster scaling and job scheduling."
       },
       "Version": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The version of the specified scheduling software that AWS PCS uses to manage cluster scaling and job scheduling."
@@ -325,13 +378,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/8"
+      "$ref": "#/5"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/10"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/12"
     }
   },
   {
@@ -352,40 +411,47 @@
       },
       "CgroupCustomSettings": {
         "type": {
-          "$ref": "#/22"
+          "$ref": "#/24"
         },
         "flags": 0,
         "description": "Additional cgroup-specific configuration that directly maps to cgroup.conf settings."
       },
+      "JobSubmitPlugins": {
+        "type": {
+          "$ref": "#/25"
+        },
+        "flags": 0,
+        "description": "Job submit plugins that run at job-submission time."
+      },
       "JwtAuth": {
         "type": {
-          "$ref": "#/5"
+          "$ref": "#/7"
         },
         "flags": 0
       },
       "ScaleDownIdleTimeInSeconds": {
         "type": {
-          "$ref": "#/13"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The time before an idle node is scaled down."
       },
       "SlurmCustomSettings": {
         "type": {
-          "$ref": "#/23"
+          "$ref": "#/26"
         },
         "flags": 0,
         "description": "Additional Slurm-specific configuration that directly maps to Slurm settings."
       },
       "SlurmRest": {
         "type": {
-          "$ref": "#/9"
+          "$ref": "#/11"
         },
         "flags": 0
       },
       "SlurmdbdCustomSettings": {
         "type": {
-          "$ref": "#/24"
+          "$ref": "#/27"
         },
         "flags": 0,
         "description": "Additional slurmdbd-specific configuration that directly maps to slurmdbd.conf settings."
@@ -397,7 +463,7 @@
     "name": "Cluster_Tags",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/14"
+      "$ref": "#/16"
     }
   },
   {
@@ -406,77 +472,77 @@
     "properties": {
       "Arn": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 18,
         "description": "The unique Amazon Resource Name (ARN) of the cluster."
       },
       "Endpoints": {
         "type": {
-          "$ref": "#/16"
+          "$ref": "#/18"
         },
         "flags": 2,
         "description": "The list of endpoints available for interaction with the scheduler."
       },
       "ErrorInfo": {
         "type": {
-          "$ref": "#/17"
+          "$ref": "#/19"
         },
         "flags": 2,
         "description": "The list of errors that occurred during cluster provisioning."
       },
       "Id": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 2,
         "description": "The generated unique ID of the cluster."
       },
       "Name": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The name that identifies the cluster."
       },
       "Networking": {
         "type": {
-          "$ref": "#/20"
+          "$ref": "#/22"
         },
         "flags": 1,
         "description": "The networking configuration for the cluster's control plane."
       },
       "Scheduler": {
         "type": {
-          "$ref": "#/21"
+          "$ref": "#/23"
         },
         "flags": 1,
         "description": "The cluster management and job scheduling software associated with the cluster."
       },
       "Size": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The size of the cluster."
       },
       "SlurmConfiguration": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0,
         "description": "Additional options related to the Slurm scheduler."
       },
       "Status": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 2,
         "description": "The provisioning status of the cluster. The provisioning status doesn't indicate the overall health of the cluster."
       },
       "Tags": {
         "type": {
-          "$ref": "#/26"
+          "$ref": "#/29"
         },
         "flags": 0,
         "description": "1 or more tags added to the resource. Each tag consists of a tag key and tag value. The tag value is optional and can be an empty string."
@@ -489,21 +555,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/27"
+          "$ref": "#/30"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -514,10 +580,42 @@
     "$type": "ResourceType",
     "name": "AWS.PCS/Cluster@default",
     "body": {
-      "$ref": "#/28"
+      "$ref": "#/31"
     },
     "readableScopes": 0,
     "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "DeepHealthCheckOnStart",
+    "properties": {
+      "Profile": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The depth of the deep health check (NONE, QUICK, MEDIUM or LONG)."
+      },
+      "RepairAction": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The action AWS PCS takes on an instance that fails the deep health check."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "DeepHealthChecks",
+    "properties": {
+      "OnStart": {
+        "type": {
+          "$ref": "#/33"
+        },
+        "flags": 1
+      }
+    }
   },
   {
     "$type": "ObjectType",
@@ -525,14 +623,14 @@
     "properties": {
       "Code": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The short-form error code."
       },
       "Message": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The detailed error information."
@@ -544,7 +642,27 @@
     "name": "GresCustomSetting",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/14"
+      "$ref": "#/16"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "HealthMonitoring",
+    "properties": {
+      "Mode": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "Whether health monitoring is turned on (STANDARD) or off (NONE)."
+      },
+      "RepairAction": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The action AWS PCS takes on an instance that fails health monitoring."
+      }
     }
   },
   {
@@ -553,10 +671,28 @@
     "properties": {
       "InstanceType": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The EC2 instance type that AWS PCS can provision in the compute node group."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "InstanceHealthChecks",
+    "properties": {
+      "DeepHealthChecks": {
+        "type": {
+          "$ref": "#/34"
+        },
+        "flags": 0
+      },
+      "HealthMonitoring": {
+        "type": {
+          "$ref": "#/37"
+        },
+        "flags": 0
       }
     }
   },
@@ -566,14 +702,14 @@
     "properties": {
       "ScriptCachingPolicy": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "Controls whether lifecycle scripts are downloaded once at first boot (CACHE_ONCE) or re-downloaded on every reboot (REFRESH_ON_REBOOT). Defaults to CACHE_ONCE."
       },
       "Stages": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/42"
         },
         "flags": 1
       }
@@ -585,35 +721,35 @@
     "properties": {
       "Arguments": {
         "type": {
-          "$ref": "#/40"
+          "$ref": "#/47"
         },
         "flags": 0,
         "description": "An ordered list of arguments passed to the script."
       },
       "ExecutionPolicy": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "Whether the script runs only on the node's first boot (FIRST_BOOT_ONLY) or on every boot including reboots (EVERY_BOOT). Defaults to FIRST_BOOT_ONLY."
       },
       "Name": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "A human-readable name that identifies the script."
       },
       "OnError": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The behavior when the script exits with an error. Defaults to TERMINATE."
       },
       "ScriptSource": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/43"
         },
         "flags": 1
       }
@@ -625,14 +761,14 @@
     "properties": {
       "NodeBootstrapped": {
         "type": {
-          "$ref": "#/41"
+          "$ref": "#/48"
         },
         "flags": 0,
         "description": "Scripts to run after the node is bootstrapped, once the PCS configuration phase completes and before slurmd starts."
       },
       "NodeReady": {
         "type": {
-          "$ref": "#/42"
+          "$ref": "#/49"
         },
         "flags": 0,
         "description": "Scripts to execute when the node becomes ready (every boot)."
@@ -645,21 +781,21 @@
     "properties": {
       "Checksum": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "A 64-character hexadecimal SHA-256 digest used to verify script integrity."
       },
       "S3VersionId": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The S3 object version ID of the script, when stored in a versioned bucket."
       },
       "ScriptLocation": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The S3 URI or HTTPS URL where the script is stored."
@@ -677,14 +813,14 @@
     "properties": {
       "ParameterName": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "AWS PCS supports configuration of the following Slurm parameters for compute node groups: Weight and RealMemory."
       },
       "ParameterValue": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The value for the configured Slurm setting."
@@ -699,19 +835,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/14"
+      "$ref": "#/16"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/34"
+      "$ref": "#/41"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/34"
+      "$ref": "#/41"
     }
   },
   {
@@ -724,14 +860,14 @@
     "properties": {
       "TemplateId": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The ID of the EC2 launch template to use to provision instances."
       },
       "Version": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The version of the EC2 launch template to use to provision instances."
@@ -741,45 +877,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/30"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/32"
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "ComputeNodeGroup_ScalingConfiguration",
-    "properties": {
-      "MaxInstanceCount": {
-        "type": {
-          "$ref": "#/13"
-        },
-        "flags": 1,
-        "description": "The upper bound of the number of instances allowed in the compute fleet."
-      },
-      "MinInstanceCount": {
-        "type": {
-          "$ref": "#/13"
-        },
-        "flags": 1,
-        "description": "The lower bound of the number of instances allowed in the compute fleet."
-      }
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/14"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/31"
+      "$ref": "#/35"
     }
   },
   {
@@ -790,25 +888,63 @@
   },
   {
     "$type": "ObjectType",
+    "name": "ComputeNodeGroup_ScalingConfiguration",
+    "properties": {
+      "MaxInstanceCount": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The upper bound of the number of instances allowed in the compute fleet."
+      },
+      "MinInstanceCount": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 1,
+        "description": "The lower bound of the number of instances allowed in the compute fleet."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/16"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/36"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/45"
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "ComputeNodeGroup_SlurmConfiguration",
     "properties": {
       "GresCustomSettings": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "Additional Slurm gres.conf records for the compute node group. Each item is a map of gres.conf attribute names to values describing one gres.conf record (for example a GPU topology, MIG, MPS, or custom GRES entry). AWS PCS adds the NodeName= prefix and merges these records with the GPU record it derives from the instance type."
       },
       "ScaleDownIdleTimeInSeconds": {
         "type": {
-          "$ref": "#/13"
+          "$ref": "#/15"
         },
         "flags": 0,
         "description": "The time before an idle node is scaled down."
       },
       "SlurmCustomSettings": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/57"
         },
         "flags": 0,
         "description": "Additional Slurm-specific configuration that directly maps to Slurm settings."
@@ -821,7 +957,7 @@
     "properties": {
       "AllocationStrategy": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The Amazon EC2 allocation strategy AWS PCS uses to provision EC2 instances. AWS PCS supports lowest price, capacity optimized, and price capacity optimized. If you don't provide this option, it defaults to price capacity optimized."
@@ -831,7 +967,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/14"
+      "$ref": "#/16"
     }
   },
   {
@@ -839,7 +975,7 @@
     "name": "ComputeNodeGroup_Tags",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/14"
+      "$ref": "#/16"
     }
   },
   {
@@ -848,139 +984,145 @@
     "properties": {
       "AmiId": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The ID of the Amazon Machine Image (AMI) that AWS PCS uses to launch instances. If not provided, AWS PCS uses the AMI ID specified in the custom launch template."
       },
       "Arn": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 18,
         "description": "The unique Amazon Resource Name (ARN) of the compute node group."
       },
       "ClusterId": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The ID of the cluster of the compute node group."
       },
       "CustomLaunchTemplate": {
         "type": {
-          "$ref": "#/44"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "An Amazon EC2 launch template AWS PCS uses to launch compute nodes."
       },
       "ErrorInfo": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/52"
         },
         "flags": 2,
         "description": "The list of errors that occurred during compute node group provisioning."
       },
       "IamInstanceProfileArn": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have pcs:RegisterComputeNodeGroupInstance permissions attached to provision instances correctly."
       },
       "Id": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 2,
         "description": "The generated unique ID of the compute node group."
       },
       "InstanceConfigs": {
         "type": {
-          "$ref": "#/46"
+          "$ref": "#/53"
         },
         "flags": 1,
         "description": "A list of EC2 instance configurations that AWS PCS can provision in the compute node group."
       },
+      "InstanceHealthChecks": {
+        "type": {
+          "$ref": "#/39"
+        },
+        "flags": 0
+      },
       "LaunchTemplateMode": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create."
       },
       "Name": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The name that identifies the compute node group."
       },
       "NodeLifecycleActions": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/40"
         },
         "flags": 0
       },
       "PurchaseOption": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "Specifies how EC2 instances are purchased on your behalf. AWS PCS supports On-Demand, Spot, Capacity Block, and Interruptible Capacity Reservation instances. For more information, see Instance purchasing options in the Amazon Elastic Compute Cloud User Guide. If you don't provide this option, it defaults to On-Demand."
       },
       "ScalingConfiguration": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/54"
         },
         "flags": 1,
         "description": "Specifies the boundaries of the compute node group auto scaling."
       },
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/55"
         },
         "flags": 0,
         "description": "The IDs of the EC2 security groups configured directly on the compute node group. These replace the security groups from the custom launch template. A request cannot specify this property with a launch template that defines NetworkInterfaces. When not provided and a custom launch template is present, AWS PCS uses the security groups from the launch template."
       },
       "SlurmConfiguration": {
         "type": {
-          "$ref": "#/51"
+          "$ref": "#/58"
         },
         "flags": 0,
         "description": "Additional options related to the Slurm scheduler."
       },
       "SpotOptions": {
         "type": {
-          "$ref": "#/52"
+          "$ref": "#/59"
         },
         "flags": 0,
         "description": "Additional configuration when you specify SPOT as the purchase option."
       },
       "SshKeyName": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The name of the EC2 key pair configured directly on the compute node group. The key pair must exist in the caller's account and Region and overrides the key pair from the custom launch template. When not provided and a custom launch template is present, AWS PCS uses the key pair from the launch template."
       },
       "Status": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 2,
         "description": "The provisioning status of the compute node group. The provisioning status doesn't indicate the overall health of the compute node group."
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/53"
+          "$ref": "#/60"
         },
         "flags": 1,
         "description": "The list of subnet IDs where instances are provisioned by the compute node group. The subnets must be in the same VPC as the cluster."
       },
       "Tags": {
         "type": {
-          "$ref": "#/54"
+          "$ref": "#/61"
         },
         "flags": 0,
         "description": "1 or more tags added to the resource. Each tag consists of a tag key and tag value. The tag value is optional and can be an empty string."
@@ -993,21 +1135,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/55"
+          "$ref": "#/62"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1018,7 +1160,7 @@
     "$type": "ResourceType",
     "name": "AWS.PCS/ComputeNodeGroup@default",
     "body": {
-      "$ref": "#/56"
+      "$ref": "#/63"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1029,7 +1171,7 @@
     "properties": {
       "ComputeNodeGroupId": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The compute node group ID for the compute node group configuration."
@@ -1042,14 +1184,14 @@
     "properties": {
       "Code": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The short-form error code."
       },
       "Message": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The detailed error information."
@@ -1062,14 +1204,14 @@
     "properties": {
       "ParameterName": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "AWS PCS supports configuration of the Slurm parameters for queues:."
       },
       "ParameterValue": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The value for the configured Slurm setting."
@@ -1083,19 +1225,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/58"
+      "$ref": "#/65"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/59"
+      "$ref": "#/66"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/60"
+      "$ref": "#/67"
     }
   },
   {
@@ -1104,7 +1246,7 @@
     "properties": {
       "SlurmCustomSettings": {
         "type": {
-          "$ref": "#/64"
+          "$ref": "#/71"
         },
         "flags": 0,
         "description": "Custom Slurm parameters that directly map to Slurm configuration settings."
@@ -1116,7 +1258,7 @@
     "name": "Queue_Tags",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/14"
+      "$ref": "#/16"
     }
   },
   {
@@ -1125,63 +1267,63 @@
     "properties": {
       "Arn": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 18,
         "description": "The unique Amazon Resource Name (ARN) of the queue."
       },
       "ClusterId": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 1,
         "description": "The ID of the cluster of the queue."
       },
       "ComputeNodeGroupConfigurations": {
         "type": {
-          "$ref": "#/62"
+          "$ref": "#/69"
         },
         "flags": 0,
         "description": "The list of compute node group configurations associated with the queue. Queues assign jobs to associated compute node groups."
       },
       "ErrorInfo": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/70"
         },
         "flags": 2,
         "description": "The list of errors that occurred during queue provisioning."
       },
       "Id": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 2,
         "description": "The generated unique ID of the queue."
       },
       "Name": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "The name that identifies the queue."
       },
       "SlurmConfiguration": {
         "type": {
-          "$ref": "#/65"
+          "$ref": "#/72"
         },
         "flags": 0,
         "description": "The Slurm configuration for the queue."
       },
       "Status": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 2,
         "description": "The provisioning status of the queue. The provisioning status doesn't indicate the overall health of the queue."
       },
       "Tags": {
         "type": {
-          "$ref": "#/66"
+          "$ref": "#/73"
         },
         "flags": 0,
         "description": "1 or more tags added to the resource. Each tag consists of a tag key and tag value. The tag value is optional and can be an empty string."
@@ -1194,21 +1336,21 @@
     "properties": {
       "name": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 0,
         "description": "the resource name"
       },
       "alias": {
         "type": {
-          "$ref": "#/14"
+          "$ref": "#/16"
         },
         "flags": 17,
         "description": "the resource alias"
       },
       "properties": {
         "type": {
-          "$ref": "#/67"
+          "$ref": "#/74"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1219,7 +1361,7 @@
     "$type": "ResourceType",
     "name": "AWS.PCS/Queue@default",
     "body": {
-      "$ref": "#/68"
+      "$ref": "#/75"
     },
     "readableScopes": 0,
     "writableScopes": 0

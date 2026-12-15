@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RAM-PermissionAssociation",
   "type": "AWS::RAM::PermissionAssociation",
-  "time": "2026-10-20T20:21:06.719Z",
+  "time": "2026-12-15T15:04:37.369Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -109,6 +109,14 @@
         "description": "Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.",
         "type": "string"
       },
+      "PermissionTemplateParameters": {
+        "description": "Specifies the template parameter name and value inputs for a managed permission associated with the resource share.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/PermissionTemplateParameter"
+        },
+        "type": "array"
+      },
       "PermissionVersion": {
         "description": "The version of the permission currently associated with the resource share.",
         "type": "string"
@@ -146,7 +154,8 @@
     },
     "typeName": "AWS::RAM::PermissionAssociation",
     "writeOnlyProperties": [
-      "/properties/Replace"
+      "/properties/Replace",
+      "/properties/PermissionTemplateParameters"
     ]
   }
 }

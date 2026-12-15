@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Deadline-Fleet",
   "type": "AWS::Deadline::Fleet",
-  "time": "2026-11-19T11:32:25.319Z",
+  "time": "2026-12-12T08:27:23.533Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -416,6 +416,18 @@
         ],
         "type": "object"
       },
+      "MultiRegionConfiguration": {
+        "additionalProperties": false,
+        "properties": {
+          "RegionSelection": {
+            "$ref": "#/definitions/RegionSelectionConfiguration"
+          }
+        },
+        "required": [
+          "RegionSelection"
+        ],
+        "type": "object"
+      },
       "PersistentVolumeConfiguration": {
         "additionalProperties": false,
         "properties": {
@@ -454,6 +466,39 @@
         ],
         "type": "object"
       },
+      "RegionConfiguration": {
+        "additionalProperties": false,
+        "properties": {
+          "Region": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Region"
+        ],
+        "type": "object"
+      },
+      "RegionSelectionConfiguration": {
+        "additionalProperties": false,
+        "properties": {
+          "Regions": {
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/RegionConfiguration"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "Regions"
+        ],
+        "type": "object"
+      },
       "ServiceManagedEc2AutoScalingConfiguration": {
         "additionalProperties": false,
         "properties": {
@@ -486,6 +531,9 @@
           },
           "InstanceMarketOptions": {
             "$ref": "#/definitions/ServiceManagedEc2InstanceMarketOptions"
+          },
+          "MultiRegionConfiguration": {
+            "$ref": "#/definitions/MultiRegionConfiguration"
           },
           "PersistentVolumeConfiguration": {
             "$ref": "#/definitions/PersistentVolumeConfiguration"

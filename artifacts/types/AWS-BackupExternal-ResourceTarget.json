@@ -1,0 +1,422 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-BackupExternal-ResourceTarget",
+  "type": "AWS::BackupExternal::ResourceTarget",
+  "time": "2026-12-10T01:04:41.967Z",
+  "schema": {
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/Arn"
+    ],
+    "definitions": {
+      "MssqlDatabaseTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for Microsoft SQL Server database targets.",
+        "properties": {
+          "BackupStreamCount": {
+            "description": "Number of parallel streams to use for the backup.",
+            "maximum": 8,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "FullBackupAfterDays": {
+            "description": "Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.",
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "FullBackupAfterScheduleExpression": {
+            "description": "Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).",
+            "maxLength": 50,
+            "minLength": 1,
+            "pattern": "^cron\\([^()]+\\)$",
+            "type": "string"
+          },
+          "IsCopyOnlyFull": {
+            "description": "Whether to take a copy-only backup, which does not disturb the normal backup sequence. Used during migration from another backup solution.",
+            "type": "boolean"
+          },
+          "LogBackupFrequencyInMinutes": {
+            "description": "If log backup is enabled, the frequency for log backup in minutes.",
+            "maximum": 720,
+            "minimum": 15,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "FullBackupAfterDays",
+          "IsCopyOnlyFull"
+        ],
+        "type": "object"
+      },
+      "NasFilesystemTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for NAS filesystem targets.",
+        "properties": {
+          "AllowUnencryptedDataTransfer": {
+            "description": "Whether to allow unencrypted data transfer when backing up the filesystem.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "AllowUnencryptedDataTransfer"
+        ],
+        "type": "object"
+      },
+      "OracledbDatabaseTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for Oracle Database targets.",
+        "properties": {
+          "BackupChannelCount": {
+            "description": "Number of parallel channels to use for the backup.",
+            "maximum": 255,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "BackupNodeHostName": {
+            "description": "Hostname of the node to use as the backup leader.",
+            "maxLength": 253,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._-]+$",
+            "type": "string"
+          },
+          "FullBackupAfterDays": {
+            "description": "Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.",
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "FullBackupAfterScheduleExpression": {
+            "description": "Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).",
+            "maxLength": 50,
+            "minLength": 1,
+            "pattern": "^cron\\([^()]+\\)$",
+            "type": "string"
+          },
+          "LogBackupFrequencyInMinutes": {
+            "description": "If log backup is enabled, the frequency for log backup in minutes.",
+            "maximum": 720,
+            "minimum": 15,
+            "type": "integer"
+          },
+          "LogRetentionOnHostInHours": {
+            "description": "The log retention period for the host in hours.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "FullBackupAfterDays"
+        ],
+        "type": "object"
+      },
+      "PostBackupScript": {
+        "additionalProperties": false,
+        "description": "A script to run after a backup.",
+        "properties": {
+          "ScriptParams": {
+            "description": "Parameters passed to the script.",
+            "maxLength": 256,
+            "type": "string"
+          },
+          "ScriptPath": {
+            "description": "A relative path to a script within the user_scripts folder in the agent installation directory on the server.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "TimeoutInMinutes": {
+            "description": "The timeout for the script in minutes.",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ScriptPath"
+        ],
+        "type": "object"
+      },
+      "PreBackupScript": {
+        "additionalProperties": false,
+        "description": "A script to run before a backup.",
+        "properties": {
+          "ContinueBackupOnScriptFailure": {
+            "description": "Whether to continue the backup even if the pre-backup script fails.",
+            "type": "boolean"
+          },
+          "ScriptParams": {
+            "description": "Parameters passed to the script.",
+            "maxLength": 256,
+            "type": "string"
+          },
+          "ScriptPath": {
+            "description": "A relative path to a script within the user_scripts folder in the agent installation directory on the server.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "TimeoutInMinutes": {
+            "description": "The timeout for the script in minutes.",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ContinueBackupOnScriptFailure",
+          "ScriptPath"
+        ],
+        "type": "object"
+      },
+      "ResourceTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Per-target-type backup configuration. Exactly one member is set, matching TargetType.",
+        "properties": {
+          "MssqlDatabase": {
+            "$ref": "#/definitions/MssqlDatabaseTargetConfiguration"
+          },
+          "NasFilesystem": {
+            "$ref": "#/definitions/NasFilesystemTargetConfiguration"
+          },
+          "OracledbDatabase": {
+            "$ref": "#/definitions/OracledbDatabaseTargetConfiguration"
+          },
+          "ServerFilesystem": {
+            "$ref": "#/definitions/ServerFilesystemTargetConfiguration"
+          },
+          "VmwareVm": {
+            "$ref": "#/definitions/VmwareVmTargetConfiguration"
+          }
+        },
+        "type": "object"
+      },
+      "ServerFilesystemTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for server filesystem targets.",
+        "properties": {
+          "BackupConsistency": {
+            "description": "The backup consistency level to use for server filesystem targets.",
+            "enum": [
+              "CRASH_CONSISTENT",
+              "CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT",
+              "NON_CONSISTENT"
+            ],
+            "type": "string"
+          },
+          "PostBackupScript": {
+            "$ref": "#/definitions/PostBackupScript"
+          },
+          "PreBackupScript": {
+            "$ref": "#/definitions/PreBackupScript"
+          }
+        },
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with the resource target.",
+        "properties": {
+          "Key": {
+            "description": "The key of the tag.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value of the tag.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "VmwareVmTargetConfiguration": {
+        "additionalProperties": false,
+        "description": "Target configuration for VMware VM targets.",
+        "properties": {
+          "BackupConsistency": {
+            "description": "The backup consistency level to use for VMware VM targets.",
+            "enum": [
+              "APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT",
+              "APP_CONSISTENT",
+              "CRASH_CONSISTENT"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::BackupExternal::ResourceTarget. An individual backup target (e.g. a VMware VM, database, or filesystem) discovered under a resource provider. Targets are discovered by a provider, not created directly; this type adopts an existing target by its Arn to manage its configuration and tags through CloudFormation.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "backup-external:GetResourceTarget",
+          "backup-external:UpdateResourceTarget",
+          "backup-external:ListTags",
+          "backup-external:TagResource",
+          "backup-external:UntagResource"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "backup-external:GetResourceTarget",
+          "backup-external:DeleteResourceTarget"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "backup-external:ListResourceTargets"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "backup-external:GetResourceTarget",
+          "backup-external:ListTags"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "backup-external:GetResourceTarget",
+          "backup-external:UpdateResourceTarget",
+          "backup-external:ListTags",
+          "backup-external:TagResource",
+          "backup-external:UntagResource"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/Arn"
+    ],
+    "properties": {
+      "Arn": {
+        "description": "The ARN of the resource target. Supplied to adopt an existing discovered target.",
+        "maxLength": 256,
+        "pattern": "^arn:aws[a-z0-9-]{0,30}:backup-external:[a-z0-9-]{1,30}:[0-9]{12}:resource-target:[a-z0-9-]{1,30}/[a-z0-9]{1,36}$",
+        "type": "string"
+      },
+      "CreatedAt": {
+        "description": "The time the target was discovered.",
+        "type": "string"
+      },
+      "ExternalIdentifier": {
+        "description": "The identifier of the target in the external system that the provider discovered it from.",
+        "type": "string"
+      },
+      "ExternalName": {
+        "description": "The name of the target in the external system that the provider discovered it from.",
+        "type": "string"
+      },
+      "LastSyncedAt": {
+        "description": "The time the target was last synced by its provider.",
+        "type": "string"
+      },
+      "Name": {
+        "description": "A customer-assigned name for the resource target.",
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "ProviderArn": {
+        "description": "The ARN of the resource provider that discovered this target.",
+        "maxLength": 256,
+        "pattern": "^arn:aws[a-z0-9-]{0,30}:backup-external:[a-z0-9-]{1,30}:[0-9]{12}:resource-provider:[a-z0-9-]{1,30}/[a-z0-9]{1,36}$",
+        "type": "string"
+      },
+      "ProviderType": {
+        "description": "The type of the resource provider that discovered this target.",
+        "enum": [
+          "MSSQL_SERVER",
+          "NAS_SHARE",
+          "ORACLEDB_CLUSTER",
+          "ORACLEDB_SERVER",
+          "SERVER_HOST",
+          "VMWARE_ESXI",
+          "VMWARE_VCENTER"
+        ],
+        "type": "string"
+      },
+      "Status": {
+        "description": "The lifecycle status of the resource target.",
+        "enum": [
+          "AVAILABLE",
+          "UNAVAILABLE",
+          "NOT_FOUND",
+          "DELETING",
+          "MIGRATING"
+        ],
+        "type": "string"
+      },
+      "StatusMessage": {
+        "description": "A human-readable message describing the current status.",
+        "type": "string"
+      },
+      "Tags": {
+        "description": "The tags associated with the resource target.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "TargetConfiguration": {
+        "$ref": "#/definitions/ResourceTargetConfiguration"
+      },
+      "TargetConfigurationSource": {
+        "description": "Whether the target's backup configuration is inherited from its provider or set on the target itself.",
+        "enum": [
+          "PROVIDER",
+          "TARGET"
+        ],
+        "type": "string"
+      },
+      "TargetType": {
+        "description": "The type of the resource target.",
+        "enum": [
+          "MSSQL_DATABASE",
+          "NAS_FILESYSTEM",
+          "ORACLEDB_DATABASE",
+          "SERVER_FILESYSTEM",
+          "VMWARE_VM"
+        ],
+        "type": "string"
+      },
+      "UpdatedAt": {
+        "description": "The time the target was last updated.",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/ProviderArn",
+      "/properties/ProviderType",
+      "/properties/TargetType",
+      "/properties/Status",
+      "/properties/StatusMessage",
+      "/properties/ExternalIdentifier",
+      "/properties/ExternalName",
+      "/properties/LastSyncedAt",
+      "/properties/CreatedAt",
+      "/properties/UpdatedAt"
+    ],
+    "required": [
+      "Arn"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "backup-external:ListTags",
+        "backup-external:TagResource",
+        "backup-external:UntagResource"
+      ],
+      "tagOnCreate": false,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::BackupExternal::ResourceTarget"
+  }
+}

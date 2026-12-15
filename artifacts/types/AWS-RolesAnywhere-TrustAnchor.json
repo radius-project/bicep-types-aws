@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RolesAnywhere-TrustAnchor",
   "type": "AWS::RolesAnywhere::TrustAnchor",
-  "time": "2026-11-19T19:18:19.563Z",
+  "time": "2026-12-10T22:53:02.598Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -161,6 +161,19 @@
       "/properties/TrustAnchorId"
     ],
     "properties": {
+      "AliasArn": {
+        "maxLength": 1011,
+        "minLength": 1,
+        "pattern": "^arn:aws(-[^:]+)?:rolesanywhere(:.*){2}(:alias/trust-anchor/.*)$",
+        "type": "string"
+      },
+      "AliasName": {
+        "description": "The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.",
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^(?!.*//)([A-Za-z]([A-Za-z0-9_/-]*[A-Za-z0-9_-])?)?$",
+        "type": "string"
+      },
       "CrlDpRevocationEnabled": {
         "type": "boolean"
       },
@@ -203,7 +216,8 @@
     },
     "readOnlyProperties": [
       "/properties/TrustAnchorId",
-      "/properties/TrustAnchorArn"
+      "/properties/TrustAnchorArn",
+      "/properties/AliasArn"
     ],
     "required": [
       "Name",

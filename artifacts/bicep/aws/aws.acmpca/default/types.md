@@ -63,11 +63,12 @@
 * **KeyAlgorithm**: string (Required): Public key algorithm and size, in bits, of the key pair that your CA creates when it issues a certificate.
 * **KeyStorageSecurityStandard**: string (WriteOnly): KeyStorageSecurityStadard defines a cryptographic key management compliance standard used for handling CA keys.
 * **RevocationConfiguration**: [RevocationConfiguration](#revocationconfiguration) (WriteOnly): Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions.
+* **ServiceAffiliation**: [ServiceAffiliation](#serviceaffiliation) (WriteOnly): The service affiliation of a service-affiliated certificate authority (SACA).
 * **SigningAlgorithm**: string (Required): Algorithm your CA uses to sign certificate requests.
 * **Subject**: [Subject](#subject) (Required, WriteOnly): Structure that contains X.500 distinguished name information for your CA.
 * **Tags**: [Tag](#tag)[]
 * **Type**: string (Required): The type of the certificate authority.
-* **UsageMode**: string: Usage mode of the ceritificate authority.
+* **UsageMode**: string: Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
 
 ## AWS.ACMPCA/CertificateProperties
 ### Properties
@@ -232,6 +233,10 @@
 ### Properties
 * **CrlConfiguration**: [CrlConfiguration](#crlconfiguration)
 * **OcspConfiguration**: [OcspConfiguration](#ocspconfiguration)
+
+## ServiceAffiliation
+### Properties
+* **ServiceAffiliationCode**: string (Required): The token that names the single AWS service permitted to issue from the CA.
 
 ## Subject
 ### Properties

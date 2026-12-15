@@ -402,7 +402,7 @@
  When you use Amazon ECS managed tags, you must set the ``propagateTags`` request parameter.
 * **EnableExecuteCommand**: bool: Determines whether the execute command functionality is turned on for the service. If ``true``, the execute command functionality is turned on for all containers in tasks as part of the service.
 * **ForceNewDeployment**: [ForceNewDeployment](#forcenewdeployment) (WriteOnly): Determines whether to force a new deployment of the service. By default, deployments aren't forced. You can use this option to start a new deployment with no service definition changes. For example, you can update a service's tasks to use a newer Docker image with the same image/tag combination (``my_image:latest``) or to roll Fargate tasks onto a newer platform version.
-* **GatewayConnectors**: [GatewayConnector](#gatewayconnector)[] (WriteOnly)
+* **GatewayConnectors**: [GatewayConnector](#gatewayconnector)[] (WriteOnly): The gateway connectors that attach the service to a gateway ingress path. You can specify at most one gateway connector.
 * **HealthCheckGracePeriodSeconds**: int: The period of time, in seconds, that the Amazon ECS service scheduler ignores unhealthy Elastic Load Balancing, VPC Lattice, and container health checks after a task has first started. If you do not specify a health check grace period value, the default value of 0 is used. If you do not use any of the health checks, then ``healthCheckGracePeriodSeconds`` is unused.
  If your service has more running tasks than desired, unhealthy tasks in the grace period might be stopped to reach the desired count.
 * **LaunchType**: string: The launch type on which to run your service. For more information, see [Amazon ECS Launch Types](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) in the *Amazon Elastic Container Service Developer Guide*.
@@ -543,7 +543,8 @@
 * **TaskRoleArn**: string: The short name or full Amazon Resource Name (ARN) of the IAMlong role that grants containers in the task permission to call AWS APIs on your behalf. For more information, see [Amazon ECS Task Role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) in the *Amazon Elastic Container Service Developer Guide*.
  IAM roles for tasks on Windows require that the ``-EnableTaskIAMRole`` option is set when you launch the Amazon ECS-optimized Windows AMI. Your containers must also run some configuration code to use the feature. For more information, see [Windows IAM roles for tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows_task_IAM_roles.html) in the *Amazon Elastic Container Service Developer Guide*.
   String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
-* **TrustedExecutionConfiguration**: [TrustedExecutionConfiguration](#trustedexecutionconfiguration) (WriteOnly)
+* **TrustedExecutionConfiguration**: [TrustedExecutionConfiguration](#trustedexecutionconfiguration) (WriteOnly): The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+  Trusted execution is supported only for Amazon ECS Managed Instances.
 * **Volumes**: [Volume](#volume)[]: The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.
   The ``host`` and ``sourcePath`` parameters aren't supported for tasks run on FARGATElong.
 
@@ -1287,34 +1288,40 @@
 
 ## GatewayConnector
 ### Properties
-* **DeregistrationDelay**: [GatewayConnectorDeregistrationDelay](#gatewayconnectorderegistrationdelay)
-* **Filters**: [GatewayConnectorFilters](#gatewayconnectorfilters)
-* **HealthCheck**: [GatewayConnectorHealthCheck](#gatewayconnectorhealthcheck)
-* **PortName**: string (Required)
+* **DeregistrationDelay**: [GatewayConnectorDeregistrationDelay](#gatewayconnectorderegistrationdelay): The deregistration delay settings for the targets of this connector.
+* **Filters**: [GatewayConnectorFilters](#gatewayconnectorfilters): The filters that control which gateway ingress paths the connector applies to.
+* **HealthCheck**: [GatewayConnectorHealthCheck](#gatewayconnectorhealthcheck): The health check that the gateway uses to determine whether the targets for this connector are healthy.
+* **PortName**: string (Required): The name of the service port that the gateway routes ingress traffic to.
 
 ## GatewayConnectorDeregistrationDelay
 ### Properties
-* **TimeoutSeconds**: int
+* **TimeoutSeconds**: int: The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
 
 ## GatewayConnectorFilters
 ### Properties
-* **AccessTypes**: string[]
+* **AccessTypes**: string[]: The access types of the gateway ingress paths that the connector applies to.
+ The access type can be one of the following values:
+  +  ``PUBLIC`` - The ingress path is publicly accessible.
+  +  ``PRIVATE`` - The ingress path is only accessible privately.
 
 ## GatewayConnectorHealthCheck
 ### Properties
-* **HealthCheckIntervalSeconds**: int
-* **HealthCheckPath**: string
-* **HealthCheckPort**: int
-* **HealthCheckProtocol**: string
-* **HealthCheckTimeoutSeconds**: int
-* **HealthyThresholdCount**: int
-* **Matcher**: [GatewayConnectorHealthCheckMatcher](#gatewayconnectorhealthcheckmatcher)
-* **UnhealthyThresholdCount**: int
+* **HealthCheckIntervalSeconds**: int: The approximate amount of time, in seconds, between health checks of an individual target.
+* **HealthCheckPath**: string: The destination path for health check requests.
+* **HealthCheckPort**: int: The port that the gateway uses to perform health checks on the targets.
+* **HealthCheckProtocol**: string: The protocol that the gateway uses to perform health checks.
+ Valid values:
+  +  ``HTTP`` - Health checks are performed over HTTP.
+  +  ``HTTPS`` - Health checks are performed over HTTPS.
+* **HealthCheckTimeoutSeconds**: int: The amount of time, in seconds, during which no response from a target means a failed health check.
+* **HealthyThresholdCount**: int: The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+* **Matcher**: [GatewayConnectorHealthCheckMatcher](#gatewayconnectorhealthcheckmatcher): The HTTP or gRPC codes that indicate a successful health check response from a target.
+* **UnhealthyThresholdCount**: int: The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
 
 ## GatewayConnectorHealthCheckMatcher
 ### Properties
-* **GrpcCode**: string
-* **HttpCode**: string
+* **GrpcCode**: string: The gRPC codes that indicate a successful response from a target.
+* **HttpCode**: string: The HTTP codes that indicate a successful response from a target.
 
 ## GatewayElbAccessLogConfiguration
 ### Properties
@@ -1580,6 +1587,7 @@
 * **LogDriver**: string: The log driver to use for the container.
  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+ For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -1608,6 +1616,7 @@
 * **LogDriver**: string (Required): The log driver to use for the container.
  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+ For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -1831,8 +1840,9 @@
 
 ## NvidiaMpsAllocation
 ### Properties
-* **MaxComputePercent**: int: The maximum percentage of the GPU's compute capacity that the container can use.
-* **Memory**: int (Required): The amount of GPU memory, in MiB, allocated to the container.
+* **MaxComputePercent**: int: The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE`` environment variable in the container to this value. This value is a limit, not a reservation.
+ If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
+* **Memory**: int (Required): The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the ``CUDA_MPS_PINNED_DEVICE_MEM_LIMIT`` environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses ``nvidiaMps``, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
 
 ## PlacementConstraint
 ### Properties
@@ -1923,9 +1933,11 @@
 
 ## ResourceRequirement
 ### Properties
-* **SharingStrategy**: [SharingStrategy](#sharingstrategy)
+* **SharingStrategy**: [SharingStrategy](#sharingstrategy): The strategy that the container uses to share a GPU with other containers. Specify a sharing strategy only when the type is ``GPU``. For a GPU resource requirement, specify either ``value`` or ``sharingStrategy``, but not both. If you don't specify a sharing strategy, the container has exclusive use of each GPU that Amazon ECS assigns to it. The containers in a task that request GPUs must all use the same option.
+ You can use GPU sharing with tasks that run on Amazon EC2 instances or Amazon ECS Managed Instances. Task definitions that require ``EXTERNAL`` compatibility don't support GPU sharing.
 * **Type**: string (Required): The type of resource to assign to a container.
 * **Value**: string: The value for the specified resource type.
+ You must specify this parameter unless the type is ``GPU`` and you specify ``sharingStrategy``.
  When the type is ``GPU``, the value is the number of physical ``GPUs`` the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on. You can also specify ``ALL`` to allocate all available GPUs on the instance to the container.
  When the type is ``NeuronDevice``, the value must be ``ALL``. This allocates all available Neuron devices on the instance to the container. Only one container in a task can specify ``NeuronDevice`` resources. This resource type is only supported on Managed Instances.
  When the type is ``InferenceAccelerator``, the ``value`` matches the ``deviceName`` for an [InferenceAccelerator](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_InferenceAccelerator.html) specified in a task definition.
@@ -2027,7 +2039,8 @@
 ### Properties
 * **AccessLogConfiguration**: [ServiceConnectAccessLogConfiguration](#serviceconnectaccesslogconfiguration): The configuration for Service Connect access logging. Access logs capture detailed information about requests made to your service, including request patterns, response codes, and timing data. They can be useful for debugging connectivity issues, monitoring service performance, and auditing service-to-service communication for security and compliance purposes.
   To enable access logs, you must also specify a ``logConfiguration`` in the ``serviceConnectConfiguration``.
-* **ContainerConfigurations**: [ServiceConnectContainerConfiguration](#serviceconnectcontainerconfiguration)[]
+* **ContainerConfigurations**: [ServiceConnectContainerConfiguration](#serviceconnectcontainerconfiguration)[]: The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+ Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
 * **Enabled**: bool (Required): Specifies whether to use Service Connect with this service.
 * **LogConfiguration**: [LogConfiguration](#logconfiguration): The log configuration for the container. This parameter maps to ``LogConfig`` in the docker container create command and the ``--log-driver`` option to docker run.
  By default, containers use the same logging driver that the Docker daemon uses. However, the container might use a different logging driver than the Docker daemon by specifying a log driver configuration in the container definition.
@@ -2035,6 +2048,7 @@
   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+ For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -2053,7 +2067,7 @@
 
 ## ServiceConnectContainerConfiguration
 ### Properties
-* **LogLevel**: string
+* **LogLevel**: string: The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
 
 ## ServiceConnectDefaults
 ### Properties
@@ -2234,7 +2248,7 @@
 
 ## SharingStrategy
 ### Properties
-* **NvidiaMps**: [NvidiaMpsAllocation](#nvidiampsallocation) (Required)
+* **NvidiaMps**: [NvidiaMpsAllocation](#nvidiampsallocation) (Required): Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
 
 ## SystemControl
 ### Properties
@@ -2380,8 +2394,11 @@
 
 ## TrustedExecutionConfiguration
 ### Properties
-* **AttestationPolicy**: string (WriteOnly): A base64-encoded attestation policy that verifies the workload before the task runs. Only valid when IsolationMode is CONFIDENTIAL_SANDBOX.
-* **IsolationMode**: string (Required): The isolation mode for the task. SHARED uses standard shared placement. ISOLATED_SANDBOX runs the task in its own isolated sandbox on a shared instance with hypervisor-level isolation. CONFIDENTIAL_SANDBOX runs the task in an isolated sandbox and supports an attestation policy to verify the workload before it runs.
+* **AttestationPolicy**: string (WriteOnly): The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when ``isolationMode`` is ``CONFIDENTIAL_SANDBOX``.
+* **IsolationMode**: string (Required): The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+  +  ``SHARED``: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+  +  ``ISOLATED_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+  +  ``CONFIDENTIAL_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
 
 ## Ulimit
 ### Properties

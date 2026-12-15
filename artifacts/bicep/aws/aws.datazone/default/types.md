@@ -345,6 +345,7 @@
 * **MemberIdentifier**: string (ReadOnly, Identifier)
 * **MemberIdentifierType**: string (ReadOnly, Identifier)
 * **ProjectIdentifier**: string (Required, Identifier)
+* **UserCreatedDesignationId**: string (WriteOnly)
 
 ## AWS.DataZone/ProjectProfileProperties
 ### Properties
@@ -560,6 +561,7 @@
 ### Properties
 * **Designation**: string (Required)
 * **Member**: [Member](#member) (Required)
+* **UserCreatedDesignationId**: string
 
 ## PropertyMap
 ### Properties

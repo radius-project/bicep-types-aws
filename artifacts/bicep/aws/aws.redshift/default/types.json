@@ -2480,6 +2480,80 @@
   },
   {
     "$type": "StringLiteralType",
+    "value": "AWS.Redshift/CustomDomainAssociationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/CustomDomainAssociationProperties",
+    "properties": {
+      "ClusterIdentifier": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The cluster the domain names, in lowercase."
+      },
+      "CustomDomainName": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The domain name, in lowercase. A CNAME record for it must point to the cluster's endpoint."
+      },
+      "CustomDomainCertificateArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The ARN of an ACM certificate for the domain."
+      },
+      "CustomDomainCertificateExpiryTime": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "When the certificate expires."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/CustomDomainAssociation",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/115"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Redshift/CustomDomainAssociation@default",
+    "body": {
+      "$ref": "#/116"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
     "value": "AWS.Redshift/DataShareAuthorizationProperties"
   },
   {
@@ -2543,7 +2617,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/115"
+          "$ref": "#/119"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2554,7 +2628,7 @@
     "$type": "ResourceType",
     "name": "AWS.Redshift/DataShareAuthorization@default",
     "body": {
-      "$ref": "#/116"
+      "$ref": "#/120"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2631,7 +2705,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/119"
+          "$ref": "#/123"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2642,7 +2716,7 @@
     "$type": "ResourceType",
     "name": "AWS.Redshift/DataShareConsumerAssociation@default",
     "body": {
-      "$ref": "#/120"
+      "$ref": "#/124"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2686,13 +2760,13 @@
     "properties": {
       "ServerlessIdentifier": {
         "type": {
-          "$ref": "#/122"
+          "$ref": "#/126"
         },
         "flags": 0
       },
       "ProvisionedIdentifier": {
         "type": {
-          "$ref": "#/123"
+          "$ref": "#/127"
         },
         "flags": 0
       }
@@ -2714,13 +2788,13 @@
     "properties": {
       "NamespaceIdentifier": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/128"
         },
         "flags": 17
       },
       "ConsumerIdentifiers": {
         "type": {
-          "$ref": "#/126"
+          "$ref": "#/130"
         },
         "flags": 17,
         "description": "The ID of the consumer account whose AWS Glue Data Catalog the namespace is registered to."
@@ -2747,7 +2821,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/127"
+          "$ref": "#/131"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2758,7 +2832,7 @@
     "$type": "ResourceType",
     "name": "AWS.Redshift/NamespaceRegistration@default",
     "body": {
-      "$ref": "#/128"
+      "$ref": "#/132"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2835,7 +2909,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/131"
+          "$ref": "#/135"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2846,7 +2920,394 @@
     "$type": "ResourceType",
     "name": "AWS.Redshift/PartnerIntegration@default",
     "body": {
-      "$ref": "#/132"
+      "$ref": "#/136"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The key name of the tag."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The value for the tag."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AuthorizedTokenIssuer",
+    "properties": {
+      "TrustedTokenIssuerArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "The ARN for the authorized token issuer for integrating Amazon Redshift with IDC Identity Center."
+      },
+      "AuthorizedAudiencesList": {
+        "type": {
+          "$ref": "#/147"
+        },
+        "flags": 0,
+        "description": "The list of audiences for the authorized token issuer."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "LakeFormationQuery",
+    "properties": {
+      "Authorization": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "Determines whether the query scope is enabled or disabled."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "LakeFormationScopeUnion",
+    "properties": {
+      "LakeFormationQuery": {
+        "type": {
+          "$ref": "#/140"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ReadWriteAccess",
+    "properties": {
+      "Authorization": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "Determines whether the read/write scope is enabled or disabled."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "S3AccessGrantsScopeUnion",
+    "properties": {
+      "ReadWriteAccess": {
+        "type": {
+          "$ref": "#/142"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Connect",
+    "properties": {
+      "Authorization": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "Determines whether the Amazon Redshift connect integration is enabled or disabled."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RedshiftScopeUnion",
+    "properties": {
+      "Connect": {
+        "type": {
+          "$ref": "#/144"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ServiceIntegrationsUnion",
+    "properties": {
+      "LakeFormation": {
+        "type": {
+          "$ref": "#/148"
+        },
+        "flags": 0,
+        "description": "A list of scopes set up for Lake Formation integration."
+      },
+      "S3AccessGrants": {
+        "type": {
+          "$ref": "#/149"
+        },
+        "flags": 0,
+        "description": "A list of scopes set up for S3 Access Grants integration."
+      },
+      "Redshift": {
+        "type": {
+          "$ref": "#/150"
+        },
+        "flags": 0,
+        "description": "A list of scopes set up for Amazon Redshift integration."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/141"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/143"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/145"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Redshift/RedshiftIdcApplicationProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/139"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/146"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/138"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/RedshiftIdcApplicationProperties",
+    "properties": {
+      "IdcInstanceArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The Amazon resource name (ARN) of the IAM Identity Center instance where Amazon Redshift creates a new managed application."
+      },
+      "RedshiftIdcApplicationName": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The name of the Redshift application in IAM Identity Center."
+      },
+      "RedshiftIdcApplicationArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 18,
+        "description": "The ARN for the Redshift application that integrates with IAM Identity Center."
+      },
+      "IdentityNamespace": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "The namespace for the Amazon Redshift IAM Identity Center application instance. It determines which managed application verifies the connection token. AWS has no call that removes it."
+      },
+      "IdcDisplayName": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The display name for the Amazon Redshift IAM Identity Center application instance. It appears in the console."
+      },
+      "IamRoleArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The IAM role ARN for the Amazon Redshift IAM Identity Center application instance. It has the required permissions to be assumed and invoke the IDC Identity Center API."
+      },
+      "IdcManagedApplicationArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The ARN for the Amazon Redshift IAM Identity Center application."
+      },
+      "IdcOnboardStatus": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The onboarding status for the Amazon Redshift IAM Identity Center application."
+      },
+      "AuthorizedTokenIssuerList": {
+        "type": {
+          "$ref": "#/152"
+        },
+        "flags": 0,
+        "description": "The token issuer list for the Amazon Redshift IAM Identity Center application instance."
+      },
+      "ServiceIntegrations": {
+        "type": {
+          "$ref": "#/153"
+        },
+        "flags": 4,
+        "description": "A collection of service integrations for the Redshift IAM Identity Center application. Each item sets one of LakeFormation, S3AccessGrants, and Redshift."
+      },
+      "ApplicationType": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "The type of application being created."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/154"
+        },
+        "flags": 0,
+        "description": "An array of key-value pairs to apply to this resource."
+      },
+      "SsoTagKeys": {
+        "type": {
+          "$ref": "#/155"
+        },
+        "flags": 4,
+        "description": "A list of tag keys that Redshift Identity Center applications copy to IAM Identity Center. AWS doesn't return them."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/RedshiftIdcApplication",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/156"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Redshift/RedshiftIdcApplication@default",
+    "body": {
+      "$ref": "#/157"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Redshift/SnapshotAuthorizationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/SnapshotAuthorizationProperties",
+    "properties": {
+      "SnapshotArn": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The ARN of the manual snapshot, such as arn:aws:redshift:us-west-2:123456789012:snapshot:analytics/nightly, in lowercase."
+      },
+      "AccountWithRestoreAccess": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "The AWS account ID that may restore the snapshot."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Redshift/SnapshotAuthorization",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/160"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Redshift/SnapshotAuthorization@default",
+    "body": {
+      "$ref": "#/161"
     },
     "readableScopes": 0,
     "writableScopes": 0

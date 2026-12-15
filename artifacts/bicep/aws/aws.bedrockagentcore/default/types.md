@@ -531,6 +531,7 @@
 * **WafConfiguration**: [WafConfiguration](#wafconfiguration)
 * **WebAclArn**: string (ReadOnly)
 * **WorkloadIdentityDetails**: [WorkloadIdentityDetails](#workloadidentitydetails) (ReadOnly)
+* **WorkloadIdentityTemplateArn**: string
 
 ## AWS.BedrockAgentCore/GatewayRateLimitProperties
 ### Properties

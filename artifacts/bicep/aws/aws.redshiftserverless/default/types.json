@@ -1668,6 +1668,230 @@
     "writableScopes": 0
   },
   {
+    "$type": "ObjectType",
+    "name": "Schedule",
+    "properties": {
+      "At": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The time in UTC to run the action once, such as 2027-03-04T17:27:00Z."
+      },
+      "Cron": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The cron expression of a recurring action, in UTC, such as 0 10 ? * MON *, the form AWS returns. The handler also takes it in parentheses or in cron(). Runs must be at least an hour apart."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "CreateSnapshot",
+    "properties": {
+      "NamespaceName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The namespace to take a snapshot of."
+      },
+      "SnapshotNamePrefix": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 5,
+        "description": "The start of each snapshot's name. AWS adds the date and time the snapshot was taken. AWS doesn't return it."
+      },
+      "RetentionPeriod": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "How many days AWS keeps each snapshot."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/87"
+        },
+        "flags": 0,
+        "description": "Tags for each snapshot."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TargetAction",
+    "properties": {
+      "CreateSnapshot": {
+        "type": {
+          "$ref": "#/84"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/86"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.RedshiftServerless/ScheduledActionProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/ScheduledActionProperties",
+    "properties": {
+      "ScheduledActionName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 16,
+        "description": "The name of the scheduled action, unique in the account and region."
+      },
+      "NamespaceName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The namespace the scheduled action belongs to."
+      },
+      "RoleArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The ARN of the IAM role the Amazon Redshift scheduler (scheduler.redshift.amazonaws.com) assumes to run the action."
+      },
+      "Schedule": {
+        "type": {
+          "$ref": "#/83"
+        },
+        "flags": 1
+      },
+      "TargetAction": {
+        "type": {
+          "$ref": "#/85"
+        },
+        "flags": 1
+      },
+      "Enabled": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "Whether the action runs. AWS uses false when it is left out."
+      },
+      "StartTime": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The time in UTC before which the action doesn't run. AWS has no call that removes it."
+      },
+      "EndTime": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The time in UTC after which the action doesn't run. AWS has no call that removes it."
+      },
+      "ScheduledActionDescription": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The description of the scheduled action."
+      },
+      "ScheduledActionUuid": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The UUID AWS gives the scheduled action."
+      },
+      "State": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "ACTIVE or DISABLED."
+      },
+      "NextInvocations": {
+        "type": {
+          "$ref": "#/89"
+        },
+        "flags": 2,
+        "description": "When the action runs next, in UTC."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.RedshiftServerless/ScheduledAction",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/90"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.RedshiftServerless/ScheduledAction@default",
+    "body": {
+      "$ref": "#/91"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
     "$type": "StringLiteralType",
     "value": "AWS.RedshiftServerless/UsageLimitProperties"
   },
@@ -1746,7 +1970,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/94"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1757,7 +1981,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/UsageLimit@default",
     "body": {
-      "$ref": "#/85"
+      "$ref": "#/95"
     },
     "readableScopes": 0,
     "writableScopes": 0

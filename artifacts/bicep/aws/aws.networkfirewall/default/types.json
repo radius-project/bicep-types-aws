@@ -230,6 +230,33 @@
   },
   {
     "$type": "ObjectType",
+    "name": "NatGatewayCreateMapping",
+    "properties": {
+      "AllocationIds": {
+        "type": {
+          "$ref": "#/23"
+        },
+        "flags": 1,
+        "description": "The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required."
+      },
+      "PrivateIps": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 0,
+        "description": "The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds."
+      },
+      "SubnetId": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 1,
+        "description": "The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "NatGatewayMapping",
     "properties": {
       "NatGatewayId": {
@@ -247,7 +274,7 @@
     "properties": {
       "ListenerProperties": {
         "type": {
-          "$ref": "#/22"
+          "$ref": "#/25"
         },
         "flags": 0
       }
@@ -302,7 +329,7 @@
     "properties": {
       "SubnetMappings": {
         "type": {
-          "$ref": "#/23"
+          "$ref": "#/26"
         },
         "flags": 0
       },
@@ -318,13 +345,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
       "$ref": "#/15"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/19"
+      "$ref": "#/20"
     }
   },
   {
@@ -361,7 +400,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/19"
+      "$ref": "#/17"
     }
   },
   {
@@ -371,24 +410,37 @@
     }
   },
   {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/21"
+    }
+  },
+  {
     "$type": "ObjectType",
     "name": "AWS.NetworkFirewall/FirewallProperties",
     "properties": {
       "AvailabilityZoneChangeProtection": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0
       },
       "AvailabilityZoneMappings": {
         "type": {
-          "$ref": "#/26"
+          "$ref": "#/29"
         },
         "flags": 0
       },
+      "DeleteAssociatedNatGateways": {
+        "type": {
+          "$ref": "#/28"
+        },
+        "flags": 4,
+        "description": "Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only."
+      },
       "DeleteProtection": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0
       },
@@ -400,14 +452,14 @@
       },
       "EnabledAnalysisTypes": {
         "type": {
-          "$ref": "#/27"
+          "$ref": "#/30"
         },
         "flags": 0,
         "description": "The types of analysis to enable for the firewall. Can be TLS_SNI, HTTP_HOST, or both."
       },
       "EndpointIds": {
         "type": {
-          "$ref": "#/28"
+          "$ref": "#/31"
         },
         "flags": 2
       },
@@ -437,23 +489,30 @@
       },
       "FirewallPolicyChangeProtection": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0
       },
+      "NatGatewayCreateMappings": {
+        "type": {
+          "$ref": "#/32"
+        },
+        "flags": 4,
+        "description": "NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it."
+      },
       "NatGatewayMappings": {
         "type": {
-          "$ref": "#/29"
+          "$ref": "#/33"
         },
         "flags": 0,
-        "description": "The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true."
+        "description": "Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails."
       },
       "NoSourcePreservation": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0,
-        "description": "Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall."
+        "description": "Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall."
       },
       "NumberOfAssociations": {
         "type": {
@@ -464,25 +523,25 @@
       },
       "ProxySettings": {
         "type": {
-          "$ref": "#/17"
+          "$ref": "#/18"
         },
         "flags": 0
       },
       "SubnetChangeProtection": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0
       },
       "SubnetMappings": {
         "type": {
-          "$ref": "#/30"
+          "$ref": "#/34"
         },
         "flags": 0
       },
       "Tags": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/35"
         },
         "flags": 0
       },
@@ -498,9 +557,16 @@
         },
         "flags": 0
       },
+      "TransparentFilteringNatScope": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall."
+      },
       "VpcEndpoint": {
         "type": {
-          "$ref": "#/21"
+          "$ref": "#/22"
         },
         "flags": 0
       },
@@ -532,7 +598,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/32"
+          "$ref": "#/36"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -543,7 +609,7 @@
     "$type": "ResourceType",
     "name": "AWS.NetworkFirewall/Firewall@default",
     "body": {
-      "$ref": "#/33"
+      "$ref": "#/37"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -554,7 +620,7 @@
     "properties": {
       "PublishMetricAction": {
         "type": {
-          "$ref": "#/43"
+          "$ref": "#/47"
         },
         "flags": 0
       }
@@ -578,7 +644,7 @@
     "properties": {
       "ActionDefinition": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/39"
         },
         "flags": 1
       },
@@ -608,61 +674,61 @@
     "properties": {
       "EnableTLSSessionHolding": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0
       },
       "PolicyVariables": {
         "type": {
-          "$ref": "#/55"
+          "$ref": "#/59"
         },
         "flags": 0
       },
       "Route53ResolvedIPValidation": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/49"
         },
         "flags": 0
       },
       "StatefulDefaultActions": {
         "type": {
-          "$ref": "#/56"
+          "$ref": "#/60"
         },
         "flags": 0
       },
       "StatefulEngineOptions": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/52"
         },
         "flags": 0
       },
       "StatefulRuleGroupReferences": {
         "type": {
-          "$ref": "#/57"
+          "$ref": "#/61"
         },
         "flags": 0
       },
       "StatelessCustomActions": {
         "type": {
-          "$ref": "#/58"
+          "$ref": "#/62"
         },
         "flags": 0
       },
       "StatelessDefaultActions": {
         "type": {
-          "$ref": "#/59"
+          "$ref": "#/63"
         },
         "flags": 1
       },
       "StatelessFragmentDefaultActions": {
         "type": {
-          "$ref": "#/60"
+          "$ref": "#/64"
         },
         "flags": 1
       },
       "StatelessRuleGroupReferences": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/65"
         },
         "flags": 0
       },
@@ -680,7 +746,7 @@
     "properties": {
       "Definition": {
         "type": {
-          "$ref": "#/62"
+          "$ref": "#/66"
         },
         "flags": 0
       }
@@ -702,7 +768,7 @@
     "properties": {
       "Dimensions": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/67"
         },
         "flags": 1
       }
@@ -725,7 +791,7 @@
       },
       "BypassDestinationValidationIPRanges": {
         "type": {
-          "$ref": "#/64"
+          "$ref": "#/68"
         },
         "flags": 0
       },
@@ -743,7 +809,7 @@
       },
       "SourceIPRanges": {
         "type": {
-          "$ref": "#/65"
+          "$ref": "#/69"
         },
         "flags": 0
       }
@@ -759,7 +825,7 @@
     "name": "RuleVariables",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/40"
+      "$ref": "#/44"
     }
   },
   {
@@ -768,7 +834,7 @@
     "properties": {
       "FlowTimeouts": {
         "type": {
-          "$ref": "#/66"
+          "$ref": "#/70"
         },
         "flags": 0
       },
@@ -804,13 +870,13 @@
     "properties": {
       "DeepThreatInspection": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0
       },
       "Override": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/53"
         },
         "flags": 0
       },
@@ -880,7 +946,7 @@
     "properties": {
       "RuleVariables": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/51"
         },
         "flags": 0
       }
@@ -895,19 +961,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/50"
+      "$ref": "#/54"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/37"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/3"
+      "$ref": "#/41"
     }
   },
   {
@@ -919,7 +979,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/51"
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/55"
     }
   },
   {
@@ -931,19 +997,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/38"
+      "$ref": "#/42"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/36"
+      "$ref": "#/40"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/36"
+      "$ref": "#/40"
     }
   },
   {
@@ -965,7 +1031,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/53"
+      "$ref": "#/57"
     }
   },
   {
@@ -980,7 +1046,7 @@
       },
       "FirewallPolicy": {
         "type": {
-          "$ref": "#/39"
+          "$ref": "#/43"
         },
         "flags": 1
       },
@@ -1004,7 +1070,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/68"
+          "$ref": "#/72"
         },
         "flags": 0
       }
@@ -1030,7 +1096,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/69"
+          "$ref": "#/73"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1041,7 +1107,7 @@
     "$type": "ResourceType",
     "name": "AWS.NetworkFirewall/FirewallPolicy@default",
     "body": {
-      "$ref": "#/70"
+      "$ref": "#/74"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1052,7 +1118,7 @@
     "properties": {
       "LogDestination": {
         "type": {
-          "$ref": "#/75"
+          "$ref": "#/79"
         },
         "flags": 1,
         "description": "A key-value pair to configure the logDestinations."
@@ -1077,7 +1143,7 @@
     "properties": {
       "LogDestinationConfigs": {
         "type": {
-          "$ref": "#/76"
+          "$ref": "#/80"
         },
         "flags": 1
       }
@@ -1099,7 +1165,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/72"
+      "$ref": "#/76"
     }
   },
   {
@@ -1112,7 +1178,7 @@
     "properties": {
       "EnableMonitoringDashboard": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/28"
         },
         "flags": 0
       },
@@ -1130,7 +1196,7 @@
       },
       "LoggingConfiguration": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/77"
         },
         "flags": 1
       }
@@ -1156,7 +1222,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/78"
+          "$ref": "#/82"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1167,7 +1233,7 @@
     "$type": "ResourceType",
     "name": "AWS.NetworkFirewall/LoggingConfiguration@default",
     "body": {
-      "$ref": "#/79"
+      "$ref": "#/83"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1178,7 +1244,7 @@
     "properties": {
       "PublishMetricAction": {
         "type": {
-          "$ref": "#/95"
+          "$ref": "#/101"
         },
         "flags": 0
       }
@@ -1198,11 +1264,28 @@
   },
   {
     "$type": "ObjectType",
+    "name": "ContextDefinition",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ContextSet",
+    "properties": {
+      "Definition": {
+        "type": {
+          "$ref": "#/123"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "CustomAction",
     "properties": {
       "ActionDefinition": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/85"
         },
         "flags": 1
       },
@@ -1279,7 +1362,7 @@
     "properties": {
       "Definition": {
         "type": {
-          "$ref": "#/117"
+          "$ref": "#/124"
         },
         "flags": 0
       }
@@ -1303,37 +1386,37 @@
     "properties": {
       "DestinationPorts": {
         "type": {
-          "$ref": "#/118"
+          "$ref": "#/125"
         },
         "flags": 0
       },
       "Destinations": {
         "type": {
-          "$ref": "#/119"
+          "$ref": "#/126"
         },
         "flags": 0
       },
       "Protocols": {
         "type": {
-          "$ref": "#/120"
+          "$ref": "#/127"
         },
         "flags": 0
       },
       "SourcePorts": {
         "type": {
-          "$ref": "#/121"
+          "$ref": "#/128"
         },
         "flags": 0
       },
       "Sources": {
         "type": {
-          "$ref": "#/122"
+          "$ref": "#/129"
         },
         "flags": 0
       },
       "TCPFlags": {
         "type": {
-          "$ref": "#/123"
+          "$ref": "#/130"
         },
         "flags": 0
       }
@@ -1373,7 +1456,7 @@
     "properties": {
       "Definition": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/131"
         },
         "flags": 0
       }
@@ -1390,7 +1473,7 @@
     "properties": {
       "Dimensions": {
         "type": {
-          "$ref": "#/125"
+          "$ref": "#/132"
         },
         "flags": 1
       }
@@ -1402,7 +1485,7 @@
     "properties": {
       "IPSetReferences": {
         "type": {
-          "$ref": "#/126"
+          "$ref": "#/133"
         },
         "flags": 0
       }
@@ -1419,13 +1502,13 @@
     "properties": {
       "Actions": {
         "type": {
-          "$ref": "#/127"
+          "$ref": "#/134"
         },
         "flags": 1
       },
       "MatchAttributes": {
         "type": {
-          "$ref": "#/89"
+          "$ref": "#/95"
         },
         "flags": 1
       }
@@ -1437,25 +1520,25 @@
     "properties": {
       "ReferenceSets": {
         "type": {
-          "$ref": "#/96"
+          "$ref": "#/102"
         },
         "flags": 0
       },
       "RuleVariables": {
         "type": {
-          "$ref": "#/102"
+          "$ref": "#/108"
         },
         "flags": 0
       },
       "RulesSource": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/109"
         },
         "flags": 1
       },
       "StatefulRuleOptions": {
         "type": {
-          "$ref": "#/108"
+          "$ref": "#/114"
         },
         "flags": 0
       }
@@ -1473,7 +1556,7 @@
       },
       "Settings": {
         "type": {
-          "$ref": "#/128"
+          "$ref": "#/135"
         },
         "flags": 0
       }
@@ -1488,15 +1571,21 @@
     "$type": "ObjectType",
     "name": "RuleVariables",
     "properties": {
+      "ContextSets": {
+        "type": {
+          "$ref": "#/136"
+        },
+        "flags": 0
+      },
       "IPSets": {
         "type": {
-          "$ref": "#/129"
+          "$ref": "#/137"
         },
         "flags": 0
       },
       "PortSets": {
         "type": {
-          "$ref": "#/130"
+          "$ref": "#/138"
         },
         "flags": 0
       }
@@ -1508,7 +1597,7 @@
     "properties": {
       "RulesSourceList": {
         "type": {
-          "$ref": "#/104"
+          "$ref": "#/110"
         },
         "flags": 0
       },
@@ -1520,13 +1609,13 @@
       },
       "StatefulRules": {
         "type": {
-          "$ref": "#/131"
+          "$ref": "#/139"
         },
         "flags": 0
       },
       "StatelessRulesAndCustomActions": {
         "type": {
-          "$ref": "#/110"
+          "$ref": "#/116"
         },
         "flags": 0
       }
@@ -1544,13 +1633,13 @@
       },
       "TargetTypes": {
         "type": {
-          "$ref": "#/132"
+          "$ref": "#/140"
         },
         "flags": 1
       },
       "Targets": {
         "type": {
-          "$ref": "#/133"
+          "$ref": "#/141"
         },
         "flags": 1
       }
@@ -1578,13 +1667,13 @@
       },
       "Header": {
         "type": {
-          "$ref": "#/86"
+          "$ref": "#/92"
         },
         "flags": 1
       },
       "RuleOptions": {
         "type": {
-          "$ref": "#/134"
+          "$ref": "#/142"
         },
         "flags": 1
       }
@@ -1614,7 +1703,7 @@
       },
       "RuleDefinition": {
         "type": {
-          "$ref": "#/98"
+          "$ref": "#/104"
         },
         "flags": 1
       }
@@ -1626,13 +1715,13 @@
     "properties": {
       "CustomActions": {
         "type": {
-          "$ref": "#/135"
+          "$ref": "#/143"
         },
         "flags": 0
       },
       "StatelessRules": {
         "type": {
-          "$ref": "#/136"
+          "$ref": "#/144"
         },
         "flags": 1
       }
@@ -1654,13 +1743,13 @@
     "properties": {
       "Flags": {
         "type": {
-          "$ref": "#/137"
+          "$ref": "#/145"
         },
         "flags": 1
       },
       "Masks": {
         "type": {
-          "$ref": "#/138"
+          "$ref": "#/146"
         },
         "flags": 0
       }
@@ -1703,13 +1792,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/91"
+      "$ref": "#/3"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/82"
+      "$ref": "#/97"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/86"
     }
   },
   {
@@ -1721,13 +1816,75 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/91"
+      "$ref": "#/97"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/82"
+      "$ref": "#/86"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/119"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/90"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuleGroup_IPSetReferences",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/94"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/3"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuleGroup_ContextSets",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/88"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuleGroup_IPSets",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/93"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "RuleGroup_PortSets",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/99"
     }
   },
   {
@@ -1745,79 +1902,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/84"
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "RuleGroup_IPSetReferences",
-    "properties": {},
-    "additionalProperties": {
-      "$ref": "#/88"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
       "$ref": "#/3"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/3"
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "RuleGroup_IPSets",
-    "properties": {},
-    "additionalProperties": {
-      "$ref": "#/87"
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "RuleGroup_PortSets",
-    "properties": {},
-    "additionalProperties": {
-      "$ref": "#/93"
+      "$ref": "#/106"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/107"
+      "$ref": "#/89"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/3"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/3"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/100"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/83"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/109"
+      "$ref": "#/115"
     }
   },
   {
@@ -1848,7 +1951,7 @@
     "properties": {
       "RuleOptions": {
         "type": {
-          "$ref": "#/140"
+          "$ref": "#/148"
         },
         "flags": 0
       }
@@ -1857,7 +1960,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/114"
+      "$ref": "#/120"
     }
   },
   {
@@ -1878,7 +1981,7 @@
       },
       "RuleGroup": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/105"
         },
         "flags": 0
       },
@@ -1902,13 +2005,13 @@
       },
       "SummaryConfiguration": {
         "type": {
-          "$ref": "#/141"
+          "$ref": "#/149"
         },
         "flags": 0
       },
       "Tags": {
         "type": {
-          "$ref": "#/142"
+          "$ref": "#/150"
         },
         "flags": 0
       },
@@ -1940,7 +2043,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/143"
+          "$ref": "#/151"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1951,7 +2054,7 @@
     "$type": "ResourceType",
     "name": "AWS.NetworkFirewall/RuleGroup@default",
     "body": {
-      "$ref": "#/144"
+      "$ref": "#/152"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2030,19 +2133,19 @@
       },
       "CheckCertificateRevocationStatus": {
         "type": {
-          "$ref": "#/158"
+          "$ref": "#/166"
         },
         "flags": 0
       },
       "Scopes": {
         "type": {
-          "$ref": "#/159"
+          "$ref": "#/167"
         },
         "flags": 0
       },
       "ServerCertificates": {
         "type": {
-          "$ref": "#/160"
+          "$ref": "#/168"
         },
         "flags": 0
       }
@@ -2052,33 +2155,40 @@
     "$type": "ObjectType",
     "name": "ServerCertificateScope",
     "properties": {
+      "DeploymentMode": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 0,
+        "description": "Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL)."
+      },
       "DestinationPorts": {
         "type": {
-          "$ref": "#/161"
+          "$ref": "#/169"
         },
         "flags": 0
       },
       "Destinations": {
         "type": {
-          "$ref": "#/162"
+          "$ref": "#/170"
         },
         "flags": 0
       },
       "Protocols": {
         "type": {
-          "$ref": "#/163"
+          "$ref": "#/171"
         },
         "flags": 0
       },
       "SourcePorts": {
         "type": {
-          "$ref": "#/164"
+          "$ref": "#/172"
         },
         "flags": 0
       },
       "Sources": {
         "type": {
-          "$ref": "#/165"
+          "$ref": "#/173"
         },
         "flags": 0
       }
@@ -2090,7 +2200,7 @@
     "properties": {
       "ServerCertificateConfigurations": {
         "type": {
-          "$ref": "#/166"
+          "$ref": "#/174"
         },
         "flags": 0
       }
@@ -2140,25 +2250,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
+      "$ref": "#/162"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/160"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/155"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
       "$ref": "#/154"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/152"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/147"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/146"
     }
   },
   {
@@ -2170,19 +2280,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/147"
+      "$ref": "#/155"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/146"
+      "$ref": "#/154"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/153"
+      "$ref": "#/161"
     }
   },
   {
@@ -2192,7 +2302,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/156"
+      "$ref": "#/164"
     }
   },
   {
@@ -2207,7 +2317,7 @@
       },
       "TLSInspectionConfiguration": {
         "type": {
-          "$ref": "#/155"
+          "$ref": "#/163"
         },
         "flags": 1
       },
@@ -2231,7 +2341,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/168"
+          "$ref": "#/176"
         },
         "flags": 0
       }
@@ -2257,7 +2367,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/169"
+          "$ref": "#/177"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2268,7 +2378,7 @@
     "$type": "ResourceType",
     "name": "AWS.NetworkFirewall/TLSInspectionConfiguration@default",
     "body": {
-      "$ref": "#/170"
+      "$ref": "#/178"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2343,7 +2453,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/177"
+      "$ref": "#/185"
     }
   },
   {
@@ -2370,13 +2480,13 @@
       },
       "SubnetMapping": {
         "type": {
-          "$ref": "#/176"
+          "$ref": "#/184"
         },
         "flags": 1
       },
       "Tags": {
         "type": {
-          "$ref": "#/180"
+          "$ref": "#/188"
         },
         "flags": 0
       },
@@ -2420,7 +2530,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/181"
+          "$ref": "#/189"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2431,7 +2541,7 @@
     "$type": "ResourceType",
     "name": "AWS.NetworkFirewall/VpcEndpointAssociation@default",
     "body": {
-      "$ref": "#/182"
+      "$ref": "#/190"
     },
     "readableScopes": 0,
     "writableScopes": 0

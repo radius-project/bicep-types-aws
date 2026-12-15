@@ -32,6 +32,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Redshift/ClusterSubnetGroupProperties](#awsredshiftclustersubnetgroupproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Redshift/CustomDomainAssociation@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Redshift/CustomDomainAssociationProperties](#awsredshiftcustomdomainassociationproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Redshift/DataShare@default
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
@@ -104,6 +112,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Redshift/PartnerIntegrationProperties](#awsredshiftpartnerintegrationproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Redshift/RedshiftIdcApplication@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Redshift/RedshiftIdcApplicationProperties](#awsredshiftredshiftidcapplicationproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Redshift/ScheduledAction@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -119,6 +135,14 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Redshift/SnapshotProperties](#awsredshiftsnapshotproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.Redshift/SnapshotAuthorization@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Redshift/SnapshotAuthorizationProperties](#awsredshiftsnapshotauthorizationproperties) (Required, Identifier): properties of the resource
 
 ## Resource AWS.Redshift/SnapshotCopyGrant@default
 * **Readable Scope(s)**: None
@@ -143,6 +167,11 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Redshift/UsageLimitProperties](#awsredshiftusagelimitproperties) (Required, Identifier): properties of the resource
+
+## AuthorizedTokenIssuer
+### Properties
+* **AuthorizedAudiencesList**: string[]: The list of audiences for the authorized token issuer.
+* **TrustedTokenIssuerArn**: string: The ARN for the authorized token issuer for integrating Amazon Redshift with IDC Identity Center.
 
 ## AWS.Redshift/AuthenticationProfileProperties
 ### Properties
@@ -236,6 +265,13 @@ The value must be either -1 or an integer between 1 and 3,653.
 * **Description**: string (Required): The description of the parameter group.
 * **SubnetIds**: string[] (Required): The list of VPC subnet IDs
 * **Tags**: [Tag](#tag)[]: The list of tags for the cluster parameter group.
+
+## AWS.Redshift/CustomDomainAssociationProperties
+### Properties
+* **ClusterIdentifier**: string (Required, Identifier): The cluster the domain names, in lowercase.
+* **CustomDomainCertificateArn**: string (Required): The ARN of an ACM certificate for the domain.
+* **CustomDomainCertificateExpiryTime**: string (ReadOnly): When the certificate expires.
+* **CustomDomainName**: string (Required, Identifier): The domain name, in lowercase. A CNAME record for it must point to the cluster's endpoint.
 
 ## AWS.Redshift/DataShareAuthorizationProperties
 ### Properties
@@ -332,6 +368,22 @@ The value must be either -1 or an integer between 1 and 3,653.
 * **Status**: string (ReadOnly): The status the partner reports: Active, Inactive, RuntimeFailure, or ConnectionFailure. AWS returns none until the partner reports one.
 * **StatusMessage**: string (ReadOnly): The message the partner reports with its status.
 
+## AWS.Redshift/RedshiftIdcApplicationProperties
+### Properties
+* **ApplicationType**: string: The type of application being created.
+* **AuthorizedTokenIssuerList**: [AuthorizedTokenIssuer](#authorizedtokenissuer)[]: The token issuer list for the Amazon Redshift IAM Identity Center application instance.
+* **IamRoleArn**: string (Required): The IAM role ARN for the Amazon Redshift IAM Identity Center application instance. It has the required permissions to be assumed and invoke the IDC Identity Center API.
+* **IdcDisplayName**: string (Required): The display name for the Amazon Redshift IAM Identity Center application instance. It appears in the console.
+* **IdcInstanceArn**: string (Required): The Amazon resource name (ARN) of the IAM Identity Center instance where Amazon Redshift creates a new managed application.
+* **IdcManagedApplicationArn**: string (ReadOnly): The ARN for the Amazon Redshift IAM Identity Center application.
+* **IdcOnboardStatus**: string (ReadOnly): The onboarding status for the Amazon Redshift IAM Identity Center application.
+* **IdentityNamespace**: string: The namespace for the Amazon Redshift IAM Identity Center application instance. It determines which managed application verifies the connection token. AWS has no call that removes it.
+* **RedshiftIdcApplicationArn**: string (ReadOnly, Identifier): The ARN for the Redshift application that integrates with IAM Identity Center.
+* **RedshiftIdcApplicationName**: string (Required): The name of the Redshift application in IAM Identity Center.
+* **ServiceIntegrations**: [ServiceIntegrationsUnion](#serviceintegrationsunion)[] (WriteOnly): A collection of service integrations for the Redshift IAM Identity Center application. Each item sets one of LakeFormation, S3AccessGrants, and Redshift.
+* **SsoTagKeys**: string[] (WriteOnly): A list of tag keys that Redshift Identity Center applications copy to IAM Identity Center. AWS doesn't return them.
+* **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
+
 ## AWS.Redshift/ScheduledActionProperties
 ### Properties
 * **Enable**: bool: If true, the schedule is enabled. If false, the scheduled action does not trigger.
@@ -344,6 +396,11 @@ The value must be either -1 or an integer between 1 and 3,653.
 * **StartTime**: string: The start time in UTC of the scheduled action. Before this time, the scheduled action does not trigger.
 * **State**: string (ReadOnly): The state of the scheduled action.
 * **TargetAction**: [ScheduledActionType](#scheduledactiontype): A JSON format string of the Amazon Redshift API operation with input parameters.
+
+## AWS.Redshift/SnapshotAuthorizationProperties
+### Properties
+* **AccountWithRestoreAccess**: string (Required, Identifier): The AWS account ID that may restore the snapshot.
+* **SnapshotArn**: string (Required, Identifier): The ARN of the manual snapshot, such as arn:aws:redshift:us-west-2:123456789012:snapshot:analytics/nightly, in lowercase.
 
 ## AWS.Redshift/SnapshotCopyGrantProperties
 ### Properties
@@ -405,6 +462,10 @@ The value must be either -1 or an integer between 1 and 3,653.
 ### Additional Properties
 * **Additional Properties Type**: any
 
+## Connect
+### Properties
+* **Authorization**: string (Required): Determines whether the Amazon Redshift connect integration is enabled or disabled.
+
 ## DataShareAssociation
 ### Properties
 * **ConsumerIdentifier**: string: The name of the consumer accounts that have an association with a producer datashare.
@@ -427,6 +488,14 @@ The value must be either -1 or an integer between 1 and 3,653.
 * **NetworkInterfaces**: [NetworkInterface](#networkinterface)[]: One or more network interfaces of the endpoint. Also known as an interface endpoint.
 * **VpcEndpointId**: string (ReadOnly): The connection endpoint ID for connecting an Amazon Redshift cluster through the proxy.
 * **VpcId**: string (ReadOnly): The VPC identifier that the endpoint is associated.
+
+## LakeFormationQuery
+### Properties
+* **Authorization**: string (Required): Determines whether the query scope is enabled or disabled.
+
+## LakeFormationScopeUnion
+### Properties
+* **LakeFormationQuery**: [LakeFormationQuery](#lakeformationquery)
 
 ## LoggingProperties
 ### Properties
@@ -460,6 +529,14 @@ The value must be either -1 or an integer between 1 and 3,653.
 ### Properties
 * **ClusterIdentifier**: string (Required): The cluster identifier, in lowercase.
 
+## ReadWriteAccess
+### Properties
+* **Authorization**: string (Required): Determines whether the read/write scope is enabled or disabled.
+
+## RedshiftScopeUnion
+### Properties
+* **Connect**: [Connect](#connect)
+
 ## ResizeClusterMessage
 ### Properties
 * **Classic**: bool
@@ -472,6 +549,10 @@ The value must be either -1 or an integer between 1 and 3,653.
 ### Properties
 * **ClusterIdentifier**: string (Required)
 
+## S3AccessGrantsScopeUnion
+### Properties
+* **ReadWriteAccess**: [ReadWriteAccess](#readwriteaccess)
+
 ## ScheduledActionType
 ### Properties
 * **PauseCluster**: [PauseClusterMessage](#pauseclustermessage)
@@ -482,6 +563,12 @@ The value must be either -1 or an integer between 1 and 3,653.
 ### Properties
 * **NamespaceIdentifier**: string (Required, Identifier): The name of the serverless namespace. It must be the namespace of the workgroup.
 * **WorkgroupIdentifier**: string (Required): The name of a workgroup of the namespace.
+
+## ServiceIntegrationsUnion
+### Properties
+* **LakeFormation**: [LakeFormationScopeUnion](#lakeformationscopeunion)[]: A list of scopes set up for Lake Formation integration.
+* **Redshift**: [RedshiftScopeUnion](#redshiftscopeunion)[]: A list of scopes set up for Amazon Redshift integration.
+* **S3AccessGrants**: [S3AccessGrantsScopeUnion](#s3accessgrantsscopeunion)[]: A list of scopes set up for S3 Access Grants integration.
 
 ## Tag
 ### Properties
@@ -507,6 +594,11 @@ The value must be either -1 or an integer between 1 and 3,653.
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
 * **Value**: string: The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
+
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag.
+* **Value**: string (Required): The value for the tag.
 
 ## Tag
 ### Properties

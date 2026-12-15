@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-PCS-Cluster",
   "type": "AWS::PCS::Cluster",
-  "time": "2026-10-19T22:20:16.709Z",
+  "time": "2026-12-15T06:26:55.758Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -123,6 +123,64 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "JobSubmitPlugin": {
+        "additionalProperties": false,
+        "description": "A job submit plugin attached to the cluster. The Slurm controller runs the plugin script each time a job is submitted, and the script can accept, modify, or reject the job.",
+        "properties": {
+          "Name": {
+            "description": "The name of the plugin. The name must be unique within the cluster, and is also the script's filename on the controller.",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "ScriptSource": {
+            "$ref": "#/definitions/JobSubmitScriptSource"
+          },
+          "Type": {
+            "description": "The runtime that runs the plugin script. The only supported value is `STARLARK`.",
+            "enum": [
+              "STARLARK"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "Name",
+          "Type",
+          "ScriptSource"
+        ],
+        "type": "object"
+      },
+      "JobSubmitScriptSource": {
+        "additionalProperties": false,
+        "description": "The source location and integrity information for the plugin script.",
+        "properties": {
+          "Checksum": {
+            "description": "The SHA-256 checksum of the plugin script, as a 64-character hexadecimal string.",
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[a-fA-F0-9]{64}$",
+            "type": "string"
+          },
+          "S3VersionId": {
+            "description": "The version ID of the Amazon S3 object that contains the plugin script.",
+            "maxLength": 1024,
+            "type": "string"
+          },
+          "ScriptLocation": {
+            "description": "The Amazon S3 URI of the plugin script, in the form `s3://bucket/key`. The identity that calls AWS PCS must be able to read this object.",
+            "maxLength": 1024,
+            "minLength": 1,
+            "pattern": "^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/.+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ScriptLocation"
+        ],
         "type": "object"
       },
       "JwtAuth": {
@@ -257,7 +315,9 @@
           "pcs:CreateCluster",
           "pcs:GetCluster",
           "pcs:ListTagsForResource",
-          "pcs:TagResource"
+          "pcs:TagResource",
+          "s3:GetObject",
+          "s3:GetObjectVersion"
         ],
         "timeoutInMinutes": 130
       },
@@ -285,7 +345,9 @@
           "pcs:UpdateCluster",
           "pcs:ListTagsForResource",
           "pcs:TagResource",
-          "pcs:UntagResource"
+          "pcs:UntagResource",
+          "s3:GetObject",
+          "s3:GetObjectVersion"
         ],
         "timeoutInMinutes": 130
       }
@@ -402,6 +464,15 @@
             "items": {
               "$ref": "#/definitions/CgroupCustomSetting"
             },
+            "type": "array"
+          },
+          "JobSubmitPlugins": {
+            "description": "Job submit plugins that run at job-submission time.",
+            "insertionOrder": true,
+            "items": {
+              "$ref": "#/definitions/JobSubmitPlugin"
+            },
+            "maxItems": 1,
             "type": "array"
           },
           "JwtAuth": {

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Connect-Rule",
   "type": "AWS::Connect::Rule",
-  "time": "2026-11-19T21:27:03.701Z",
+  "time": "2026-12-10T23:10:28.294Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -278,7 +278,7 @@
         "description": "",
         "properties": {
           "UserArns": {
-            "description": "The list of recipients by user arns.",
+            "description": "",
             "insertionOrder": false,
             "items": {
               "$ref": "#/definitions/UserArn"
@@ -290,7 +290,7 @@
           },
           "UserTags": {
             "additionalProperties": false,
-            "description": "The collection of recipients who are identified by user tags",
+            "description": "",
             "patternProperties": {
               "^.{1,128}$": {
                 "type": "string"
@@ -308,40 +308,51 @@
       },
       "NotificationContent": {
         "additionalProperties": false,
-        "description": "",
+        "description": "A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.",
         "properties": {
           "DeDE": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "EnUS": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "EsES": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "FrFR": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "IdID": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "ItIT": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "JaJP": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "KoKR": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "PtBR": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "ZhCN": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           },
           "ZhTW": {
-            "$ref": "#/definitions/LocalizedString"
+            "$ref": "#/definitions/LocalizedString",
+            "description": ""
           }
         },
         "type": "object"
@@ -376,32 +387,32 @@
       },
       "PreEvaluationFilter": {
         "additionalProperties": false,
-        "description": "",
+        "description": "A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.",
         "properties": {
           "FilterKey": {
-            "description": "The key of the filter.",
+            "description": "The key of the attribute to filter on. For tag filters, this is the tag key.",
             "type": "string"
           },
           "FilterType": {
-            "description": "The type of the filter.",
+            "description": "The type of filter to apply. Valid values: ``TAG``.",
             "enum": [
               "TAG"
             ],
             "type": "string"
           },
           "FilterValue": {
-            "description": "The value of the filter.",
+            "description": "The value to match against. For tag filters, this is the tag value.",
             "type": "string"
           },
           "Operator": {
-            "description": "The comparison operator for the filter.",
+            "description": "The comparison operator for the filter condition. Valid values: ``EQUALS``.",
             "enum": [
               "EQUALS"
             ],
             "type": "string"
           },
           "ResourceType": {
-            "description": "The type of resource the filter applies to.",
+            "description": "The type of resource to filter on. Valid values:\n  +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.\n  +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.",
             "enum": [
               "CONTACT",
               "CONTACT_EVALUATION"
@@ -420,10 +431,10 @@
       },
       "PreEvaluationFilters": {
         "additionalProperties": false,
-        "description": "",
+        "description": "The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.",
         "properties": {
           "AndConditions": {
-            "description": "A list of filter conditions that are combined with AND logic.",
+            "description": "A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.",
             "insertionOrder": true,
             "items": {
               "$ref": "#/definitions/PreEvaluationFilter"
@@ -503,13 +514,15 @@
         "description": "",
         "properties": {
           "Content": {
-            "$ref": "#/definitions/NotificationContent"
+            "$ref": "#/definitions/NotificationContent",
+            "description": ""
           },
           "Exclusion": {
-            "$ref": "#/definitions/InAppNotificationRecipientType"
+            "$ref": "#/definitions/InAppNotificationRecipientType",
+            "description": ""
           },
           "Priority": {
-            "description": "The priority of the notification.",
+            "description": "",
             "enum": [
               "HIGH",
               "LOW"
@@ -517,7 +530,8 @@
             "type": "string"
           },
           "Recipient": {
-            "$ref": "#/definitions/InAppNotificationRecipientType"
+            "$ref": "#/definitions/InAppNotificationRecipientType",
+            "description": ""
           }
         },
         "required": [
@@ -808,7 +822,7 @@
       },
       "PreEvaluationFilters": {
         "$ref": "#/definitions/PreEvaluationFilters",
-        "description": ""
+        "description": "The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules."
       },
       "PublishStatus": {
         "description": "The publish status of the rule.\n *Allowed values*: ``DRAFT`` | ``PUBLISHED``",

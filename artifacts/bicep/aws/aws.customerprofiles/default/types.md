@@ -48,6 +48,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.CustomerProfiles/IntegrationProperties](#awscustomerprofilesintegrationproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.CustomerProfiles/IntentDefinition@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.CustomerProfiles/IntentDefinitionProperties](#awscustomerprofilesintentdefinitionproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.CustomerProfiles/ObjectType@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -190,6 +198,16 @@
 * **Scope**: string: Scope of the integration, such as 'PROFILE' or 'DOMAIN'
 * **Tags**: [Tag](#tag)[]: The tags (keys and values) associated with the integration
 * **Uri**: string (Identifier): The URI of the S3 bucket or any other type of data source.
+
+## AWS.CustomerProfiles/IntentDefinitionProperties
+### Properties
+* **CreatedAt**: string (ReadOnly): The timestamp of when the intent definition was created.
+* **DomainName**: string (Required, Identifier)
+* **IntentDefinitionArn**: string (ReadOnly): The Amazon Resource Name (ARN) of the intent definition.
+* **IntentDomain**: string (Required, Identifier)
+* **Intents**: [IntentConfig](#intentconfig)[] (Required): The list of intent type configurations for this intent domain.
+* **LastUpdatedAt**: string (ReadOnly): The timestamp of when the intent definition was last updated.
+* **Tags**: [Tag](#tag)[]: The tags used to organize, track, or control access for this resource.
 
 ## AWS.CustomerProfiles/ObjectTypeProperties
 ### Properties
@@ -398,6 +416,13 @@
 * **IntentDomain**: string (Required): The domain of the intent.
 * **Type**: string (Required): The type of the intent.
 
+## IntentConfig
+### Properties
+* **LastSearchIntentConfig**: [IntentTypeConfig](#intenttypeconfig)
+* **PriceSensitivityConfig**: [IntentTypeConfig](#intenttypeconfig)
+* **UpgradeUpsellPropensityConfig**: [IntentTypeConfig](#intenttypeconfig)
+* **WebSessionSummaryConfig**: [IntentTypeConfig](#intenttypeconfig)
+
 ## IntentFilterCondition
 ### Properties
 * **ComparisonOperator**: string (Required): The operator used to compare the predicted intent against a list of values.
@@ -413,6 +438,10 @@
 ### Properties
 * **Conditions**: [IntentFilterCondition](#intentfiltercondition)[] (Required)
 * **LogicalOperator**: string (Required)
+
+## IntentTypeConfig
+### Properties
+* **Enabled**: bool (Required): Whether this intent type is enabled.
 
 ## JobSchedule
 ### Properties
@@ -629,6 +658,11 @@
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 * **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+
+## Tag
+### Properties
+* **Key**: string (Required)
+* **Value**: string (Required)
 
 ## Tag
 ### Properties

@@ -194,6 +194,9 @@
 ### Properties
 * **Arn**: string (ReadOnly, Identifier): Amazon Resource Name (ARN) of the OIDC provider
 * **ClientIdList**: string[]
+* **ContextProvider**: [ContextProvider](#contextprovider): The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+* **IdentityCenterInstanceArn**: string: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+* **IdentityStoreArn**: string (ReadOnly): The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
 * **Tags**: [Tag](#tag)[]
 * **ThumbprintList**: string[]
 * **Url**: string
@@ -220,6 +223,7 @@
  For more information about ARNs, see [Amazon Resource Names (ARNs) and Service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the *General Reference*.
 * **MaxSessionDuration**: int: The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.
  Anyone who assumes the role from the CLI or API can use the ``DurationSeconds`` API parameter or the ``duration-seconds``CLI parameter to request a longer session. The ``MaxSessionDuration`` setting determines the maximum duration that can be requested using the ``DurationSeconds`` parameter. If users don't specify a value for the ``DurationSeconds`` parameter, their security credentials are valid for one hour by default. This applies when you use the ``AssumeRole*`` API operations or the ``assume-role*``CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the *IAM User Guide*.
+* **MaxSigninSessionDuration**: int
 * **Path**: string: The path to the role. For more information about paths, see [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.
  This parameter is optional. If it is not included, it defaults to a slash (/).
  This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex)) a string of characters consisting of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (``\u0021``) through the DEL character (``\u007F``), including most punctuation characters, digits, and upper and lowercased letters.
@@ -243,6 +247,9 @@
 * **AddPrivateKey**: string (WriteOnly): The private key from your external identity provider
 * **Arn**: string (ReadOnly, Identifier): Amazon Resource Name (ARN) of the SAML provider
 * **AssertionEncryptionMode**: string: The encryption setting for the SAML provider
+* **ContextProvider**: [ContextProvider](#contextprovider): The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+* **IdentityCenterInstanceArn**: string: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+* **IdentityStoreArn**: string (ReadOnly): The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
 * **Name**: string
 * **PrivateKeyList**: [SAMLPrivateKey](#samlprivatekey)[]
 * **RemovePrivateKey**: string (WriteOnly): The Key ID of the private key to remove
@@ -320,6 +327,30 @@
 * **Users**: string[] (Required)
 * **VirtualMfaDeviceName**: string
 
+## ContextProvider
+### Properties
+* **KeyDefinitionList**: [ContextProviderKeyDefinition](#contextproviderkeydefinition)[]: The list of key definitions that map source keys from the identity provider to target context keys.
+* **SubjectSourceKey**: string (Required): The source key from the identity provider token used to derive the subject.
+* **SubjectTypeSourceKey**: string: The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+* **SubjectTypeValue**: string: The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+
+## ContextProvider
+### Properties
+* **KeyDefinitionList**: [ContextProviderKeyDefinition](#contextproviderkeydefinition)[]: A list of source-to-target key mappings, up to 10. Order is not significant.
+* **SubjectSourceKey**: string (Required): The source key from the identity provider assertion used to derive the subject.
+* **SubjectTypeSourceKey**: string: The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+* **SubjectTypeValue**: string: The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+
+## ContextProviderKeyDefinition
+### Properties
+* **SourceKey**: string (Required): The key in the identity provider token.
+* **TargetKey**: string: The target context key the source key maps to.
+
+## ContextProviderKeyDefinition
+### Properties
+* **SourceKey**: string (Required): The source key in the identity provider assertion.
+* **TargetKey**: string: The target key to map the source key to.
+
 ## GroupPolicy_PolicyDocument
 ### Properties
 ### Additional Properties
@@ -327,6 +358,7 @@
 
 ## LoginProfile
 ### Properties
+* **MaxSigninSessionDuration**: int
 * **Password**: string (Required, WriteOnly): The user's password.
 * **PasswordResetRequired**: bool: Specifies whether the user is required to set a new password on next sign-in.
 

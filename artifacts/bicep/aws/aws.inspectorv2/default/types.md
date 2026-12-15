@@ -123,6 +123,15 @@
 * **AccountIds**: string[] (Required)
 * **TargetResourceTags**: [CisScanConfiguration_TargetResourceTags](#cisscanconfigurationtargetresourcetags) (Required)
 
+## CodeSecurityIntegrationVpcConfiguration
+### Properties
+* **codeConnectionsHostArn**: string
+* **securityGroups**: string[]
+* **subnetIds**: string[]
+* **tlsCertificate**: string
+* **vpcEndpointId**: string (Required)
+* **vpcId**: string (Required)
+
 ## CodeSecurityScanConfiguration
 ### Properties
 * **continuousIntegrationScanConfiguration**: [ContinuousIntegrationScanConfiguration](#continuousintegrationscanconfiguration)
@@ -141,12 +150,19 @@
 
 ## CreateDetails
 ### Properties
-* **gitlabSelfManaged**: [CreateGitLabSelfManagedIntegrationDetail](#creategitlabselfmanagedintegrationdetail) (Required)
+* **githubEnterprise**: [CreateGitHubEnterpriseIntegrationDetail](#creategithubenterpriseintegrationdetail)
+* **gitlabSelfManaged**: [CreateGitLabSelfManagedIntegrationDetail](#creategitlabselfmanagedintegrationdetail)
+
+## CreateGitHubEnterpriseIntegrationDetail
+### Properties
+* **instanceUrl**: string (Required)
+* **vpcConfiguration**: [CodeSecurityIntegrationVpcConfiguration](#codesecurityintegrationvpcconfiguration)
 
 ## CreateGitLabSelfManagedIntegrationDetail
 ### Properties
 * **accessToken**: string (Required)
 * **instanceUrl**: string (Required)
+* **vpcConfiguration**: [CodeSecurityIntegrationVpcConfiguration](#codesecurityintegrationvpcconfiguration)
 
 ## DailySchedule
 ### Properties
@@ -221,6 +237,10 @@
 * **ServerlessScanning**: [ScopeConfiguration](#scopeconfiguration)
 * **VmScanning**: [ScopeConfiguration](#scopeconfiguration)
 
+## GitHubEnterpriseServerAppRegistrationDetail
+### Properties
+* **manifestCode**: string (Required)
+
 ## MapFilter
 ### Properties
 * **Comparison**: string (Required)
@@ -248,7 +268,10 @@
 * **Epoch**: [NumberFilter](#numberfilter)
 * **FilePath**: [StringFilter](#stringfilter)
 * **Name**: [StringFilter](#stringfilter)
+* **PurlQualifier**: [PurlQualifierFilter](#purlqualifierfilter)
 * **Release**: [StringFilter](#stringfilter)
+* **RuntimeReachability**: [RuntimeReachabilityFilter](#runtimereachabilityfilter)
+* **RuntimeReachabilityReason**: [RuntimeReachabilityReasonFilter](#runtimereachabilityreasonfilter)
 * **SourceLambdaLayerArn**: [StringFilter](#stringfilter)
 * **SourceLayerHash**: [StringFilter](#stringfilter)
 * **Version**: [StringFilter](#stringfilter)
@@ -267,6 +290,22 @@
 ### Properties
 * **Azure**: [AzureProviderConfiguration](#azureproviderconfiguration)
 * **Gcp**: [GcpProviderConfiguration](#gcpproviderconfiguration)
+
+## PurlQualifierFilter
+### Properties
+* **Comparison**: string (Required)
+* **Key**: string (Required)
+* **Value**: string
+
+## RuntimeReachabilityFilter
+### Properties
+* **Comparison**: string (Required)
+* **Value**: string (Required)
+
+## RuntimeReachabilityReasonFilter
+### Properties
+* **Comparison**: string (Required)
+* **Value**: string (Required)
 
 ## Schedule
 ### Properties
@@ -349,16 +388,30 @@
 ## UpdateDetails
 ### Properties
 * **github**: [UpdateGitHubIntegrationDetail](#updategithubintegrationdetail)
+* **githubEnterpriseServer**: [UpdateGitHubEnterpriseServerIntegrationDetail](#updategithubenterpriseserverintegrationdetail)
 * **gitlabSelfManaged**: [UpdateGitLabSelfManagedIntegrationDetail](#updategitlabselfmanagedintegrationdetail)
+
+## UpdateGitHubEnterpriseServerAppInstallationDetail
+### Properties
+* **code**: string (Required)
+* **installationId**: string (Required)
+* **stateToken**: string
+
+## UpdateGitHubEnterpriseServerIntegrationDetail
+### Properties
+* **appInstallation**: [UpdateGitHubEnterpriseServerAppInstallationDetail](#updategithubenterpriseserverappinstallationdetail)
+* **appRegistration**: [GitHubEnterpriseServerAppRegistrationDetail](#githubenterpriseserverappregistrationdetail)
 
 ## UpdateGitHubIntegrationDetail
 ### Properties
 * **code**: string (Required)
 * **installationId**: string (Required)
+* **stateToken**: string
 
 ## UpdateGitLabSelfManagedIntegrationDetail
 ### Properties
 * **authCode**: string (Required)
+* **stateToken**: string
 
 ## WeeklySchedule
 ### Properties

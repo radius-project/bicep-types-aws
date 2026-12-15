@@ -4735,6 +4735,40 @@
   },
   {
     "$type": "ObjectType",
+    "name": "IntegrationStatistics",
+    "properties": {
+      "ReplicationLagMilliseconds": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The replication lag of the integration, in milliseconds."
+      },
+      "TablesDropped": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The number of tables that have been dropped from replication."
+      },
+      "TablesErrored": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The number of tables that are in an error state."
+      },
+      "TablesReplicating": {
+        "type": {
+          "$ref": "#/3"
+        },
+        "flags": 2,
+        "description": "The number of tables that are replicating."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "Tag",
     "properties": {
       "Key": {
@@ -4761,7 +4795,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/168"
+      "$ref": "#/169"
     }
   },
   {
@@ -4771,7 +4805,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/168"
+      "$ref": "#/169"
     }
   },
   {
@@ -4798,6 +4832,13 @@
         },
         "flags": 0,
         "description": "Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse."
+      },
+      "DataRules": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": ""
       },
       "Description": {
         "type": {
@@ -4834,12 +4875,19 @@
         "flags": 1,
         "description": "The Amazon Resource Name (ARN) of the database to use as the source for replication."
       },
+      "Statistics": {
+        "type": {
+          "$ref": "#/168"
+        },
+        "flags": 2,
+        "description": ""
+      },
       "Tags": {
         "type": {
-          "$ref": "#/172"
+          "$ref": "#/173"
         },
         "flags": 0,
-        "description": "A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*."
+        "description": "An optional array of key-value pairs to apply to this integration."
       },
       "TargetArn": {
         "type": {
@@ -4870,7 +4918,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/173"
+          "$ref": "#/174"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4881,7 +4929,7 @@
     "$type": "ResourceType",
     "name": "AWS.RDS/Integration@default",
     "body": {
-      "$ref": "#/174"
+      "$ref": "#/175"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4892,7 +4940,7 @@
     "properties": {
       "DBSecurityGroupMemberships": {
         "type": {
-          "$ref": "#/179"
+          "$ref": "#/180"
         },
         "flags": 0,
         "description": "A list of DB security groups used for this option."
@@ -4906,7 +4954,7 @@
       },
       "OptionSettings": {
         "type": {
-          "$ref": "#/180"
+          "$ref": "#/181"
         },
         "flags": 0,
         "description": "The option settings to include in an option group."
@@ -4927,7 +4975,7 @@
       },
       "VpcSecurityGroupMemberships": {
         "type": {
-          "$ref": "#/181"
+          "$ref": "#/182"
         },
         "flags": 0,
         "description": "A list of VPC security group names used for this option."
@@ -4983,7 +5031,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/177"
+      "$ref": "#/178"
     }
   },
   {
@@ -4999,13 +5047,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/176"
+      "$ref": "#/177"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/178"
+      "$ref": "#/179"
     }
   },
   {
@@ -5028,7 +5076,7 @@
       },
       "OptionConfigurations": {
         "type": {
-          "$ref": "#/183"
+          "$ref": "#/184"
         },
         "flags": 0,
         "description": "A list of all available options for an option group."
@@ -5049,7 +5097,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/184"
+          "$ref": "#/185"
         },
         "flags": 0,
         "description": "Tags to assign to the option group."
@@ -5076,7 +5124,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/185"
+          "$ref": "#/186"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -5087,7 +5135,7 @@
     "$type": "ResourceType",
     "name": "AWS.RDS/OptionGroup@default",
     "body": {
-      "$ref": "#/186"
+      "$ref": "#/187"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -5139,13 +5187,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/188"
+      "$ref": "#/189"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/189"
+      "$ref": "#/190"
     }
   },
   {
@@ -5210,7 +5258,7 @@
       },
       "RecurringCharges": {
         "type": {
-          "$ref": "#/191"
+          "$ref": "#/192"
         },
         "flags": 2,
         "description": "The recurring price charged to run this reserved DB instance."
@@ -5252,7 +5300,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/192"
+          "$ref": "#/193"
         },
         "flags": 2,
         "description": "A list of tags."
@@ -5286,7 +5334,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/193"
+          "$ref": "#/194"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -5297,7 +5345,7 @@
     "$type": "ResourceType",
     "name": "AWS.RDS/ReservedDBInstance@default",
     "body": {
-      "$ref": "#/194"
+      "$ref": "#/195"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -5360,7 +5408,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/197"
+          "$ref": "#/198"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -5371,7 +5419,7 @@
     "$type": "ResourceType",
     "name": "AWS.RDS/DBClusterActivityStream@default",
     "body": {
-      "$ref": "#/198"
+      "$ref": "#/199"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -5427,7 +5475,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/201"
+          "$ref": "#/202"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -5438,7 +5486,7 @@
     "$type": "ResourceType",
     "name": "AWS.RDS/DBInstanceState@default",
     "body": {
-      "$ref": "#/202"
+      "$ref": "#/203"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -5495,7 +5543,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/204"
+      "$ref": "#/205"
     }
   },
   {
@@ -5560,7 +5608,7 @@
       },
       "MasterUserSecret": {
         "type": {
-          "$ref": "#/205"
+          "$ref": "#/206"
         },
         "flags": 2,
         "description": "The secret RDS manages in AWS Secrets Manager for the master user password."
@@ -5588,7 +5636,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/207"
+          "$ref": "#/208"
         },
         "flags": 0,
         "description": "The tags of the tenant database. An RDS resource has at most 50 tags."
@@ -5615,7 +5663,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/208"
+          "$ref": "#/209"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -5626,7 +5674,7 @@
     "$type": "ResourceType",
     "name": "AWS.RDS/TenantDatabase@default",
     "body": {
-      "$ref": "#/209"
+      "$ref": "#/210"
     },
     "readableScopes": 0,
     "writableScopes": 0

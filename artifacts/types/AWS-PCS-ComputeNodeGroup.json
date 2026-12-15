@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-PCS-ComputeNodeGroup",
   "type": "AWS::PCS::ComputeNodeGroup",
-  "time": "2026-11-20T13:17:26.463Z",
+  "time": "2026-12-09T02:25:37.867Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -10,6 +10,49 @@
       "/properties/InstanceConfigs"
     ],
     "definitions": {
+      "DeepHealthCheckOnStart": {
+        "additionalProperties": false,
+        "description": "The deep health check that runs when an instance starts.",
+        "properties": {
+          "Profile": {
+            "description": "The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).",
+            "enum": [
+              "NONE",
+              "QUICK",
+              "MEDIUM",
+              "LONG"
+            ],
+            "type": "string"
+          },
+          "RepairAction": {
+            "description": "The action AWS PCS takes on an instance that fails the deep health check.",
+            "enum": [
+              "AUTO",
+              "REPLACE",
+              "ISOLATE",
+              "NONE"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "Profile"
+        ],
+        "type": "object"
+      },
+      "DeepHealthChecks": {
+        "additionalProperties": false,
+        "description": "Deep health checks that run at defined points in an instance's lifecycle.",
+        "properties": {
+          "OnStart": {
+            "$ref": "#/definitions/DeepHealthCheckOnStart"
+          }
+        },
+        "required": [
+          "OnStart"
+        ],
+        "type": "object"
+      },
       "ErrorInfo": {
         "additionalProperties": false,
         "description": "An error that occurred during resource provisioning.",
@@ -35,6 +78,34 @@
         },
         "type": "object"
       },
+      "HealthMonitoring": {
+        "additionalProperties": false,
+        "description": "Continuous health monitoring of running instances.",
+        "properties": {
+          "Mode": {
+            "description": "Whether health monitoring is turned on (STANDARD) or off (NONE).",
+            "enum": [
+              "NONE",
+              "STANDARD"
+            ],
+            "type": "string"
+          },
+          "RepairAction": {
+            "description": "The action AWS PCS takes on an instance that fails health monitoring.",
+            "enum": [
+              "AUTO",
+              "REPLACE",
+              "ISOLATE",
+              "NONE"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "Mode"
+        ],
+        "type": "object"
+      },
       "InstanceConfig": {
         "additionalProperties": false,
         "description": "An EC2 instance configuration AWS PCS uses to launch compute nodes.",
@@ -42,6 +113,20 @@
           "InstanceType": {
             "description": "The EC2 instance type that AWS PCS can provision in the compute node group.",
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "InstanceHealthChecks": {
+        "additionalProperties": false,
+        "description": "Health checks that AWS PCS runs on the compute node group's instances.",
+        "minProperties": 1,
+        "properties": {
+          "DeepHealthChecks": {
+            "$ref": "#/definitions/DeepHealthChecks"
+          },
+          "HealthMonitoring": {
+            "$ref": "#/definitions/HealthMonitoring"
           }
         },
         "type": "object"
@@ -350,6 +435,9 @@
           "$ref": "#/definitions/InstanceConfig"
         },
         "type": "array"
+      },
+      "InstanceHealthChecks": {
+        "$ref": "#/definitions/InstanceHealthChecks"
       },
       "LaunchTemplateMode": {
         "description": "How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.",

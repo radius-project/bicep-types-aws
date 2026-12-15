@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RolesAnywhere-CRL",
   "type": "AWS::RolesAnywhere::CRL",
-  "time": "2026-10-21T22:13:03.125Z",
+  "time": "2026-12-10T22:53:02.724Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -66,6 +66,19 @@
       "/properties/CrlId"
     ],
     "properties": {
+      "AliasArn": {
+        "maxLength": 1011,
+        "minLength": 1,
+        "pattern": "^arn:aws(-[^:]+)?:rolesanywhere(:.*){2}(:alias/crl/.*)$",
+        "type": "string"
+      },
+      "AliasName": {
+        "description": "The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.",
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^(?!.*//)([A-Za-z]([A-Za-z0-9_/-]*[A-Za-z0-9_-])?)?$",
+        "type": "string"
+      },
       "CrlData": {
         "type": "string"
       },
@@ -96,7 +109,8 @@
       "/properties/CrlData": "$replace(CrlData, /\\s+$/, '')"
     },
     "readOnlyProperties": [
-      "/properties/CrlId"
+      "/properties/CrlId",
+      "/properties/AliasArn"
     ],
     "required": [
       "Name",

@@ -56,6 +56,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Chime/MediaStreamPipelineProperties](#awschimemediastreampipelineproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Chime/SipMediaApplication@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Chime/SipMediaApplicationProperties](#awschimesipmediaapplicationproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Chime/VoiceConnectorLoggingConfiguration@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -250,6 +258,17 @@
 * **Status**: string (ReadOnly): The status of the media stream pipeline.
 * **Tags**: [Tag](#tag)[]: The tag key-value pairs.
 * **UpdatedTimestamp**: string (ReadOnly): The time at which the media stream pipeline was updated, in ISO 8601 format.
+
+## AWS.Chime/SipMediaApplicationProperties
+### Properties
+* **AwsRegion**: string (Required): The AWS Region in which the SIP media application is created.
+* **CreatedTimestamp**: string (ReadOnly): The SIP media application creation timestamp, in ISO 8601 format.
+* **Endpoints**: [SipMediaApplicationEndpoint](#sipmediaapplicationendpoint)[] (Required): List of endpoints (Lambda ARNs) specified for the SIP media application.
+* **Name**: string (Required): The name of the SIP media application.
+* **SipMediaApplicationArn**: string (ReadOnly, Identifier): The ARN of the SIP media application.
+* **SipMediaApplicationId**: string (ReadOnly): The SIP media application ID.
+* **Tags**: [Tag](#tag)[]: Tags assigned to the SIP media application.
+* **UpdatedTimestamp**: string (ReadOnly): The time at which the SIP media application was updated.
 
 ## AWS.Chime/VoiceConnectorLoggingConfigurationProperties
 ### Properties
@@ -550,6 +569,10 @@
 * **SentimentType**: string (Required): The type of sentiment.
 * **TimePeriod**: int (Required): The analysis interval in seconds.
 
+## SipMediaApplicationEndpoint
+### Properties
+* **LambdaArn**: string (Required): Valid Amazon Resource Name (ARN) of the Lambda function.
+
 ## SourceConfiguration
 ### Properties
 * **SelectedVideoStreams**: [SelectedVideoStreams](#selectedvideostreams)
@@ -614,6 +637,11 @@
 ### Properties
 * **Key**: string (Required): The key name of the tag.
 * **Value**: string (Required): The value for the tag.
+
+## Tag
+### Properties
+* **Key**: string (Required): The tag key.
+* **Value**: string (Required): The tag value.
 
 ## Termination
 ### Properties

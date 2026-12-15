@@ -1,9 +1,21 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RDS-GlobalCluster",
   "type": "AWS::RDS::GlobalCluster",
-  "time": "2026-10-19T17:19:39.115Z",
+  "time": "2026-12-08T17:15:06.094Z",
   "schema": {
     "additionalProperties": false,
+    "anyOf": [
+      {
+        "required": [
+          "SourceDBClusterIdentifier"
+        ]
+      },
+      {
+        "required": [
+          "Engine"
+        ]
+      }
+    ],
     "createOnlyProperties": [
       "/properties/GlobalClusterIdentifier",
       "/properties/SourceDBClusterIdentifier",
@@ -84,18 +96,6 @@
         ]
       }
     },
-    "oneOf": [
-      {
-        "required": [
-          "SourceDBClusterIdentifier"
-        ]
-      },
-      {
-        "required": [
-          "Engine"
-        ]
-      }
-    ],
     "primaryIdentifier": [
       "/properties/GlobalClusterIdentifier"
     ],
@@ -169,7 +169,8 @@
       "cloudFormationSystemTags": true,
       "permissions": [
         "rds:AddTagsToResource",
-        "rds:RemoveTagsFromResource"
+        "rds:RemoveTagsFromResource",
+        "rds:ListTagsForResource"
       ],
       "tagOnCreate": true,
       "tagProperty": "/properties/Tags",

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-SecurityHub-HubV2",
   "type": "AWS::SecurityHub::HubV2",
-  "time": "2026-11-19T20:07:09.819Z",
+  "time": "2026-12-15T17:02:16.618Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -26,6 +26,14 @@
           "Status"
         ],
         "type": "object"
+      },
+      "SecurityHubPlan": {
+        "description": "The Security Hub plan for this account and Region: SECURITYHUB or SECURITYHUB_ESSENTIALS. Available only in the AWS commercial partition. If you omit this property, CloudFormation doesn't change the plan, except that a rollback can restore SECURITYHUB_ESSENTIALS when the restored template sets NetworkScanning to ENABLED. A new hub uses SECURITYHUB_ESSENTIALS unless an organization policy sets a different plan, in which case you must specify that plan. SECURITYHUB doesn't support Network Scanning: changing to SECURITYHUB disables it, and you can't set NetworkScanning to ENABLED with SECURITYHUB.",
+        "enum": [
+          "SECURITYHUB",
+          "SECURITYHUB_ESSENTIALS"
+        ],
+        "type": "string"
       },
       "Tags": {
         "additionalProperties": false,
@@ -75,6 +83,7 @@
       "update": {
         "permissions": [
           "securityhub:DescribeSecurityHubV2",
+          "securityhub:UpdateSecurityHubV2",
           "securityhub:EnableSecurityHubFeatureV2",
           "securityhub:DisableSecurityHubFeatureV2",
           "securityhub:TagResource",
@@ -94,6 +103,9 @@
       },
       "NetworkScanning": {
         "$ref": "#/definitions/NetworkScanning"
+      },
+      "SecurityHubPlan": {
+        "$ref": "#/definitions/SecurityHubPlan"
       },
       "SubscribedAt": {
         "$ref": "#/definitions/ISO8601DateString"

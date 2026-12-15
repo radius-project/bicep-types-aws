@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AgentRegistry-Registry",
   "type": "AWS::AgentRegistry::Registry",
-  "time": "2026-12-03T20:34:19.282Z",
+  "time": "2026-12-15T01:37:40.279Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -73,9 +73,10 @@
         "type": "string"
       },
       "AutoDetectionScope": {
-        "description": "The source from which resources are detected. ORGANIZATION sources resources from all member accounts of an AWS Organization.",
+        "description": "The source from which resources are detected. ORGANIZATION sources resources from the management account and all member accounts of an AWS Organization. ACCOUNT sources resources from only the AWS account that owns the registry, and doesn't require an organization. An account can have one ACCOUNT-scoped registry per Region, including one with auto-detection disabled, so replacing it requires deleting the existing registry first. The scope can't be changed after it is set.",
         "enum": [
-          "ORGANIZATION"
+          "ORGANIZATION",
+          "ACCOUNT"
         ],
         "type": "string"
       },
@@ -376,6 +377,7 @@
           "agent-registry:UntagResource",
           "agent-registry:ListTagsForResource",
           "kms:Decrypt",
+          "iam:CreateServiceLinkedRole",
           "kms:GenerateDataKey"
         ]
       }

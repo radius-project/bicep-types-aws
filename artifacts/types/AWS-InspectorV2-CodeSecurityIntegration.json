@@ -1,22 +1,93 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-InspectorV2-CodeSecurityIntegration",
   "type": "AWS::InspectorV2::CodeSecurityIntegration",
-  "time": "2026-11-19T03:58:24.962Z",
+  "time": "2026-12-15T00:52:19.602Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
       "/properties/CreateIntegrationDetails"
     ],
     "definitions": {
-      "CreateDetails": {
+      "CodeSecurityIntegrationVpcConfiguration": {
         "additionalProperties": false,
         "properties": {
+          "codeConnectionsHostArn": {
+            "pattern": "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):.+:[0-9]{12}:host\\/.+$",
+            "type": "string"
+          },
+          "securityGroups": {
+            "items": {
+              "pattern": "^sg-([a-z0-9]{8}|[a-z0-9]{17})$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "type": "array"
+          },
+          "subnetIds": {
+            "items": {
+              "pattern": "^subnet-([a-z0-9]{8}|[a-z0-9]{17})$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "type": "array"
+          },
+          "tlsCertificate": {
+            "maxLength": 16384,
+            "minLength": 1,
+            "type": "string"
+          },
+          "vpcEndpointId": {
+            "pattern": "^vpce-[0-9a-f]{8}([0-9a-f]{9})?$",
+            "type": "string"
+          },
+          "vpcId": {
+            "pattern": "^vpc-([a-z0-9]{8}|[a-z0-9]{17})$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vpcId",
+          "vpcEndpointId"
+        ],
+        "type": "object"
+      },
+      "CreateDetails": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "gitlabSelfManaged"
+            ]
+          },
+          {
+            "required": [
+              "githubEnterprise"
+            ]
+          }
+        ],
+        "properties": {
+          "githubEnterprise": {
+            "$ref": "#/definitions/CreateGitHubEnterpriseIntegrationDetail"
+          },
           "gitlabSelfManaged": {
             "$ref": "#/definitions/CreateGitLabSelfManagedIntegrationDetail"
           }
         },
+        "type": "object"
+      },
+      "CreateGitHubEnterpriseIntegrationDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "instanceUrl": {
+            "pattern": "^https://[-a-zA-Z0-9()@:%_+.~#?\u0026//=]{1,1024}$",
+            "type": "string"
+          },
+          "vpcConfiguration": {
+            "$ref": "#/definitions/CodeSecurityIntegrationVpcConfiguration"
+          }
+        },
         "required": [
-          "gitlabSelfManaged"
+          "instanceUrl"
         ],
         "type": "object"
       },
@@ -29,11 +100,29 @@
           "instanceUrl": {
             "pattern": "^https://[-a-zA-Z0-9()@:%_+.~#?\u0026//=]{1,1024}$",
             "type": "string"
+          },
+          "vpcConfiguration": {
+            "$ref": "#/definitions/CodeSecurityIntegrationVpcConfiguration"
           }
         },
         "required": [
           "instanceUrl",
           "accessToken"
+        ],
+        "type": "object"
+      },
+      "GitHubEnterpriseServerAppRegistrationDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "manifestCode": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._~+/-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "manifestCode"
         ],
         "type": "object"
       },
@@ -45,6 +134,10 @@
           "INACTIVE",
           "DISABLING",
           "DELETE_IN_PROGRESS",
+          "ESTABLISHING_CONNECTION_IN_PROGRESS",
+          "ESTABLISHING_CONNECTION_COMPLETED",
+          "ESTABLISHING_CONNECTION_FAILED",
+          "PENDING_MANIFEST_CODE",
           "DELETE_FAILED"
         ],
         "type": "string"
@@ -52,7 +145,8 @@
       "IntegrationType": {
         "enum": [
           "GITLAB_SELF_MANAGED",
-          "GITHUB"
+          "GITHUB",
+          "GITHUB_ENTERPRISE_SERVER"
         ],
         "type": "string"
       },
@@ -78,14 +172,73 @@
             "required": [
               "github"
             ]
+          },
+          {
+            "required": [
+              "githubEnterpriseServer"
+            ]
           }
         ],
         "properties": {
           "github": {
             "$ref": "#/definitions/UpdateGitHubIntegrationDetail"
           },
+          "githubEnterpriseServer": {
+            "$ref": "#/definitions/UpdateGitHubEnterpriseServerIntegrationDetail"
+          },
           "gitlabSelfManaged": {
             "$ref": "#/definitions/UpdateGitLabSelfManagedIntegrationDetail"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateGitHubEnterpriseServerAppInstallationDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string"
+          },
+          "installationId": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "stateToken": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "installationId"
+        ],
+        "type": "object"
+      },
+      "UpdateGitHubEnterpriseServerIntegrationDetail": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "appInstallation"
+            ]
+          },
+          {
+            "required": [
+              "appRegistration"
+            ]
+          }
+        ],
+        "properties": {
+          "appInstallation": {
+            "$ref": "#/definitions/UpdateGitHubEnterpriseServerAppInstallationDetail"
+          },
+          "appRegistration": {
+            "$ref": "#/definitions/GitHubEnterpriseServerAppRegistrationDetail"
           }
         },
         "type": "object"
@@ -102,6 +255,12 @@
             "maxLength": 1024,
             "minLength": 1,
             "type": "string"
+          },
+          "stateToken": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
           }
         },
         "required": [
@@ -116,6 +275,12 @@
           "authCode": {
             "maxLength": 1024,
             "minLength": 1,
+            "type": "string"
+          },
+          "stateToken": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
             "type": "string"
           }
         },
