@@ -4,7 +4,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/BrowserSettingsProperties](#awsworkspaceswebbrowsersettingsproperties) (Identifier): properties of the resource
 
@@ -12,7 +12,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/DataProtectionSettingsProperties](#awsworkspaceswebdataprotectionsettingsproperties) (Identifier): properties of the resource
 
@@ -20,7 +20,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/IdentityProviderProperties](#awsworkspaceswebidentityproviderproperties) (Required, Identifier): properties of the resource
 
@@ -28,7 +28,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/IpAccessSettingsProperties](#awsworkspaceswebipaccesssettingsproperties) (Required, Identifier): properties of the resource
 
@@ -36,7 +36,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/NetworkSettingsProperties](#awsworkspaceswebnetworksettingsproperties) (Required, Identifier): properties of the resource
 
@@ -44,7 +44,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/PortalProperties](#awsworkspaceswebportalproperties) (Identifier): properties of the resource
 
@@ -52,7 +52,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/SessionLoggerProperties](#awsworkspaceswebsessionloggerproperties) (Required, Identifier): properties of the resource
 
@@ -60,7 +60,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/TrustStoreProperties](#awsworkspaceswebtruststoreproperties) (Required, Identifier): properties of the resource
 
@@ -68,7 +68,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/UserAccessLoggingSettingsProperties](#awsworkspaceswebuseraccessloggingsettingsproperties) (Required, Identifier): properties of the resource
 
@@ -76,7 +76,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.WorkSpacesWeb/UserSettingsProperties](#awsworkspaceswebusersettingsproperties) (Required, Identifier): properties of the resource
 

@@ -4,7 +4,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/DiscoveryConfigurationProperties](#awsapiportaldiscoveryconfigurationproperties) (Required, Identifier): properties of the resource
 
@@ -12,7 +12,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/DiscoveryEnablementProperties](#awsapiportaldiscoveryenablementproperties) (Required, Identifier): properties of the resource
 
@@ -20,7 +20,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/ManagedApiProperties](#awsapiportalmanagedapiproperties) (Required, Identifier): properties of the resource
 
@@ -28,7 +28,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/OrganizationDiscoveryConfigurationProperties](#awsapiportalorganizationdiscoveryconfigurationproperties) (Required, Identifier): properties of the resource
 
@@ -36,7 +36,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/PortalProperties](#awsapiportalportalproperties) (Required, Identifier): properties of the resource
 
@@ -44,7 +44,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/PortalPublicationProperties](#awsapiportalportalpublicationproperties) (Required, Identifier): properties of the resource
 
@@ -52,7 +52,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/ProductProperties](#awsapiportalproductproperties) (Required, Identifier): properties of the resource
 
@@ -60,7 +60,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/ProductApiPageProperties](#awsapiportalproductapipageproperties) (Required, Identifier): properties of the resource
 
@@ -68,7 +68,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/ProductDisplayOrderProperties](#awsapiportalproductdisplayorderproperties) (Required, Identifier): properties of the resource
 
@@ -76,7 +76,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/ProductManagedApiAssociationProperties](#awsapiportalproductmanagedapiassociationproperties) (Required, Identifier): properties of the resource
 
@@ -84,7 +84,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/ProductPageProperties](#awsapiportalproductpageproperties) (Required, Identifier): properties of the resource
 
@@ -92,7 +92,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.APIPortal/ProductSharingPolicyProperties](#awsapiportalproductsharingpolicyproperties) (Required, Identifier): properties of the resource
 

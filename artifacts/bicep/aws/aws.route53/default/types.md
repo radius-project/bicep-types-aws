@@ -4,7 +4,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/CidrCollectionProperties](#awsroute53cidrcollectionproperties) (Required, Identifier): properties of the resource
 
@@ -12,7 +12,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/DelegationSetProperties](#awsroute53delegationsetproperties) (Identifier): properties of the resource
 
@@ -20,7 +20,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/DNSSECProperties](#awsroute53dnssecproperties) (Required, Identifier): properties of the resource
 
@@ -28,7 +28,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/HealthCheckProperties](#awsroute53healthcheckproperties) (Required, Identifier): properties of the resource
 
@@ -36,7 +36,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/HealthCheckSourceProperties](#awsroute53healthchecksourceproperties) (Required, Identifier): properties of the resource
 
@@ -44,7 +44,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/HostedZoneProperties](#awsroute53hostedzoneproperties) (Identifier): properties of the resource
 
@@ -52,7 +52,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/KeySigningKeyProperties](#awsroute53keysigningkeyproperties) (Required, Identifier): properties of the resource
 
@@ -60,7 +60,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/QueryLoggingConfigProperties](#awsroute53queryloggingconfigproperties) (Required, Identifier): properties of the resource
 
@@ -68,7 +68,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/RecordSetProperties](#awsroute53recordsetproperties) (Required, Identifier): properties of the resource
 
@@ -76,7 +76,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/RecordSetProtectionProperties](#awsroute53recordsetprotectionproperties) (Required, Identifier): properties of the resource
 
@@ -84,7 +84,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/TrafficPolicyProperties](#awsroute53trafficpolicyproperties) (Required, Identifier): properties of the resource
 
@@ -92,7 +92,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Route53/TrafficPolicyInstanceProperties](#awsroute53trafficpolicyinstanceproperties) (Required, Identifier): properties of the resource
 

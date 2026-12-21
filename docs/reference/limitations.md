@@ -15,6 +15,8 @@ resource vpc 'AWS.EC2/VPC@default' = {
 }
 ```
 
+Radius needs the alias before it deploys the resource, so `alias` must be a value Bicep can compute when the deployment starts: a literal, parameters, variables, or functions of those such as `uniqueString(...)`. A value another resource returns, such as `bucket.properties.Arn`, fails `bicep build` with error BCP120.
+
 To manage a resource that already exists, set the top-level `name` to its identifier. To only read it, use `existing`.
 
 This needs a Radius release after v0.62.0, or an edge build. If Radius loses track of a create that AWS accepted, such as when it restarts at that moment, the next deploy of the alias finds that resource. For a type served through AWS Cloud Control, Radius finds it by sending the same create request again, and Cloud Control keeps a request for 36 hours. If the next deploy comes after that, it can create a second resource. A type Radius serves itself that finds a lost create by sending it again relies on how long that AWS service keeps its own idempotency token.

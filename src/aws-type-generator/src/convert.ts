@@ -54,7 +54,7 @@ function visitSchemaRecord(factory: TypeFactory, record: SchemaRecord): Resource
         typeName,
         {
             name: {type: factory.addStringType(), flags: ObjectTypePropertyFlags.None, description: "the resource name"},
-            alias: {type: factory.addStringType(), flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.Identifier, description: "the resource alias"},
+            alias: {type: factory.addStringType(), flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.DeployTimeConstant | ObjectTypePropertyFlags.Identifier, description: "the resource alias"},
             properties: {type: properties, flags: propertiesFlags | ObjectTypePropertyFlags.Identifier, description: "properties of the resource"} as ObjectTypeProperty 
         },
         undefined)
