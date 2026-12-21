@@ -399,6 +399,12 @@
 ### Properties
 * **Enabled**: bool
 
+## AutoEvaluationParticipantSelection
+### Properties
+* **ParticipantIdentifiers**: string[]: The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+* **ParticipantType**: string (Required): The type of automated participant to evaluate.
+* **SelectionMode**: string (Required): Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+
 ## AutomaticFailConfiguration
 ### Properties
 * **TargetSection**: string: The referenceId of the target section for auto failure.
@@ -1661,6 +1667,7 @@
 ## SubmitAutoEvaluationAction
 ### Properties
 * **EvaluationFormArn**: string (Required)
+* **ParticipantSelection**: [AutoEvaluationParticipantSelection](#autoevaluationparticipantselection)
 
 ## Tag
 ### Properties

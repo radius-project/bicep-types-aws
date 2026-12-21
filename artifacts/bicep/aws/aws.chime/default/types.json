@@ -2828,6 +2828,148 @@
   },
   {
     "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The tag key."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The tag value."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.Chime/VoiceConnectorProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/135"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnectorProperties",
+    "properties": {
+      "AwsRegion": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The AWS Region in which the Voice Connector is created."
+      },
+      "CreatedTimestamp": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 2,
+        "description": "The Voice Connector creation timestamp, in ISO 8601 format."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 1,
+        "description": "The name of the Voice Connector."
+      },
+      "NetworkType": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "The type of network for the Voice Connector."
+      },
+      "OutboundHostName": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 2,
+        "description": "The outbound host name for the Voice Connector."
+      },
+      "RequireEncryption": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 1,
+        "description": "Enables or disables encryption for the Voice Connector."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/137"
+        },
+        "flags": 0,
+        "description": "The tags assigned to the Voice Connector."
+      },
+      "UpdatedTimestamp": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 2,
+        "description": "The Voice Connector updated timestamp, in ISO 8601 format."
+      },
+      "VoiceConnectorArn": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 18,
+        "description": "The ARN of the Voice Connector."
+      },
+      "VoiceConnectorId": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 2,
+        "description": "The Voice Connector ID."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.Chime/VoiceConnector",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/138"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.Chime/VoiceConnector@default",
+    "body": {
+      "$ref": "#/139"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
     "name": "LoggingConfiguration",
     "properties": {
       "EnableSIPLogs": {
@@ -2863,7 +3005,7 @@
       },
       "LoggingConfiguration": {
         "type": {
-          "$ref": "#/135"
+          "$ref": "#/141"
         },
         "flags": 1
       }
@@ -2889,7 +3031,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/137"
+          "$ref": "#/143"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2900,7 +3042,7 @@
     "$type": "ResourceType",
     "name": "AWS.Chime/VoiceConnectorLoggingConfiguration@default",
     "body": {
-      "$ref": "#/138"
+      "$ref": "#/144"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2911,7 +3053,7 @@
     "properties": {
       "Routes": {
         "type": {
-          "$ref": "#/142"
+          "$ref": "#/148"
         },
         "flags": 1,
         "description": "The routes to your SIP hosts, up to 10."
@@ -2969,7 +3111,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/141"
+      "$ref": "#/147"
     }
   },
   {
@@ -2989,7 +3131,7 @@
       },
       "Origination": {
         "type": {
-          "$ref": "#/140"
+          "$ref": "#/146"
         },
         "flags": 1
       }
@@ -3015,7 +3157,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/144"
+          "$ref": "#/150"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3026,7 +3168,7 @@
     "$type": "ResourceType",
     "name": "AWS.Chime/VoiceConnectorOrigination@default",
     "body": {
-      "$ref": "#/145"
+      "$ref": "#/151"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3051,14 +3193,14 @@
       },
       "StreamingNotificationTargets": {
         "type": {
-          "$ref": "#/150"
+          "$ref": "#/156"
         },
         "flags": 0,
         "description": "Where the Voice Connector sends streaming notifications. AWS sends them to EventBridge when left out."
       },
       "MediaInsightsConfiguration": {
         "type": {
-          "$ref": "#/149"
+          "$ref": "#/155"
         },
         "flags": 0
       }
@@ -3100,7 +3242,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/148"
+      "$ref": "#/154"
     }
   },
   {
@@ -3120,7 +3262,7 @@
       },
       "StreamingConfiguration": {
         "type": {
-          "$ref": "#/147"
+          "$ref": "#/153"
         },
         "flags": 1
       }
@@ -3146,7 +3288,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/152"
+          "$ref": "#/158"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3157,7 +3299,7 @@
     "$type": "ResourceType",
     "name": "AWS.Chime/VoiceConnectorStreamingConfiguration@default",
     "body": {
-      "$ref": "#/153"
+      "$ref": "#/159"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3168,14 +3310,14 @@
     "properties": {
       "CallingRegions": {
         "type": {
-          "$ref": "#/156"
+          "$ref": "#/162"
         },
         "flags": 1,
         "description": "The countries your SIP hosts can call, in ISO 3166-1 alpha-2 format, such as US."
       },
       "CidrAllowedList": {
         "type": {
-          "$ref": "#/157"
+          "$ref": "#/163"
         },
         "flags": 1,
         "description": "The IP addresses allowed to make calls, in CIDR notation."
@@ -3232,7 +3374,7 @@
       },
       "Termination": {
         "type": {
-          "$ref": "#/155"
+          "$ref": "#/161"
         },
         "flags": 1
       }
@@ -3258,7 +3400,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/159"
+          "$ref": "#/165"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3269,7 +3411,7 @@
     "$type": "ResourceType",
     "name": "AWS.Chime/VoiceConnectorTermination@default",
     "body": {
-      "$ref": "#/160"
+      "$ref": "#/166"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3301,7 +3443,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/162"
+      "$ref": "#/168"
     }
   },
   {
@@ -3324,7 +3466,7 @@
       },
       "Credentials": {
         "type": {
-          "$ref": "#/164"
+          "$ref": "#/170"
         },
         "flags": 1,
         "description": "The credentials, each a username and its password. A Voice Connector has at most 10, counting those others added."
@@ -3351,7 +3493,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/165"
+          "$ref": "#/171"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3362,7 +3504,7 @@
     "$type": "ResourceType",
     "name": "AWS.Chime/VoiceConnectorTerminationCredentials@default",
     "body": {
-      "$ref": "#/166"
+      "$ref": "#/172"
     },
     "readableScopes": 0,
     "writableScopes": 0

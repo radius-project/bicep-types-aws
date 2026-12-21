@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-DataZone-Project",
   "type": "AWS::DataZone::Project",
-  "time": "2026-12-11T05:34:35.359Z",
+  "time": "2026-12-19T04:03:33.092Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -9,8 +9,10 @@
       ]
     ],
     "additionalProperties": false,
+    "conditionalCreateOnlyProperties": [
+      "/properties/ProjectProfileId"
+    ],
     "createOnlyProperties": [
-      "/properties/ProjectProfileId",
       "/properties/DomainIdentifier",
       "/properties/MembershipAssignments",
       "/properties/ProjectCategory",
@@ -20,6 +22,10 @@
       "EnvironmentConfigurationUserParameter": {
         "additionalProperties": false,
         "properties": {
+          "EnvironmentBlueprintId": {
+            "pattern": "^[a-zA-Z0-9_-]{1,36}$",
+            "type": "string"
+          },
           "EnvironmentConfigurationName": {
             "maxLength": 64,
             "minLength": 1,
@@ -35,6 +41,9 @@
               "$ref": "#/definitions/EnvironmentParameter"
             },
             "type": "array"
+          },
+          "EnvironmentResolvedAccount": {
+            "$ref": "#/definitions/EnvironmentResolvedAccount"
           }
         },
         "type": "object"
@@ -108,8 +117,7 @@
         },
         "required": [
           "AwsAccountId",
-          "RegionName",
-          "SourceAccountPoolId"
+          "RegionName"
         ],
         "type": "object"
       },
@@ -342,7 +350,7 @@
         "type": "string"
       },
       "ProjectProfileId": {
-        "description": "The project profile ID.",
+        "description": "The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.",
         "pattern": "^[a-zA-Z0-9_-]{1,36}$",
         "type": "string"
       },

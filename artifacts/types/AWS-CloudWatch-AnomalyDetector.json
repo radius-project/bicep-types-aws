@@ -1,0 +1,321 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-CloudWatch-AnomalyDetector",
+  "type": "AWS::CloudWatch::AnomalyDetector",
+  "time": "2026-12-17T16:41:56.54Z",
+  "schema": {
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/Dimensions",
+      "/properties/MetricCharacteristics",
+      "/properties/MetricName",
+      "/properties/Namespace",
+      "/properties/SingleMetricAnomalyDetector",
+      "/properties/MetricMathAnomalyDetector",
+      "/properties/Stat"
+    ],
+    "definitions": {
+      "Dimension": {
+        "additionalProperties": false,
+        "properties": {
+          "Name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Value",
+          "Name"
+        ],
+        "type": "object"
+      },
+      "Metric": {
+        "additionalProperties": false,
+        "properties": {
+          "Dimensions": {
+            "items": {
+              "$ref": "#/definitions/Dimension"
+            },
+            "maxItems": 30,
+            "type": "array",
+            "uniqueItems": false
+          },
+          "MetricName": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Namespace": {
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "[^:].*",
+            "type": "string"
+          }
+        },
+        "required": [
+          "MetricName",
+          "Namespace"
+        ],
+        "type": "object"
+      },
+      "MetricCharacteristics": {
+        "additionalProperties": false,
+        "properties": {
+          "PeriodicSpikes": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "MetricConfiguration": {
+        "additionalProperties": false,
+        "properties": {
+          "AdaptationSpeed": {
+            "enum": [
+              "FAST",
+              "NORMAL",
+              "SLOW"
+            ],
+            "type": "string"
+          },
+          "ExcludedTimeRanges": {
+            "items": {
+              "$ref": "#/definitions/Range"
+            },
+            "type": "array",
+            "uniqueItems": false
+          },
+          "MetricTimeZone": {
+            "type": "string"
+          },
+          "OutlierFilteringStrength": {
+            "enum": [
+              "MINIMAL",
+              "MODERATE",
+              "STRICT"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "MetricDataQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "AccountId": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Expression": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Id": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Label": {
+            "type": "string"
+          },
+          "MetricStat": {
+            "$ref": "#/definitions/MetricStat"
+          },
+          "Period": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "ReturnData": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "Id"
+        ],
+        "type": "object"
+      },
+      "MetricMathAnomalyDetector": {
+        "additionalProperties": false,
+        "properties": {
+          "MetricDataQueries": {
+            "items": {
+              "$ref": "#/definitions/MetricDataQuery"
+            },
+            "type": "array",
+            "uniqueItems": false
+          }
+        },
+        "type": "object"
+      },
+      "MetricStat": {
+        "additionalProperties": false,
+        "properties": {
+          "Metric": {
+            "$ref": "#/definitions/Metric"
+          },
+          "Period": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "Stat": {
+            "pattern": "^(Minimum|Maximum|Sum|Average|SampleCount|(p|tm)[0-9]{1,2}|(p|tm)[0-9]{1,2}\\.[0-9]{1,2}|(p|tm)100)$",
+            "type": "string"
+          },
+          "Unit": {
+            "pattern": "^(Seconds|Microseconds|Milliseconds|Bytes|Kilobytes|Megabytes|Gigabytes|Terabytes|Bits|Kilobits|Megabits|Gigabits|Terabits|Percent|Count|Bytes/Second|Kilobytes/Second|Megabytes/Second|Gigabytes/Second|Terabytes/Second|Bits/Second|Kilobits/Second|Megabits/Second|Gigabits/Second|Terabits/Second|Count/Second|None)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Stat",
+          "Period",
+          "Metric"
+        ],
+        "type": "object"
+      },
+      "Range": {
+        "additionalProperties": false,
+        "properties": {
+          "EndTime": {
+            "pattern": "^([0-9]{4})-([0-1][0-9])-([0-3][0-9])T([0-1][0-9]|[2][0-3]):([0-5][0-9]):([0-5][0-9])$",
+            "type": "string"
+          },
+          "StartTime": {
+            "pattern": "^([0-9]{4})-([0-1][0-9])-([0-3][0-9])T([0-1][0-9]|[2][0-3]):([0-5][0-9]):([0-5][0-9])$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "EndTime",
+          "StartTime"
+        ],
+        "type": "object"
+      },
+      "SingleMetricAnomalyDetector": {
+        "additionalProperties": false,
+        "properties": {
+          "AccountId": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Dimensions": {
+            "items": {
+              "$ref": "#/definitions/Dimension"
+            },
+            "maxItems": 30,
+            "type": "array",
+            "uniqueItems": false
+          },
+          "MetricName": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Namespace": {
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "[^:].*",
+            "type": "string"
+          },
+          "Stat": {
+            "pattern": "^(Minimum|Maximum|Sum|Average|SampleCount|(p|tm)[0-9]{1,2}|(p|tm)[0-9]{1,2}\\.[0-9]{1,2}|(p|tm)100)$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::CloudWatch::AnomalyDetector",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "cloudwatch:PutAnomalyDetector",
+          "cloudwatch:DescribeAnomalyDetectors"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "cloudwatch:DeleteAnomalyDetector",
+          "cloudwatch:DescribeAnomalyDetectors"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "cloudwatch:DescribeAnomalyDetectors"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "cloudwatch:DescribeAnomalyDetectors"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "cloudwatch:PutAnomalyDetector",
+          "cloudwatch:DescribeAnomalyDetectors"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/AnomalyDetectorId"
+    ],
+    "properties": {
+      "AnomalyDetectorId": {
+        "type": "string"
+      },
+      "Configuration": {
+        "$ref": "#/definitions/MetricConfiguration"
+      },
+      "Dimensions": {
+        "items": {
+          "$ref": "#/definitions/Dimension"
+        },
+        "maxItems": 30,
+        "type": "array",
+        "uniqueItems": false
+      },
+      "MetricCharacteristics": {
+        "$ref": "#/definitions/MetricCharacteristics"
+      },
+      "MetricMathAnomalyDetector": {
+        "$ref": "#/definitions/MetricMathAnomalyDetector"
+      },
+      "MetricName": {
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+      },
+      "Namespace": {
+        "maxLength": 255,
+        "minLength": 1,
+        "pattern": "[^:].*",
+        "type": "string"
+      },
+      "SingleMetricAnomalyDetector": {
+        "$ref": "#/definitions/SingleMetricAnomalyDetector"
+      },
+      "Stat": {
+        "pattern": "^(Minimum|Maximum|Sum|Average|SampleCount|(p|tm)[0-9]{1,2}|(p|tm)[0-9]{1,2}\\.[0-9]{1,2}|(p|tm)100)$",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/AnomalyDetectorId"
+    ],
+    "tagging": {
+      "taggable": false
+    },
+    "typeName": "AWS::CloudWatch::AnomalyDetector",
+    "writeOnlyProperties": [
+      "/properties/MetricMathAnomalyDetector/MetricDataQueries/*/Label"
+    ]
+  }
+}

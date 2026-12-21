@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RDS-GlobalCluster",
   "type": "AWS::RDS::GlobalCluster",
-  "time": "2026-12-08T17:15:06.094Z",
+  "time": "2026-12-17T17:12:31.663Z",
   "schema": {
     "additionalProperties": false,
     "anyOf": [
@@ -159,7 +159,8 @@
       }
     },
     "propertyTransform": {
-      "/properties/GlobalClusterIdentifier": "$lowercase(GlobalClusterIdentifier)"
+      "/properties/GlobalClusterIdentifier": "$lowercase(GlobalClusterIdentifier)",
+      "/properties/SourceDBClusterIdentifier": "$lowercase(SourceDBClusterIdentifier) $OR $join([\"arn:.+?:rds:.+?:.+?:cluster:\", $lowercase(SourceDBClusterIdentifier)])"
     },
     "readOnlyProperties": [
       "/properties/GlobalEndpoint"

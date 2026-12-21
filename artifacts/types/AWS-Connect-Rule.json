@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Connect-Rule",
   "type": "AWS::Connect::Rule",
-  "time": "2026-12-10T23:10:28.294Z",
+  "time": "2026-12-17T22:48:45.697Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -144,6 +144,51 @@
         "minItems": 1,
         "type": "array",
         "uniqueItems": true
+      },
+      "AutoEvaluationParticipantIdentifier": {
+        "description": "The bare identifier of an AI agent or Lex bot alias. ARNs and version qualifiers are not accepted, because Amazon Connect stores and returns the bare identifier.",
+        "maxLength": 500,
+        "minLength": 1,
+        "pattern": "^[^:/]+$",
+        "type": "string"
+      },
+      "AutoEvaluationParticipantSelection": {
+        "additionalProperties": false,
+        "description": "",
+        "properties": {
+          "ParticipantIdentifiers": {
+            "description": "The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/AutoEvaluationParticipantIdentifier"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "ParticipantType": {
+            "description": "The type of automated participant to evaluate.",
+            "enum": [
+              "AI_AGENT",
+              "LEX_BOT"
+            ],
+            "type": "string"
+          },
+          "SelectionMode": {
+            "description": "Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).",
+            "enum": [
+              "ALL",
+              "SPECIFIC"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "ParticipantType",
+          "SelectionMode"
+        ],
+        "type": "object"
       },
       "CreateCaseAction": {
         "additionalProperties": false,
@@ -494,7 +539,8 @@
               "OnSlaBreach",
               "OnSchedulePublish",
               "OnScheduleUpdate",
-              "OnScheduleTimeOffRequestActivity"
+              "OnScheduleTimeOffRequestActivity",
+              "OnAIAgentLogAvailable"
             ],
             "type": "string"
           },
@@ -628,6 +674,10 @@
             "description": "",
             "pattern": "^$|arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/evaluation-form/[-a-zA-Z0-9]*$",
             "type": "string"
+          },
+          "ParticipantSelection": {
+            "$ref": "#/definitions/AutoEvaluationParticipantSelection",
+            "description": ""
           }
         },
         "required": [

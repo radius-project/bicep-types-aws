@@ -1,0 +1,219 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ResilienceHubV2-TestTemplate",
+  "type": "AWS::ResilienceHubV2::TestTemplate",
+  "time": "2026-12-19T01:28:09.054Z",
+  "schema": {
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/Name",
+      "/properties/TestBoundary"
+    ],
+    "definitions": {
+      "Action": {
+        "additionalProperties": false,
+        "properties": {
+          "ActionId": {
+            "description": "The AWS FIS action ID, for example aws:ec2:stop-instances.",
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^\\S{1,255}$",
+            "type": "string"
+          },
+          "ActionName": {
+            "description": "A name for the action, unique within the template.",
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^\\S{1,255}$",
+            "type": "string"
+          },
+          "Parameters": {
+            "additionalProperties": false,
+            "description": "The AWS FIS action parameters.",
+            "maxProperties": 60,
+            "patternProperties": {
+              "^\\S{1,255}$": {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "StartAfter": {
+            "description": "The names of the actions that must finish before this action starts.",
+            "insertionOrder": false,
+            "items": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^\\S{1,255}$",
+              "type": "string"
+            },
+            "maxItems": 9,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ActionName",
+          "ActionId"
+        ],
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "properties": {
+          "Key": {
+            "description": "The tag key.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The tag value.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Creates a custom test template that defines the fault injection actions and the evaluation criteria for a resilience test. The resource represents the template and its latest version: creating it creates version 1, and changing the evaluation criteria or the actions creates a new version.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "resiliencehub:CreateTestTemplate",
+          "resiliencehub:TagResource"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "resiliencehub:DeleteTestTemplate"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "resiliencehub:ListTestTemplates"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "resiliencehub:GetTestTemplate"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "resiliencehub:UpdateTestTemplate",
+          "resiliencehub:CreateTestTemplateVersion",
+          "resiliencehub:GetTestTemplate",
+          "resiliencehub:TagResource",
+          "resiliencehub:UntagResource"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/TestTemplateArn"
+    ],
+    "properties": {
+      "Actions": {
+        "description": "The fault injection actions the template runs.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Action"
+        },
+        "maxItems": 10,
+        "minItems": 1,
+        "type": "array"
+      },
+      "CreatedAt": {
+        "description": "The timestamp when the test template was created.",
+        "format": "date-time",
+        "type": "string"
+      },
+      "Description": {
+        "description": "The description of the test template.",
+        "maxLength": 500,
+        "type": "string"
+      },
+      "EvaluationCriteria": {
+        "description": "How a test run created from the template is evaluated.",
+        "enum": [
+          "RTO",
+          "SUSTAINED_HEALTH"
+        ],
+        "type": "string"
+      },
+      "Name": {
+        "description": "The name of the test template. It must be unique in the account.",
+        "maxLength": 60,
+        "minLength": 2,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$",
+        "type": "string"
+      },
+      "SharingEnabled": {
+        "default": false,
+        "description": "Whether the template is shared with the accounts of the organization. Only the management account or the delegated administrator can enable sharing.",
+        "type": "boolean"
+      },
+      "Tags": {
+        "description": "Tags assigned to the test template.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 50,
+        "type": "array"
+      },
+      "TestBoundary": {
+        "description": "The boundary of the tests created from the template.",
+        "enum": [
+          "AVAILABILITY_ZONE",
+          "REGION",
+          "MULTI_REGION"
+        ],
+        "type": "string"
+      },
+      "TestTemplateArn": {
+        "description": "The ARN of the test template.",
+        "pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$",
+        "type": "string"
+      },
+      "Version": {
+        "description": "The number of the template's latest version.",
+        "type": "string"
+      },
+      "VersionDescription": {
+        "description": "A note on the template's latest version. It can't be set when the template is created, because version 1 has no note. Setting or changing it in a stack update creates a new version.",
+        "maxLength": 500,
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/TestTemplateArn",
+      "/properties/Version",
+      "/properties/CreatedAt"
+    ],
+    "required": [
+      "Name",
+      "TestBoundary",
+      "EvaluationCriteria",
+      "Actions"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "resiliencehub:TagResource",
+        "resiliencehub:UntagResource",
+        "resiliencehub:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::ResilienceHubV2::TestTemplate"
+  }
+}

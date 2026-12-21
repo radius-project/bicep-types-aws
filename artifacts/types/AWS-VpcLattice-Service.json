@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-VpcLattice-Service",
   "type": "AWS::VpcLattice::Service",
-  "time": "2026-10-08T15:02:17.553Z",
+  "time": "2026-12-18T01:18:48.825Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -138,6 +138,12 @@
       },
       "LastUpdatedAt": {
         "type": "string"
+      },
+      "MaxRequestDurationSeconds": {
+        "description": "The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.",
+        "maximum": 1800,
+        "minimum": 60,
+        "type": "integer"
       },
       "Name": {
         "maxLength": 40,

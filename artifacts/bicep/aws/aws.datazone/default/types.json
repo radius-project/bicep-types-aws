@@ -3522,6 +3522,12 @@
     "$type": "ObjectType",
     "name": "EnvironmentConfigurationUserParameter",
     "properties": {
+      "EnvironmentBlueprintId": {
+        "type": {
+          "$ref": "#/40"
+        },
+        "flags": 0
+      },
       "EnvironmentConfigurationName": {
         "type": {
           "$ref": "#/40"
@@ -3537,6 +3543,12 @@
       "EnvironmentParameters": {
         "type": {
           "$ref": "#/207"
+        },
+        "flags": 0
+      },
+      "EnvironmentResolvedAccount": {
+        "type": {
+          "$ref": "#/198"
         },
         "flags": 0
       }
@@ -3624,7 +3636,7 @@
         "type": {
           "$ref": "#/40"
         },
-        "flags": 1
+        "flags": 0
       }
     }
   },
@@ -3871,7 +3883,7 @@
           "$ref": "#/40"
         },
         "flags": 4,
-        "description": "The project profile ID."
+        "description": "The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project."
       },
       "ProjectProfileVersion": {
         "type": {

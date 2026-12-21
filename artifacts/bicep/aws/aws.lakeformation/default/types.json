@@ -381,6 +381,268 @@
   },
   {
     "$type": "ObjectType",
+    "name": "DataLakePrincipal",
+    "properties": {
+      "DataLakePrincipalIdentifier": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TableResource",
+    "properties": {
+      "DatabaseName": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "CatalogId": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "TableWildcard": {
+        "type": {
+          "$ref": "#/36"
+        },
+        "flags": 0
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Resource",
+    "properties": {
+      "DatabaseResource": {
+        "type": {
+          "$ref": "#/34"
+        },
+        "flags": 0
+      },
+      "DataLocationResource": {
+        "type": {
+          "$ref": "#/35"
+        },
+        "flags": 0
+      },
+      "TableWithColumnsResource": {
+        "type": {
+          "$ref": "#/37"
+        },
+        "flags": 0
+      },
+      "TableResource": {
+        "type": {
+          "$ref": "#/32"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "DatabaseResource",
+    "properties": {
+      "CatalogId": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "DataLocationResource",
+    "properties": {
+      "S3Resource": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "CatalogId": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TableWildcard",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TableWithColumnsResource",
+    "properties": {
+      "DatabaseName": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "ColumnNames": {
+        "type": {
+          "$ref": "#/39"
+        },
+        "flags": 0
+      },
+      "CatalogId": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      },
+      "ColumnWildcard": {
+        "type": {
+          "$ref": "#/38"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ColumnWildcard",
+    "properties": {
+      "ExcludedColumnNames": {
+        "type": {
+          "$ref": "#/40"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/5"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/5"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.LakeFormation/PermissionsProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/5"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/5"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.LakeFormation/PermissionsProperties",
+    "properties": {
+      "Resource": {
+        "type": {
+          "$ref": "#/33"
+        },
+        "flags": 1
+      },
+      "Permissions": {
+        "type": {
+          "$ref": "#/42"
+        },
+        "flags": 0
+      },
+      "Id": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 18,
+        "description": "DataLakePrincipal and Resource, as a JSON object. The resource is the permissions in Permissions and PermissionsWithGrantOption, so other permissions of the principal on the resource stay as they are."
+      },
+      "DataLakePrincipal": {
+        "type": {
+          "$ref": "#/31"
+        },
+        "flags": 1
+      },
+      "PermissionsWithGrantOption": {
+        "type": {
+          "$ref": "#/43"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.LakeFormation/Permissions",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/44"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.LakeFormation/Permissions@default",
+    "body": {
+      "$ref": "#/45"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
     "name": "CatalogIdString",
     "properties": {}
   },
@@ -408,7 +670,7 @@
     "properties": {
       "ExcludedColumnNames": {
         "type": {
-          "$ref": "#/66"
+          "$ref": "#/82"
         },
         "flags": 0,
         "description": "Excludes column names. Any column with this name will be excluded."
@@ -535,7 +797,7 @@
       },
       "TagValues": {
         "type": {
-          "$ref": "#/69"
+          "$ref": "#/85"
         },
         "flags": 0,
         "description": "A list of possible values of the corresponding ``TagKey`` of an LF-tag key-value pair."
@@ -567,7 +829,7 @@
       },
       "TagValues": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/86"
         },
         "flags": 1,
         "description": "A list of possible values for the corresponding ``TagKey`` of an LF-tag key-value pair."
@@ -592,7 +854,7 @@
       },
       "TagValues": {
         "type": {
-          "$ref": "#/71"
+          "$ref": "#/87"
         },
         "flags": 1
       }
@@ -611,7 +873,7 @@
       },
       "Expression": {
         "type": {
-          "$ref": "#/72"
+          "$ref": "#/88"
         },
         "flags": 1,
         "description": "A list of LF-tag conditions that apply to the resource's LF-tag policy."
@@ -666,13 +928,13 @@
     "properties": {
       "DataLakePrincipal": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/52"
         },
         "flags": 0
       },
       "PermissionList": {
         "type": {
-          "$ref": "#/77"
+          "$ref": "#/93"
         },
         "flags": 0
       }
@@ -689,13 +951,13 @@
     "properties": {
       "Principal": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/52"
         },
         "flags": 1
       },
       "Resource": {
         "type": {
-          "$ref": "#/58"
+          "$ref": "#/74"
         },
         "flags": 1
       }
@@ -707,56 +969,56 @@
     "properties": {
       "Catalog": {
         "type": {
-          "$ref": "#/32"
+          "$ref": "#/48"
         },
         "flags": 0,
         "description": "The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your LFlong environment."
       },
       "DataCellsFilter": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "A data cell filter."
       },
       "DataLocation": {
         "type": {
-          "$ref": "#/39"
+          "$ref": "#/55"
         },
         "flags": 0,
         "description": "The location of an Amazon S3 path where permissions are granted or revoked."
       },
       "Database": {
         "type": {
-          "$ref": "#/40"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "The database for the resource. Unique to the Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database permissions to a principal."
       },
       "LFTag": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/61"
         },
         "flags": 0,
         "description": "The LF-tag key and values attached to a resource."
       },
       "LFTagPolicy": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/63"
         },
         "flags": 0,
         "description": "A list of LF-tag conditions that define a resource's LF-tag policy."
       },
       "Table": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/77"
         },
         "flags": 0,
         "description": "The table for the resource. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal."
       },
       "TableWithColumns": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/79"
         },
         "flags": 0,
         "description": "The table with columns for the resource. A principal with permissions to this resource can select metadata from the columns of a table in the Data Catalog and the underlying data in Amazon S3."
@@ -800,7 +1062,7 @@
       },
       "TableWildcard": {
         "type": {
-          "$ref": "#/62"
+          "$ref": "#/78"
         },
         "flags": 0,
         "description": "A wildcard object representing every table under a database.\n At least one of ``TableResource$Name`` or ``TableResource$TableWildcard`` is required."
@@ -825,14 +1087,14 @@
       },
       "ColumnNames": {
         "type": {
-          "$ref": "#/79"
+          "$ref": "#/95"
         },
         "flags": 0,
         "description": "The list of column names for the table. At least one of ``ColumnNames`` or ``ColumnWildcard`` is required."
       },
       "ColumnWildcard": {
         "type": {
-          "$ref": "#/34"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "A wildcard specified by a ``ColumnWildcard`` object. At least one of ``ColumnNames`` or ``ColumnWildcard`` is required."
@@ -873,19 +1135,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/36"
+      "$ref": "#/52"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/43"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/5"
+      "$ref": "#/59"
     }
   },
   {
@@ -903,13 +1159,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/43"
+      "$ref": "#/5"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/46"
+      "$ref": "#/59"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/62"
     }
   },
   {
@@ -922,7 +1184,7 @@
         "$ref": "#/18"
       },
       {
-        "$ref": "#/74"
+        "$ref": "#/90"
       }
     ]
   },
@@ -941,7 +1203,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/55"
+      "$ref": "#/71"
     }
   },
   {
@@ -985,21 +1247,21 @@
       },
       "Permissions": {
         "type": {
-          "$ref": "#/82"
+          "$ref": "#/98"
         },
         "flags": 1,
         "description": "The permissions granted or revoked."
       },
       "PermissionsWithGrantOption": {
         "type": {
-          "$ref": "#/83"
+          "$ref": "#/99"
         },
         "flags": 1,
         "description": "Indicates the ability to grant permissions (as a subset of permissions granted)."
       },
       "Principal": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/52"
         },
         "flags": 1,
         "description": "The principal to be granted a permission."
@@ -1013,7 +1275,7 @@
       },
       "Resource": {
         "type": {
-          "$ref": "#/58"
+          "$ref": "#/74"
         },
         "flags": 1,
         "description": "The resource to be granted or revoked permissions."
@@ -1047,7 +1309,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/100"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1058,7 +1320,7 @@
     "$type": "ResourceType",
     "name": "AWS.LakeFormation/PrincipalPermissions@default",
     "body": {
-      "$ref": "#/85"
+      "$ref": "#/101"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1135,7 +1397,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/88"
+          "$ref": "#/104"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1146,7 +1408,7 @@
     "$type": "ResourceType",
     "name": "AWS.LakeFormation/Resource@default",
     "body": {
-      "$ref": "#/89"
+      "$ref": "#/105"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1207,7 +1469,7 @@
       },
       "TagValues": {
         "type": {
-          "$ref": "#/97"
+          "$ref": "#/113"
         },
         "flags": 1,
         "description": "A list of possible values an attribute can take."
@@ -1234,7 +1496,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/98"
+          "$ref": "#/114"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1245,7 +1507,7 @@
     "$type": "ResourceType",
     "name": "AWS.LakeFormation/Tag@default",
     "body": {
-      "$ref": "#/99"
+      "$ref": "#/115"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1323,7 +1585,7 @@
       },
       "TagValues": {
         "type": {
-          "$ref": "#/119"
+          "$ref": "#/135"
         },
         "flags": 1
       }
@@ -1350,25 +1612,25 @@
     "properties": {
       "Catalog": {
         "type": {
-          "$ref": "#/102"
+          "$ref": "#/118"
         },
         "flags": 0
       },
       "Database": {
         "type": {
-          "$ref": "#/106"
+          "$ref": "#/122"
         },
         "flags": 0
       },
       "Table": {
         "type": {
-          "$ref": "#/114"
+          "$ref": "#/130"
         },
         "flags": 0
       },
       "TableWithColumns": {
         "type": {
-          "$ref": "#/116"
+          "$ref": "#/132"
         },
         "flags": 0
       }
@@ -1403,7 +1665,7 @@
       },
       "TableWildcard": {
         "type": {
-          "$ref": "#/115"
+          "$ref": "#/131"
         },
         "flags": 0
       }
@@ -1426,7 +1688,7 @@
       },
       "ColumnNames": {
         "type": {
-          "$ref": "#/121"
+          "$ref": "#/137"
         },
         "flags": 1
       },
@@ -1464,7 +1726,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/108"
+      "$ref": "#/124"
     }
   },
   {
@@ -1486,7 +1748,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/108"
+      "$ref": "#/124"
     }
   },
   {
@@ -1495,14 +1757,14 @@
     "properties": {
       "LFTags": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/140"
         },
         "flags": 1,
         "description": "List of Lake Formation Tags to associate with the Lake Formation Resource"
       },
       "Resource": {
         "type": {
-          "$ref": "#/112"
+          "$ref": "#/128"
         },
         "flags": 1,
         "description": "Resource to tag with the Lake Formation Tags"
@@ -1543,268 +1805,6 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/125"
-        },
-        "flags": 17,
-        "description": "properties of the resource"
-      }
-    }
-  },
-  {
-    "$type": "ResourceType",
-    "name": "AWS.LakeFormation/TagAssociation@default",
-    "body": {
-      "$ref": "#/126"
-    },
-    "readableScopes": 0,
-    "writableScopes": 0
-  },
-  {
-    "$type": "ObjectType",
-    "name": "DataLakePrincipal",
-    "properties": {
-      "DataLakePrincipalIdentifier": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "TableResource",
-    "properties": {
-      "DatabaseName": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      },
-      "CatalogId": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      },
-      "TableWildcard": {
-        "type": {
-          "$ref": "#/133"
-        },
-        "flags": 0
-      },
-      "Name": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "Resource",
-    "properties": {
-      "DatabaseResource": {
-        "type": {
-          "$ref": "#/131"
-        },
-        "flags": 0
-      },
-      "DataLocationResource": {
-        "type": {
-          "$ref": "#/132"
-        },
-        "flags": 0
-      },
-      "TableWithColumnsResource": {
-        "type": {
-          "$ref": "#/134"
-        },
-        "flags": 0
-      },
-      "TableResource": {
-        "type": {
-          "$ref": "#/129"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "DatabaseResource",
-    "properties": {
-      "CatalogId": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      },
-      "Name": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "DataLocationResource",
-    "properties": {
-      "S3Resource": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      },
-      "CatalogId": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "TableWildcard",
-    "properties": {}
-  },
-  {
-    "$type": "ObjectType",
-    "name": "TableWithColumnsResource",
-    "properties": {
-      "DatabaseName": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      },
-      "ColumnNames": {
-        "type": {
-          "$ref": "#/136"
-        },
-        "flags": 0
-      },
-      "CatalogId": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      },
-      "Name": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0
-      },
-      "ColumnWildcard": {
-        "type": {
-          "$ref": "#/135"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "ColumnWildcard",
-    "properties": {
-      "ExcludedColumnNames": {
-        "type": {
-          "$ref": "#/137"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/5"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/5"
-    }
-  },
-  {
-    "$type": "StringLiteralType",
-    "value": "AWS.LakeFormation/PermissionsProperties"
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/5"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/5"
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "AWS.LakeFormation/PermissionsProperties",
-    "properties": {
-      "Resource": {
-        "type": {
-          "$ref": "#/130"
-        },
-        "flags": 1
-      },
-      "Permissions": {
-        "type": {
-          "$ref": "#/139"
-        },
-        "flags": 0
-      },
-      "Id": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 18,
-        "description": "DataLakePrincipal and Resource, as a JSON object. The resource is the permissions in Permissions and PermissionsWithGrantOption, so other permissions of the principal on the resource stay as they are."
-      },
-      "DataLakePrincipal": {
-        "type": {
-          "$ref": "#/128"
-        },
-        "flags": 1
-      },
-      "PermissionsWithGrantOption": {
-        "type": {
-          "$ref": "#/140"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "AWS.LakeFormation/Permissions",
-    "properties": {
-      "name": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 0,
-        "description": "the resource name"
-      },
-      "alias": {
-        "type": {
-          "$ref": "#/5"
-        },
-        "flags": 17,
-        "description": "the resource alias"
-      },
-      "properties": {
-        "type": {
           "$ref": "#/141"
         },
         "flags": 17,
@@ -1814,7 +1814,7 @@
   },
   {
     "$type": "ResourceType",
-    "name": "AWS.LakeFormation/Permissions@default",
+    "name": "AWS.LakeFormation/TagAssociation@default",
     "body": {
       "$ref": "#/142"
     },

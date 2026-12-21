@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-CodeDeploy-DeploymentGroup",
   "type": "AWS::CodeDeploy::DeploymentGroup",
-  "time": "2026-10-26T14:30:19.319Z",
+  "time": "2026-12-20T18:56:51.358Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -115,6 +115,24 @@
         },
         "required": [
           "Revision"
+        ],
+        "type": "object"
+      },
+      "DeploymentQueue": {
+        "additionalProperties": false,
+        "description": "Information about deployment queuing for the deployment group.",
+        "properties": {
+          "Status": {
+            "description": "Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.",
+            "enum": [
+              "ENABLED",
+              "DISABLED"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "Status"
         ],
         "type": "object"
       },
@@ -602,6 +620,10 @@
       "DeploymentGroupName": {
         "description": "A name for the deployment group. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment group name.",
         "type": "string"
+      },
+      "DeploymentQueue": {
+        "$ref": "#/definitions/DeploymentQueue",
+        "description": "Information about deployment queuing for the deployment group."
       },
       "DeploymentStyle": {
         "$ref": "#/definitions/DeploymentStyle",

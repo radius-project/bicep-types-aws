@@ -213,10 +213,15 @@
 ## ReplicationDestination
 ### Properties
 * **DestinationTableBucketARN**: string (Required): The ARN of the destination table bucket
+* **Metrics**: [ReplicationMetrics](#replicationmetrics): The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
 
 ## ReplicationDestination
 ### Properties
 * **DestinationTableBucketARN**: string (Required): The ARN of the destination table bucket.
+
+## ReplicationMetrics
+### Properties
+* **Status**: string (Required): The status of the replication metrics configuration.
 
 ## ReplicationRule
 ### Properties

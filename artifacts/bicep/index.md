@@ -908,10 +908,6 @@
 ### aws.cassandra/type
 * **Link**: [default](aws/aws.cassandra/default/types.md#resource-awscassandratypedefault)
 
-## aws.cdk
-### aws.cdk/metadata
-* **Link**: [default](aws/aws.cdk/default/types.md#resource-awscdkmetadatadefault)
-
 ## aws.ce
 ### aws.ce/anomalymonitor
 * **Link**: [default](aws/aws.ce/default/types.md#resource-awsceanomalymonitordefault)
@@ -972,6 +968,9 @@
 
 ### aws.chime/sipmediaapplication
 * **Link**: [default](aws/aws.chime/default/types.md#resource-awschimesipmediaapplicationdefault)
+
+### aws.chime/voiceconnector
+* **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectordefault)
 
 ### aws.chime/voiceconnectorloggingconfiguration
 * **Link**: [default](aws/aws.chime/default/types.md#resource-awschimevoiceconnectorloggingconfigurationdefault)
@@ -3296,6 +3295,12 @@
 ### aws.iam/virtualmfadevice
 * **Link**: [default](aws/aws.iam/default/types.md#resource-awsiamvirtualmfadevicedefault)
 
+### aws.iam/workloadidentityprovider
+* **Link**: [default](aws/aws.iam/default/types.md#resource-awsiamworkloadidentityproviderdefault)
+
+### aws.iam/workloadidentitytemplate
+* **Link**: [default](aws/aws.iam/default/types.md#resource-awsiamworkloadidentitytemplatedefault)
+
 ## aws.identitystore
 ### aws.identitystore/allgroupmemberships
 * **Link**: [default](aws/aws.identitystore/default/types.md#resource-awsidentitystoreallgroupmembershipsdefault)
@@ -5139,6 +5144,9 @@
 
 ### aws.resiliencehubv2/system
 * **Link**: [default](aws/aws.resiliencehubv2/default/types.md#resource-awsresiliencehubv2systemdefault)
+
+### aws.resiliencehubv2/testtemplate
+* **Link**: [default](aws/aws.resiliencehubv2/default/types.md#resource-awsresiliencehubv2testtemplatedefault)
 
 ### aws.resiliencehubv2/userjourney
 * **Link**: [default](aws/aws.resiliencehubv2/default/types.md#resource-awsresiliencehubv2userjourneydefault)

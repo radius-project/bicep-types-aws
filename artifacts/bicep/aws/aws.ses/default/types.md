@@ -555,6 +555,13 @@
 ## MailManagerRuleSet_RuleCondition
 ### Properties
 
+## MessageThreading
+### Properties
+* **ReplyRuleSetArn**: string: The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.
+* **ReplyToDisplayName**: string: The display name of the Reply-To address.
+* **ReplyToLocalPartPrefix**: string: The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.
+* **Status**: string (Required): Specifies whether message threading is enabled for the configuration set.
+
 ## MultiRegionEndpoint_RouteDetails
 ### Properties
 * **Region**: string (Required)
@@ -739,6 +746,7 @@
 ### Properties
 * **CustomRedirectDomain**: string: The domain to use for tracking open and click events.
 * **HttpsPolicy**: string: The https policy to use for tracking open and click events.
+* **MessageThreading**: [MessageThreading](#messagethreading)
 
 ## VdmOptions
 ### Properties

@@ -64,6 +64,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Chime/SipMediaApplicationProperties](#awschimesipmediaapplicationproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Chime/VoiceConnector@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Chime/VoiceConnectorProperties](#awschimevoiceconnectorproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Chime/VoiceConnectorLoggingConfiguration@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -279,6 +287,19 @@
 ### Properties
 * **Origination**: [Origination](#origination) (Required)
 * **VoiceConnectorId**: string (Required, Identifier): The ID of the Voice Connector, such as the VoiceConnectorId of an AWS::Chime::VoiceConnector.
+
+## AWS.Chime/VoiceConnectorProperties
+### Properties
+* **AwsRegion**: string: The AWS Region in which the Voice Connector is created.
+* **CreatedTimestamp**: string (ReadOnly): The Voice Connector creation timestamp, in ISO 8601 format.
+* **Name**: string (Required): The name of the Voice Connector.
+* **NetworkType**: string: The type of network for the Voice Connector.
+* **OutboundHostName**: string (ReadOnly): The outbound host name for the Voice Connector.
+* **RequireEncryption**: bool (Required): Enables or disables encryption for the Voice Connector.
+* **Tags**: [Tag](#tag)[]: The tags assigned to the Voice Connector.
+* **UpdatedTimestamp**: string (ReadOnly): The Voice Connector updated timestamp, in ISO 8601 format.
+* **VoiceConnectorArn**: string (ReadOnly, Identifier): The ARN of the Voice Connector.
+* **VoiceConnectorId**: string (ReadOnly): The Voice Connector ID.
 
 ## AWS.Chime/VoiceConnectorStreamingConfigurationProperties
 ### Properties
@@ -637,6 +658,11 @@
 ### Properties
 * **Key**: string (Required): The key name of the tag.
 * **Value**: string (Required): The value for the tag.
+
+## Tag
+### Properties
+* **Key**: string (Required): The tag key.
+* **Value**: string (Required): The tag value.
 
 ## Tag
 ### Properties

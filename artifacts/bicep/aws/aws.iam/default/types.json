@@ -1813,6 +1813,510 @@
     "writableScopes": 0
   },
   {
+    "$type": "ObjectType",
+    "name": "JwtVerifier",
+    "properties": {
+      "JwksUri": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 3,
+        "description": "The JSON Web Key Set endpoint derived from the issuer URI."
+      },
+      "OidcDiscoveryUri": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 3,
+        "description": "The OpenID Connect discovery URI derived from the issuer URI."
+      },
+      "OidcIssuerUri": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 3,
+        "description": "The stable issuer URI that appears in JWT iss claims."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "OutboundSigners",
+    "properties": {
+      "X509": {
+        "type": {
+          "$ref": "#/111"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The key name of the tag. It must be 1 to 128 Unicode characters, must not use the reserved aws: prefix, and can contain Unicode letters, digits, whitespace, and _ . : / = + - @."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The value for the tag. It can be 0 to 256 Unicode characters and can contain Unicode letters, digits, whitespace, and _ . : / = + - @."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Verifiers",
+    "properties": {
+      "JWT": {
+        "type": {
+          "$ref": "#/107"
+        },
+        "flags": 0
+      },
+      "X509": {
+        "type": {
+          "$ref": "#/113"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "X509",
+    "properties": {
+      "Enabled": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 0,
+        "description": "Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled."
+      },
+      "Signers": {
+        "type": {
+          "$ref": "#/114"
+        },
+        "flags": 1,
+        "description": "The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "X509Signer",
+    "properties": {
+      "AccountId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The 12-digit account ID that owns the certificate authority, including for a same-account authority."
+      },
+      "CertificateAuthorityId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account."
+      },
+      "KeyAlgorithm": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key."
+      },
+      "SigningDelayInHours": {
+        "type": {
+          "$ref": "#/22"
+        },
+        "flags": 4,
+        "description": "The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "X509Verifier",
+    "properties": {
+      "BundleEndpointUrl": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 3,
+        "description": "The stable SPIFFE trust bundle endpoint returned by IAM."
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/112"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.IAM/WorkloadIdentityProviderProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "WorkloadIdentityProvider_PolicyDocument",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "UnionType",
+    "elements": [
+      {
+        "$ref": "#/116"
+      },
+      {
+        "$ref": "#/1"
+      }
+    ]
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/109"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.IAM/WorkloadIdentityProviderProperties",
+    "properties": {
+      "Arn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the workload identity provider."
+      },
+      "Description": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "An optional description of the workload identity provider. The accepted characters are tab, line feed, carriage return, printable ASCII, and U+00A1 through U+00FF, as IAM accepts them. Create-only: IAM has no operation that updates a provider's description, so changing it replaces the provider."
+      },
+      "OutboundSigners": {
+        "type": {
+          "$ref": "#/108"
+        },
+        "flags": 0
+      },
+      "PolicyDocument": {
+        "type": {
+          "$ref": "#/117"
+        },
+        "flags": 0,
+        "description": "The resource policy controlling use of the workload identity provider outside its owning account. A JSON policy document, given as an object or as a JSON string."
+      },
+      "ProviderId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The unique identifier of the provider, which does not change for the life of the provider. IAM prefixes it with AWPA for an account-scoped provider and AWPO for an organization-scoped provider."
+      },
+      "ProviderName": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The optional friendly name and ARN leaf of the workload identity provider. CloudFormation generates and returns a stable name when omitted."
+      },
+      "ResourceScope": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The scope the provider is created at, which is fixed at creation. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT."
+      },
+      "Scheme": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The naming scheme of the identifiers minted under the provider. SPIFFE renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain. NONE renders the path alone, with neither the spiffe:// prefix nor the domain. SPIFFE input requires WorkloadIdentityDomain; NONE input forbids it."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/118"
+        },
+        "flags": 0,
+        "description": "The tags attached to the workload identity provider."
+      },
+      "Verifiers": {
+        "type": {
+          "$ref": "#/110"
+        },
+        "flags": 2
+      },
+      "WorkloadIdentityDomain": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The domain that roots the identifiers minted under the provider, required on SPIFFE input. The value is a sequence of lowercase DNS labels separated by dots, for example example.org. Each label is letters, digits and hyphens, and starts and ends with a letter or digit."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.IAM/WorkloadIdentityProvider",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/119"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.IAM/WorkloadIdentityProvider@default",
+    "body": {
+      "$ref": "#/120"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The key name of the tag. It must be 1 to 128 Unicode characters, must not use the reserved aws: prefix, and can contain Unicode letters, digits, whitespace, and _ . : / = + - @."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The value for the tag. It can be 0 to 256 Unicode characters and can contain Unicode letters, digits, whitespace, and _ . : / = + - @."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.IAM/WorkloadIdentityTemplateProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "WorkloadIdentityTemplate_AttestationPolicy",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/2"
+    }
+  },
+  {
+    "$type": "UnionType",
+    "elements": [
+      {
+        "$ref": "#/124"
+      },
+      {
+        "$ref": "#/1"
+      }
+    ]
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/122"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "WorkloadIdentityTemplate_additionalProperties",
+    "properties": {
+      "Values": {
+        "type": {
+          "$ref": "#/127"
+        },
+        "flags": 1,
+        "description": "One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "WorkloadIdentityTemplate_TemplateDefinition_ReplacementValues",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/128"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "WorkloadIdentityTemplate_TemplateDefinition",
+    "properties": {
+      "ReplacementValues": {
+        "type": {
+          "$ref": "#/129"
+        },
+        "flags": 1,
+        "description": "The values the definition leaves open, keyed by the name the definition gives each one."
+      },
+      "TemplateDefinitionArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.IAM/WorkloadIdentityTemplateProperties",
+    "properties": {
+      "Arn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 18,
+        "description": "The Amazon Resource Name (ARN) of the workload identity template."
+      },
+      "AttestationPolicy": {
+        "type": {
+          "$ref": "#/125"
+        },
+        "flags": 0,
+        "description": "The attestation policy for the workload identity template. A JSON policy document, given as an object or as a JSON string. Not accepted with TemplateDefinition, which supplies it from the template definition."
+      },
+      "Description": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "An optional description of the workload identity template. The accepted characters are tab, line feed, carriage return, printable ASCII, and U+00A1 through U+00FF, as IAM accepts them. Not accepted with TemplateDefinition."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The name of the workload identity template. It is the leaf of the template's own resource Amazon Resource Name (ARN), and it does not appear in any rendered workload identifier. Not accepted with TemplateDefinition."
+      },
+      "PathPattern": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The pattern that workload identifiers are rendered from. The value is slash-delimited segments with no leading slash, no trailing slash and no empty segment. Each segment is either a plain literal or exactly one whole placeholder, never a mix of the two, and at least one placeholder is required. A placeholder is an attestation context key wrapped in braces, spelled exactly as the condition key is spelled, for example {aws:WorkloadAttestation/aws/eks/ClusterName}/prod/{aws:WorkloadAttestation/aws/eks/Namespace}. A placeholder can contain slashes of its own, so you cannot find the number of segments in a pattern by splitting the value on the slash character. Every placeholder must name a context key that is known for its attestation source: IAM rejects the pattern when you write it if a key is unknown, or if a key resolves to the caller's identity rather than to something the workload proved. Not accepted with TemplateDefinition, which supplies it from the template definition."
+      },
+      "PathPrefix": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "An optional namespace: the segments between the workload identity provider's naming root and the leaf of a rendered workload identifier. The value is segments only, with no leading slash, no trailing slash and no empty segment, for example analytics/jobs. No segment can be exactly . or .., because a rendered identifier must not carry a relative path modifier. Not accepted with TemplateDefinition."
+      },
+      "ResourceScope": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The scope the workload identity template is created at. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT. Not accepted with TemplateDefinition."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/126"
+        },
+        "flags": 0,
+        "description": "The tags attached to the workload identity template."
+      },
+      "TemplateDefinition": {
+        "type": {
+          "$ref": "#/130"
+        },
+        "flags": 5,
+        "description": "Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy."
+      },
+      "WorkloadIdentityProviderArn": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "The ARN of the workload identity provider the template is associated with. Not accepted with TemplateDefinition."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.IAM/WorkloadIdentityTemplate",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/131"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.IAM/WorkloadIdentityTemplate@default",
+    "body": {
+      "$ref": "#/132"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
     "$type": "StringLiteralType",
     "value": "AWS.IAM/UserToGroupAdditionProperties"
   },
@@ -1841,7 +2345,7 @@
       },
       "Users": {
         "type": {
-          "$ref": "#/108"
+          "$ref": "#/135"
         },
         "flags": 1
       }
@@ -1867,7 +2371,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/109"
+          "$ref": "#/136"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1878,7 +2382,7 @@
     "$type": "ResourceType",
     "name": "AWS.IAM/UserToGroupAddition@default",
     "body": {
-      "$ref": "#/110"
+      "$ref": "#/137"
     },
     "readableScopes": 0,
     "writableScopes": 0

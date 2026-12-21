@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-CleanRooms-IntermediateTable",
   "type": "AWS::CleanRooms::IntermediateTable",
-  "time": "2026-10-08T16:09:22.836Z",
+  "time": "2026-12-17T00:44:44.906Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -300,12 +300,48 @@
         "type": "object"
       },
       "PopulationAnalysisConfiguration": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "SqlParameters": {
+                "$ref": "#/definitions/PopulationAnalysisSqlParameters"
+              }
+            },
+            "required": [
+              "SqlParameters"
+            ],
+            "title": "SqlParameters",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "JobParameters": {
+                "$ref": "#/definitions/PopulationAnalysisJobParameters"
+              }
+            },
+            "required": [
+              "JobParameters"
+            ],
+            "title": "JobParameters",
+            "type": "object"
+          }
+        ]
+      },
+      "PopulationAnalysisJobParameters": {
         "additionalProperties": false,
         "properties": {
-          "SqlParameters": {
-            "$ref": "#/definitions/PopulationAnalysisSqlParameters"
+          "AnalysisTemplateArn": {
+            "maxLength": 200,
+            "minLength": 0,
+            "pattern": "arn:aws[-a-z]*:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+",
+            "type": "string"
           }
         },
+        "required": [
+          "AnalysisTemplateArn"
+        ],
         "type": "object"
       },
       "PopulationAnalysisSqlParameters": {

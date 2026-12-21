@@ -6121,70 +6121,70 @@
     "properties": {
       "AssignContactCategoryActions": {
         "type": {
-          "$ref": "#/395"
+          "$ref": "#/397"
         },
         "flags": 0,
         "description": "Information about the contact category action. The syntax can be empty, for example, ``{}``."
       },
       "AssignSlaActions": {
         "type": {
-          "$ref": "#/396"
+          "$ref": "#/398"
         },
         "flags": 0,
         "description": ""
       },
       "CreateCaseActions": {
         "type": {
-          "$ref": "#/397"
+          "$ref": "#/399"
         },
         "flags": 0,
         "description": ""
       },
       "EndAssociatedTasksActions": {
         "type": {
-          "$ref": "#/398"
+          "$ref": "#/400"
         },
         "flags": 0,
         "description": ""
       },
       "EventBridgeActions": {
         "type": {
-          "$ref": "#/399"
+          "$ref": "#/401"
         },
         "flags": 0,
         "description": "Information about the EV action."
       },
       "SendInAppNotificationActions": {
         "type": {
-          "$ref": "#/400"
+          "$ref": "#/402"
         },
         "flags": 0,
         "description": ""
       },
       "SendNotificationActions": {
         "type": {
-          "$ref": "#/401"
+          "$ref": "#/403"
         },
         "flags": 0,
         "description": "Information about the send notification action."
       },
       "SubmitAutoEvaluationActions": {
         "type": {
-          "$ref": "#/402"
+          "$ref": "#/404"
         },
         "flags": 0,
         "description": ""
       },
       "TaskActions": {
         "type": {
-          "$ref": "#/403"
+          "$ref": "#/405"
         },
         "flags": 0,
         "description": "Information about the task action. This field is required if ``TriggerEventSource`` is one of the following values: ``OnZendeskTicketCreate`` | ``OnZendeskTicketStatusUpdate`` | ``OnSalesforceCaseCreate``"
       },
       "UpdateCaseActions": {
         "type": {
-          "$ref": "#/404"
+          "$ref": "#/406"
         },
         "flags": 0,
         "description": ""
@@ -6196,7 +6196,7 @@
     "name": "AssignContactCategoryAction",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/405"
+      "$ref": "#/407"
     }
   },
   {
@@ -6210,7 +6210,7 @@
     "properties": {
       "CaseSlaConfiguration": {
         "type": {
-          "$ref": "#/408"
+          "$ref": "#/410"
         },
         "flags": 1,
         "description": ""
@@ -6231,11 +6231,43 @@
   },
   {
     "$type": "ObjectType",
+    "name": "AutoEvaluationParticipantIdentifier",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AutoEvaluationParticipantSelection",
+    "properties": {
+      "ParticipantIdentifiers": {
+        "type": {
+          "$ref": "#/412"
+        },
+        "flags": 0,
+        "description": "The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier."
+      },
+      "ParticipantType": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The type of automated participant to evaluate."
+      },
+      "SelectionMode": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC)."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "CreateCaseAction",
     "properties": {
       "Fields": {
         "type": {
-          "$ref": "#/410"
+          "$ref": "#/413"
         },
         "flags": 1,
         "description": ""
@@ -6259,7 +6291,7 @@
     "name": "EndAssociatedTasksAction",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/405"
+      "$ref": "#/407"
     }
   },
   {
@@ -6298,7 +6330,7 @@
       },
       "Value": {
         "type": {
-          "$ref": "#/372"
+          "$ref": "#/374"
         },
         "flags": 1,
         "description": ""
@@ -6325,7 +6357,7 @@
       },
       "EmptyValue": {
         "type": {
-          "$ref": "#/414"
+          "$ref": "#/417"
         },
         "flags": 0,
         "description": ""
@@ -6350,14 +6382,14 @@
     "properties": {
       "UserArns": {
         "type": {
-          "$ref": "#/416"
+          "$ref": "#/419"
         },
         "flags": 0,
         "description": ""
       },
       "UserTags": {
         "type": {
-          "$ref": "#/417"
+          "$ref": "#/420"
         },
         "flags": 0,
         "description": ""
@@ -6458,14 +6490,14 @@
     "properties": {
       "UserArns": {
         "type": {
-          "$ref": "#/418"
+          "$ref": "#/421"
         },
         "flags": 0,
         "description": "The Amazon Resource Name (ARN) of the user account."
       },
       "UserTags": {
         "type": {
-          "$ref": "#/419"
+          "$ref": "#/422"
         },
         "flags": 0,
         "description": "The tags used to organize, track, or control access for this resource. For example, { \"tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }. CON users with the specified tags will be notified."
@@ -6519,7 +6551,7 @@
     "properties": {
       "AndConditions": {
         "type": {
-          "$ref": "#/420"
+          "$ref": "#/423"
         },
         "flags": 0,
         "description": "A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule."
@@ -6572,14 +6604,14 @@
     "properties": {
       "Content": {
         "type": {
-          "$ref": "#/376"
+          "$ref": "#/378"
         },
         "flags": 1,
         "description": ""
       },
       "Exclusion": {
         "type": {
-          "$ref": "#/374"
+          "$ref": "#/376"
         },
         "flags": 0,
         "description": ""
@@ -6593,7 +6625,7 @@
       },
       "Recipient": {
         "type": {
-          "$ref": "#/374"
+          "$ref": "#/376"
         },
         "flags": 1,
         "description": ""
@@ -6632,14 +6664,14 @@
       },
       "Exclusion": {
         "type": {
-          "$ref": "#/377"
+          "$ref": "#/379"
         },
         "flags": 0,
         "description": ""
       },
       "Recipient": {
         "type": {
-          "$ref": "#/377"
+          "$ref": "#/379"
         },
         "flags": 1,
         "description": "Notification recipient."
@@ -6680,6 +6712,13 @@
           "$ref": "#/1"
         },
         "flags": 1,
+        "description": ""
+      },
+      "ParticipantSelection": {
+        "type": {
+          "$ref": "#/366"
+        },
+        "flags": 0,
         "description": ""
       }
     }
@@ -6736,7 +6775,7 @@
       },
       "References": {
         "type": {
-          "$ref": "#/424"
+          "$ref": "#/427"
         },
         "flags": 0,
         "description": "Information about the reference when the ``referenceType`` is ``URL``. Otherwise, null. ``URL`` is the only accepted type. (Supports variable injection in the ``Value`` field.)"
@@ -6754,7 +6793,7 @@
     "properties": {
       "Fields": {
         "type": {
-          "$ref": "#/426"
+          "$ref": "#/429"
         },
         "flags": 1,
         "description": ""
@@ -6786,12 +6825,6 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/365"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
       "$ref": "#/367"
     }
   },
@@ -6804,7 +6837,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/382"
+      "$ref": "#/371"
     }
   },
   {
@@ -6816,19 +6849,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/387"
+      "$ref": "#/386"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/390"
+      "$ref": "#/389"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/392"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/394"
     }
   },
   {
@@ -6843,7 +6882,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/386"
+      "$ref": "#/388"
     }
   },
   {
@@ -6866,7 +6905,7 @@
       },
       "TargetFieldValues": {
         "type": {
-          "$ref": "#/407"
+          "$ref": "#/409"
         },
         "flags": 0,
         "description": "The target field values for the SLA."
@@ -6896,13 +6935,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/371"
+      "$ref": "#/1"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/365"
+      "$ref": "#/373"
     }
   },
   {
@@ -6918,20 +6957,26 @@
     }
   },
   {
-    "$type": "ObjectType",
-    "name": "Rule_EmptyValue",
-    "properties": {},
-    "additionalProperties": {
-      "$ref": "#/405"
-    }
-  },
-  {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/371"
     }
   },
   {
+    "$type": "ObjectType",
+    "name": "Rule_EmptyValue",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/407"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/373"
+    }
+  },
+  {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/1"
@@ -6962,13 +7007,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/378"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/382"
+      "$ref": "#/380"
     }
   },
   {
@@ -6980,7 +7019,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/387"
+      "$ref": "#/386"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/389"
     }
   },
   {
@@ -6988,25 +7033,25 @@
     "name": "Rule_References",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/380"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/390"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/371"
+      "$ref": "#/382"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/392"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/373"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/394"
     }
   },
   {
@@ -7022,7 +7067,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/389"
+      "$ref": "#/391"
     }
   },
   {
@@ -7059,7 +7104,7 @@
       },
       "PreEvaluationFilters": {
         "type": {
-          "$ref": "#/379"
+          "$ref": "#/381"
         },
         "flags": 0,
         "description": "The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules."
@@ -7080,21 +7125,21 @@
       },
       "RuleCapabilityTiers": {
         "type": {
-          "$ref": "#/429"
+          "$ref": "#/432"
         },
         "flags": 2,
         "description": ""
       },
       "Tags": {
         "type": {
-          "$ref": "#/430"
+          "$ref": "#/433"
         },
         "flags": 0,
         "description": "The tags used to organize, track, or control access for this resource. For example, { \"tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }."
       },
       "TriggerEventSource": {
         "type": {
-          "$ref": "#/381"
+          "$ref": "#/383"
         },
         "flags": 1,
         "description": "The event source to trigger the rule."
@@ -7121,7 +7166,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/431"
+          "$ref": "#/434"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -7132,7 +7177,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/Rule@default",
     "body": {
-      "$ref": "#/432"
+      "$ref": "#/435"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -7200,7 +7245,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/438"
+          "$ref": "#/441"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -7211,7 +7256,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/SecurityKey@default",
     "body": {
-      "$ref": "#/439"
+      "$ref": "#/442"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -7222,7 +7267,7 @@
     "properties": {
       "ApplicationPermissions": {
         "type": {
-          "$ref": "#/450"
+          "$ref": "#/453"
         },
         "flags": 0,
         "description": "The permissions that the agent is granted on the application"
@@ -7254,7 +7299,7 @@
     "properties": {
       "PrimaryAttributeAccessControlConfiguration": {
         "type": {
-          "$ref": "#/446"
+          "$ref": "#/449"
         },
         "flags": 0
       }
@@ -7291,7 +7336,7 @@
     "properties": {
       "PrimaryAttributeValues": {
         "type": {
-          "$ref": "#/451"
+          "$ref": "#/454"
         },
         "flags": 0,
         "description": "An array of PrimaryAttributeValue objects."
@@ -7318,7 +7363,7 @@
       },
       "Values": {
         "type": {
-          "$ref": "#/452"
+          "$ref": "#/455"
         },
         "flags": 0,
         "description": "An array of allowed primary values for the specified primary attribute."
@@ -7359,7 +7404,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/447"
+      "$ref": "#/450"
     }
   },
   {
@@ -7375,7 +7420,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/449"
+      "$ref": "#/452"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/447"
     }
   },
   {
@@ -7385,18 +7436,12 @@
     }
   },
   {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/441"
-    }
-  },
-  {
     "$type": "ObjectType",
     "name": "SecurityProfile_GranularAccessControlConfiguration",
     "properties": {
       "DataTableAccessControlConfiguration": {
         "type": {
-          "$ref": "#/443"
+          "$ref": "#/446"
         },
         "flags": 0
       }
@@ -7423,7 +7468,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/449"
+      "$ref": "#/452"
     }
   },
   {
@@ -7439,21 +7484,21 @@
       },
       "AllowedAccessControlTags": {
         "type": {
-          "$ref": "#/454"
+          "$ref": "#/457"
         },
         "flags": 0,
         "description": "The list of tags that a security profile uses to restrict access to resources in Amazon Connect."
       },
       "AllowedFlowModules": {
         "type": {
-          "$ref": "#/455"
+          "$ref": "#/458"
         },
         "flags": 0,
         "description": "The list of flow-module resources to be linked to a security profile in Amazon Connect."
       },
       "Applications": {
         "type": {
-          "$ref": "#/456"
+          "$ref": "#/459"
         },
         "flags": 0,
         "description": "A list of third-party applications that the security profile will give access to."
@@ -7467,13 +7512,13 @@
       },
       "GranularAccessControlConfiguration": {
         "type": {
-          "$ref": "#/457"
+          "$ref": "#/460"
         },
         "flags": 0
       },
       "HierarchyRestrictedResources": {
         "type": {
-          "$ref": "#/458"
+          "$ref": "#/461"
         },
         "flags": 0,
         "description": "The list of resources that a security profile applies hierarchy restrictions to in Amazon Connect."
@@ -7501,7 +7546,7 @@
       },
       "Permissions": {
         "type": {
-          "$ref": "#/459"
+          "$ref": "#/462"
         },
         "flags": 0,
         "description": "Permissions assigned to the security profile."
@@ -7522,14 +7567,14 @@
       },
       "TagRestrictedResources": {
         "type": {
-          "$ref": "#/460"
+          "$ref": "#/463"
         },
         "flags": 0,
         "description": "The list of resources that a security profile applies tag restrictions to in Amazon Connect."
       },
       "Tags": {
         "type": {
-          "$ref": "#/461"
+          "$ref": "#/464"
         },
         "flags": 0,
         "description": "The tags used to organize, track, or control access for this resource."
@@ -7556,7 +7601,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/462"
+          "$ref": "#/465"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -7567,7 +7612,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/SecurityProfile@default",
     "body": {
-      "$ref": "#/463"
+      "$ref": "#/466"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -7589,7 +7634,7 @@
       },
       "Id": {
         "type": {
-          "$ref": "#/468"
+          "$ref": "#/471"
         },
         "flags": 1
       }
@@ -7608,13 +7653,13 @@
       },
       "Id": {
         "type": {
-          "$ref": "#/468"
+          "$ref": "#/471"
         },
         "flags": 1
       },
       "SingleSelectOptions": {
         "type": {
-          "$ref": "#/480"
+          "$ref": "#/483"
         },
         "flags": 0,
         "description": "list of field options to be used with single select"
@@ -7661,7 +7706,7 @@
     "properties": {
       "Id": {
         "type": {
-          "$ref": "#/468"
+          "$ref": "#/471"
         },
         "flags": 1
       }
@@ -7678,7 +7723,7 @@
     "properties": {
       "Id": {
         "type": {
-          "$ref": "#/468"
+          "$ref": "#/471"
         },
         "flags": 1
       }
@@ -7695,7 +7740,7 @@
     "properties": {
       "Id": {
         "type": {
-          "$ref": "#/468"
+          "$ref": "#/471"
         },
         "flags": 1
       }
@@ -7740,19 +7785,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/472"
+      "$ref": "#/475"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/474"
+      "$ref": "#/477"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/476"
+      "$ref": "#/479"
     }
   },
   {
@@ -7762,19 +7807,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/472"
+      "$ref": "#/475"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/474"
+      "$ref": "#/477"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/476"
+      "$ref": "#/479"
     }
   },
   {
@@ -7783,19 +7828,19 @@
     "properties": {
       "InvisibleFields": {
         "type": {
-          "$ref": "#/485"
+          "$ref": "#/488"
         },
         "flags": 0
       },
       "ReadOnlyFields": {
         "type": {
-          "$ref": "#/486"
+          "$ref": "#/489"
         },
         "flags": 0
       },
       "RequiredFields": {
         "type": {
-          "$ref": "#/487"
+          "$ref": "#/490"
         },
         "flags": 0
       }
@@ -7817,19 +7862,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/466"
+      "$ref": "#/469"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/467"
+      "$ref": "#/470"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/479"
+      "$ref": "#/482"
     }
   },
   {
@@ -7851,7 +7896,7 @@
       },
       "Constraints": {
         "type": {
-          "$ref": "#/488"
+          "$ref": "#/491"
         },
         "flags": 0,
         "description": "The constraints for the task template"
@@ -7865,14 +7910,14 @@
       },
       "ContactHooks": {
         "type": {
-          "$ref": "#/489"
+          "$ref": "#/492"
         },
         "flags": 0,
         "description": "The contact hooks for the task template."
       },
       "Defaults": {
         "type": {
-          "$ref": "#/490"
+          "$ref": "#/493"
         },
         "flags": 0,
         "description": ""
@@ -7886,7 +7931,7 @@
       },
       "Fields": {
         "type": {
-          "$ref": "#/491"
+          "$ref": "#/494"
         },
         "flags": 0,
         "description": "The list of task template's fields"
@@ -7920,7 +7965,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/492"
+          "$ref": "#/495"
         },
         "flags": 0,
         "description": "One or more tags."
@@ -7947,7 +7992,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/493"
+          "$ref": "#/496"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -7958,7 +8003,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/TaskTemplate@default",
     "body": {
-      "$ref": "#/494"
+      "$ref": "#/497"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -7969,7 +8014,7 @@
     "properties": {
       "ChatEntryPointParameters": {
         "type": {
-          "$ref": "#/499"
+          "$ref": "#/502"
         },
         "flags": 0,
         "description": "The chat entry point parameters for the test case"
@@ -7983,7 +8028,7 @@
       },
       "VoiceCallEntryPointParameters": {
         "type": {
-          "$ref": "#/500"
+          "$ref": "#/503"
         },
         "flags": 0,
         "description": "The voice call entry point parameters for the test case"
@@ -8062,7 +8107,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/497"
+      "$ref": "#/500"
     }
   },
   {
@@ -8085,7 +8130,7 @@
       },
       "EntryPoint": {
         "type": {
-          "$ref": "#/496"
+          "$ref": "#/499"
         },
         "flags": 0,
         "description": "Entry point for Testcase."
@@ -8134,7 +8179,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/502"
+          "$ref": "#/505"
         },
         "flags": 0,
         "description": "One or more tags."
@@ -8168,7 +8213,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/503"
+          "$ref": "#/506"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -8179,7 +8224,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/TestCase@default",
     "body": {
-      "$ref": "#/504"
+      "$ref": "#/507"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -8211,7 +8256,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/506"
+      "$ref": "#/509"
     }
   },
   {
@@ -8255,7 +8300,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/508"
+          "$ref": "#/511"
         },
         "flags": 0,
         "description": "One or more tags."
@@ -8289,7 +8334,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/509"
+          "$ref": "#/512"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -8300,7 +8345,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/TrafficDistributionGroup@default",
     "body": {
-      "$ref": "#/510"
+      "$ref": "#/513"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -8332,7 +8377,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/512"
+      "$ref": "#/515"
     }
   },
   {
@@ -8355,7 +8400,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/514"
+          "$ref": "#/517"
         },
         "flags": 0,
         "description": "The tags used to organize, track, or control access for this resource."
@@ -8403,7 +8448,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/515"
+          "$ref": "#/518"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -8414,7 +8459,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/UseCase@default",
     "body": {
-      "$ref": "#/516"
+      "$ref": "#/519"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -8443,13 +8488,13 @@
     "properties": {
       "AfterContactWorkConfig": {
         "type": {
-          "$ref": "#/518"
+          "$ref": "#/521"
         },
         "flags": 1
       },
       "AgentFirstCallbackAfterContactWorkConfig": {
         "type": {
-          "$ref": "#/518"
+          "$ref": "#/521"
         },
         "flags": 0
       },
@@ -8758,25 +8803,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/519"
+      "$ref": "#/522"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/526"
+      "$ref": "#/529"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/535"
+      "$ref": "#/538"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/536"
+      "$ref": "#/539"
     }
   },
   {
@@ -8788,19 +8833,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/540"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
       "$ref": "#/543"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/544"
+      "$ref": "#/546"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/547"
     }
   },
   {
@@ -8809,14 +8854,14 @@
     "properties": {
       "AfterContactWorkConfigs": {
         "type": {
-          "$ref": "#/547"
+          "$ref": "#/550"
         },
         "flags": 0,
         "description": "After Contact Work configurations of a user."
       },
       "AutoAcceptConfigs": {
         "type": {
-          "$ref": "#/548"
+          "$ref": "#/551"
         },
         "flags": 0,
         "description": "Auto-accept configurations of a user."
@@ -8837,7 +8882,7 @@
       },
       "IdentityInfo": {
         "type": {
-          "$ref": "#/541"
+          "$ref": "#/544"
         },
         "flags": 0,
         "description": "The information about the identity of the user."
@@ -8858,21 +8903,21 @@
       },
       "PersistentConnectionConfigs": {
         "type": {
-          "$ref": "#/549"
+          "$ref": "#/552"
         },
         "flags": 0,
         "description": "Persistent Connection configurations of a user."
       },
       "PhoneConfig": {
         "type": {
-          "$ref": "#/542"
+          "$ref": "#/545"
         },
         "flags": 0,
         "description": "The phone settings for the user."
       },
       "PhoneNumberConfigs": {
         "type": {
-          "$ref": "#/550"
+          "$ref": "#/553"
         },
         "flags": 0,
         "description": "Phone Number configurations of a user."
@@ -8886,14 +8931,14 @@
       },
       "SecurityProfileArns": {
         "type": {
-          "$ref": "#/551"
+          "$ref": "#/554"
         },
         "flags": 1,
         "description": "One or more customer-managed or AWS-managed security profile ARNs for the user."
       },
       "Tags": {
         "type": {
-          "$ref": "#/552"
+          "$ref": "#/555"
         },
         "flags": 0,
         "description": "One or more tags."
@@ -8907,7 +8952,7 @@
       },
       "UserProficiencies": {
         "type": {
-          "$ref": "#/553"
+          "$ref": "#/556"
         },
         "flags": 0,
         "description": "One or more predefined attributes assigned to a user, with a level that indicates how skilled they are."
@@ -8921,7 +8966,7 @@
       },
       "VoiceEnhancementConfigs": {
         "type": {
-          "$ref": "#/554"
+          "$ref": "#/557"
         },
         "flags": 0,
         "description": "Voice Enhancement configurations of a user."
@@ -8948,7 +8993,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/555"
+          "$ref": "#/558"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -8959,7 +9004,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/User@default",
     "body": {
-      "$ref": "#/556"
+      "$ref": "#/559"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -8996,7 +9041,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/558"
+      "$ref": "#/561"
     }
   },
   {
@@ -9026,7 +9071,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/561"
+          "$ref": "#/564"
         },
         "flags": 0,
         "description": "One or more tags."
@@ -9060,7 +9105,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/562"
+          "$ref": "#/565"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -9071,7 +9116,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/UserHierarchyGroup@default",
     "body": {
-      "$ref": "#/563"
+      "$ref": "#/566"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -9221,31 +9266,31 @@
     "properties": {
       "LevelFive": {
         "type": {
-          "$ref": "#/567"
+          "$ref": "#/570"
         },
         "flags": 0
       },
       "LevelFour": {
         "type": {
-          "$ref": "#/568"
+          "$ref": "#/571"
         },
         "flags": 0
       },
       "LevelOne": {
         "type": {
-          "$ref": "#/569"
+          "$ref": "#/572"
         },
         "flags": 0
       },
       "LevelThree": {
         "type": {
-          "$ref": "#/570"
+          "$ref": "#/573"
         },
         "flags": 0
       },
       "LevelTwo": {
         "type": {
-          "$ref": "#/571"
+          "$ref": "#/574"
         },
         "flags": 0
       }
@@ -9264,7 +9309,7 @@
       },
       "UserHierarchyStructure": {
         "type": {
-          "$ref": "#/574"
+          "$ref": "#/577"
         },
         "flags": 0,
         "description": "Information about the hierarchy structure."
@@ -9298,7 +9343,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/575"
+          "$ref": "#/578"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -9309,7 +9354,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/UserHierarchyStructure@default",
     "body": {
-      "$ref": "#/576"
+      "$ref": "#/579"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -9347,7 +9392,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/578"
+      "$ref": "#/581"
     }
   },
   {
@@ -9355,7 +9400,7 @@
     "name": "View_Template",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/405"
+      "$ref": "#/407"
     }
   },
   {
@@ -9364,7 +9409,7 @@
     "properties": {
       "Actions": {
         "type": {
-          "$ref": "#/580"
+          "$ref": "#/583"
         },
         "flags": 1,
         "description": "The actions of the view in an array."
@@ -9392,14 +9437,14 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/581"
+          "$ref": "#/584"
         },
         "flags": 0,
         "description": "One or more tags."
       },
       "Template": {
         "type": {
-          "$ref": "#/582"
+          "$ref": "#/585"
         },
         "flags": 1,
         "description": "The template of the view as JSON."
@@ -9447,7 +9492,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/583"
+          "$ref": "#/586"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -9458,7 +9503,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/View@default",
     "body": {
-      "$ref": "#/584"
+      "$ref": "#/587"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -9528,7 +9573,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/587"
+          "$ref": "#/590"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -9539,7 +9584,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/ViewVersion@default",
     "body": {
-      "$ref": "#/588"
+      "$ref": "#/591"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -9571,7 +9616,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/590"
+      "$ref": "#/593"
     }
   },
   {
@@ -9622,7 +9667,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/592"
+          "$ref": "#/595"
         },
         "flags": 0,
         "description": "The tags used to organize, track, or control access for this resource."
@@ -9663,7 +9708,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/593"
+          "$ref": "#/596"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -9674,7 +9719,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/Vocabulary@default",
     "body": {
-      "$ref": "#/594"
+      "$ref": "#/597"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -9920,13 +9965,13 @@
     "properties": {
       "Dark": {
         "type": {
-          "$ref": "#/610"
+          "$ref": "#/613"
         },
         "flags": 0
       },
       "Light": {
         "type": {
-          "$ref": "#/610"
+          "$ref": "#/613"
         },
         "flags": 0
       }
@@ -9938,13 +9983,13 @@
     "properties": {
       "Palette": {
         "type": {
-          "$ref": "#/611"
+          "$ref": "#/614"
         },
         "flags": 0
       },
       "Typography": {
         "type": {
-          "$ref": "#/612"
+          "$ref": "#/615"
         },
         "flags": 0
       }
@@ -9956,25 +10001,25 @@
     "properties": {
       "Canvas": {
         "type": {
-          "$ref": "#/599"
+          "$ref": "#/602"
         },
         "flags": 0
       },
       "Header": {
         "type": {
-          "$ref": "#/600"
+          "$ref": "#/603"
         },
         "flags": 0
       },
       "Navigation": {
         "type": {
-          "$ref": "#/601"
+          "$ref": "#/604"
         },
         "flags": 0
       },
       "Primary": {
         "type": {
-          "$ref": "#/602"
+          "$ref": "#/605"
         },
         "flags": 0
       }
@@ -9986,7 +10031,7 @@
     "properties": {
       "FontFamily": {
         "type": {
-          "$ref": "#/596"
+          "$ref": "#/599"
         },
         "flags": 0
       }
@@ -10005,19 +10050,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/597"
+      "$ref": "#/600"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/608"
+      "$ref": "#/611"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/603"
+      "$ref": "#/606"
     }
   },
   {
@@ -10033,7 +10078,7 @@
       },
       "Associations": {
         "type": {
-          "$ref": "#/614"
+          "$ref": "#/617"
         },
         "flags": 0,
         "description": "The resource ARNs associated with the workspace"
@@ -10061,7 +10106,7 @@
       },
       "Media": {
         "type": {
-          "$ref": "#/615"
+          "$ref": "#/618"
         },
         "flags": 0,
         "description": "The media items for the workspace"
@@ -10075,21 +10120,21 @@
       },
       "Pages": {
         "type": {
-          "$ref": "#/616"
+          "$ref": "#/619"
         },
         "flags": 0,
         "description": "The pages associated with the workspace"
       },
       "Tags": {
         "type": {
-          "$ref": "#/617"
+          "$ref": "#/620"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
       },
       "Theme": {
         "type": {
-          "$ref": "#/609"
+          "$ref": "#/612"
         },
         "flags": 0,
         "description": "The theme configuration for the workspace"
@@ -10130,7 +10175,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/618"
+          "$ref": "#/621"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -10141,7 +10186,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/Workspace@default",
     "body": {
-      "$ref": "#/619"
+      "$ref": "#/622"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -10197,7 +10242,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/622"
+          "$ref": "#/625"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -10208,7 +10253,7 @@
     "$type": "ResourceType",
     "name": "AWS.Connect/PhoneNumberContactFlowAssociation@default",
     "body": {
-      "$ref": "#/623"
+      "$ref": "#/626"
     },
     "readableScopes": 0,
     "writableScopes": 0

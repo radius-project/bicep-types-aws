@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-DSQL-Cluster",
   "type": "AWS::DSQL::Cluster",
-  "time": "2026-12-15T12:19:56.483Z",
+  "time": "2026-12-18T06:31:57.116Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -253,6 +253,10 @@
             "type": "array",
             "uniqueItems": true
           },
+          "MultiRegionEnabled": {
+            "description": "Set to true to create a multi-Region cluster.",
+            "type": "boolean"
+          },
           "WitnessRegion": {
             "description": "The witness region in a multi-region cluster.",
             "type": "string"
@@ -339,7 +343,8 @@
     "typeName": "AWS::DSQL::Cluster",
     "writeOnlyProperties": [
       "/properties/KmsEncryptionKey",
-      "/properties/Source"
+      "/properties/Source",
+      "/properties/MultiRegionProperties/MultiRegionEnabled"
     ]
   }
 }

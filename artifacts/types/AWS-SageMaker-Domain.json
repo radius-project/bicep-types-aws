@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-SageMaker-Domain",
   "type": "AWS::SageMaker::Domain",
-  "time": "2026-08-04T19:31:34.057Z",
+  "time": "2026-12-18T01:40:17.164Z",
   "schema": {
     "additionalProperties": false,
     "conditionalCreateOnlyProperties": [
@@ -182,6 +182,12 @@
           "ml.r6id.32xlarge",
           "ml.p5.4xlarge",
           "ml.p6-b200.48xlarge",
+          "ml.g7.2xlarge",
+          "ml.g7.4xlarge",
+          "ml.g7.8xlarge",
+          "ml.g7.12xlarge",
+          "ml.g7.24xlarge",
+          "ml.g7.48xlarge",
           "ml.g7e.2xlarge",
           "ml.g7e.4xlarge",
           "ml.g7e.8xlarge",
@@ -826,9 +832,9 @@
             "type": "string"
           },
           "SageMakerImageVersionArn": {
-            "description": "The Amazon Resource Name (ARN) of the image version created on the instance.",
+            "description": "The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for \u003ccode\u003eSageMakerImageVersionArn\u003c/code\u003e, pass \u003ccode\u003eNone\u003c/code\u003e as the value.",
             "maxLength": 256,
-            "pattern": "^arn:aws(-[\\w]+)*:sagemaker:.+:[0-9]{12}:image-version/[a-z0-9]([-.]?[a-z0-9])*/[0-9]+$",
+            "pattern": "^(arn:aws(-[\\w]+)*:sagemaker:.+:[0-9]{12}:image-version/[a-z0-9]([-.]?[a-z0-9])*/[0-9]+|None)$",
             "type": "string"
           },
           "TrainingPlanArn": {
