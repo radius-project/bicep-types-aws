@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-SES-MailManagerRuleSet",
   "type": "AWS::SES::MailManagerRuleSet",
-  "time": "2026-12-07T20:16:05.55Z",
+  "time": "2026-12-18T15:05:57.73Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -30,6 +30,48 @@
         "required": [
           "HeaderName",
           "HeaderValue"
+        ],
+        "type": "object"
+      },
+      "AgentCoreHarnessReplyEngine": {
+        "additionalProperties": false,
+        "properties": {
+          "AgentHarnessArn": {
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:harness/[a-zA-Z][a-zA-Z0-9_]{0,39}-[a-zA-Z0-9]{10}$",
+            "type": "string"
+          },
+          "HarnessQualifier": {
+            "maxLength": 48,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,47}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "AgentHarnessArn"
+        ],
+        "type": "object"
+      },
+      "AgentCoreRuntimeReplyEngine": {
+        "additionalProperties": false,
+        "properties": {
+          "AgentRuntimeArn": {
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "RuntimeQualifier": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "AgentRuntimeArn"
         ],
         "type": "object"
       },
@@ -225,6 +267,21 @@
         ],
         "type": "string"
       },
+      "LambdaReplyEngine": {
+        "additionalProperties": false,
+        "properties": {
+          "FunctionArn": {
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "FunctionArn"
+        ],
+        "type": "object"
+      },
       "MailFrom": {
         "enum": [
           "REPLACE",
@@ -270,6 +327,89 @@
           }
         },
         "type": "object"
+      },
+      "ReplyAction": {
+        "additionalProperties": false,
+        "properties": {
+          "ActionFailurePolicy": {
+            "$ref": "#/definitions/ActionFailurePolicy"
+          },
+          "ConfigurationSetName": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "Engine": {
+            "$ref": "#/definitions/ReplyEngine"
+          },
+          "FromEmailAddress": {
+            "maxLength": 998,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*$",
+            "type": "string"
+          },
+          "RetryTimeMinutes": {
+            "maximum": 2160,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "RoleArn": {
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^[a-zA-Z0-9:_/+=,@.#-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "RoleArn",
+          "Engine",
+          "FromEmailAddress"
+        ],
+        "type": "object"
+      },
+      "ReplyEngine": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "Lambda": {
+                "$ref": "#/definitions/LambdaReplyEngine"
+              }
+            },
+            "required": [
+              "Lambda"
+            ],
+            "title": "Lambda",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "AgentCoreRuntime": {
+                "$ref": "#/definitions/AgentCoreRuntimeReplyEngine"
+              }
+            },
+            "required": [
+              "AgentCoreRuntime"
+            ],
+            "title": "AgentCoreRuntime",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "AgentCoreHarness": {
+                "$ref": "#/definitions/AgentCoreHarnessReplyEngine"
+              }
+            },
+            "required": [
+              "AgentCoreHarness"
+            ],
+            "title": "AgentCoreHarness",
+            "type": "object"
+          }
+        ]
       },
       "Rule": {
         "additionalProperties": false,
@@ -466,6 +606,19 @@
               "InvokeLambda"
             ],
             "title": "InvokeLambda",
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "Reply": {
+                "$ref": "#/definitions/ReplyAction"
+              }
+            },
+            "required": [
+              "Reply"
+            ],
+            "title": "Reply",
             "type": "object"
           }
         ]

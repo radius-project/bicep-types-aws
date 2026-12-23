@@ -1872,11 +1872,358 @@
   },
   {
     "$type": "ObjectType",
+    "name": "MetricCharacteristics",
+    "properties": {
+      "PeriodicSpikes": {
+        "type": {
+          "$ref": "#/45"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MetricMathAnomalyDetector",
+    "properties": {
+      "MetricDataQueries": {
+        "type": {
+          "$ref": "#/103"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Configuration",
+    "properties": {
+      "MetricTimeZone": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "ExcludedTimeRanges": {
+        "type": {
+          "$ref": "#/104"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MetricStat",
+    "properties": {
+      "Period": {
+        "type": {
+          "$ref": "#/44"
+        },
+        "flags": 1
+      },
+      "Metric": {
+        "type": {
+          "$ref": "#/98"
+        },
+        "flags": 1
+      },
+      "Stat": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      },
+      "Unit": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Metric",
+    "properties": {
+      "MetricName": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      },
+      "Dimensions": {
+        "type": {
+          "$ref": "#/105"
+        },
+        "flags": 0
+      },
+      "Namespace": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Dimension",
+    "properties": {
+      "Value": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "MetricDataQuery",
+    "properties": {
+      "AccountId": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "ReturnData": {
+        "type": {
+          "$ref": "#/45"
+        },
+        "flags": 0
+      },
+      "Expression": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "MetricStat": {
+        "type": {
+          "$ref": "#/97"
+        },
+        "flags": 0
+      },
+      "Label": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "Period": {
+        "type": {
+          "$ref": "#/44"
+        },
+        "flags": 0
+      },
+      "Id": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 17
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Range",
+    "properties": {
+      "EndTime": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      },
+      "StartTime": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "SingleMetricAnomalyDetector",
+    "properties": {
+      "MetricName": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "Dimensions": {
+        "type": {
+          "$ref": "#/106"
+        },
+        "flags": 0
+      },
+      "AccountId": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "Stat": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "Namespace": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/100"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/101"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/99"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/99"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.CloudWatch/AnomalyDetectorProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/99"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudWatch/AnomalyDetectorProperties",
+    "properties": {
+      "MetricCharacteristics": {
+        "type": {
+          "$ref": "#/94"
+        },
+        "flags": 0
+      },
+      "MetricName": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "Stat": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "Configuration": {
+        "type": {
+          "$ref": "#/96"
+        },
+        "flags": 0
+      },
+      "MetricMathAnomalyDetector": {
+        "type": {
+          "$ref": "#/95"
+        },
+        "flags": 0
+      },
+      "Dimensions": {
+        "type": {
+          "$ref": "#/108"
+        },
+        "flags": 0
+      },
+      "Id": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 18,
+        "description": "The detector's identity as a JSON object: the metric and its statistic, or the metric math queries."
+      },
+      "Namespace": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0
+      },
+      "SingleMetricAnomalyDetector": {
+        "type": {
+          "$ref": "#/102"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.CloudWatch/AnomalyDetector",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/109"
+        },
+        "flags": 16,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.CloudWatch/AnomalyDetector@default",
+    "body": {
+      "$ref": "#/110"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
     "name": "ActionConfiguration",
     "properties": {
       "AlarmTagsPropagation": {
         "type": {
-          "$ref": "#/96"
+          "$ref": "#/114"
         },
         "flags": 0,
         "description": "Whether the alarm's tags are included in its action notifications and state-change events."
@@ -1901,14 +2248,14 @@
       },
       "ExcludedTagKeys": {
         "type": {
-          "$ref": "#/98"
+          "$ref": "#/116"
         },
         "flags": 0,
         "description": "The tag keys to leave out. Cannot be specified together with IncludedTagKeys."
       },
       "IncludedTagKeys": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/117"
         },
         "flags": 0,
         "description": "The only tag keys to include. Cannot be specified together with ExcludedTagKeys."
@@ -1972,7 +2319,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/97"
+      "$ref": "#/115"
     }
   },
   {
@@ -1981,7 +2328,7 @@
     "properties": {
       "ActionConfiguration": {
         "type": {
-          "$ref": "#/94"
+          "$ref": "#/112"
         },
         "flags": 0,
         "description": "Configuration that applies to the notifications this alarm sends when it performs its actions."
@@ -2016,7 +2363,7 @@
       },
       "AlarmActions": {
         "type": {
-          "$ref": "#/101"
+          "$ref": "#/119"
         },
         "flags": 0,
         "description": "The list of actions to execute when this alarm transitions into an ALARM state from any other state. Specify each action as an Amazon Resource Name (ARN)."
@@ -2051,21 +2398,21 @@
       },
       "InsufficientDataActions": {
         "type": {
-          "$ref": "#/102"
+          "$ref": "#/120"
         },
         "flags": 0,
         "description": "The actions to execute when this alarm transitions to the INSUFFICIENT_DATA state from any other state. Each action is specified as an Amazon Resource Name (ARN)."
       },
       "OKActions": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/121"
         },
         "flags": 0,
         "description": "The actions to execute when this alarm transitions to the OK state from any other state. Each action is specified as an Amazon Resource Name (ARN)."
       },
       "Tags": {
         "type": {
-          "$ref": "#/104"
+          "$ref": "#/122"
         },
         "flags": 0,
         "description": "A list of key-value pairs to associate with the composite alarm. You can associate as many as 50 tags with an alarm."
@@ -2092,7 +2439,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/105"
+          "$ref": "#/123"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2103,7 +2450,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/CompositeAlarm@default",
     "body": {
-      "$ref": "#/106"
+      "$ref": "#/124"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2135,7 +2482,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/108"
+      "$ref": "#/126"
     }
   },
   {
@@ -2158,7 +2505,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/110"
+          "$ref": "#/128"
         },
         "flags": 0,
         "description": "A list of key-value pairs to associate with the cloudwatch dashboard. You can associate up to 50 tags with a dashboard"
@@ -2185,7 +2532,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/111"
+          "$ref": "#/129"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2196,7 +2543,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/Dashboard@default",
     "body": {
-      "$ref": "#/112"
+      "$ref": "#/130"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2220,7 +2567,7 @@
     "properties": {
       "IdentityCenterConfiguration": {
         "type": {
-          "$ref": "#/114"
+          "$ref": "#/132"
         },
         "flags": 0
       }
@@ -2265,7 +2612,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/116"
+      "$ref": "#/134"
     }
   },
   {
@@ -2288,7 +2635,7 @@
       },
       "CustomEndpointUrls": {
         "type": {
-          "$ref": "#/118"
+          "$ref": "#/136"
         },
         "flags": 2,
         "description": "Additional endpoint URLs derived from the domain name."
@@ -2316,14 +2663,14 @@
       },
       "IdentityProviderConfiguration": {
         "type": {
-          "$ref": "#/115"
+          "$ref": "#/133"
         },
         "flags": 0,
         "description": "Identity provider configuration for the domain."
       },
       "IdentityProviders": {
         "type": {
-          "$ref": "#/119"
+          "$ref": "#/137"
         },
         "flags": 1,
         "description": "The identity providers configured for the domain."
@@ -2351,7 +2698,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/120"
+          "$ref": "#/138"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -2385,7 +2732,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/121"
+          "$ref": "#/139"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2396,7 +2743,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/Domain@default",
     "body": {
-      "$ref": "#/122"
+      "$ref": "#/140"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2407,7 +2754,7 @@
     "properties": {
       "PrincipalAttributes": {
         "type": {
-          "$ref": "#/127"
+          "$ref": "#/145"
         },
         "flags": 0,
         "description": "Attribute key-value pairs that select the principals the grant applies to."
@@ -2471,7 +2818,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/125"
+      "$ref": "#/143"
     }
   },
   {
@@ -2481,7 +2828,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/126"
+      "$ref": "#/144"
     }
   },
   {
@@ -2546,14 +2893,14 @@
       },
       "Principal": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/142"
         },
         "flags": 1,
         "description": "The principal receiving the grant."
       },
       "Tags": {
         "type": {
-          "$ref": "#/129"
+          "$ref": "#/147"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -2587,7 +2934,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/130"
+          "$ref": "#/148"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2598,7 +2945,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/DomainAccessGrantForOrganization@default",
     "body": {
-      "$ref": "#/131"
+      "$ref": "#/149"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2622,7 +2969,7 @@
     "properties": {
       "IdentityCenterConfiguration": {
         "type": {
-          "$ref": "#/133"
+          "$ref": "#/151"
         },
         "flags": 0
       }
@@ -2667,7 +3014,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/135"
+      "$ref": "#/153"
     }
   },
   {
@@ -2690,7 +3037,7 @@
       },
       "CustomEndpointUrls": {
         "type": {
-          "$ref": "#/137"
+          "$ref": "#/155"
         },
         "flags": 2,
         "description": "Additional endpoint URLs derived from the domain name."
@@ -2725,14 +3072,14 @@
       },
       "IdentityProviderConfiguration": {
         "type": {
-          "$ref": "#/134"
+          "$ref": "#/152"
         },
         "flags": 0,
         "description": "Identity provider configuration for the organization domain."
       },
       "IdentityProviders": {
         "type": {
-          "$ref": "#/138"
+          "$ref": "#/156"
         },
         "flags": 1,
         "description": "The identity providers configured for the organization domain."
@@ -2774,7 +3121,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/139"
+          "$ref": "#/157"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -2808,7 +3155,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/140"
+          "$ref": "#/158"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2819,7 +3166,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/DomainForOrganization@default",
     "body": {
-      "$ref": "#/141"
+      "$ref": "#/159"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2869,7 +3216,7 @@
       },
       "TraceLogGroups": {
         "type": {
-          "$ref": "#/151"
+          "$ref": "#/169"
         },
         "flags": 0,
         "description": "The log groups that contain the target's spans, if they are not in aws/spans."
@@ -2882,7 +3229,7 @@
     "properties": {
       "Dataset": {
         "type": {
-          "$ref": "#/145"
+          "$ref": "#/163"
         },
         "flags": 1
       }
@@ -2894,7 +3241,7 @@
     "properties": {
       "Definition": {
         "type": {
-          "$ref": "#/150"
+          "$ref": "#/168"
         },
         "flags": 1,
         "description": "The kind of target and its identity. Cannot be changed after the experiment is created."
@@ -2961,19 +3308,19 @@
     "properties": {
       "AgentCoreRuntime": {
         "type": {
-          "$ref": "#/143"
+          "$ref": "#/161"
         },
         "flags": 0
       },
       "Custom": {
         "type": {
-          "$ref": "#/144"
+          "$ref": "#/162"
         },
         "flags": 0
       },
       "HttpsEndpoint": {
         "type": {
-          "$ref": "#/148"
+          "$ref": "#/166"
         },
         "flags": 0
       }
@@ -2992,7 +3339,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/149"
+      "$ref": "#/167"
     }
   },
   {
@@ -3022,7 +3369,7 @@
       },
       "ExperimentConfig": {
         "type": {
-          "$ref": "#/146"
+          "$ref": "#/164"
         },
         "flags": 1,
         "description": "The configuration for the experiment's type. Its member must match ExperimentType: a DATASET experiment takes ExperimentConfig.Dataset."
@@ -3050,14 +3397,14 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/153"
+          "$ref": "#/171"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
       },
       "Target": {
         "type": {
-          "$ref": "#/147"
+          "$ref": "#/165"
         },
         "flags": 1,
         "description": "The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created."
@@ -3091,7 +3438,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/154"
+          "$ref": "#/172"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3102,7 +3449,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/Experiment@default",
     "body": {
-      "$ref": "#/155"
+      "$ref": "#/173"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3132,7 +3479,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/157"
+      "$ref": "#/175"
     }
   },
   {
@@ -3171,7 +3518,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/159"
+          "$ref": "#/177"
         },
         "flags": 0
       }
@@ -3197,7 +3544,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/160"
+          "$ref": "#/178"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3208,7 +3555,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/InsightRule@default",
     "body": {
-      "$ref": "#/161"
+      "$ref": "#/179"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3219,7 +3566,7 @@
     "properties": {
       "ApiKeyCredential": {
         "type": {
-          "$ref": "#/164"
+          "$ref": "#/182"
         },
         "flags": 1,
         "description": "API-key credential material that can be rotated in place on update."
@@ -3271,7 +3618,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/167"
+      "$ref": "#/185"
     }
   },
   {
@@ -3287,7 +3634,7 @@
       },
       "Credential": {
         "type": {
-          "$ref": "#/163"
+          "$ref": "#/181"
         },
         "flags": 4
       },
@@ -3300,7 +3647,7 @@
       },
       "IntegrationAttributes": {
         "type": {
-          "$ref": "#/166"
+          "$ref": "#/184"
         },
         "flags": 0,
         "description": "Type-specific configuration attributes (max 50 entries). EXTERNAL_AGENT requires 'catalogId'. On update, supplied attributes merge into the existing map; omitting a key does not remove it."
@@ -3342,7 +3689,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/168"
+          "$ref": "#/186"
         },
         "flags": 0,
         "description": "Tags associated with the integration."
@@ -3376,7 +3723,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/169"
+          "$ref": "#/187"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3387,7 +3734,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/Integration@default",
     "body": {
-      "$ref": "#/170"
+      "$ref": "#/188"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3398,7 +3745,7 @@
     "properties": {
       "AlarmTagsPropagation": {
         "type": {
-          "$ref": "#/173"
+          "$ref": "#/191"
         },
         "flags": 0,
         "description": "Whether the alarm's tags are included in its action notifications and state-change events."
@@ -3418,14 +3765,14 @@
       },
       "ExcludedTagKeys": {
         "type": {
-          "$ref": "#/178"
+          "$ref": "#/196"
         },
         "flags": 0,
         "description": "The tag keys to leave out. Cannot be specified together with IncludedTagKeys."
       },
       "IncludedTagKeys": {
         "type": {
-          "$ref": "#/179"
+          "$ref": "#/197"
         },
         "flags": 0,
         "description": "The only tag keys to include. Cannot be specified together with ExcludedTagKeys."
@@ -3472,7 +3819,7 @@
       },
       "LogGroupIdentifiers": {
         "type": {
-          "$ref": "#/180"
+          "$ref": "#/198"
         },
         "flags": 0,
         "description": "The log groups to query."
@@ -3486,7 +3833,7 @@
       },
       "ScheduleConfiguration": {
         "type": {
-          "$ref": "#/174"
+          "$ref": "#/192"
         },
         "flags": 1,
         "description": "The schedule configuration."
@@ -3500,7 +3847,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/181"
+          "$ref": "#/199"
         },
         "flags": 0,
         "description": "A list of key-value pairs to associate with the scheduled query that backs the log alarm."
@@ -3568,7 +3915,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/176"
+      "$ref": "#/194"
     }
   },
   {
@@ -3596,7 +3943,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/176"
+      "$ref": "#/194"
     }
   },
   {
@@ -3605,7 +3952,7 @@
     "properties": {
       "ActionConfiguration": {
         "type": {
-          "$ref": "#/172"
+          "$ref": "#/190"
         },
         "flags": 0,
         "description": "Configuration that applies to the notifications this alarm sends when it performs its actions."
@@ -3633,7 +3980,7 @@
       },
       "AlarmActions": {
         "type": {
-          "$ref": "#/183"
+          "$ref": "#/201"
         },
         "flags": 0,
         "description": "The list of actions to execute when this alarm transitions into an ALARM state from any other state."
@@ -3668,14 +4015,14 @@
       },
       "InsufficientDataActions": {
         "type": {
-          "$ref": "#/184"
+          "$ref": "#/202"
         },
         "flags": 0,
         "description": "The actions to execute when this alarm transitions to the INSUFFICIENT_DATA state from any other state."
       },
       "OKActions": {
         "type": {
-          "$ref": "#/185"
+          "$ref": "#/203"
         },
         "flags": 0,
         "description": "The actions to execute when this alarm transitions to the OK state from any other state."
@@ -3696,14 +4043,14 @@
       },
       "ScheduledQueryConfiguration": {
         "type": {
-          "$ref": "#/175"
+          "$ref": "#/193"
         },
         "flags": 1,
         "description": "The scheduled query configuration for the log alarm."
       },
       "Tags": {
         "type": {
-          "$ref": "#/186"
+          "$ref": "#/204"
         },
         "flags": 0,
         "description": "A list of key-value pairs to associate with the log alarm."
@@ -3724,7 +4071,7 @@
       },
       "WarmUpConfiguration": {
         "type": {
-          "$ref": "#/177"
+          "$ref": "#/195"
         },
         "flags": 0,
         "description": "The warm-up configuration for the alarm. During the warm-up period, the alarm stays in INSUFFICIENT_DATA and doesn't perform alarm actions. For more information, see Alarm warm-up periods in the Amazon CloudWatch User Guide."
@@ -3751,7 +4098,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/187"
+          "$ref": "#/205"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3762,7 +4109,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/LogAlarm@default",
     "body": {
-      "$ref": "#/188"
+      "$ref": "#/206"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3794,7 +4141,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/190"
+      "$ref": "#/208"
     }
   },
   {
@@ -3838,7 +4185,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/192"
+          "$ref": "#/210"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to the metric data query definition."
@@ -3879,7 +4226,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/193"
+          "$ref": "#/211"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3890,7 +4237,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/MetricDataQueryDefinition@default",
     "body": {
-      "$ref": "#/194"
+      "$ref": "#/212"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3901,7 +4248,7 @@
     "properties": {
       "MetricNames": {
         "type": {
-          "$ref": "#/200"
+          "$ref": "#/218"
         },
         "flags": 0,
         "description": "Only metrics with MetricNames matching these values will be streamed. Must be set together with Namespace."
@@ -3921,14 +4268,14 @@
     "properties": {
       "AdditionalStatistics": {
         "type": {
-          "$ref": "#/201"
+          "$ref": "#/219"
         },
         "flags": 1,
         "description": "The additional statistics to stream for the metrics listed in IncludeMetrics."
       },
       "IncludeMetrics": {
         "type": {
-          "$ref": "#/202"
+          "$ref": "#/220"
         },
         "flags": 1,
         "description": "An array that defines the metrics that are to have additional statistics streamed."
@@ -3990,7 +4337,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/198"
+      "$ref": "#/216"
     }
   },
   {
@@ -4000,25 +4347,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/196"
+      "$ref": "#/214"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/196"
+      "$ref": "#/214"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/197"
+      "$ref": "#/215"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/199"
+      "$ref": "#/217"
     }
   },
   {
@@ -4041,7 +4388,7 @@
       },
       "ExcludeFilters": {
         "type": {
-          "$ref": "#/204"
+          "$ref": "#/222"
         },
         "flags": 0,
         "description": "Define which metrics will be not streamed. Metrics matched by multiple instances of MetricStreamFilter are joined with an OR operation by default. If both IncludeFilters and ExcludeFilters are omitted, all metrics in the account will be streamed. IncludeFilters and ExcludeFilters are mutually exclusive. Default to null."
@@ -4055,7 +4402,7 @@
       },
       "IncludeFilters": {
         "type": {
-          "$ref": "#/205"
+          "$ref": "#/223"
         },
         "flags": 0,
         "description": "Define which metrics will be streamed. Metrics matched by multiple instances of MetricStreamFilter are joined with an OR operation by default. If both IncludeFilters and ExcludeFilters are omitted, all metrics in the account will be streamed. IncludeFilters and ExcludeFilters are mutually exclusive. Default to null."
@@ -4104,14 +4451,14 @@
       },
       "StatisticsConfigurations": {
         "type": {
-          "$ref": "#/206"
+          "$ref": "#/224"
         },
         "flags": 0,
         "description": "By default, a metric stream always sends the MAX, MIN, SUM, and SAMPLECOUNT statistics for each metric that is streamed. You can use this parameter to have the metric stream also send additional statistics in the stream. This array can have up to 100 members."
       },
       "Tags": {
         "type": {
-          "$ref": "#/207"
+          "$ref": "#/225"
         },
         "flags": 0,
         "description": "A set of tags to assign to the delivery stream."
@@ -4138,7 +4485,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/208"
+          "$ref": "#/226"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -4149,7 +4496,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/MetricStream@default",
     "body": {
-      "$ref": "#/209"
+      "$ref": "#/227"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4160,7 +4507,7 @@
     "properties": {
       "MetricNames": {
         "type": {
-          "$ref": "#/213"
+          "$ref": "#/231"
         },
         "flags": 0,
         "description": "Absent or empty means every metric in this namespace, in whichever direction this selector appears. Present means only these metric names."
@@ -4192,13 +4539,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/211"
+      "$ref": "#/229"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/211"
+      "$ref": "#/229"
     }
   },
   {
@@ -4221,14 +4568,14 @@
       },
       "ExcludeFilters": {
         "type": {
-          "$ref": "#/215"
+          "$ref": "#/233"
         },
         "flags": 0,
         "description": "Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins."
       },
       "IncludeFilters": {
         "type": {
-          "$ref": "#/216"
+          "$ref": "#/234"
         },
         "flags": 0,
         "description": "Scopes enrichment to a subset of the account's telemetry. Absent or empty means all namespaces are in scope. Present means only these are. The service enforces a combined cap of 100 selectors across IncludeFilters and ExcludeFilters, and rejects more than one selector for the same namespace within a direction."
@@ -4261,7 +4608,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/217"
+          "$ref": "#/235"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -4272,7 +4619,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/OTelEnrichment@default",
     "body": {
-      "$ref": "#/218"
+      "$ref": "#/236"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4304,7 +4651,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/220"
+      "$ref": "#/238"
     }
   },
   {
@@ -4369,7 +4716,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/222"
+          "$ref": "#/240"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -4403,7 +4750,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/223"
+          "$ref": "#/241"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4414,7 +4761,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/OmniDashboard@default",
     "body": {
-      "$ref": "#/224"
+      "$ref": "#/242"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4425,7 +4772,7 @@
     "properties": {
       "IncludeMetrics": {
         "type": {
-          "$ref": "#/227"
+          "$ref": "#/245"
         },
         "flags": 1,
         "description": "The list of metric names to include in detailed monitoring for the resource."
@@ -4445,7 +4792,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/226"
+      "$ref": "#/244"
     }
   },
   {
@@ -4461,7 +4808,7 @@
       },
       "MetricSelections": {
         "type": {
-          "$ref": "#/229"
+          "$ref": "#/247"
         },
         "flags": 0,
         "description": "The metric selections that define which metrics are enabled for detailed monitoring on the resource."
@@ -4502,7 +4849,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/230"
+          "$ref": "#/248"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4513,7 +4860,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/ResourceMetricsConfiguration@default",
     "body": {
-      "$ref": "#/231"
+      "$ref": "#/249"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4565,7 +4912,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/234"
+      "$ref": "#/252"
     }
   },
   {
@@ -4609,7 +4956,7 @@
       },
       "EncryptionConfiguration": {
         "type": {
-          "$ref": "#/233"
+          "$ref": "#/251"
         },
         "flags": 0,
         "description": "How the space's data at rest is encrypted. Always populated."
@@ -4651,7 +4998,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/236"
+          "$ref": "#/254"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -4685,7 +5032,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/237"
+          "$ref": "#/255"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4696,7 +5043,7 @@
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/Space@default",
     "body": {
-      "$ref": "#/238"
+      "$ref": "#/256"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4728,7 +5075,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/240"
+      "$ref": "#/258"
     }
   },
   {
@@ -4772,7 +5119,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/242"
+          "$ref": "#/260"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to the view."
@@ -4813,7 +5160,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/243"
+          "$ref": "#/261"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4823,353 +5170,6 @@
   {
     "$type": "ResourceType",
     "name": "AWS.CloudWatch/View@default",
-    "body": {
-      "$ref": "#/244"
-    },
-    "readableScopes": 0,
-    "writableScopes": 0
-  },
-  {
-    "$type": "ObjectType",
-    "name": "MetricCharacteristics",
-    "properties": {
-      "PeriodicSpikes": {
-        "type": {
-          "$ref": "#/45"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "MetricMathAnomalyDetector",
-    "properties": {
-      "MetricDataQueries": {
-        "type": {
-          "$ref": "#/255"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "Configuration",
-    "properties": {
-      "MetricTimeZone": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "ExcludedTimeRanges": {
-        "type": {
-          "$ref": "#/256"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "MetricStat",
-    "properties": {
-      "Period": {
-        "type": {
-          "$ref": "#/44"
-        },
-        "flags": 1
-      },
-      "Metric": {
-        "type": {
-          "$ref": "#/250"
-        },
-        "flags": 1
-      },
-      "Stat": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 1
-      },
-      "Unit": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "Metric",
-    "properties": {
-      "MetricName": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 1
-      },
-      "Dimensions": {
-        "type": {
-          "$ref": "#/257"
-        },
-        "flags": 0
-      },
-      "Namespace": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 1
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "Dimension",
-    "properties": {
-      "Value": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 1
-      },
-      "Name": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 1
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "MetricDataQuery",
-    "properties": {
-      "AccountId": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "ReturnData": {
-        "type": {
-          "$ref": "#/45"
-        },
-        "flags": 0
-      },
-      "Expression": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "MetricStat": {
-        "type": {
-          "$ref": "#/249"
-        },
-        "flags": 0
-      },
-      "Label": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "Period": {
-        "type": {
-          "$ref": "#/44"
-        },
-        "flags": 0
-      },
-      "Id": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 17
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "Range",
-    "properties": {
-      "EndTime": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 1
-      },
-      "StartTime": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 1
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "SingleMetricAnomalyDetector",
-    "properties": {
-      "MetricName": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "Dimensions": {
-        "type": {
-          "$ref": "#/258"
-        },
-        "flags": 0
-      },
-      "AccountId": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "Stat": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "Namespace": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/252"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/253"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/251"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/251"
-    }
-  },
-  {
-    "$type": "StringLiteralType",
-    "value": "AWS.CloudWatch/AnomalyDetectorProperties"
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/251"
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "AWS.CloudWatch/AnomalyDetectorProperties",
-    "properties": {
-      "MetricCharacteristics": {
-        "type": {
-          "$ref": "#/246"
-        },
-        "flags": 0
-      },
-      "MetricName": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "Stat": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "Configuration": {
-        "type": {
-          "$ref": "#/248"
-        },
-        "flags": 0
-      },
-      "MetricMathAnomalyDetector": {
-        "type": {
-          "$ref": "#/247"
-        },
-        "flags": 0
-      },
-      "Dimensions": {
-        "type": {
-          "$ref": "#/260"
-        },
-        "flags": 0
-      },
-      "Id": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 18,
-        "description": "The detector's identity as a JSON object: the metric and its statistic, or the metric math queries."
-      },
-      "Namespace": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0
-      },
-      "SingleMetricAnomalyDetector": {
-        "type": {
-          "$ref": "#/254"
-        },
-        "flags": 0
-      }
-    }
-  },
-  {
-    "$type": "ObjectType",
-    "name": "AWS.CloudWatch/AnomalyDetector",
-    "properties": {
-      "name": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 0,
-        "description": "the resource name"
-      },
-      "alias": {
-        "type": {
-          "$ref": "#/8"
-        },
-        "flags": 17,
-        "description": "the resource alias"
-      },
-      "properties": {
-        "type": {
-          "$ref": "#/261"
-        },
-        "flags": 16,
-        "description": "properties of the resource"
-      }
-    }
-  },
-  {
-    "$type": "ResourceType",
-    "name": "AWS.CloudWatch/AnomalyDetector@default",
     "body": {
       "$ref": "#/262"
     },

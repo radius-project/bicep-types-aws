@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Batch-JobDefinition",
   "type": "AWS::Batch::JobDefinition",
-  "time": "2026-11-20T17:10:12.547Z",
+  "time": "2026-12-18T17:10:24.316Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -1443,6 +1443,9 @@
       "Type": {
         "type": "string"
       }
+    },
+    "propertyTransform": {
+      "/properties/RetryStrategy/EvaluateOnExit/*/Action": "Action $OR $lowercase($string(Action)) $OR $uppercase($string(Action))"
     },
     "readOnlyProperties": [
       "/properties/JobDefinitionArn"

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ElasticLoadBalancingV2-TargetGroup",
   "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
-  "time": "2026-10-19T17:17:55.687Z",
+  "time": "2026-12-17T02:22:54.458Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -11,7 +11,8 @@
       "/properties/Name",
       "/properties/VpcId",
       "/properties/Protocol",
-      "/properties/IpAddressType"
+      "/properties/IpAddressType",
+      "/properties/QuicCidEncryptionEnabled"
     ],
     "definitions": {
       "Matcher": {
@@ -23,6 +24,20 @@
           },
           "HttpCode": {
             "description": "For Application Load Balancers, you can specify values between 200 and 499, and the default value is 200. You can specify multiple values or a range of values. ",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "QuicCidEncryption": {
+        "additionalProperties": false,
+        "properties": {
+          "SecretArn": {
+            "description": "The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.",
+            "type": "string"
+          },
+          "SecretStatus": {
+            "description": "The status of the ELB-managed secret. The possible values are active and impaired.",
             "type": "string"
           }
         },
@@ -96,7 +111,8 @@
           "elasticloadbalancing:ModifyTargetGroupAttributes",
           "elasticloadbalancing:DescribeTargetHealth",
           "elasticloadbalancing:AddTags",
-          "ec2:DescribeVpcs"
+          "ec2:DescribeVpcs",
+          "secretsmanager:CreateSecret"
         ]
       },
       "delete": {
@@ -197,6 +213,14 @@
         "description": "[HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.",
         "type": "string"
       },
+      "QuicCidEncryption": {
+        "$ref": "#/definitions/QuicCidEncryption",
+        "description": "The QUIC CID encryption state for the target group. Present only when encryption is enabled."
+      },
+      "QuicCidEncryptionEnabled": {
+        "description": "Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.",
+        "type": "boolean"
+      },
       "Tags": {
         "description": "The tags.",
         "insertionOrder": false,
@@ -258,7 +282,9 @@
       "/properties/LoadBalancerArns",
       "/properties/TargetGroupArn",
       "/properties/TargetGroupName",
-      "/properties/TargetGroupFullName"
+      "/properties/TargetGroupFullName",
+      "/properties/QuicCidEncryption/SecretArn",
+      "/properties/QuicCidEncryption/SecretStatus"
     ],
     "tagging": {
       "cloudFormationSystemTags": true,
@@ -273,6 +299,9 @@
       "tagUpdatable": true,
       "taggable": true
     },
-    "typeName": "AWS::ElasticLoadBalancingV2::TargetGroup"
+    "typeName": "AWS::ElasticLoadBalancingV2::TargetGroup",
+    "writeOnlyProperties": [
+      "/properties/QuicCidEncryptionEnabled"
+    ]
   }
 }

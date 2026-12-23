@@ -112,6 +112,22 @@
 * **name**: string: the resource name
 * **properties**: [AWS.IAM/VirtualMFADeviceProperties](#awsiamvirtualmfadeviceproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.IAM/WorkloadIdentityProvider@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.IAM/WorkloadIdentityProviderProperties](#awsiamworkloadidentityproviderproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.IAM/WorkloadIdentityTemplate@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.IAM/WorkloadIdentityTemplateProperties](#awsiamworkloadidentitytemplateproperties) (Required, Identifier): properties of the resource
+
 ## AWS.IAM/GroupPolicyProperties
 ### Properties
 * **GroupName**: string (Required, Identifier): The name of the group to associate the policy with.
@@ -327,6 +343,33 @@
 * **Users**: string[] (Required)
 * **VirtualMfaDeviceName**: string
 
+## AWS.IAM/WorkloadIdentityProviderProperties
+### Properties
+* **Arn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the workload identity provider.
+* **Description**: string: An optional description of the workload identity provider. The accepted characters are tab, line feed, carriage return, printable ASCII, and U+00A1 through U+00FF, as IAM accepts them. Create-only: IAM has no operation that updates a provider's description, so changing it replaces the provider.
+* **OutboundSigners**: [OutboundSigners](#outboundsigners)
+* **PolicyDocument**: [WorkloadIdentityProvider_PolicyDocument](#workloadidentityproviderpolicydocument) | string: The resource policy controlling use of the workload identity provider outside its owning account. A JSON policy document, given as an object or as a JSON string.
+* **ProviderId**: string (ReadOnly): The unique identifier of the provider, which does not change for the life of the provider. IAM prefixes it with AWPA for an account-scoped provider and AWPO for an organization-scoped provider.
+* **ProviderName**: string: The optional friendly name and ARN leaf of the workload identity provider. CloudFormation generates and returns a stable name when omitted.
+* **ResourceScope**: string: The scope the provider is created at, which is fixed at creation. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT.
+* **Scheme**: string (Required): The naming scheme of the identifiers minted under the provider. SPIFFE renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain. NONE renders the path alone, with neither the spiffe:// prefix nor the domain. SPIFFE input requires WorkloadIdentityDomain; NONE input forbids it.
+* **Tags**: [Tag](#tag)[]: The tags attached to the workload identity provider.
+* **Verifiers**: [Verifiers](#verifiers) (ReadOnly)
+* **WorkloadIdentityDomain**: string: The domain that roots the identifiers minted under the provider, required on SPIFFE input. The value is a sequence of lowercase DNS labels separated by dots, for example example.org. Each label is letters, digits and hyphens, and starts and ends with a letter or digit.
+
+## AWS.IAM/WorkloadIdentityTemplateProperties
+### Properties
+* **Arn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the workload identity template.
+* **AttestationPolicy**: [WorkloadIdentityTemplate_AttestationPolicy](#workloadidentitytemplateattestationpolicy) | string: The attestation policy for the workload identity template. A JSON policy document, given as an object or as a JSON string. Not accepted with TemplateDefinition, which supplies it from the template definition.
+* **Description**: string: An optional description of the workload identity template. The accepted characters are tab, line feed, carriage return, printable ASCII, and U+00A1 through U+00FF, as IAM accepts them. Not accepted with TemplateDefinition.
+* **Name**: string: The name of the workload identity template. It is the leaf of the template's own resource Amazon Resource Name (ARN), and it does not appear in any rendered workload identifier. Not accepted with TemplateDefinition.
+* **PathPattern**: string: The pattern that workload identifiers are rendered from. The value is slash-delimited segments with no leading slash, no trailing slash and no empty segment. Each segment is either a plain literal or exactly one whole placeholder, never a mix of the two, and at least one placeholder is required. A placeholder is an attestation context key wrapped in braces, spelled exactly as the condition key is spelled, for example {aws:WorkloadAttestation/aws/eks/ClusterName}/prod/{aws:WorkloadAttestation/aws/eks/Namespace}. A placeholder can contain slashes of its own, so you cannot find the number of segments in a pattern by splitting the value on the slash character. Every placeholder must name a context key that is known for its attestation source: IAM rejects the pattern when you write it if a key is unknown, or if a key resolves to the caller's identity rather than to something the workload proved. Not accepted with TemplateDefinition, which supplies it from the template definition.
+* **PathPrefix**: string: An optional namespace: the segments between the workload identity provider's naming root and the leaf of a rendered workload identifier. The value is segments only, with no leading slash, no trailing slash and no empty segment, for example analytics/jobs. No segment can be exactly . or .., because a rendered identifier must not carry a relative path modifier. Not accepted with TemplateDefinition.
+* **ResourceScope**: string: The scope the workload identity template is created at. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT. Not accepted with TemplateDefinition.
+* **Tags**: [Tag](#tag)[]: The tags attached to the workload identity template.
+* **TemplateDefinition**: [WorkloadIdentityTemplate_TemplateDefinition](#workloadidentitytemplatetemplatedefinition) (Required, WriteOnly): Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+* **WorkloadIdentityProviderArn**: string: The ARN of the workload identity provider the template is associated with. Not accepted with TemplateDefinition.
+
 ## ContextProvider
 ### Properties
 * **KeyDefinitionList**: [ContextProviderKeyDefinition](#contextproviderkeydefinition)[]: The list of key definitions that map source keys from the identity provider to target context keys.
@@ -356,11 +399,21 @@
 ### Additional Properties
 * **Additional Properties Type**: any
 
+## JwtVerifier
+### Properties
+* **JwksUri**: string (Required, ReadOnly): The JSON Web Key Set endpoint derived from the issuer URI.
+* **OidcDiscoveryUri**: string (Required, ReadOnly): The OpenID Connect discovery URI derived from the issuer URI.
+* **OidcIssuerUri**: string (Required, ReadOnly): The stable issuer URI that appears in JWT iss claims.
+
 ## LoginProfile
 ### Properties
 * **MaxSigninSessionDuration**: int
 * **Password**: string (Required, WriteOnly): The user's password.
 * **PasswordResetRequired**: bool: Specifies whether the user is required to set a new password on next sign-in.
+
+## OutboundSigners
+### Properties
+* **X509**: [X509](#x509)
 
 ## Policy
 ### Properties
@@ -417,8 +470,53 @@
 * **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 * **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag. It must be 1 to 128 Unicode characters, must not use the reserved aws: prefix, and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.
+* **Value**: string (Required): The value for the tag. It can be 0 to 256 Unicode characters and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.
+
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag. It must be 1 to 128 Unicode characters, must not use the reserved aws: prefix, and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.
+* **Value**: string (Required): The value for the tag. It can be 0 to 256 Unicode characters and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.
+
 ## UserPolicy_PolicyDocument
 ### Properties
 ### Additional Properties
 * **Additional Properties Type**: any
+
+## Verifiers
+### Properties
+* **JWT**: [JwtVerifier](#jwtverifier)
+* **X509**: [X509Verifier](#x509verifier)
+
+## WorkloadIdentityTemplate_additionalProperties
+### Properties
+* **Values**: string[] (Required): One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+
+## WorkloadIdentityTemplate_TemplateDefinition
+### Properties
+* **ReplacementValues**: [WorkloadIdentityTemplate_TemplateDefinition_ReplacementValues](#workloadidentitytemplatetemplatedefinitionreplacementvalues) (Required): The values the definition leaves open, keyed by the name the definition gives each one.
+* **TemplateDefinitionArn**: string (Required): The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+
+## WorkloadIdentityTemplate_TemplateDefinition_ReplacementValues
+### Properties
+### Additional Properties
+* **Additional Properties Type**: [WorkloadIdentityTemplate_additionalProperties](#workloadidentitytemplateadditionalproperties)
+
+## X509
+### Properties
+* **Enabled**: bool: Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+* **Signers**: [X509Signer](#x509signer)[] (Required): The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+
+## X509Signer
+### Properties
+* **AccountId**: string (Required): The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+* **CertificateAuthorityId**: string (Required): The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+* **KeyAlgorithm**: string (ReadOnly): The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+* **SigningDelayInHours**: int (WriteOnly): The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+
+## X509Verifier
+### Properties
+* **BundleEndpointUrl**: string (Required, ReadOnly): The stable SPIFFE trust bundle endpoint returned by IAM.
 

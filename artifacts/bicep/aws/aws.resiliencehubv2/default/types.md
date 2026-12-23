@@ -32,6 +32,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.ResilienceHubV2/SystemProperties](#awsresiliencehubv2systemproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.ResilienceHubV2/TestTemplate@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.ResilienceHubV2/TestTemplateProperties](#awsresiliencehubv2testtemplateproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.ResilienceHubV2/UserJourney@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -39,6 +47,13 @@
 * **alias**: string (Required, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ResilienceHubV2/UserJourneyProperties](#awsresiliencehubv2userjourneyproperties) (Required, Identifier): properties of the resource
+
+## Action
+### Properties
+* **ActionId**: string (Required): The AWS FIS action ID, for example aws:ec2:stop-instances.
+* **ActionName**: string (Required): A name for the action, unique within the template.
+* **Parameters**: [TestTemplate_Parameters](#testtemplateparameters): The AWS FIS action parameters.
+* **StartAfter**: string[]: The names of the actions that must finish before this action starts.
 
 ## AssertionDefinition
 ### Properties
@@ -112,6 +127,20 @@
 * **SystemId**: string (ReadOnly): The system ID.
 * **Tags**: [Tag](#tag)[]: Tags assigned to the system.
 * **UpdatedAt**: string (ReadOnly): The timestamp when the system was last updated.
+
+## AWS.ResilienceHubV2/TestTemplateProperties
+### Properties
+* **Actions**: [Action](#action)[] (Required): The fault injection actions the template runs.
+* **CreatedAt**: string (ReadOnly): The timestamp when the test template was created.
+* **Description**: string: The description of the test template.
+* **EvaluationCriteria**: string (Required): How a test run created from the template is evaluated.
+* **Name**: string (Required): The name of the test template. It must be unique in the account.
+* **SharingEnabled**: bool: Whether the template is shared with the accounts of the organization. Only the management account or the delegated administrator can enable sharing.
+* **Tags**: [Tag](#tag)[]: Tags assigned to the test template.
+* **TestBoundary**: string (Required): The boundary of the tests created from the template.
+* **TestTemplateArn**: string (ReadOnly, Identifier): The ARN of the test template.
+* **Version**: string (ReadOnly): The number of the template's latest version.
+* **VersionDescription**: string: A note on the template's latest version. It can't be set when the template is created, because version 1 has no note. Setting or changing it in a stack update creates a new version.
 
 ## AWS.ResilienceHubV2/UserJourneyProperties
 ### Properties
@@ -240,8 +269,18 @@
 * **Key**: string (Required): The tag key.
 * **Value**: string (Required): The tag value.
 
+## Tag
+### Properties
+* **Key**: string (Required): The tag key.
+* **Value**: string (Required): The tag value.
+
 ## TargetSource
 ### Properties
 * **PolicyName**: string
 * **Value**: int
+
+## TestTemplate_Parameters
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
 

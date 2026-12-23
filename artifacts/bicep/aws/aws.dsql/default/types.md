@@ -57,6 +57,7 @@
 ## Cluster_MultiRegionProperties
 ### Properties
 * **Clusters**: string[]
+* **MultiRegionEnabled**: bool (WriteOnly): Set to true to create a multi-Region cluster.
 * **WitnessRegion**: string: The witness region in a multi-region cluster.
 
 ## Cluster_Source

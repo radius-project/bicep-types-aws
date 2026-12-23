@@ -522,7 +522,7 @@
 * **Name**: string (Required)
 * **PolicyEngineConfiguration**: [GatewayPolicyEngineConfiguration](#gatewaypolicyengineconfiguration)
 * **ProtocolConfiguration**: [GatewayProtocolConfiguration](#gatewayprotocolconfiguration)
-* **ProtocolType**: [Gateway_ProtocolType](#gatewayprotocoltype)
+* **ProtocolType**: string
 * **RoleArn**: string (Required)
 * **Status**: string (ReadOnly)
 * **StatusReasons**: string[] (ReadOnly)
@@ -1333,11 +1333,6 @@ Always present in responses.
 
 ## Gateway_InterceptorConfiguration
 ### Properties
-
-## Gateway_ProtocolType
-### Properties
-### Additional Properties
-* **Additional Properties Type**: any
 
 ## GatewayInterceptorConfiguration
 ### Properties

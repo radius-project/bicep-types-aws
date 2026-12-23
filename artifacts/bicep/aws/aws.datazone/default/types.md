@@ -382,7 +382,7 @@
 * **Name**: string (Required): The name of the Amazon DataZone project.
 * **ProjectCategory**: string: The project category.
 * **ProjectExecutionRole**: string (WriteOnly): The project execution role ARN.
-* **ProjectProfileId**: string (WriteOnly): The project profile ID.
+* **ProjectProfileId**: string (WriteOnly): The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
 * **ProjectProfileVersion**: string (WriteOnly): The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.
 * **ProjectStatus**: string (ReadOnly): The status of the project.
 * **ResourceTags**: [ResourceTag](#resourcetag)[]: The resource tags of the project.
@@ -483,9 +483,11 @@
 
 ## EnvironmentConfigurationUserParameter
 ### Properties
+* **EnvironmentBlueprintId**: string
 * **EnvironmentConfigurationName**: string
 * **EnvironmentId**: string
 * **EnvironmentParameters**: [EnvironmentParameter](#environmentparameter)[]
+* **EnvironmentResolvedAccount**: [EnvironmentResolvedAccount](#environmentresolvedaccount)
 
 ## EnvironmentParameter
 ### Properties
@@ -501,6 +503,12 @@
 ### Properties
 * **Name**: string
 * **Value**: string
+
+## EnvironmentResolvedAccount
+### Properties
+* **AwsAccountId**: string (Required)
+* **RegionName**: string (Required)
+* **SourceAccountPoolId**: string
 
 ## FilterExpression
 ### Properties

@@ -1137,6 +1137,209 @@
     "writableScopes": 0
   },
   {
+    "$type": "ObjectType",
+    "name": "Action",
+    "properties": {
+      "ActionId": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The AWS FIS action ID, for example aws:ec2:stop-instances."
+      },
+      "ActionName": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "A name for the action, unique within the template."
+      },
+      "Parameters": {
+        "type": {
+          "$ref": "#/62"
+        },
+        "flags": 0,
+        "description": "The AWS FIS action parameters."
+      },
+      "StartAfter": {
+        "type": {
+          "$ref": "#/63"
+        },
+        "flags": 0,
+        "description": "The names of the actions that must finish before this action starts."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The tag key."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The tag value."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TestTemplate_Parameters",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/6"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/6"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.ResilienceHubV2/TestTemplateProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/60"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/61"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.ResilienceHubV2/TestTemplateProperties",
+    "properties": {
+      "Actions": {
+        "type": {
+          "$ref": "#/65"
+        },
+        "flags": 1,
+        "description": "The fault injection actions the template runs."
+      },
+      "CreatedAt": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 2,
+        "description": "The timestamp when the test template was created."
+      },
+      "Description": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "The description of the test template."
+      },
+      "EvaluationCriteria": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "How a test run created from the template is evaluated."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The name of the test template. It must be unique in the account."
+      },
+      "SharingEnabled": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "Whether the template is shared with the accounts of the organization. Only the management account or the delegated administrator can enable sharing."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/66"
+        },
+        "flags": 0,
+        "description": "Tags assigned to the test template."
+      },
+      "TestBoundary": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The boundary of the tests created from the template."
+      },
+      "TestTemplateArn": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 18,
+        "description": "The ARN of the test template."
+      },
+      "Version": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 2,
+        "description": "The number of the template's latest version."
+      },
+      "VersionDescription": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "A note on the template's latest version. It can't be set when the template is created, because version 1 has no note. Setting or changing it in a stack update creates a new version."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.ResilienceHubV2/TestTemplate",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 17,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/67"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.ResilienceHubV2/TestTemplate@default",
+    "body": {
+      "$ref": "#/68"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
     "$type": "StringLiteralType",
     "value": "AWS.ResilienceHubV2/UserJourneyProperties"
   },
@@ -1215,7 +1418,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/71"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1226,7 +1429,7 @@
     "$type": "ResourceType",
     "name": "AWS.ResilienceHubV2/UserJourney@default",
     "body": {
-      "$ref": "#/62"
+      "$ref": "#/72"
     },
     "readableScopes": 0,
     "writableScopes": 0

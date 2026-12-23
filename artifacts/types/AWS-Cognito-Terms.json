@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Cognito-Terms",
   "type": "AWS::Cognito::Terms",
-  "time": "2026-10-21T03:18:48.324Z",
+  "time": "2026-12-19T09:14:00.117Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -11,10 +11,16 @@
     "definitions": {
       "LinksType": {
         "additionalProperties": false,
-        "maxProperties": 12,
+        "maxProperties": 13,
         "minProperties": 1,
         "patternProperties": {
           "^cognito:(default|english|french|spanish|german|bahasa-indonesia|italian|japanese|korean|portuguese-brazil|chinese-(simplified|traditional))$": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "pattern": "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$",
+            "type": "string"
+          },
+          "^cognito:dutch$": {
             "maxLength": 1024,
             "minLength": 1,
             "pattern": "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$",
