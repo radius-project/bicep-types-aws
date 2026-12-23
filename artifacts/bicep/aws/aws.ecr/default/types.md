@@ -4,7 +4,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ECR/PullThroughCacheRuleProperties](#awsecrpullthroughcacheruleproperties) (Identifier): properties of the resource
 
@@ -12,7 +12,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ECR/PullTimeUpdateExclusionProperties](#awsecrpulltimeupdateexclusionproperties) (Required, Identifier): properties of the resource
 
@@ -20,7 +20,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ECR/RegistryPolicyProperties](#awsecrregistrypolicyproperties) (Required, Identifier): properties of the resource
 
@@ -28,7 +28,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ECR/RegistryScanningConfigurationProperties](#awsecrregistryscanningconfigurationproperties) (Required, Identifier): properties of the resource
 
@@ -36,7 +36,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ECR/ReplicationConfigurationProperties](#awsecrreplicationconfigurationproperties) (Required, Identifier): properties of the resource
 
@@ -44,7 +44,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ECR/RepositoryProperties](#awsecrrepositoryproperties) (Identifier): properties of the resource
 
@@ -52,7 +52,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ECR/RepositoryCreationTemplateProperties](#awsecrrepositorycreationtemplateproperties) (Required, Identifier): properties of the resource
 
@@ -60,7 +60,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ECR/SigningConfigurationProperties](#awsecrsigningconfigurationproperties) (Required, Identifier): properties of the resource
 

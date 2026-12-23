@@ -4,7 +4,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/AgentProperties](#awsbedrockagentproperties) (Required, Identifier): properties of the resource
 
@@ -12,7 +12,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/AgentAliasProperties](#awsbedrockagentaliasproperties) (Required, Identifier): properties of the resource
 
@@ -20,7 +20,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/ApplicationInferenceProfileProperties](#awsbedrockapplicationinferenceprofileproperties) (Required, Identifier): properties of the resource
 
@@ -28,7 +28,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/AsyncInvokeProperties](#awsbedrockasyncinvokeproperties) (Identifier): properties of the resource
 
@@ -36,7 +36,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/AutomatedReasoningPolicyProperties](#awsbedrockautomatedreasoningpolicyproperties) (Required, Identifier): properties of the resource
 
@@ -44,7 +44,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/AutomatedReasoningPolicyVersionProperties](#awsbedrockautomatedreasoningpolicyversionproperties) (Required, Identifier): properties of the resource
 
@@ -52,7 +52,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/BlueprintProperties](#awsbedrockblueprintproperties) (Required, Identifier): properties of the resource
 
@@ -60,7 +60,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/DataAutomationLibraryProperties](#awsbedrockdataautomationlibraryproperties) (Required, Identifier): properties of the resource
 
@@ -68,7 +68,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/DataAutomationLibraryIngestionJobProperties](#awsbedrockdataautomationlibraryingestionjobproperties) (Required, Identifier): properties of the resource
 
@@ -76,7 +76,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/DataAutomationProjectProperties](#awsbedrockdataautomationprojectproperties) (Required, Identifier): properties of the resource
 
@@ -84,7 +84,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/DataSourceProperties](#awsbedrockdatasourceproperties) (Required, Identifier): properties of the resource
 
@@ -92,7 +92,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/DefaultPromptRouterProperties](#awsbedrockdefaultpromptrouterproperties) (Identifier): properties of the resource
 
@@ -100,7 +100,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/EnforcedGuardrailConfigurationProperties](#awsbedrockenforcedguardrailconfigurationproperties) (Required, Identifier): properties of the resource
 
@@ -108,7 +108,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/EvaluationJobProperties](#awsbedrockevaluationjobproperties) (Identifier): properties of the resource
 
@@ -116,7 +116,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/FlowProperties](#awsbedrockflowproperties) (Required, Identifier): properties of the resource
 
@@ -124,7 +124,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/FlowAliasProperties](#awsbedrockflowaliasproperties) (Required, Identifier): properties of the resource
 
@@ -132,7 +132,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/FlowExecutionProperties](#awsbedrockflowexecutionproperties) (Identifier): properties of the resource
 
@@ -140,7 +140,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/FlowVersionProperties](#awsbedrockflowversionproperties) (Required, Identifier): properties of the resource
 
@@ -148,7 +148,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/FoundationModelProperties](#awsbedrockfoundationmodelproperties) (Identifier): properties of the resource
 
@@ -156,7 +156,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/GuardrailProperties](#awsbedrockguardrailproperties) (Required, Identifier): properties of the resource
 
@@ -164,7 +164,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/GuardrailVersionProperties](#awsbedrockguardrailversionproperties) (Required, Identifier): properties of the resource
 
@@ -172,7 +172,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/ImportedModelProperties](#awsbedrockimportedmodelproperties) (Identifier): properties of the resource
 
@@ -180,7 +180,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/IntelligentPromptRouterProperties](#awsbedrockintelligentpromptrouterproperties) (Required, Identifier): properties of the resource
 
@@ -188,7 +188,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/KnowledgeBaseProperties](#awsbedrockknowledgebaseproperties) (Required, Identifier): properties of the resource
 
@@ -196,7 +196,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/KnowledgeBasePolicyProperties](#awsbedrockknowledgebasepolicyproperties) (Required, Identifier): properties of the resource
 
@@ -204,7 +204,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/ModelImportJobProperties](#awsbedrockmodelimportjobproperties) (Required, Identifier): properties of the resource
 
@@ -212,7 +212,7 @@
 * **Readable Scope(s)**: Tenant, ManagementGroup, Subscription, ResourceGroup, Extension
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/ModelInvocationJobProperties](#awsbedrockmodelinvocationjobproperties) (Identifier): properties of the resource
 
@@ -220,7 +220,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/PromptProperties](#awsbedrockpromptproperties) (Required, Identifier): properties of the resource
 
@@ -228,7 +228,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/PromptVersionProperties](#awsbedrockpromptversionproperties) (Required, Identifier): properties of the resource
 
@@ -236,7 +236,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/ResourcePolicyProperties](#awsbedrockresourcepolicyproperties) (Required, Identifier): properties of the resource
 
@@ -244,7 +244,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/RetrievalInstructionProperties](#awsbedrockretrievalinstructionproperties) (Required, Identifier): properties of the resource
 
@@ -252,7 +252,7 @@
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
 ### Properties
-* **alias**: string (Required, Identifier): the resource alias
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.Bedrock/SessionProperties](#awsbedrocksessionproperties) (Identifier): properties of the resource
 

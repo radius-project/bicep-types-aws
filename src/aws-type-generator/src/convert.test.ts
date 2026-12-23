@@ -34,7 +34,7 @@ describe('convert', () => {
 
                 "alias": {
                         type: new TypeReference(lookupStringType(types)),
-                        flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.Identifier,
+                        flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.DeployTimeConstant | ObjectTypePropertyFlags.Identifier,
                         description: "the resource alias"} as ObjectTypeProperty,
 
                 "properties": {
@@ -206,7 +206,7 @@ describe('convert', () => {
 
                 "alias": {
                     type: new TypeReference(lookupStringType(types)),
-                    flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.Identifier,
+                    flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.DeployTimeConstant | ObjectTypePropertyFlags.Identifier,
                     description: "the resource alias"} as ObjectTypeProperty,
 
                 "properties": {
@@ -317,7 +317,7 @@ describe('convert', () => {
 
                 "alias": {
                     type: new TypeReference(lookupStringType(types)),
-                    flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.Identifier,
+                    flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.DeployTimeConstant | ObjectTypePropertyFlags.Identifier,
                     description: "the resource alias"} as ObjectTypeProperty,
 
                 "properties": {
@@ -447,7 +447,7 @@ describe('convert', () => {
 
                 "alias": {
                     type: new TypeReference(lookupStringType(types)),
-                    flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.Identifier,
+                    flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.DeployTimeConstant | ObjectTypePropertyFlags.Identifier,
                     description: "the resource alias"} as ObjectTypeProperty,
 
                 "properties": {
