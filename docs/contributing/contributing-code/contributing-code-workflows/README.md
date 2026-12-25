@@ -48,28 +48,15 @@ existing AWS schema identity and the types-bot App; neither is a GHCR credential
 The workflow reuses the existing App credentials and repository-scoped token
 permissions; this migration does not add App grants or bypass branch protection.
 
-## Publishing ownership after final ACR caller retirement
+## Who publishes each GHCR tag
 
 | Workflow | Source | Writes |
 | --- | --- | --- |
-| `publish-main-bicep.yaml` | Protected current main, push or manual dispatch | GHCR `bicep-types-aws:edge` only |
-| `publish-release-bicep.yaml` | Default-main `repository_dispatch`, selecting a frozen stable/RC source | GHCR full stable/RC version without `v` ONLY |
-| Coordinated Radius release finalizer ([radius-project/radius#13178](https://github.com/radius-project/radius/pull/13178)) | Frozen tagged release after the coordinated cutover | GHCR stable `latest`/`X.Y`; its production ACR calls must be retired separately |
+| [`publish-main-bicep.yaml`](../../../../.github/workflows/publish-main-bicep.yaml) | Push to protected `main` or manual dispatch on current `main` | `ghcr.io/radius-project/bicep-types-aws:edge` only |
+| [`publish-release-bicep.yaml`](../../../../.github/workflows/publish-release-bicep.yaml) | `aws-bicep-release` dispatch to default `main`, naming a tag and frozen source commit | Immutable AWS full-version tag without `v`, such as `0.63.0` or `0.63.0-rc.1` |
+| [Coordinated Radius release finalizer](https://github.com/radius-project/radius/blob/main/.github/scripts/promote-release-bicep.mjs) | Verified extension digests from the coordinated release lock | Promotes eligible `X.Y` and `latest` aliases for both GHCR extensions on stable releases; RCs move neither alias |
 
-This is the final AWS caller-removal stage, not the initial GHCR activation.
-The main workflow no longer dispatches a private copy or reads back ACR.
-The legacy tag-only `publish-bicep.yaml`, its `get_release_version.py` helper,
-and the now-unused AWS-owned mirror and correlation monitor are removed.
-Do not land this retirement until the GHCR versioned publishers, Radius consumer
-defaults and coordinated release path are working and old writers have drained;
-see the last-stage prerequisites below.
-
-The AWS release producer still never writes stable aliases or ACR compatibility
-tags. Its default-main controller, frozen source, immutable full-version rules,
-artifact authentication and release-record ABI are unchanged by caller retirement.
-Existing ACR artifacts remain readable; no registry content is deleted or copied
-en masse. Historical development ACR `aws:latest` corresponded to GHCR `edge`,
-not GHCR stable `latest`; retirement makes no continuing parity claim.
+The [v0.63.0 extension lock](https://github.com/radius-project/radius/releases/download/v0.63.0/bicep-extension-lock.json) records the verified `0.63.0` GHCR references and digests for both the AWS and Radius extensions. Use the full version and digest to identify that release; the stable aliases can move on later releases.
 
 ## Capture and credential boundary
 
@@ -299,47 +286,16 @@ remain trusted; this migration is not a redesign of repository-wide authority.
   Environment approval is not a global restriction on alternate workflow
   definitions. Protecting against an authorized maintainer changing those
   definitions would be a different trust model, not an AWS-only prerequisite.
-- Historical tags and release branches retain old workflow definitions.
-  Removing callers on main does not disable their reruns. Preserve the coordinated
-  writer drain below rather than treating caller removal as credential revocation.
 
 No new IAM attestation, credential broker, App, tag policy or environment change
 is required solely to adopt this publishing pattern. This does not certify every
 historical workflow or the credentials' complete permissions, or authorize a
 merge, public visibility change or production dispatch.
 
-## Last-stage retirement prerequisites
+## Historical ACR references and Test ACR
 
-This is a cross-repository, non-atomic rollout, not a feature toggle:
+The migration replaced the AWS tag-triggered publisher and private production copy path. Neither AWS publisher nor the Radius release finalizer writes production ACR compatibility tags. The old development tag `aws:latest` served the role that GHCR `edge` serves today, not that of the GHCR stable alias `latest`.
 
-1. Make GHCR versioned publishing, Radius consumer defaults and the coordinated
-   Radius GHCR release path work before removing the legacy tag caller. Validate
-   paired stable/RC publication, anonymous restore, aliases, original-snapshot
-   recovery and historical reconciliation. Land the version-matched source
-   ancestry fix [#385](https://github.com/radius-project/bicep-types-aws/pull/385)
-   before this retirement; keep controller ancestry main-only and source/API
-   failures closed. This retirement does not replace that fix.
-2. Pause new releases, finish unpublished legacy plans, enter the AWS main
-   maintenance window and drain queued/running old source **and receiver** jobs,
-   including older workflow revisions and concurrency keys. Already-generated
-   ACR full versions may differ from GHCR; do not overwrite immutable versions.
-   Existing published-state readers and historical reconciliation stay supported.
-3. Remove the AWS callers in this stage and the Radius production ACR caller
-   dependencies in its separate final stage, after its GHCR consumer-default
-   layer. Preserve Test ACR and unrelated images, recipes and workflows.
-4. Stop the private production receiver **last**, only after both repositories'
-   callers and pending work are drained. Its separate retirement must reject
-   production requests visibly while Test remains functional. Old tags and
-   release branches still contain legacy callers; historical reruns after the
-   stop must fail honestly, not return a success-shaped fallback.
+Preserve read access to supported historical ACR artifacts. A legacy full-version tag can differ from its GHCR counterpart; use the original release evidence rather than overwriting either tag to force parity. Historical tags and release branches can still contain legacy workflow definitions. A rerun that calls a retired production path must fail visibly, not report a successful GHCR publication.
 
-Keep existing ACR resources, supported artifacts and read access. Do not copy all
-old tags, delete artifacts, revoke existing App secrets used elsewhere, or add a
-new global IAM policy. No changes to private/shared Test code are part of this
-AWS retirement. Review readiness is not permission to merge or activate it;
-merging still starts main's GHCR publishing workflow.
-
-Local fixtures do not authorize or perform live GHCR/ACR/AWS calls, identity or
-settings writes, release dispatches, merges, private publisher edits, or upstream
-Radius changes. Keep ACR resources and supported artifacts; no deletion is part of
-this handoff. Passing local checks and review readiness do not activate publishing.
+Test ACR is a separate test publishing path. It is not a production mirror, a fallback, or a prerequisite for GHCR publication. Retirement of the production Bicep callers does not retire Test ACR, unrelated images or recipes, or credentials those workflows still use.
