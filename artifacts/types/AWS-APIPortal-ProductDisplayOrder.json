@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-ProductDisplayOrder",
   "type": "AWS::APIPortal::ProductDisplayOrder",
-  "time": "2026-11-23T07:44:55.399Z",
+  "time": "2026-12-21T17:56:11.116Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -10,10 +10,9 @@
     "definitions": {
       "Section": {
         "additionalProperties": false,
-        "description": "A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.",
+        "description": "A named group of API pages in the portal navigation.",
         "properties": {
           "ProductApiPageArns": {
-            "description": "Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.",
             "insertionOrder": true,
             "items": {
               "maxLength": 2048,
@@ -36,7 +35,7 @@
         "type": "object"
       }
     },
-    "description": "Resource Type definition for AWS::APIPortal::ProductDisplayOrder. Singleton sub-property of an AWS::APIPortal::Product capturing its display layout (overview page, top-level ProductPage ordering, and sectioned ProductApiPage arrangement).",
+    "description": "Resource Type definition for AWS::APIPortal::ProductDisplayOrder",
     "handlers": {
       "create": {
         "permissions": [
@@ -73,7 +72,6 @@
     ],
     "properties": {
       "Contents": {
-        "description": "Sectioned arrangement of ProductApiPage ARNs.",
         "insertionOrder": true,
         "items": {
           "$ref": "#/definitions/Section"
@@ -82,20 +80,19 @@
         "uniqueItems": false
       },
       "OverviewPageArn": {
-        "description": "ARN of the ProductPage rendered as the overview/landing page.",
+        "description": "The ARN of the product page shown as the product overview.",
         "maxLength": 2048,
         "minLength": 20,
         "type": "string"
       },
       "ProductId": {
-        "description": "The identifier of the parent Product. Singleton key for this CFN type.",
+        "description": "The identifier of the product.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
         "type": "string"
       },
       "ProductPageArns": {
-        "description": "Top-level ProductPage ARNs in display order.",
         "insertionOrder": true,
         "items": {
           "maxLength": 2048,

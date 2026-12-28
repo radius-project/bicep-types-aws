@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-SageMaker-Cluster",
   "type": "AWS::SageMaker::Cluster",
-  "time": "2026-11-23T02:31:34.869Z",
+  "time": "2026-12-16T10:43:04.555Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -39,14 +39,24 @@
           "DeploymentConfig": {
             "$ref": "#/definitions/DeploymentConfig"
           },
+          "DrainPolicy": {
+            "$ref": "#/definitions/DrainPolicy"
+          },
+          "IdleWaitWindowInSeconds": {
+            "description": "The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).",
+            "maximum": 2160000,
+            "minimum": 3600,
+            "type": "integer"
+          },
           "PatchSchedule": {
             "$ref": "#/definitions/PatchSchedule"
           },
           "PatchingStrategy": {
-            "description": "The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.",
+            "description": "The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.",
             "enum": [
               "WhenIdle",
-              "WhenAllIdle"
+              "WhenAllIdle",
+              "DrainFirst"
             ],
             "type": "string"
           }
@@ -255,6 +265,10 @@
             "description": "The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.",
             "minimum": 0,
             "type": "integer"
+          },
+          "DeploymentConfig": {
+            "$ref": "#/definitions/DeploymentConfig",
+            "description": "The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created."
           },
           "ExecutionRole": {
             "$ref": "#/definitions/ExecutionRole"
@@ -655,6 +669,27 @@
             "maximum": 3600,
             "minimum": 0,
             "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "DrainPolicy": {
+        "additionalProperties": false,
+        "description": "Specifies how pods are evicted from an instance before it is patched with the DrainFirst strategy. Valid only when PatchingStrategy is DrainFirst.",
+        "properties": {
+          "DrainTimeoutInSeconds": {
+            "description": "The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).",
+            "maximum": 5400,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "OnDrainTimeout": {
+            "description": "The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.",
+            "enum": [
+              "Skip",
+              "Force"
+            ],
+            "type": "string"
           }
         },
         "type": "object"
@@ -1122,6 +1157,9 @@
       "tagUpdatable": true,
       "taggable": true
     },
-    "typeName": "AWS::SageMaker::Cluster"
+    "typeName": "AWS::SageMaker::Cluster",
+    "writeOnlyProperties": [
+      "/properties/InstanceGroups/*/DeploymentConfig"
+    ]
   }
 }

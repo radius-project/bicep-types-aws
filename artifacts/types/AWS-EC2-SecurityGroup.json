@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-EC2-SecurityGroup",
   "type": "AWS::EC2::SecurityGroup",
-  "time": "2026-11-20T16:31:18.869Z",
+  "time": "2026-12-23T19:55:16.987Z",
   "schema": {
     "$schema": "https://raw.githubusercontent.com/aws-cloudformation/cloudformation-resource-schema/master/src/main/resources/schema/provider.definition.schema.v1.json",
     "additionalProperties": false,
@@ -167,6 +167,12 @@
       "Id": {
         "description": "The group name or group ID depending on whether the SG is created in default or specific VPC",
         "type": "string"
+      },
+      "MaxRules": {
+        "description": "Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.",
+        "maximum": 1000,
+        "minimum": 1,
+        "type": "integer"
       },
       "SecurityGroupEgress": {
         "description": "[VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.",

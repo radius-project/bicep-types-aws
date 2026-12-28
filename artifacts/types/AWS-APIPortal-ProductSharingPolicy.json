@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-ProductSharingPolicy",
   "type": "AWS::APIPortal::ProductSharingPolicy",
-  "time": "2026-11-23T07:44:35.179Z",
+  "time": "2026-12-21T17:56:32.904Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -30,7 +30,7 @@
         "type": "object"
       }
     },
-    "description": "Resource Type definition for AWS::APIPortal::ProductSharingPolicy. Singleton sub-property of an AWS::APIPortal::Product capturing the resource-based sharing policy attached via RAM.",
+    "description": "Resource Type definition for AWS::APIPortal::ProductSharingPolicy",
     "handlers": {
       "create": {
         "permissions": [
@@ -70,13 +70,13 @@
     ],
     "properties": {
       "PolicyDocument": {
-        "description": "JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.",
+        "description": "The sharing policy as a JSON resource policy document.",
         "maxLength": 409600,
         "minLength": 1,
         "type": "string"
       },
       "ProductId": {
-        "description": "The identifier of the parent Product. Singleton key for this CFN type.",
+        "description": "The identifier of the product.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",

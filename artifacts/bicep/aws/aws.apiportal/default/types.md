@@ -98,46 +98,46 @@
 
 ## ACMManaged
 ### Properties
-* **CertificateArn**: string (Required): The certificate ARN.
+* **CertificateArn**: string (Required): The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
 * **DomainName**: string (Required): The domain name.
 
 ## ApiId
 ### Properties
-* **IdentifierParts**: [IdentifierParts](#identifierparts) (Required)
+* **IdentifierParts**: [IdentifierParts](#identifierparts) (Required): The resource, method, and path that identify the API.
 
 ## ApiSelectionConfiguration
 ### Properties
 * **ApiSelectionMode**: string (Required): The mode used to select APIs for the product.
-* **RuleFilters**: [RuleFilter](#rulefilter)[]: The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+* **RuleFilters**: [RuleFilter](#rulefilter)[]: The filters that select the product's Managed APIs.
 
 ## ApiSignature
 ### Properties
-* **Hostname**: string (Required): The front-door hostname of the API.
+* **Hostname**: string (Required): The host name the API is served on.
 * **Method**: string (Required): The HTTP method of the API.
-* **Path**: string (Required): The route path of the API.
-* **Port**: int (Required): The port the API is served on.
-* **ResourceArn**: string (Required): ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+* **Path**: string (Required): The request path of the API.
+* **Port**: int (Required): The port the API listens on, from 0 to 65535.
+* **ResourceArn**: string (Required): The ARN of the resource that serves the API.
 
 ## Authorization
 ### Properties
 * **AuthorizationConfig**: [AuthorizationConfig](#authorizationconfig) (Required)
-* **FineGrainedAccessControl**: string (Required): Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+* **FineGrainedAccessControl**: string (Required): Whether access to individual products in the portal is controlled per reader.
 
 ## AuthorizationConfig
 ### Properties
-* **CognitoConfig**: [CognitoConfig](#cognitoconfig)
-* **None**: [None](#none)
+* **CognitoConfig**: [CognitoConfig](#cognitoconfig): Readers sign in through an Amazon Cognito user pool.
+* **None**: [None](#none): The portal is public and readers do not sign in.
 
 ## AWS.APIPortal/DiscoveryConfigurationProperties
 ### Properties
 * **Arn**: string (ReadOnly, Identifier): The ARN of the discovery configuration.
-* **CreatedAt**: string (ReadOnly): The timestamp when the discovery configuration was created.
+* **CreatedAt**: string (ReadOnly): When the resource was created.
 * **DiscoveryConfigurationStatus**: string (ReadOnly): The status of the discovery configuration.
 * **DiscoveryFeatures**: string[]: Optional discovery capabilities to enable.
-* **DiscoverySources**: string[] (Required): The AWS services whose resources are scanned to discover APIs.
-* **ExcludedResources**: string[]: ARNs of resources to exclude from discovery.
+* **DiscoverySources**: string[] (Required): The sources APIs are discovered from.
+* **ExcludedResources**: string[]: The ARNs of resources left out of discovery.
 * **Tags**: [Tag](#tag)[]: The tags associated with the discovery configuration.
-* **UpdatedAt**: string (ReadOnly): The timestamp when the discovery configuration was last modified.
+* **UpdatedAt**: string (ReadOnly): When the resource was last updated.
 
 ## AWS.APIPortal/DiscoveryEnablementProperties
 ### Properties
@@ -145,112 +145,114 @@
 
 ## AWS.APIPortal/ManagedApiProperties
 ### Properties
-* **ApiSignature**: [ApiSignature](#apisignature) (Required)
-* **CreatedAt**: string (ReadOnly): The timestamp when the managed API was created.
-* **ManagedApiArn**: string (ReadOnly, Identifier): The ARN of the managed API.
-* **ManagedApiId**: string (ReadOnly): The managed API identifier.
+* **ApiSignature**: [ApiSignature](#apisignature) (Required): The attributes that identify the API.
+* **CreatedAt**: string (ReadOnly): When the resource was created.
+* **ManagedApiArn**: string (ReadOnly, Identifier): The ARN of the Managed API.
+* **ManagedApiId**: string (ReadOnly): The identifier of the Managed API.
 * **Tags**: [Tag](#tag)[]: The tags associated with the managed API.
-* **UpdatedAt**: string (ReadOnly): The timestamp when the managed API was last modified.
+* **UpdatedAt**: string (ReadOnly): When the resource was last updated.
 
 ## AWS.APIPortal/OrganizationDiscoveryConfigurationProperties
 ### Properties
 * **Arn**: string (ReadOnly, Identifier): The ARN of the organization discovery configuration.
-* **CreatedAt**: string (ReadOnly): The timestamp when the organization discovery configuration was created.
+* **CreatedAt**: string (ReadOnly): When the resource was created.
 * **DiscoveryConfigurationStatus**: string (ReadOnly): The status of the organization discovery configuration.
 * **DiscoveryFeatures**: string[]: Optional discovery capabilities to enable.
-* **DiscoveryFilters**: [DiscoveryFilters](#discoveryfilters)
-* **DiscoverySources**: string[] (Required): The AWS services whose resources are scanned to discover APIs.
+* **DiscoveryFilters**: [DiscoveryFilters](#discoveryfilters): The accounts or organizational units included in or excluded from discovery.
+* **DiscoverySources**: string[] (Required): The sources APIs are discovered from.
 * **Tags**: [Tag](#tag)[]: The tags associated with the organization discovery configuration.
-* **UpdatedAt**: string (ReadOnly): The timestamp when the organization discovery configuration was last modified.
+* **UpdatedAt**: string (ReadOnly): When the resource was last updated.
 
 ## AWS.APIPortal/PortalProperties
 ### Properties
-* **Authorization**: [Authorization](#authorization) (Required)
-* **EndpointConfiguration**: [EndpointConfiguration](#endpointconfiguration) (Required)
-* **IncludedProductArns**: string[]: The ARNs of the products included in the portal.
-* **LogoUri**: string (WriteOnly): The logo URI
+* **Authorization**: [Authorization](#authorization) (Required): How readers sign in to the portal, and whether fine-grained access control is on.
+* **EndpointConfiguration**: [EndpointConfiguration](#endpointconfiguration) (Required): The domain configuration of the portal.
+* **IncludedProductArns**: string[]: The ARNs of the products the portal includes.
+* **LogoUri**: string (WriteOnly): The S3 location of the portal logo, in the form s3://bucket/key.
 * **PortalArn**: string (ReadOnly, Identifier): The ARN of the portal.
-* **PortalContent**: [PortalContent](#portalcontent) (Required)
-* **PortalId**: string (ReadOnly): The portal identifier.
-* **PublishDescription**: string (ReadOnly): A user-written description of the changes made in the last published version of the portal.
-* **PublishedAt**: string (ReadOnly): The timestamp when the portal was last published.
-* **PublishStatus**: string (ReadOnly): The current publishing status of the portal.
-* **RumAppMonitorName**: string: The name of the Amazon CloudWatch RUM app monitor.
+* **PortalContent**: [PortalContent](#portalcontent) (Required): The portal's display name, description, and theme.
+* **PortalId**: string (ReadOnly): The identifier of the portal.
+* **PublishDescription**: string (ReadOnly): The description supplied with the most recent publish request.
+* **PublishedAt**: string (ReadOnly): When the portal was last published.
+* **PublishStatus**: string (ReadOnly): The publish status of the portal. Absent if the portal has never been published.
+* **RumAppMonitorName**: string: The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.
 * **StatusException**: [StatusException](#statusexception) (ReadOnly)
 * **Tags**: [Tag](#tag)[]: The tags associated with a portal.
-* **UpdatedAt**: string (ReadOnly): The timestamp when the portal configuration was last modified.
+* **UpdatedAt**: string (ReadOnly): When the resource was last updated.
 
 ## AWS.APIPortal/PortalPublicationProperties
 ### Properties
-* **ChangeToken**: string (Required, WriteOnly): Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph.
-* **Description**: string (WriteOnly): A description of the changes made in this published version. Forwarded to PublishPortal.description.
-* **PortalArn**: string (Required, Identifier): The ARN of the parent portal that this PortalPublication targets.
+* **ChangeToken**: string (Required, WriteOnly): Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes).
+* **Description**: string (WriteOnly): A description of this publish request, up to 1024 characters.
+* **PortalArn**: string (Required, Identifier): The ARN of the portal.
 
 ## AWS.APIPortal/ProductApiPageProperties
 ### Properties
-* **ApiId**: [ApiId](#apiid) (ReadOnly)
-* **DisplayContent**: [DisplayContent](#displaycontent)
-* **ManagedApiId**: string (WriteOnly): Identifier of the Managed API this page documents.
-* **ProductApiPageArn**: string (ReadOnly, Identifier): The ARN of the product API page.
-* **ProductApiPageId**: string (ReadOnly): The product API page identifier.
-* **ProductId**: string (Required): The identifier of the parent Product.
-* **Status**: string (ReadOnly): Provisioning status of the API documentation.
+* **ApiId**: [ApiId](#apiid) (ReadOnly): The API the page documents.
+* **DisplayContent**: [DisplayContent](#displaycontent): The content shown on the page.
+* **ManagedApiId**: string (WriteOnly): The identifier of the Managed API.
+* **ProductApiPageArn**: string (ReadOnly, Identifier): The ARN of the API page.
+* **ProductApiPageId**: string (ReadOnly): The identifier of the API page.
+* **ProductId**: string (Required): The identifier of the product.
+* **Status**: string (ReadOnly): The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.
 * **StatusException**: [StatusException](#statusexception) (ReadOnly)
 * **Tags**: [Tag](#tag)[]: The tags associated with the product API page.
-* **TryItState**: string: Whether the interactive TryIt UI is enabled for this API.
-* **UpdatedAt**: string (ReadOnly): The timestamp when the product API page was last modified.
+* **TryItState**: string: Whether Try-It is enabled on the page.
+* **UpdatedAt**: string (ReadOnly): When the resource was last updated.
 
 ## AWS.APIPortal/ProductDisplayOrderProperties
 ### Properties
-* **Contents**: [Section](#section)[]: Sectioned arrangement of ProductApiPage ARNs.
-* **OverviewPageArn**: string: ARN of the ProductPage rendered as the overview/landing page.
-* **ProductId**: string (Required, Identifier): The identifier of the parent Product. Singleton key for this CFN type.
-* **ProductPageArns**: string[]: Top-level ProductPage ARNs in display order.
+* **Contents**: [Section](#section)[]
+* **OverviewPageArn**: string: The ARN of the product page shown as the product overview.
+* **ProductId**: string (Required, Identifier): The identifier of the product.
+* **ProductPageArns**: string[]
 
 ## AWS.APIPortal/ProductManagedApiAssociationProperties
 ### Properties
 * **ManagedApiIds**: string[] (Required): The identifiers of the Managed APIs to associate with the product.
-* **ProductId**: string (Required, Identifier): The identifier of the product. The product must use CUSTOM API selection.
+* **ProductId**: string (Required, Identifier): The identifier of the product to associate the Managed APIs with.
 
 ## AWS.APIPortal/ProductPageProperties
 ### Properties
-* **DisplayContent**: [DisplayContent](#displaycontent) (Required)
-* **ProductId**: string (Required): The identifier of the parent Product.
+* **DisplayContent**: [DisplayContent](#displaycontent) (Required): The title and body of the page.
+* **ProductId**: string (Required): The identifier of the product.
 * **ProductPageArn**: string (ReadOnly, Identifier): The ARN of the product page.
-* **ProductPageId**: string (ReadOnly): The product page identifier.
+* **ProductPageId**: string (ReadOnly): The identifier of the product page.
 * **Tags**: [Tag](#tag)[]: The tags associated with the product page.
-* **UpdatedAt**: string (ReadOnly): The timestamp when the product page was last modified.
+* **UpdatedAt**: string (ReadOnly): When the resource was last updated.
 
 ## AWS.APIPortal/ProductProperties
 ### Properties
-* **ApiSelectionConfiguration**: [ApiSelectionConfiguration](#apiselectionconfiguration): Configuration controlling how APIs are selected for the product.
-* **Description**: string: A description of the product.
-* **DisplayName**: string (Required): The display name of the product.
+* **ApiSelectionConfiguration**: [ApiSelectionConfiguration](#apiselectionconfiguration): How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.
+* **Description**: string: A description of the product, up to 1024 characters.
+* **DisplayName**: string (Required): The name of the product, from 1 to 255 characters.
 * **ProductArn**: string (ReadOnly, Identifier): The ARN of the product.
-* **ProductId**: string (ReadOnly): The product identifier.
+* **ProductId**: string (ReadOnly): The identifier of the product.
+* **Status**: string (ReadOnly): Whether the product's member APIs match its ApiSelectionConfiguration.
 * **Tags**: [Tag](#tag)[]: The tags associated with the product.
-* **UpdatedAt**: string (ReadOnly): The timestamp when the product was last modified.
+* **UpdatedAt**: string (ReadOnly): When the resource was last updated.
 
 ## AWS.APIPortal/ProductSharingPolicyProperties
 ### Properties
-* **PolicyDocument**: string (Required): JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
-* **ProductId**: string (Required, Identifier): The identifier of the parent Product. Singleton key for this CFN type.
+* **PolicyDocument**: string (Required): The sharing policy as a JSON resource policy document.
+* **ProductId**: string (Required, Identifier): The identifier of the product.
 * **Tags**: [Tag](#tag)[]: The tags associated with the product sharing policy.
 
 ## CognitoConfig
 ### Properties
-* **AppClientId**: string (Required): The app client ID.
-* **UserPoolArn**: string (Required): The user pool ARN.
-* **UserPoolDomain**: string (Required): The user pool domain.
+* **AppClientId**: string (Required): The ID of the user pool app client the portal uses.
+* **IdentityPoolId**: string: The ID of the Cognito identity pool. Required only for fine-grained access control.
+* **UserPoolArn**: string (Required): The ARN of the Cognito user pool.
+* **UserPoolDomain**: string (Required): The domain of the user pool's hosted sign-in pages.
 
 ## CustomColors
 ### Properties
-* **AccentColor**: string (Required)
-* **BackgroundColor**: string (Required)
-* **ErrorValidationColor**: string (Required)
-* **HeaderColor**: string (Required)
-* **NavigationColor**: string (Required)
-* **TextColor**: string (Required)
+* **AccentColor**: string (Required): The color of links, buttons, and other highlighted elements.
+* **BackgroundColor**: string (Required): The page background color.
+* **ErrorValidationColor**: string (Required): The color of error and validation messages.
+* **HeaderColor**: string (Required): The header color.
+* **NavigationColor**: string (Required): The navigation pane color.
+* **TextColor**: string (Required): The text color.
 
 ## DiscoveryFilters
 ### Properties
@@ -259,31 +261,31 @@
 
 ## DisplayContent
 ### Properties
-* **ApiUrl**: string (ReadOnly): Service-rendered API URL. Read-only.
-* **Body**: string (ReadOnly): Service-rendered documentation body. Read-only.
-* **None**: [None](#none) (WriteOnly)
-* **OperationName**: string (ReadOnly): Service-rendered operation name. Read-only.
-* **Overrides**: [DisplayContentOverrides](#displaycontentoverrides) (WriteOnly)
+* **ApiUrl**: string (ReadOnly): The invoke URL shown on the page and used by Try-It.
+* **Body**: string (ReadOnly): The Markdown body of the page. Absent while the page is IN_PROGRESS.
+* **None**: [None](#none) (WriteOnly): Use the content generated from the Managed API.
+* **OperationName**: string (ReadOnly): The operation name shown as the page title.
+* **Overrides**: [DisplayContentOverrides](#displaycontentoverrides) (WriteOnly): Replace the generated content with your own.
 
 ## DisplayContent
 ### Properties
-* **Body**: string (Required): Markdown-formatted body of the product page.
-* **Title**: string (Required): The title of the product page.
+* **Body**: string (Required): The Markdown body of the page, from 1 to 32,768 characters.
+* **Title**: string (Required): The page title, from 1 to 255 characters.
 
 ## DisplayContentOverrides
 ### Properties
-* **ApiUrl**: string: Override for the API URL.
+* **ApiUrl**: string: The invoke URL shown on the page and used by Try-It.
 * **Body**: string: Override for the documentation body.
-* **OperationName**: string: Override for the operation name.
+* **OperationName**: string: The operation name shown as the page title, from 1 to 255 characters.
 
 ## EndpointConfiguration
 ### Properties
-* **ACMManaged**: [ACMManaged](#acmmanaged) (WriteOnly)
-* **CertificateArn**: string (ReadOnly): The ARN of the ACM certificate.
+* **ACMManaged**: [ACMManaged](#acmmanaged) (WriteOnly): Serve the portal on your own domain, using a certificate from AWS Certificate Manager.
+* **CertificateArn**: string (ReadOnly): The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.
 * **DomainName**: string (ReadOnly): The domain name.
-* **None**: [None](#none) (WriteOnly)
-* **PortalDefaultDomainName**: string (ReadOnly): The portal default domain name. Generated and managed by API Portal.
-* **PortalDomainHostedZoneId**: string (ReadOnly): The portal domain hosted zone identifier.
+* **None**: [None](#none) (WriteOnly): Serve the portal only on its default domain.
+* **PortalDefaultDomainName**: string (ReadOnly): The default domain name assigned to the portal.
+* **PortalDomainHostedZoneId**: string (ReadOnly): The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.
 
 ## ExclusionFilters
 ### Properties
@@ -293,9 +295,9 @@
 
 ## IdentifierParts
 ### Properties
-* **Method**: string (Required): The HTTP method of the route.
-* **Path**: string (Required): The route path within the source-service resource.
-* **ResourceArn**: string (Required): ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).
+* **Method**: string (Required): The HTTP method of the API.
+* **Path**: string (Required): The request path of the API.
+* **ResourceArn**: string (Required): The ARN of the resource that serves the API.
 
 ## InclusionFilters
 ### Properties
@@ -310,14 +312,14 @@
 
 ## PortalContent
 ### Properties
-* **Description**: string: A description of the portal.
-* **DisplayName**: string (Required): The display name for the portal.
-* **Theme**: [PortalTheme](#portaltheme) (Required)
+* **Description**: string: A description of the portal, up to 1024 characters.
+* **DisplayName**: string (Required): The name shown in the portal, from 3 to 255 characters.
+* **Theme**: [PortalTheme](#portaltheme) (Required): The colors and logo of the portal.
 
 ## PortalTheme
 ### Properties
-* **CustomColors**: [CustomColors](#customcolors) (Required)
-* **LogoUploadedAt**: string (ReadOnly): The timestamp when the logo was last uploaded.
+* **CustomColors**: [CustomColors](#customcolors) (Required): The colors used in the portal.
+* **LogoUploadedAt**: string (ReadOnly): When the portal logo was last uploaded. Absent if the portal has no logo.
 
 ## RuleFilter
 ### Properties
@@ -326,13 +328,13 @@
 
 ## Section
 ### Properties
-* **ProductApiPageArns**: string[] (Required): Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
+* **ProductApiPageArns**: string[] (Required)
 * **SectionName**: string (Required)
 
 ## StatusException
 ### Properties
 * **Exception**: string (ReadOnly): The reason the portal's last publish or disable failed.
-* **Message**: string (ReadOnly)
+* **Message**: string (ReadOnly): A description of the failure.
 
 ## StatusException
 ### Properties

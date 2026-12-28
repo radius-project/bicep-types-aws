@@ -2422,6 +2422,7 @@ Use this for ICMP and any protocol that uses ports.
 * **GroupId**: string (ReadOnly): The group ID of the specified security group.
 * **GroupName**: string: The name of the security group.
 * **Id**: string (ReadOnly, Identifier): The group name or group ID depending on whether the SG is created in default or specific VPC
+* **MaxRules**: int: Overrides the account-level quota for the maximum number of inbound or outbound rules in this security group.
 * **SecurityGroupEgress**: [Egress](#egress)[]: [VPC only] The outbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
 * **SecurityGroupIngress**: [Ingress](#ingress)[]: The inbound rules associated with the security group. There is a short interruption during which you cannot connect to the security group.
 * **Tags**: [Tag](#tag)[]: Any tags assigned to the security group.

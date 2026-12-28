@@ -1,9 +1,12 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-DLM-LifecyclePolicy",
   "type": "AWS::DLM::LifecyclePolicy",
-  "time": "2026-09-24T18:37:30.095Z",
+  "time": "2026-12-16T08:49:51.639Z",
   "schema": {
     "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/PolicyClass"
+    ],
     "definitions": {
       "Action": {
         "additionalProperties": false,
@@ -50,6 +53,26 @@
         },
         "required": [
           "RetainRule"
+        ],
+        "type": "object"
+      },
+      "CopyInterval": {
+        "additionalProperties": false,
+        "description": "**[Multi-Availability Zone policies only]** Specifies how often the policy copies snapshots to the destination Regions.",
+        "properties": {
+          "Interval": {
+            "description": "The interval between cross-Region copies. The minimum is 1.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "IntervalUnit": {
+            "description": "The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Interval",
+          "IntervalUnit"
         ],
         "type": "object"
       },
@@ -110,6 +133,27 @@
           "Target",
           "EncryptionConfiguration"
         ],
+        "type": "object"
+      },
+      "CrossRegionCopyConfiguration": {
+        "additionalProperties": false,
+        "description": "**[Multi-Availability Zone policies only]** Cross-Region copy configuration. Both `CopyInterval` and `Destinations` are required when set. Specify `{}` to disable cross-Region copying; omit to keep the current setting.",
+        "properties": {
+          "CopyInterval": {
+            "$ref": "#/definitions/CopyInterval"
+          },
+          "Destinations": {
+            "description": "The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/CrossRegionCopyTarget"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
         "type": "object"
       },
       "CrossRegionCopyDeprecateRule": {
@@ -391,6 +435,9 @@
           "CreateInterval": {
             "description": "**[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.\n\nDefault: 1",
             "type": "integer"
+          },
+          "CrossRegionCopyConfiguration": {
+            "$ref": "#/definitions/CrossRegionCopyConfiguration"
           },
           "CrossRegionCopyTargets": {
             "$ref": "#/definitions/CrossRegionCopyTargets"
@@ -685,6 +732,9 @@
         "description": "**[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.",
         "type": "integer"
       },
+      "CrossRegionCopyConfiguration": {
+        "$ref": "#/definitions/CrossRegionCopyConfiguration"
+      },
       "CrossRegionCopyTargets": {
         "$ref": "#/definitions/CrossRegionCopyTargets"
       },
@@ -706,6 +756,10 @@
       "ExtendDeletion": {
         "description": "**[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.",
         "type": "boolean"
+      },
+      "PolicyClass": {
+        "description": "The policy classification. Currently supported values:\n\n* `MULTI_AVAILABILITY_ZONE_POLICY` ? Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.",
+        "type": "string"
       },
       "PolicyDetails": {
         "$ref": "#/definitions/PolicyDetails"
@@ -733,7 +787,13 @@
     },
     "readOnlyProperties": [
       "/properties/PolicyId",
-      "/properties/Arn"
+      "/properties/Arn",
+      "/properties/PolicyDetails/CrossRegionCopyConfiguration",
+      "/properties/PolicyDetails/CrossRegionCopyConfiguration/CopyInterval",
+      "/properties/PolicyDetails/CrossRegionCopyConfiguration/CopyInterval/Interval",
+      "/properties/PolicyDetails/CrossRegionCopyConfiguration/CopyInterval/IntervalUnit",
+      "/properties/PolicyDetails/CrossRegionCopyConfiguration/Destinations",
+      "/properties/PolicyDetails/CrossRegionCopyConfiguration/Destinations/*/TargetRegion"
     ],
     "tagging": {
       "cloudFormationSystemTags": true,

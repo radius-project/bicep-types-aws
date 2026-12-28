@@ -74,7 +74,7 @@
 ## KmsEncryptionConfig
 ### Properties
 * **CmkType**: string (Required): The type of customer-managed-key (CMK) used for encryption. The two types of supported CMKs are customer owned CMKs and AWS owned CMKs.
-* **KmsKeyId**: string: The KMS encryption key id/alias used to encrypt the Data Store contents at rest.
+* **KmsKeyId**: string: The ARN of the KMS key used to encrypt the Data Store contents at rest. A key ID or alias is also accepted, but the Data Store always returns the key ARN, so specify the ARN to avoid drift.
 
 ## NlpConfiguration
 ### Properties

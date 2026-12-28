@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-ManagedApi",
   "type": "AWS::APIPortal::ManagedApi",
-  "time": "2026-11-23T07:44:46.519Z",
+  "time": "2026-12-21T17:56:26.607Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -15,10 +15,10 @@
     "definitions": {
       "ApiSignature": {
         "additionalProperties": false,
-        "description": "Identifies a discovered API by its source resource, method, hostname, port, and path.",
+        "description": "The attributes that identify an API.",
         "properties": {
           "Hostname": {
-            "description": "The front-door hostname of the API.",
+            "description": "The host name the API is served on.",
             "maxLength": 256,
             "minLength": 1,
             "type": "string"
@@ -38,19 +38,19 @@
             "type": "string"
           },
           "Path": {
-            "description": "The route path of the API.",
+            "description": "The request path of the API.",
             "maxLength": 4096,
             "minLength": 1,
             "type": "string"
           },
           "Port": {
-            "description": "The port the API is served on.",
+            "description": "The port the API listens on, from 0 to 65535.",
             "maximum": 65535,
             "minimum": 0,
             "type": "integer"
           },
           "ResourceArn": {
-            "description": "ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).",
+            "description": "The ARN of the resource that serves the API.",
             "maxLength": 2048,
             "minLength": 20,
             "pattern": "^arn:aws[a-z\\-]*:[a-z0-9\\-]+:[a-z0-9\\-]*:([0-9]{12})?:.+$",
@@ -126,21 +126,22 @@
     ],
     "properties": {
       "ApiSignature": {
-        "$ref": "#/definitions/ApiSignature"
+        "$ref": "#/definitions/ApiSignature",
+        "description": "The attributes that identify the API."
       },
       "CreatedAt": {
-        "description": "The timestamp when the managed API was created.",
+        "description": "When the resource was created.",
         "format": "date-time",
         "type": "string"
       },
       "ManagedApiArn": {
-        "description": "The ARN of the managed API.",
+        "description": "The ARN of the Managed API.",
         "maxLength": 1011,
         "minLength": 20,
         "type": "string"
       },
       "ManagedApiId": {
-        "description": "The managed API identifier.",
+        "description": "The identifier of the Managed API.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
@@ -156,7 +157,7 @@
         "uniqueItems": false
       },
       "UpdatedAt": {
-        "description": "The timestamp when the managed API was last modified.",
+        "description": "When the resource was last updated.",
         "format": "date-time",
         "type": "string"
       }

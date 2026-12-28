@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-ProductApiPage",
   "type": "AWS::APIPortal::ProductApiPage",
-  "time": "2026-11-23T07:44:50.949Z",
+  "time": "2026-12-21T17:56:18.176Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -17,10 +17,11 @@
     "definitions": {
       "ApiId": {
         "additionalProperties": false,
-        "description": "The route (Path + Method) on the source-service resource, resolved from the Managed API's signature. One ResourceArn covers API Gateway, ALB, and CloudFront.",
+        "description": "Identifies the API an API page documents.",
         "properties": {
           "IdentifierParts": {
-            "$ref": "#/definitions/IdentifierParts"
+            "$ref": "#/definitions/IdentifierParts",
+            "description": "The resource, method, and path that identify the API."
           }
         },
         "required": [
@@ -30,41 +31,43 @@
       },
       "DisplayContent": {
         "additionalProperties": false,
-        "description": "Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.",
+        "description": "The content shown on the page.",
         "properties": {
           "ApiUrl": {
-            "description": "Service-rendered API URL. Read-only.",
+            "description": "The invoke URL shown on the page and used by Try-It.",
             "maxLength": 1024,
             "minLength": 1,
             "type": "string"
           },
           "Body": {
-            "description": "Service-rendered documentation body. Read-only.",
+            "description": "The Markdown body of the page. Absent while the page is IN_PROGRESS.",
             "maxLength": 32768,
             "minLength": 1,
             "type": "string"
           },
           "None": {
-            "$ref": "#/definitions/None"
+            "$ref": "#/definitions/None",
+            "description": "Use the content generated from the Managed API."
           },
           "OperationName": {
-            "description": "Service-rendered operation name. Read-only.",
+            "description": "The operation name shown as the page title.",
             "maxLength": 255,
             "minLength": 1,
             "type": "string"
           },
           "Overrides": {
-            "$ref": "#/definitions/DisplayContentOverrides"
+            "$ref": "#/definitions/DisplayContentOverrides",
+            "description": "Replace the generated content with your own."
           }
         },
         "type": "object"
       },
       "DisplayContentOverrides": {
         "additionalProperties": false,
-        "description": "Customer-supplied overrides for the service-rendered API documentation.",
+        "description": "Content that replaces the defaults generated for an API page.",
         "properties": {
           "ApiUrl": {
-            "description": "Override for the API URL.",
+            "description": "The invoke URL shown on the page and used by Try-It.",
             "maxLength": 1024,
             "minLength": 1,
             "type": "string"
@@ -76,7 +79,7 @@
             "type": "string"
           },
           "OperationName": {
-            "description": "Override for the operation name.",
+            "description": "The operation name shown as the page title, from 1 to 255 characters.",
             "maxLength": 255,
             "minLength": 1,
             "type": "string"
@@ -86,21 +89,22 @@
       },
       "IdentifierParts": {
         "additionalProperties": false,
+        "description": "The parts that together identify an API.",
         "properties": {
           "Method": {
-            "description": "The HTTP method of the route.",
+            "description": "The HTTP method of the API.",
             "maxLength": 20,
             "minLength": 1,
             "type": "string"
           },
           "Path": {
-            "description": "The route path within the source-service resource.",
+            "description": "The request path of the API.",
             "maxLength": 4096,
             "minLength": 1,
             "type": "string"
           },
           "ResourceArn": {
-            "description": "ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).",
+            "description": "The ARN of the resource that serves the API.",
             "maxLength": 2048,
             "minLength": 20,
             "type": "string"
@@ -208,40 +212,42 @@
     ],
     "properties": {
       "ApiId": {
-        "$ref": "#/definitions/ApiId"
+        "$ref": "#/definitions/ApiId",
+        "description": "The API the page documents."
       },
       "DisplayContent": {
-        "$ref": "#/definitions/DisplayContent"
+        "$ref": "#/definitions/DisplayContent",
+        "description": "The content shown on the page."
       },
       "ManagedApiId": {
-        "description": "Identifier of the Managed API this page documents.",
+        "description": "The identifier of the Managed API.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
         "type": "string"
       },
       "ProductApiPageArn": {
-        "description": "The ARN of the product API page.",
+        "description": "The ARN of the API page.",
         "maxLength": 2048,
         "minLength": 20,
         "type": "string"
       },
       "ProductApiPageId": {
-        "description": "The product API page identifier.",
+        "description": "The identifier of the API page.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
         "type": "string"
       },
       "ProductId": {
-        "description": "The identifier of the parent Product.",
+        "description": "The identifier of the product.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
         "type": "string"
       },
       "Status": {
-        "description": "Provisioning status of the API documentation.",
+        "description": "The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED.",
         "enum": [
           "AVAILABLE",
           "IN_PROGRESS",
@@ -262,7 +268,7 @@
         "uniqueItems": false
       },
       "TryItState": {
-        "description": "Whether the interactive TryIt UI is enabled for this API.",
+        "description": "Whether Try-It is enabled on the page.",
         "enum": [
           "ENABLED",
           "DISABLED"
@@ -270,7 +276,7 @@
         "type": "string"
       },
       "UpdatedAt": {
-        "description": "The timestamp when the product API page was last modified.",
+        "description": "When the resource was last updated.",
         "format": "date-time",
         "type": "string"
       }

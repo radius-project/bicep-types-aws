@@ -472,7 +472,13 @@
 ### Properties
 * **PolicyDocument**: [ResourcePolicy_PolicyDocument](#resourcepolicypolicydocument) (Required): The policy document you want to add to your LAM resource. This is formatted as a JSON string.
  For more information, see [Working with resource-based policies in](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) in the *Developer Guide*.
-* **ResourceArn**: string (Required, Identifier)
+* **ResourceArn**: string (Required, Identifier): The Amazon Resource Name (ARN) of the LAM resource you want to add the policy to. You can specify one of the following resource types:
+  +  *event function* ? A qualified or unqualified event function ARN.
+ Pattern: ``^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\$LATEST(\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$``
+  +  *web function* ? A web function ARN. Web function ARNs don't have a qualified form.
+ Pattern: ``^(?:arn:(?:aws[a-zA-Z-]*)?:lambda:)?(?:[a-z]{2}(?:(?:-gov)|(?:-iso(?:[a-z]?)))?-[a-z]+-\d{1}:)?(?:\d{12}:)?web-function/[a-zA-Z0-9-_]+$``
+  
+ The value must be a complete ARN, and the operation does not accept wildcard characters.
 
 ## AWS.Lambda/RuntimeAliasProperties
 ### Properties

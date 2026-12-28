@@ -1019,7 +1019,7 @@
       },
       "TargetObjectKeyFormat": {
         "type": {
-          "$ref": "#/77"
+          "$ref": "#/78"
         },
         "flags": 1
       },
@@ -1071,7 +1071,7 @@
       },
       "Rules": {
         "type": {
-          "$ref": "#/79"
+          "$ref": "#/80"
         },
         "flags": 1,
         "description": "List of replication rules"
@@ -1088,6 +1088,26 @@
         },
         "flags": 1,
         "description": "The ARN of the destination table bucket"
+      },
+      "Metrics": {
+        "type": {
+          "$ref": "#/72"
+        },
+        "flags": 0,
+        "description": "The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ReplicationMetrics",
+    "properties": {
+      "Status": {
+        "type": {
+          "$ref": "#/2"
+        },
+        "flags": 1,
+        "description": "The status of the replication metrics configuration."
       }
     }
   },
@@ -1097,7 +1117,7 @@
     "properties": {
       "Destinations": {
         "type": {
-          "$ref": "#/80"
+          "$ref": "#/81"
         },
         "flags": 1,
         "description": "List of replication destinations"
@@ -1189,7 +1209,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/72"
+      "$ref": "#/73"
     }
   },
   {
@@ -1205,7 +1225,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/76"
+      "$ref": "#/77"
     }
   },
   {
@@ -1238,7 +1258,7 @@
       },
       "StorageClassConfiguration": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/74"
         },
         "flags": 0
       },
@@ -1256,14 +1276,14 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/82"
+          "$ref": "#/83"
         },
         "flags": 0,
         "description": "User tags (key-value pairs) to associate with the table bucket."
       },
       "UnreferencedFileRemoval": {
         "type": {
-          "$ref": "#/78"
+          "$ref": "#/79"
         },
         "flags": 0
       }
@@ -1289,7 +1309,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/83"
+          "$ref": "#/84"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1300,7 +1320,7 @@
     "$type": "ResourceType",
     "name": "AWS.S3Tables/TableBucket@default",
     "body": {
-      "$ref": "#/84"
+      "$ref": "#/85"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1310,7 +1330,7 @@
     "name": "ResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/88"
+      "$ref": "#/89"
     }
   },
   {
@@ -1325,7 +1345,7 @@
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/86"
+        "$ref": "#/87"
       },
       {
         "$ref": "#/2"
@@ -1341,14 +1361,14 @@
     "name": "TableBucketPolicy_ResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/88"
+      "$ref": "#/89"
     }
   },
   {
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/91"
+        "$ref": "#/92"
       },
       {
         "$ref": "#/2"
@@ -1361,7 +1381,7 @@
     "properties": {
       "ResourcePolicy": {
         "type": {
-          "$ref": "#/92"
+          "$ref": "#/93"
         },
         "flags": 1
       },
@@ -1393,7 +1413,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/93"
+          "$ref": "#/94"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1404,7 +1424,7 @@
     "$type": "ResourceType",
     "name": "AWS.S3Tables/TableBucketPolicy@default",
     "body": {
-      "$ref": "#/94"
+      "$ref": "#/95"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1419,7 +1439,7 @@
     "name": "ResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/88"
+      "$ref": "#/89"
     }
   },
   {
@@ -1441,7 +1461,7 @@
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/97"
+        "$ref": "#/98"
       },
       {
         "$ref": "#/2"
@@ -1457,14 +1477,14 @@
     "name": "TablePolicy_ResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/88"
+      "$ref": "#/89"
     }
   },
   {
     "$type": "UnionType",
     "elements": [
       {
-        "$ref": "#/103"
+        "$ref": "#/104"
       },
       {
         "$ref": "#/2"
@@ -1483,7 +1503,7 @@
       },
       "ResourcePolicy": {
         "type": {
-          "$ref": "#/104"
+          "$ref": "#/105"
         },
         "flags": 1
       },
@@ -1527,7 +1547,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/105"
+          "$ref": "#/106"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1538,7 +1558,7 @@
     "$type": "ResourceType",
     "name": "AWS.S3Tables/TablePolicy@default",
     "body": {
-      "$ref": "#/106"
+      "$ref": "#/107"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1556,7 +1576,7 @@
       },
       "Rules": {
         "type": {
-          "$ref": "#/111"
+          "$ref": "#/112"
         },
         "flags": 1,
         "description": "The replication rules. AWS takes exactly one."
@@ -1569,7 +1589,7 @@
     "properties": {
       "Destinations": {
         "type": {
-          "$ref": "#/112"
+          "$ref": "#/113"
         },
         "flags": 1,
         "description": "The table buckets to replicate the table to."
@@ -1592,13 +1612,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/109"
+      "$ref": "#/110"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/110"
+      "$ref": "#/111"
     }
   },
   {
@@ -1618,7 +1638,7 @@
       },
       "Configuration": {
         "type": {
-          "$ref": "#/108"
+          "$ref": "#/109"
         },
         "flags": 1
       }
@@ -1644,7 +1664,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/114"
+          "$ref": "#/115"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1655,7 +1675,7 @@
     "$type": "ResourceType",
     "name": "AWS.S3Tables/TableReplication@default",
     "body": {
-      "$ref": "#/115"
+      "$ref": "#/116"
     },
     "readableScopes": 0,
     "writableScopes": 0

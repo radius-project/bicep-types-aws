@@ -869,11 +869,7 @@
 
 ## DataLakePrincipal
 ### Properties
-* **DataLakePrincipalIdentifier**: string (ReadOnly): An identifier for the Lake Formation principal.
-
-## DataLakePrincipal
-### Properties
-* **DataLakePrincipalIdentifier**: string (ReadOnly): An identifier for the Lake Formation principal.
+* **DataLakePrincipalIdentifier**: string: An identifier for the Lake Formation principal.
 
 ## DataLakePrincipal
 ### Properties
@@ -1311,13 +1307,8 @@ If you do not need additional metadata, keep the field empty.
 
 ## PrincipalPermissions
 ### Properties
-* **Permissions**: string[] (ReadOnly): The permissions that are granted to the principal.
-* **Principal**: [DataLakePrincipal](#datalakeprincipal) (ReadOnly)
-
-## PrincipalPermissions
-### Properties
-* **Permissions**: string[] (ReadOnly): The permissions that are granted to the principal.
-* **Principal**: [DataLakePrincipal](#datalakeprincipal) (ReadOnly)
+* **Permissions**: string[]: The permissions that are granted to the principal.
+* **Principal**: [DataLakePrincipal](#datalakeprincipal)
 
 ## PrincipalPrivileges
 ### Properties

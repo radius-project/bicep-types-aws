@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Config-OrganizationConfigRule",
   "type": "AWS::Config::OrganizationConfigRule",
-  "time": "2026-09-29T21:00:13.769Z",
+  "time": "2026-12-22T17:12:12Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -168,6 +168,29 @@
           "RuleIdentifier"
         ],
         "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with a resource.",
+        "properties": {
+          "Key": {
+            "description": "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:.",
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "Value",
+          "Key"
+        ],
+        "type": "object"
       }
     },
     "description": "Resource Type definition for AWS::Config::OrganizationConfigRule",
@@ -177,6 +200,8 @@
           "config:PutOrganizationConfigRule",
           "config:DescribeOrganizationConfigRules",
           "config:DescribeOrganizationConfigRuleStatuses",
+          "config:TagResource",
+          "config:ListTagsForResource",
           "iam:CreateServiceLinkedRole",
           "organizations:EnableAWSServiceAccess"
         ],
@@ -197,7 +222,8 @@
       "read": {
         "permissions": [
           "config:DescribeOrganizationConfigRules",
-          "config:GetOrganizationCustomRulePolicy"
+          "config:GetOrganizationCustomRulePolicy",
+          "config:ListTagsForResource"
         ]
       },
       "update": {
@@ -205,6 +231,9 @@
           "config:PutOrganizationConfigRule",
           "config:DescribeOrganizationConfigRules",
           "config:DescribeOrganizationConfigRuleStatuses",
+          "config:TagResource",
+          "config:UntagResource",
+          "config:ListTagsForResource",
           "iam:CreateServiceLinkedRole",
           "organizations:EnableAWSServiceAccess"
         ],
@@ -242,6 +271,16 @@
       "OrganizationManagedRuleMetadata": {
         "$ref": "#/definitions/OrganizationManagedRuleMetadata",
         "description": "This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier."
+      },
+      "Tags": {
+        "description": "The tags for the organization config rule.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 50,
+        "type": "array",
+        "uniqueItems": true
       }
     },
     "readOnlyProperties": [
@@ -252,7 +291,16 @@
     ],
     "sourceUrl": "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-config/tree/master/aws-config-organizationconfigrule.git",
     "tagging": {
-      "taggable": false
+      "cloudFormationSystemTags": true,
+      "permissions": [
+        "config:TagResource",
+        "config:UntagResource",
+        "config:ListTagsForResource"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
     },
     "typeName": "AWS::Config::OrganizationConfigRule"
   }

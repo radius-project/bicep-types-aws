@@ -1,0 +1,263 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-ResilienceHubV2-ScoringConfiguration",
+  "type": "AWS::ResilienceHubV2::ScoringConfiguration",
+  "time": "2026-12-27T20:07:54.109Z",
+  "schema": {
+    "additionalProperties": false,
+    "definitions": {
+      "FailureModeAssessment": {
+        "additionalProperties": false,
+        "description": "The signals from failure mode assessments.",
+        "properties": {
+          "FailureModeAssessmentRecency": {
+            "$ref": "#/definitions/FailureModeAssessmentRecency",
+            "description": "How recent the latest failure mode assessment is."
+          },
+          "FailureModeFindingResolutionRate": {
+            "$ref": "#/definitions/FailureModeFindingResolutionRate",
+            "description": "How many findings are resolved within the target time."
+          },
+          "FailureModeFindingSeverity": {
+            "$ref": "#/definitions/FailureModeFindingSeverity",
+            "description": "How severe the open failure mode findings are."
+          },
+          "PolicyAchievability": {
+            "$ref": "#/definitions/PolicyAchievability",
+            "description": "How achievable the policy is."
+          }
+        },
+        "type": "object"
+      },
+      "FailureModeAssessmentRecency": {
+        "additionalProperties": false,
+        "description": "How recent the latest failure mode assessment is.",
+        "properties": {
+          "StalenessThresholdDays": {
+            "description": "The number of days after which an assessment counts as stale.",
+            "maximum": 90,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "Status": {
+            "$ref": "#/definitions/SignalStatus"
+          },
+          "Weight": {
+            "$ref": "#/definitions/SignalWeight"
+          }
+        },
+        "type": "object"
+      },
+      "FailureModeFindingResolutionRate": {
+        "additionalProperties": false,
+        "description": "How many findings are resolved within the target time.",
+        "properties": {
+          "ResolutionTargetDays": {
+            "description": "The number of days within which a finding should be resolved.",
+            "maximum": 90,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "Status": {
+            "$ref": "#/definitions/SignalStatus"
+          },
+          "Weight": {
+            "$ref": "#/definitions/SignalWeight"
+          }
+        },
+        "type": "object"
+      },
+      "FailureModeFindingSeverity": {
+        "additionalProperties": false,
+        "description": "How severe the open failure mode findings are.",
+        "properties": {
+          "Status": {
+            "$ref": "#/definitions/SignalStatus"
+          },
+          "Weight": {
+            "$ref": "#/definitions/SignalWeight"
+          }
+        },
+        "type": "object"
+      },
+      "PolicyAchievability": {
+        "additionalProperties": false,
+        "description": "How achievable the policy is.",
+        "properties": {
+          "Status": {
+            "$ref": "#/definitions/SignalStatus"
+          },
+          "Weight": {
+            "$ref": "#/definitions/SignalWeight"
+          }
+        },
+        "type": "object"
+      },
+      "ResilienceTesting": {
+        "additionalProperties": false,
+        "description": "The signals from resilience tests.",
+        "properties": {
+          "TestRunSuccessRate": {
+            "$ref": "#/definitions/TestRunSuccessRate",
+            "description": "The success rate of test runs."
+          }
+        },
+        "type": "object"
+      },
+      "SignalStatus": {
+        "description": "Whether the signal counts in the score.",
+        "enum": [
+          "ENABLED",
+          "DISABLED"
+        ],
+        "type": "string"
+      },
+      "SignalWeight": {
+        "description": "The weight of the signal. The weights of the enabled signals must add up to 100.",
+        "maximum": 100,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "Signals": {
+        "additionalProperties": false,
+        "description": "The signals that make up the score.",
+        "properties": {
+          "FailureModeAssessment": {
+            "$ref": "#/definitions/FailureModeAssessment",
+            "description": "The signals from failure mode assessments."
+          },
+          "ResilienceTesting": {
+            "$ref": "#/definitions/ResilienceTesting",
+            "description": "The signals from resilience tests."
+          }
+        },
+        "type": "object"
+      },
+      "TestRunSuccessRate": {
+        "additionalProperties": false,
+        "description": "The success rate of test runs.",
+        "properties": {
+          "Status": {
+            "$ref": "#/definitions/SignalStatus"
+          },
+          "Weight": {
+            "$ref": "#/definitions/SignalWeight"
+          }
+        },
+        "type": "object"
+      },
+      "Thresholds": {
+        "additionalProperties": false,
+        "description": "The minimum scores of the GOOD and FAIR bands. Good must be greater than Fair.",
+        "properties": {
+          "Fair": {
+            "description": "The minimum score of the FAIR band.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "Good": {
+            "description": "The minimum score of the GOOD band.",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for AWS::ResilienceHubV2::ScoringConfiguration, the resilience score configuration of the account in the Region. There is one per account and Region, so declare it in one stack of its own. Creating it fails if scoring is already on for the account, including under an organization standard; to manage an existing configuration, import it into a stack. Deleting it turns scoring off; deleting an ORG_STANDARD configuration lifts the standard for every account of the Organization. While an organization standard is active, the other accounts of the Organization can't create, update or delete it.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "resiliencehub:GetScoringConfiguration",
+          "resiliencehub:PutScoringConfiguration"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "resiliencehub:GetScoringConfiguration",
+          "resiliencehub:PutScoringConfiguration"
+        ]
+      },
+      "list": {
+        "permissions": [
+          "resiliencehub:GetScoringConfiguration"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "resiliencehub:GetScoringConfiguration"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "resiliencehub:GetScoringConfiguration",
+          "resiliencehub:PutScoringConfiguration"
+        ]
+      }
+    },
+    "primaryIdentifier": [
+      "/properties/AccountId"
+    ],
+    "properties": {
+      "AccountId": {
+        "description": "The ID of the account the configuration belongs to.",
+        "pattern": "^[0-9]{12}$",
+        "type": "string"
+      },
+      "Scope": {
+        "description": "ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used.",
+        "enum": [
+          "ACCOUNT",
+          "ORG_STANDARD"
+        ],
+        "type": "string"
+      },
+      "ScoreThresholds": {
+        "$ref": "#/definitions/Thresholds",
+        "description": "The minimum scores of the GOOD and FAIR bands."
+      },
+      "Signals": {
+        "$ref": "#/definitions/Signals",
+        "description": "The signals that make up the score."
+      },
+      "Source": {
+        "description": "SELF if the account set the configuration, ORG if it is the standard another account of the Organization requires. An ORG configuration can't be created, updated or deleted from this account.",
+        "enum": [
+          "SELF",
+          "ORG"
+        ],
+        "type": "string"
+      },
+      "Status": {
+        "description": "Whether scoring is on. Always ENABLED while the resource exists: to turn scoring off, delete the resource.",
+        "enum": [
+          "ENABLED"
+        ],
+        "type": "string"
+      },
+      "UpdatedAt": {
+        "description": "The timestamp when the configuration was last updated.",
+        "format": "date-time",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/AccountId",
+      "/properties/Status",
+      "/properties/Source",
+      "/properties/UpdatedAt"
+    ],
+    "required": [
+      "Signals",
+      "ScoreThresholds"
+    ],
+    "tagging": {
+      "cloudFormationSystemTags": false,
+      "tagOnCreate": false,
+      "tagUpdatable": false,
+      "taggable": false
+    },
+    "typeName": "AWS::ResilienceHubV2::ScoringConfiguration"
+  }
+}

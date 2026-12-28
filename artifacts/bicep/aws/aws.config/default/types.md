@@ -175,6 +175,7 @@
 * **OrganizationCustomPolicyRuleMetadata**: [OrganizationCustomPolicyRuleMetadata](#organizationcustompolicyrulemetadata): This object specifies metadata for your organization's AWS Config Custom Policy rule.
 * **OrganizationCustomRuleMetadata**: [OrganizationCustomRuleMetadata](#organizationcustomrulemetadata): This object specifies organization custom rule metadata such as resource type, resource ID of AWS resource, Lambda function ARN, and organization trigger types that trigger AWS Config to evaluate your AWS resources against a rule.
 * **OrganizationManagedRuleMetadata**: [OrganizationManagedRuleMetadata](#organizationmanagedrulemetadata): This object specifies organization managed rule metadata such as resource type and ID of AWS resource along with the rule identifier.
+* **Tags**: [Tag](#tag)[]: The tags for the organization config rule.
 
 ## AWS.Config/OrganizationConformancePackProperties
 ### Properties
@@ -400,6 +401,11 @@
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
 * **Value**: string (Required): The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
+
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:.
+* **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:.
 
 ## Tag
 ### Properties

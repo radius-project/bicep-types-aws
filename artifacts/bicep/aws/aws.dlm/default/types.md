@@ -26,17 +26,31 @@
 * **Arn**: string (ReadOnly): The Amazon Resource Name (ARN) of the lifecycle policy.
 * **CopyTags**: bool: **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false.
 * **CreateInterval**: int: **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
+* **CrossRegionCopyConfiguration**: [CrossRegionCopyConfiguration](#crossregioncopyconfiguration)
 * **CrossRegionCopyTargets**: [CrossRegionCopyTarget](#crossregioncopytarget)[]
 * **DefaultPolicy**: string: **[Default policies only]** Specify the type of default policy to create.
 * **Description**: string: A description of the lifecycle policy. The characters ^[0-9A-Za-z _-]+$ are supported.
 * **Exclusions**: [Exclusions](#exclusions)
 * **ExecutionRoleArn**: string: The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.
 * **ExtendDeletion**: bool: **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
+* **PolicyClass**: string: The policy classification. Currently supported values:
+
+* `MULTI_AVAILABILITY_ZONE_POLICY` ? Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
 * **PolicyDetails**: [PolicyDetails](#policydetails)
 * **PolicyId**: string (ReadOnly, Identifier): The identifier of the lifecycle policy.
 * **RetainInterval**: int: **[Default policies only]** Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time.
 * **State**: string: The activation state of the lifecycle policy.
 * **Tags**: [Tag](#tag)[]: The tags to apply to the lifecycle policy during creation.
+
+## CopyInterval
+### Properties
+* **Interval**: int (Required): The interval between cross-Region copies. The minimum is 1.
+* **IntervalUnit**: string (Required): The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+
+## CopyInterval
+### Properties
+* **Interval**: int (Required, ReadOnly): The interval between cross-Region copies. The minimum is 1.
+* **IntervalUnit**: string (Required, ReadOnly): The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
 
 ## CreateRule
 ### Properties
@@ -61,6 +75,16 @@ The operation occurs within a one-hour window following the specified time. If y
 * **RetainRule**: [CrossRegionCopyRetainRule](#crossregioncopyretainrule)
 * **Target**: string (Required): The target Region.
 
+## CrossRegionCopyConfiguration
+### Properties
+* **CopyInterval**: [CopyInterval](#copyinterval)
+* **Destinations**: [CrossRegionCopyTarget](#crossregioncopytarget)[]: The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+
+## CrossRegionCopyConfiguration
+### Properties
+* **CopyInterval**: [CopyInterval](#copyinterval) (ReadOnly)
+* **Destinations**: [CrossRegionCopyTarget](#crossregioncopytarget)[] (ReadOnly): The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+
 ## CrossRegionCopyDeprecateRule
 ### Properties
 * **Interval**: int (Required): The period after which to deprecate the cross-Region AMI copies. The period must be less than or equal to the cross-Region AMI copy retention period, and it can't be greater than 10 years. This is equivalent to 120 months, 520 weeks, or 3650 days.
@@ -84,6 +108,10 @@ The operation occurs within a one-hour window following the specified time. If y
 ## CrossRegionCopyTarget
 ### Properties
 * **TargetRegion**: string: The target Region, for example `us-east-1`.
+
+## CrossRegionCopyTarget
+### Properties
+* **TargetRegion**: string (ReadOnly): The target Region, for example `us-east-1`.
 
 ## DeprecateRule
 ### Properties
@@ -138,6 +166,7 @@ Default: `false`
 * **CreateInterval**: int: **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.
 
 Default: 1
+* **CrossRegionCopyConfiguration**: [CrossRegionCopyConfiguration](#crossregioncopyconfiguration) (ReadOnly)
 * **CrossRegionCopyTargets**: [CrossRegionCopyTarget](#crossregioncopytarget)[]
 * **EventSource**: [EventSource](#eventsource)
 * **Exclusions**: [Exclusions](#exclusions)

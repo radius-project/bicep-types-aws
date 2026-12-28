@@ -120,6 +120,7 @@
 * **NamespaceResourcePolicy**: [Namespace_NamespaceResourcePolicy](#namespacenamespaceresourcepolicy): The resource policy document that will be attached to the namespace.
 * **RedshiftIdcApplicationArn**: string (WriteOnly): The ARN for the Redshift application that integrates with IAM Identity Center.
 * **SnapshotCopyConfigurations**: [SnapshotCopyConfiguration](#snapshotcopyconfiguration)[]: The snapshot copy configurations for the namespace.
+* **SystemTableIntegration**: [SystemTableIntegration](#systemtableintegration)
 * **Tags**: [Tag](#tag)[]: The list of tags for the namespace.
 
 ## AWS.RedshiftServerless/RecoveryPointProperties
@@ -301,6 +302,13 @@
 * **DestinationKmsKeyId**: string
 * **DestinationRegion**: string (Required)
 * **SnapshotRetentionPeriod**: int
+
+## SystemTableIntegration
+### Properties
+* **Granularity**: string: Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region.
+* **KmsKeyId**: string (WriteOnly): The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key.
+* **S3TableNamespace**: string (ReadOnly): The S3 Tables namespace that holds the published tables.
+* **SystemTables**: string[] (Required): The SYS_* system tables to publish, for example sys_query_history. Use ["all"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on.
 
 ## Tag
 ### Properties

@@ -429,8 +429,10 @@
 * **EnableIAMDatabaseAuthentication**: bool: A value that indicates whether to enable mapping of AWS Identity and Access Management (IAM) accounts to database accounts. By default, mapping is disabled.
  For more information, see [IAM Database Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html) in the *Amazon Aurora User Guide.*
  Valid for: Aurora DB clusters only
+* **EnableInternetAccessGateway**: bool
 * **EnableLocalWriteForwarding**: bool: Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.
  Valid for: Aurora DB clusters only
+* **EnableVPCNetworking**: bool
 * **Endpoint**: [Endpoint](#endpoint) (ReadOnly)
 * **Engine**: string: The name of the database engine to be used for this DB cluster.
  Valid Values:
@@ -656,7 +658,12 @@
 * **VpcSecurityGroupIds**: string[]: A list of EC2 VPC security groups to associate with this DB cluster.
  If you plan to update the resource, don't specify VPC security groups in a shared VPC.
  Valid for: Aurora DB clusters and Multi-AZ DB clusters
-* **WithExpressConfiguration**: bool (WriteOnly)
+* **WithExpressConfiguration**: bool (WriteOnly): Specifies whether Amazon RDS creates the DB cluster with express configuration.
+ Valid for Cluster Type: Aurora DB clusters
+ Express configuration creates a writer DB instance and sets defaults for the remaining properties. For more information about express configuration, see [Create with express configuration](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_GettingStartedAurora.AuroraPostgreSQL.ExpressConfig.html) in the *Amazon Aurora User Guide*.
+ CloudFormation doesn't manage the writer DB instance. To manage it, import it into your stack as an ``AWS::RDS::DBInstance`` resource. For more information about importing resources, see [Import existing resources into a CloudFormation stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources.html) in the *CloudFormation User Guide*.
+  Only Aurora PostgreSQL DB clusters support this setting.
+   When CloudFormation deletes the DB cluster, it also deletes the writer DB instance.
 
 ## AWS.RDS/DBInstanceAutomatedBackupProperties
 ### Properties

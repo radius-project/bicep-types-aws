@@ -22,11 +22,12 @@
 * **AirflowVersion**: string
 * **Arn**: string (ReadOnly)
 * **CeleryExecutorQueue**: string (ReadOnly)
-* **DagS3Path**: string
+* **DagS3Path**: string (Required)
 * **DatabaseVpcEndpointService**: string (ReadOnly)
 * **EndpointManagement**: string
 * **EnvironmentClass**: string
-* **ExecutionRoleArn**: string
+* **ExecutionRoleArn**: string (Required)
+* **IdentityCenterConfiguration**: [IdentityCenterConfiguration](#identitycenterconfiguration)
 * **KmsKey**: string
 * **LoggingConfiguration**: [LoggingConfiguration](#loggingconfiguration)
 * **MaxWebservers**: int
@@ -34,16 +35,17 @@
 * **MinWebservers**: int
 * **MinWorkers**: int
 * **Name**: string (Required, Identifier)
-* **NetworkConfiguration**: [NetworkConfiguration](#networkconfiguration)
+* **NetworkConfiguration**: [NetworkConfiguration](#networkconfiguration) (Required)
 * **PluginsS3ObjectVersion**: string
 * **PluginsS3Path**: string
 * **RequirementsS3ObjectVersion**: string
 * **RequirementsS3Path**: string
 * **Schedulers**: int
-* **SourceBucketArn**: string
+* **SourceBucketArn**: string (Required)
 * **StartupScriptS3ObjectVersion**: string
 * **StartupScriptS3Path**: string
 * **Tags**: [Environment_Tags](#environmenttags): A map of tags for the environment.
+* **Teams**: [Environment_Teams](#environmentteams): A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
 * **WebserverAccessMode**: string
 * **WebserverUrl**: string (ReadOnly)
 * **WebserverVpcEndpointService**: string (ReadOnly)
@@ -60,6 +62,16 @@
 ### Additional Properties
 * **Additional Properties Type**: any
 
+## Environment_Teams
+### Properties
+### Additional Properties
+* **Additional Properties Type**: [TeamConfig](#teamconfig)
+
+## IdentityCenterConfiguration
+### Properties
+* **IdentityStoreId**: string (Required)
+* **StartUrl**: string (Required)
+
 ## LoggingConfiguration
 ### Properties
 * **DagProcessingLogs**: [ModuleLoggingConfiguration](#moduleloggingconfiguration)
@@ -71,35 +83,40 @@
 ## ModuleLoggingConfiguration
 ### Properties
 * **CloudWatchLogGroupArn**: string (ReadOnly)
-* **Enabled**: bool
-* **LogLevel**: string
+* **Enabled**: bool (Required)
+* **LogLevel**: string (Required)
 
 ## ModuleLoggingConfiguration
 ### Properties
 * **CloudWatchLogGroupArn**: string (ReadOnly)
-* **Enabled**: bool
-* **LogLevel**: string
+* **Enabled**: bool (Required)
+* **LogLevel**: string (Required)
 
 ## ModuleLoggingConfiguration
 ### Properties
 * **CloudWatchLogGroupArn**: string (ReadOnly)
-* **Enabled**: bool
-* **LogLevel**: string
+* **Enabled**: bool (Required)
+* **LogLevel**: string (Required)
 
 ## ModuleLoggingConfiguration
 ### Properties
 * **CloudWatchLogGroupArn**: string (ReadOnly)
-* **Enabled**: bool
-* **LogLevel**: string
+* **Enabled**: bool (Required)
+* **LogLevel**: string (Required)
 
 ## ModuleLoggingConfiguration
 ### Properties
 * **CloudWatchLogGroupArn**: string (ReadOnly)
-* **Enabled**: bool
-* **LogLevel**: string
+* **Enabled**: bool (Required)
+* **LogLevel**: string (Required)
 
 ## NetworkConfiguration
 ### Properties
 * **SecurityGroupIds**: string[]: A list of security groups to use for the environment.
 * **SubnetIds**: string[]: A list of subnets to use for the environment. These must be private subnets, in the same VPC, in two different availability zones.
+
+## TeamConfig
+### Properties
+* **DagS3Path**: string (Required)
+* **SourceBucketArn**: string (Required)
 
