@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-RolesAnywhere-TrustAnchor",
   "type": "AWS::RolesAnywhere::TrustAnchor",
-  "time": "2026-12-10T22:53:02.598Z",
+  "time": "2026-12-21T22:46:19.927Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -212,7 +212,7 @@
       }
     },
     "propertyTransform": {
-      "/properties/Source/SourceData/X509CertificateData": "$replace(X509CertificateData, /\\s+$/, '')"
+      "/properties/Source/SourceData/X509CertificateData": "$contains(X509CertificateData, '-----BEGIN') ? $replace(X509CertificateData, /\\s+$/, '') : '-----BEGIN CERTIFICATE-----\\n' \u0026 $join($map([0..$floor(($length($replace(X509CertificateData, /\\s/, '')) - 1) / 64)], function($i) { $substring($replace(X509CertificateData, /\\s/, ''), $i * 64, 64) }), '\\n') \u0026 '\\n-----END CERTIFICATE-----'"
     },
     "readOnlyProperties": [
       "/properties/TrustAnchorId",

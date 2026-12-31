@@ -79,7 +79,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the discovery configuration was created."
+        "description": "When the resource was created."
       },
       "DiscoveryConfigurationStatus": {
         "type": {
@@ -100,14 +100,14 @@
           "$ref": "#/7"
         },
         "flags": 1,
-        "description": "The AWS services whose resources are scanned to discover APIs."
+        "description": "The sources APIs are discovered from."
       },
       "ExcludedResources": {
         "type": {
           "$ref": "#/8"
         },
         "flags": 0,
-        "description": "ARNs of resources to exclude from discovery."
+        "description": "The ARNs of resources left out of discovery."
       },
       "Tags": {
         "type": {
@@ -121,7 +121,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the discovery configuration was last modified."
+        "description": "When the resource was last updated."
       }
     }
   },
@@ -223,7 +223,7 @@
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The front-door hostname of the API."
+        "description": "The host name the API is served on."
       },
       "Method": {
         "type": {
@@ -237,21 +237,21 @@
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The route path of the API."
+        "description": "The request path of the API."
       },
       "Port": {
         "type": {
           "$ref": "#/19"
         },
         "flags": 1,
-        "description": "The port the API is served on."
+        "description": "The port the API listens on, from 0 to 65535."
       },
       "ResourceArn": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution)."
+        "description": "The ARN of the resource that serves the API."
       }
     }
   },
@@ -294,28 +294,29 @@
         "type": {
           "$ref": "#/17"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The attributes that identify the API."
       },
       "CreatedAt": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the managed API was created."
+        "description": "When the resource was created."
       },
       "ManagedApiArn": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 18,
-        "description": "The ARN of the managed API."
+        "description": "The ARN of the Managed API."
       },
       "ManagedApiId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The managed API identifier."
+        "description": "The identifier of the Managed API."
       },
       "Tags": {
         "type": {
@@ -329,7 +330,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the managed API was last modified."
+        "description": "When the resource was last updated."
       }
     }
   },
@@ -545,7 +546,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the organization discovery configuration was created."
+        "description": "When the resource was created."
       },
       "DiscoveryConfigurationStatus": {
         "type": {
@@ -565,14 +566,15 @@
         "type": {
           "$ref": "#/27"
         },
-        "flags": 0
+        "flags": 0,
+        "description": "The accounts or organizational units included in or excluded from discovery."
       },
       "DiscoverySources": {
         "type": {
           "$ref": "#/41"
         },
         "flags": 1,
-        "description": "The AWS services whose resources are scanned to discover APIs."
+        "description": "The sources APIs are discovered from."
       },
       "Tags": {
         "type": {
@@ -586,7 +588,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the organization discovery configuration was last modified."
+        "description": "When the resource was last updated."
       }
     }
   },
@@ -635,7 +637,7 @@
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The certificate ARN."
+        "description": "The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name."
       },
       "DomainName": {
         "type": {
@@ -661,7 +663,7 @@
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly."
+        "description": "Whether access to individual products in the portal is controlled per reader."
       }
     }
   },
@@ -673,13 +675,15 @@
         "type": {
           "$ref": "#/49"
         },
-        "flags": 0
+        "flags": 0,
+        "description": "Readers sign in through an Amazon Cognito user pool."
       },
       "None": {
         "type": {
           "$ref": "#/52"
         },
-        "flags": 0
+        "flags": 0,
+        "description": "The portal is public and readers do not sign in."
       }
     }
   },
@@ -692,21 +696,28 @@
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The app client ID."
+        "description": "The ID of the user pool app client the portal uses."
+      },
+      "IdentityPoolId": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 0,
+        "description": "The ID of the Cognito identity pool. Required only for fine-grained access control."
       },
       "UserPoolArn": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The user pool ARN."
+        "description": "The ARN of the Cognito user pool."
       },
       "UserPoolDomain": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The user pool domain."
+        "description": "The domain of the user pool's hosted sign-in pages."
       }
     }
   },
@@ -718,37 +729,43 @@
         "type": {
           "$ref": "#/4"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The color of links, buttons, and other highlighted elements."
       },
       "BackgroundColor": {
         "type": {
           "$ref": "#/4"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The page background color."
       },
       "ErrorValidationColor": {
         "type": {
           "$ref": "#/4"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The color of error and validation messages."
       },
       "HeaderColor": {
         "type": {
           "$ref": "#/4"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The header color."
       },
       "NavigationColor": {
         "type": {
           "$ref": "#/4"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The navigation pane color."
       },
       "TextColor": {
         "type": {
           "$ref": "#/4"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The text color."
       }
     }
   },
@@ -760,14 +777,15 @@
         "type": {
           "$ref": "#/46"
         },
-        "flags": 4
+        "flags": 4,
+        "description": "Serve the portal on your own domain, using a certificate from AWS Certificate Manager."
       },
       "CertificateArn": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The ARN of the ACM certificate."
+        "description": "The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain."
       },
       "DomainName": {
         "type": {
@@ -780,21 +798,22 @@
         "type": {
           "$ref": "#/52"
         },
-        "flags": 4
+        "flags": 4,
+        "description": "Serve the portal only on its default domain."
       },
       "PortalDefaultDomainName": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The portal default domain name. Generated and managed by API Portal."
+        "description": "The default domain name assigned to the portal."
       },
       "PortalDomainHostedZoneId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The portal domain hosted zone identifier."
+        "description": "The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain."
       }
     }
   },
@@ -812,20 +831,21 @@
           "$ref": "#/4"
         },
         "flags": 0,
-        "description": "A description of the portal."
+        "description": "A description of the portal, up to 1024 characters."
       },
       "DisplayName": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The display name for the portal."
+        "description": "The name shown in the portal, from 3 to 255 characters."
       },
       "Theme": {
         "type": {
           "$ref": "#/54"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The colors and logo of the portal."
       }
     }
   },
@@ -837,14 +857,15 @@
         "type": {
           "$ref": "#/50"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The colors used in the portal."
       },
       "LogoUploadedAt": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the logo was last uploaded."
+        "description": "When the portal logo was last uploaded. Absent if the portal has no logo."
       }
     }
   },
@@ -863,7 +884,8 @@
         "type": {
           "$ref": "#/4"
         },
-        "flags": 2
+        "flags": 2,
+        "description": "A description of the failure."
       }
     }
   },
@@ -909,27 +931,29 @@
         "type": {
           "$ref": "#/47"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "How readers sign in to the portal, and whether fine-grained access control is on."
       },
       "EndpointConfiguration": {
         "type": {
           "$ref": "#/51"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The domain configuration of the portal."
       },
       "IncludedProductArns": {
         "type": {
           "$ref": "#/58"
         },
         "flags": 0,
-        "description": "The ARNs of the products included in the portal."
+        "description": "The ARNs of the products the portal includes."
       },
       "LogoUri": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 4,
-        "description": "The logo URI"
+        "description": "The S3 location of the portal logo, in the form s3://bucket/key."
       },
       "PortalArn": {
         "type": {
@@ -942,42 +966,43 @@
         "type": {
           "$ref": "#/53"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The portal's display name, description, and theme."
       },
       "PortalId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The portal identifier."
+        "description": "The identifier of the portal."
       },
       "PublishDescription": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "A user-written description of the changes made in the last published version of the portal."
+        "description": "The description supplied with the most recent publish request."
       },
       "PublishStatus": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The current publishing status of the portal."
+        "description": "The publish status of the portal. Absent if the portal has never been published."
       },
       "PublishedAt": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the portal was last published."
+        "description": "When the portal was last published."
       },
       "RumAppMonitorName": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 0,
-        "description": "The name of the Amazon CloudWatch RUM app monitor."
+        "description": "The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal."
       },
       "StatusException": {
         "type": {
@@ -997,7 +1022,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the portal configuration was last modified."
+        "description": "When the resource was last updated."
       }
     }
   },
@@ -1050,21 +1075,21 @@
           "$ref": "#/4"
         },
         "flags": 5,
-        "description": "Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph."
+        "description": "Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token or to a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes)."
       },
       "Description": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 4,
-        "description": "A description of the changes made in this published version. Forwarded to PublishPortal.description."
+        "description": "A description of this publish request, up to 1024 characters."
       },
       "PortalArn": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 17,
-        "description": "The ARN of the parent portal that this PortalPublication targets."
+        "description": "The ARN of the portal."
       }
     }
   },
@@ -1120,7 +1145,7 @@
           "$ref": "#/70"
         },
         "flags": 0,
-        "description": "The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged."
+        "description": "The filters that select the product's Managed APIs."
       }
     }
   },
@@ -1193,21 +1218,21 @@
           "$ref": "#/67"
         },
         "flags": 0,
-        "description": "Configuration controlling how APIs are selected for the product."
+        "description": "How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected."
       },
       "Description": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 0,
-        "description": "A description of the product."
+        "description": "A description of the product, up to 1024 characters."
       },
       "DisplayName": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The display name of the product."
+        "description": "The name of the product, from 1 to 255 characters."
       },
       "ProductArn": {
         "type": {
@@ -1221,7 +1246,14 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The product identifier."
+        "description": "The identifier of the product."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/4"
+        },
+        "flags": 2,
+        "description": "Whether the product's member APIs match its ApiSelectionConfiguration."
       },
       "Tags": {
         "type": {
@@ -1235,7 +1267,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the product was last modified."
+        "description": "When the resource was last updated."
       }
     }
   },
@@ -1283,7 +1315,8 @@
         "type": {
           "$ref": "#/80"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The resource, method, and path that identify the API."
       }
     }
   },
@@ -1296,33 +1329,35 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "Service-rendered API URL. Read-only."
+        "description": "The invoke URL shown on the page and used by Try-It."
       },
       "Body": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "Service-rendered documentation body. Read-only."
+        "description": "The Markdown body of the page. Absent while the page is IN_PROGRESS."
       },
       "None": {
         "type": {
           "$ref": "#/81"
         },
-        "flags": 4
+        "flags": 4,
+        "description": "Use the content generated from the Managed API."
       },
       "OperationName": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "Service-rendered operation name. Read-only."
+        "description": "The operation name shown as the page title."
       },
       "Overrides": {
         "type": {
           "$ref": "#/79"
         },
-        "flags": 4
+        "flags": 4,
+        "description": "Replace the generated content with your own."
       }
     }
   },
@@ -1335,7 +1370,7 @@
           "$ref": "#/4"
         },
         "flags": 0,
-        "description": "Override for the API URL."
+        "description": "The invoke URL shown on the page and used by Try-It."
       },
       "Body": {
         "type": {
@@ -1349,7 +1384,7 @@
           "$ref": "#/4"
         },
         "flags": 0,
-        "description": "Override for the operation name."
+        "description": "The operation name shown as the page title, from 1 to 255 characters."
       }
     }
   },
@@ -1362,21 +1397,21 @@
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The HTTP method of the route."
+        "description": "The HTTP method of the API."
       },
       "Path": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The route path within the source-service resource."
+        "description": "The request path of the API."
       },
       "ResourceArn": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution)."
+        "description": "The ARN of the resource that serves the API."
       }
     }
   },
@@ -1439,48 +1474,50 @@
         "type": {
           "$ref": "#/77"
         },
-        "flags": 2
+        "flags": 2,
+        "description": "The API the page documents."
       },
       "DisplayContent": {
         "type": {
           "$ref": "#/78"
         },
-        "flags": 0
+        "flags": 0,
+        "description": "The content shown on the page."
       },
       "ManagedApiId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 4,
-        "description": "Identifier of the Managed API this page documents."
+        "description": "The identifier of the Managed API."
       },
       "ProductApiPageArn": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 18,
-        "description": "The ARN of the product API page."
+        "description": "The ARN of the API page."
       },
       "ProductApiPageId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The product API page identifier."
+        "description": "The identifier of the API page."
       },
       "ProductId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The identifier of the parent Product."
+        "description": "The identifier of the product."
       },
       "Status": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "Provisioning status of the API documentation."
+        "description": "The status of the page content: IN_PROGRESS while it is generated, then AVAILABLE or FAILED."
       },
       "StatusException": {
         "type": {
@@ -1500,14 +1537,14 @@
           "$ref": "#/4"
         },
         "flags": 0,
-        "description": "Whether the interactive TryIt UI is enabled for this API."
+        "description": "Whether Try-It is enabled on the page."
       },
       "UpdatedAt": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the product API page was last modified."
+        "description": "When the resource was last updated."
       }
     }
   },
@@ -1555,8 +1592,7 @@
         "type": {
           "$ref": "#/90"
         },
-        "flags": 1,
-        "description": "Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section."
+        "flags": 1
       },
       "SectionName": {
         "type": {
@@ -1596,29 +1632,27 @@
         "type": {
           "$ref": "#/92"
         },
-        "flags": 0,
-        "description": "Sectioned arrangement of ProductApiPage ARNs."
+        "flags": 0
       },
       "OverviewPageArn": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 0,
-        "description": "ARN of the ProductPage rendered as the overview/landing page."
+        "description": "The ARN of the product page shown as the product overview."
       },
       "ProductId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 17,
-        "description": "The identifier of the parent Product. Singleton key for this CFN type."
+        "description": "The identifier of the product."
       },
       "ProductPageArns": {
         "type": {
           "$ref": "#/93"
         },
-        "flags": 0,
-        "description": "Top-level ProductPage ARNs in display order."
+        "flags": 0
       }
     }
   },
@@ -1689,7 +1723,7 @@
           "$ref": "#/4"
         },
         "flags": 17,
-        "description": "The identifier of the product. The product must use CUSTOM API selection."
+        "description": "The identifier of the product to associate the Managed APIs with."
       }
     }
   },
@@ -1738,14 +1772,14 @@
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "Markdown-formatted body of the product page."
+        "description": "The Markdown body of the page, from 1 to 32,768 characters."
       },
       "Title": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The title of the product page."
+        "description": "The page title, from 1 to 255 characters."
       }
     }
   },
@@ -1785,14 +1819,15 @@
         "type": {
           "$ref": "#/103"
         },
-        "flags": 1
+        "flags": 1,
+        "description": "The title and body of the page."
       },
       "ProductId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "The identifier of the parent Product."
+        "description": "The identifier of the product."
       },
       "ProductPageArn": {
         "type": {
@@ -1806,7 +1841,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The product page identifier."
+        "description": "The identifier of the product page."
       },
       "Tags": {
         "type": {
@@ -1820,7 +1855,7 @@
           "$ref": "#/4"
         },
         "flags": 2,
-        "description": "The timestamp when the product page was last modified."
+        "description": "When the resource was last updated."
       }
     }
   },
@@ -1897,14 +1932,14 @@
           "$ref": "#/4"
         },
         "flags": 1,
-        "description": "JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance."
+        "description": "The sharing policy as a JSON resource policy document."
       },
       "ProductId": {
         "type": {
           "$ref": "#/4"
         },
         "flags": 17,
-        "description": "The identifier of the parent Product. Singleton key for this CFN type."
+        "description": "The identifier of the product."
       },
       "Tags": {
         "type": {

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-Portal",
   "type": "AWS::APIPortal::Portal",
-  "time": "2026-11-23T07:44:35.717Z",
+  "time": "2026-12-21T17:56:24.855Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -12,10 +12,10 @@
     "definitions": {
       "ACMManaged": {
         "additionalProperties": false,
-        "description": "Represents a domain name and certificate for a portal.",
+        "description": "A custom domain for the portal and the ACM certificate that covers it.",
         "properties": {
           "CertificateArn": {
-            "description": "The certificate ARN.",
+            "description": "The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.",
             "maxLength": 2048,
             "minLength": 10,
             "type": "string"
@@ -35,13 +35,13 @@
       },
       "Authorization": {
         "additionalProperties": false,
-        "description": "Represents an authorization configuration for a portal.",
+        "description": "How readers sign in to a portal.",
         "properties": {
           "AuthorizationConfig": {
             "$ref": "#/definitions/AuthorizationConfig"
           },
           "FineGrainedAccessControl": {
-            "description": "Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.",
+            "description": "Whether access to individual products in the portal is controlled per reader.",
             "enum": [
               "ENABLED",
               "DISABLED"
@@ -72,32 +72,41 @@
         ],
         "properties": {
           "CognitoConfig": {
-            "$ref": "#/definitions/CognitoConfig"
+            "$ref": "#/definitions/CognitoConfig",
+            "description": "Readers sign in through an Amazon Cognito user pool."
           },
           "None": {
-            "$ref": "#/definitions/None"
+            "$ref": "#/definitions/None",
+            "description": "The portal is public and readers do not sign in."
           }
         },
         "type": "object"
       },
       "CognitoConfig": {
         "additionalProperties": false,
-        "description": "The configuration for using Amazon Cognito user pools to control access to your portal.",
+        "description": "The Amazon Cognito resources readers use to sign in to a portal.",
         "properties": {
           "AppClientId": {
-            "description": "The app client ID.",
+            "description": "The ID of the user pool app client the portal uses.",
             "maxLength": 256,
             "minLength": 1,
             "type": "string"
           },
+          "IdentityPoolId": {
+            "description": "The ID of the Cognito identity pool. Required only for fine-grained access control.",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[\\w-]+:[0-9a-f-]+$",
+            "type": "string"
+          },
           "UserPoolArn": {
-            "description": "The user pool ARN.",
+            "description": "The ARN of the Cognito user pool.",
             "maxLength": 2048,
             "minLength": 20,
             "type": "string"
           },
           "UserPoolDomain": {
-            "description": "The user pool domain.",
+            "description": "The domain of the user pool's hosted sign-in pages.",
             "maxLength": 2048,
             "minLength": 20,
             "type": "string"
@@ -112,34 +121,40 @@
       },
       "CustomColors": {
         "additionalProperties": false,
-        "description": "Represents custom colors for a published portal.",
+        "description": "The colors of a portal. Each value is a color string of up to 16 characters.",
         "properties": {
           "AccentColor": {
+            "description": "The color of links, buttons, and other highlighted elements.",
             "maxLength": 16,
             "minLength": 1,
             "type": "string"
           },
           "BackgroundColor": {
+            "description": "The page background color.",
             "maxLength": 16,
             "minLength": 1,
             "type": "string"
           },
           "ErrorValidationColor": {
+            "description": "The color of error and validation messages.",
             "maxLength": 16,
             "minLength": 1,
             "type": "string"
           },
           "HeaderColor": {
+            "description": "The header color.",
             "maxLength": 16,
             "minLength": 1,
             "type": "string"
           },
           "NavigationColor": {
+            "description": "The navigation pane color.",
             "maxLength": 16,
             "minLength": 1,
             "type": "string"
           },
           "TextColor": {
+            "description": "The text color.",
             "maxLength": 16,
             "minLength": 1,
             "type": "string"
@@ -157,13 +172,14 @@
       },
       "EndpointConfiguration": {
         "additionalProperties": false,
-        "description": "Represents an endpoint configuration for a portal.",
+        "description": "The domains a portal is served on.",
         "properties": {
           "ACMManaged": {
-            "$ref": "#/definitions/ACMManaged"
+            "$ref": "#/definitions/ACMManaged",
+            "description": "Serve the portal on your own domain, using a certificate from AWS Certificate Manager."
           },
           "CertificateArn": {
-            "description": "The ARN of the ACM certificate.",
+            "description": "The ARN of the ACM certificate for the custom domain. Absent if the portal has no custom domain.",
             "maxLength": 2048,
             "minLength": 10,
             "type": "string"
@@ -175,16 +191,17 @@
             "type": "string"
           },
           "None": {
-            "$ref": "#/definitions/None"
+            "$ref": "#/definitions/None",
+            "description": "Serve the portal only on its default domain."
           },
           "PortalDefaultDomainName": {
-            "description": "The portal default domain name. Generated and managed by API Portal.",
+            "description": "The default domain name assigned to the portal.",
             "maxLength": 256,
             "minLength": 3,
             "type": "string"
           },
           "PortalDomainHostedZoneId": {
-            "description": "The portal domain hosted zone identifier.",
+            "description": "The ID of the hosted zone for the portal's distribution. Use it to create an alias record for a custom domain.",
             "maxLength": 64,
             "minLength": 1,
             "type": "string"
@@ -194,27 +211,28 @@
       },
       "None": {
         "additionalProperties": false,
-        "description": "Provide no authorization for your portal. This makes your portal publicly accessible on the web.",
+        "description": "An empty value, used in a union to choose the option that has no settings.",
         "type": "object"
       },
       "PortalContent": {
         "additionalProperties": false,
-        "description": "Contains the content that is visible to portal consumers including the themes, display names, and description.",
+        "description": "The display settings of a portal.",
         "properties": {
           "Description": {
-            "description": "A description of the portal.",
+            "description": "A description of the portal, up to 1024 characters.",
             "maxLength": 1024,
             "minLength": 0,
             "type": "string"
           },
           "DisplayName": {
-            "description": "The display name for the portal.",
+            "description": "The name shown in the portal, from 3 to 255 characters.",
             "maxLength": 255,
             "minLength": 3,
             "type": "string"
           },
           "Theme": {
-            "$ref": "#/definitions/PortalTheme"
+            "$ref": "#/definitions/PortalTheme",
+            "description": "The colors and logo of the portal."
           }
         },
         "required": [
@@ -225,13 +243,14 @@
       },
       "PortalTheme": {
         "additionalProperties": false,
-        "description": "Defines the theme for a portal.",
+        "description": "The visual theme of a portal.",
         "properties": {
           "CustomColors": {
-            "$ref": "#/definitions/CustomColors"
+            "$ref": "#/definitions/CustomColors",
+            "description": "The colors used in the portal."
           },
           "LogoUploadedAt": {
-            "description": "The timestamp when the logo was last uploaded.",
+            "description": "When the portal logo was last uploaded. Absent if the portal has no logo.",
             "format": "date-time",
             "type": "string"
           }
@@ -256,6 +275,7 @@
             "type": "string"
           },
           "Message": {
+            "description": "A description of the failure.",
             "maxLength": 2048,
             "minLength": 1,
             "type": "string"
@@ -334,13 +354,15 @@
     ],
     "properties": {
       "Authorization": {
-        "$ref": "#/definitions/Authorization"
+        "$ref": "#/definitions/Authorization",
+        "description": "How readers sign in to the portal, and whether fine-grained access control is on."
       },
       "EndpointConfiguration": {
-        "$ref": "#/definitions/EndpointConfiguration"
+        "$ref": "#/definitions/EndpointConfiguration",
+        "description": "The domain configuration of the portal."
       },
       "IncludedProductArns": {
-        "description": "The ARNs of the products included in the portal.",
+        "description": "The ARNs of the products the portal includes.",
         "items": {
           "maxLength": 2048,
           "minLength": 20,
@@ -349,7 +371,7 @@
         "type": "array"
       },
       "LogoUri": {
-        "description": "The logo URI",
+        "description": "The S3 location of the portal logo, in the form s3://bucket/key.",
         "maxLength": 1092,
         "minLength": 0,
         "type": "string"
@@ -361,23 +383,24 @@
         "type": "string"
       },
       "PortalContent": {
-        "$ref": "#/definitions/PortalContent"
+        "$ref": "#/definitions/PortalContent",
+        "description": "The portal's display name, description, and theme."
       },
       "PortalId": {
-        "description": "The portal identifier.",
+        "description": "The identifier of the portal.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
         "type": "string"
       },
       "PublishDescription": {
-        "description": "A user-written description of the changes made in the last published version of the portal.",
+        "description": "The description supplied with the most recent publish request.",
         "maxLength": 1024,
         "minLength": 0,
         "type": "string"
       },
       "PublishStatus": {
-        "description": "The current publishing status of the portal.",
+        "description": "The publish status of the portal. Absent if the portal has never been published.",
         "enum": [
           "PUBLISHED",
           "PUBLISH_IN_PROGRESS",
@@ -389,12 +412,12 @@
         "type": "string"
       },
       "PublishedAt": {
-        "description": "The timestamp when the portal was last published.",
+        "description": "When the portal was last published.",
         "format": "date-time",
         "type": "string"
       },
       "RumAppMonitorName": {
-        "description": "The name of the Amazon CloudWatch RUM app monitor.",
+        "description": "The name of the CloudWatch RUM app monitor that collects reader telemetry for the portal.",
         "maxLength": 255,
         "minLength": 0,
         "type": "string"
@@ -412,7 +435,7 @@
         "uniqueItems": false
       },
       "UpdatedAt": {
-        "description": "The timestamp when the portal configuration was last modified.",
+        "description": "When the resource was last updated.",
         "format": "date-time",
         "type": "string"
       }

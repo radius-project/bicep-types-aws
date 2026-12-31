@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-DynamoDB-GlobalTable",
   "type": "AWS::DynamoDB::GlobalTable",
-  "time": "2026-10-28T17:56:28.893Z",
+  "time": "2026-12-23T13:11:49.673Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -346,10 +346,6 @@
             "uniqueItems": true
           },
           "GlobalTableSettingsReplicationMode": {
-            "enum": [
-              "ENABLED",
-              "DISABLED"
-            ],
             "type": "string"
           },
           "KinesisStreamSpecification": {
@@ -642,6 +638,7 @@
     "handlers": {
       "create": {
         "permissions": [
+          "dynamodb:CreateGlobalTableWitness",
           "dynamodb:CreateTable",
           "dynamodb:CreateTableReplica",
           "dynamodb:Describe*",
@@ -686,6 +683,9 @@
         "permissions": [
           "dynamodb:Describe*",
           "dynamodb:DeleteTable",
+          "dynamodb:UpdateTable",
+          "dynamodb:DeleteTableReplica",
+          "dynamodb:DeleteGlobalTableWitness",
           "application-autoscaling:DeleteScalingPolicy",
           "application-autoscaling:DeleteScheduledAction",
           "application-autoscaling:DeregisterScalableTarget",
@@ -714,6 +714,8 @@
       "update": {
         "permissions": [
           "dynamodb:Describe*",
+          "dynamodb:CreateGlobalTableWitness",
+          "dynamodb:DeleteGlobalTableWitness",
           "dynamodb:CreateTableReplica",
           "dynamodb:UpdateTable",
           "dynamodb:UpdateTimeToLive",

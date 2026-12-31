@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-S3Tables-TableBucket",
   "type": "AWS::S3Tables::TableBucket",
-  "time": "2026-12-01T07:58:58.354Z",
+  "time": "2026-12-17T00:11:50.716Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -118,10 +118,32 @@
           "DestinationTableBucketARN": {
             "description": "The ARN of the destination table bucket",
             "type": "string"
+          },
+          "Metrics": {
+            "$ref": "#/definitions/ReplicationMetrics",
+            "description": "The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination."
           }
         },
         "required": [
           "DestinationTableBucketARN"
+        ],
+        "type": "object"
+      },
+      "ReplicationMetrics": {
+        "additionalProperties": false,
+        "description": "Specifies the replication metrics configuration for a destination.",
+        "properties": {
+          "Status": {
+            "description": "The status of the replication metrics configuration.",
+            "enum": [
+              "enabled",
+              "disabled"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "Status"
         ],
         "type": "object"
       },

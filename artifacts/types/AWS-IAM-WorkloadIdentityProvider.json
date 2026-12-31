@@ -1,0 +1,429 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-IAM-WorkloadIdentityProvider",
+  "type": "AWS::IAM::WorkloadIdentityProvider",
+  "time": "2026-12-18T12:05:44.179Z",
+  "schema": {
+    "$comment": "Create-before-delete lets CloudFormation create and rewire dependent resources before deleting the old Provider; an explicitly named replacement must use a new ProviderName.",
+    "additionalProperties": false,
+    "createOnlyProperties": [
+      "/properties/ProviderName",
+      "/properties/Description",
+      "/properties/Scheme",
+      "/properties/WorkloadIdentityDomain",
+      "/properties/ResourceScope"
+    ],
+    "definitions": {
+      "JwtVerifier": {
+        "additionalProperties": false,
+        "description": "The read-only OpenID Connect verifier endpoints for JWT workload credentials.",
+        "properties": {
+          "JwksUri": {
+            "description": "The JSON Web Key Set endpoint derived from the issuer URI.",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "OidcDiscoveryUri": {
+            "description": "The OpenID Connect discovery URI derived from the issuer URI.",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "OidcIssuerUri": {
+            "description": "The stable issuer URI that appears in JWT iss claims.",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "OidcIssuerUri",
+          "OidcDiscoveryUri",
+          "JwksUri"
+        ],
+        "type": "object"
+      },
+      "OutboundSigners": {
+        "additionalProperties": false,
+        "description": "The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.",
+        "properties": {
+          "X509": {
+            "$ref": "#/definitions/X509"
+          }
+        },
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with the workload identity provider.",
+        "properties": {
+          "Key": {
+            "description": "The key name of the tag. It must be 1 to 128 Unicode characters, must not use the reserved aws: prefix, and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value for the tag. It can be 0 to 256 Unicode characters and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.",
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      },
+      "Verifiers": {
+        "additionalProperties": false,
+        "description": "Read-only verifier endpoints for credentials issued under the provider. The resource returns endpoint URIs, not discovery documents, key sets, or certificate bundles.",
+        "properties": {
+          "JWT": {
+            "$ref": "#/definitions/JwtVerifier"
+          },
+          "X509": {
+            "$ref": "#/definitions/X509Verifier"
+          }
+        },
+        "type": "object"
+      },
+      "X509": {
+        "additionalProperties": false,
+        "description": "The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.",
+        "properties": {
+          "Enabled": {
+            "default": true,
+            "description": "Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.",
+            "type": "boolean"
+          },
+          "Signers": {
+            "description": "The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/X509Signer"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "Signers"
+        ],
+        "type": "object"
+      },
+      "X509Signer": {
+        "additionalProperties": false,
+        "description": "One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.",
+        "properties": {
+          "AccountId": {
+            "description": "The 12-digit account ID that owns the certificate authority, including for a same-account authority.",
+            "pattern": "^[0-9]{12}$",
+            "type": "string"
+          },
+          "CertificateAuthorityId": {
+            "description": "The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.",
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "KeyAlgorithm": {
+            "description": "The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "SigningDelayInHours": {
+            "default": 1,
+            "description": "The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.",
+            "maximum": 48,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "CertificateAuthorityId",
+          "AccountId"
+        ],
+        "type": "object"
+      },
+      "X509Verifier": {
+        "additionalProperties": false,
+        "description": "The read-only trust bundle endpoint for X.509 workload credentials.",
+        "properties": {
+          "BundleEndpointUrl": {
+            "description": "The stable SPIFFE trust bundle endpoint returned by IAM.",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "BundleEndpointUrl"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for an IAM workload identity provider: the issuer and trust boundary for workload credentials, including its resource policy, tags, optional multi-slot X.509 outbound signers, and read-only verifier endpoints.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "iam:CreateWorkloadIdentityProvider",
+          "iam:GetWorkloadIdentityProvider",
+          "iam:ListWorkloadIdentityProviderOutboundSigners",
+          "iam:PutWorkloadIdentityProviderResourcePolicy",
+          "iam:CreateWorkloadIdentityProviderOutboundSigner",
+          "iam:TagWorkloadIdentityProvider",
+          "acm-pca:DescribeCertificateAuthority",
+          "acm-pca:GetCertificateAuthorityCertificate",
+          "acm-pca:CreateCertificateAuthorityAssociation",
+          "acm-pca:DeleteCertificateAuthorityAssociation"
+        ],
+        "timeoutInMinutes": 30
+      },
+      "delete": {
+        "permissions": [
+          "iam:GetWorkloadIdentityProvider",
+          "iam:ListWorkloadIdentityProviderOutboundSigners",
+          "iam:DisableWorkloadIdentityProviderOutboundSigner",
+          "iam:DeleteWorkloadIdentityProviderOutboundSigner",
+          "acm-pca:DeleteCertificateAuthorityAssociation",
+          "iam:DeleteWorkloadIdentityProvider"
+        ],
+        "timeoutInMinutes": 30
+      },
+      "list": {
+        "handlerSchema": {
+          "properties": {
+            "ResourceScope": {
+              "enum": [
+                "ACCOUNT",
+                "ORGANIZATION"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ResourceScope"
+          ]
+        },
+        "permissions": [
+          "iam:ListWorkloadIdentityProviders"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "iam:GetWorkloadIdentityProvider",
+          "iam:GetWorkloadIdentityProviderResourcePolicy",
+          "iam:ListWorkloadIdentityProviderOutboundSigners",
+          "acm-pca:DescribeCertificateAuthority"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "iam:GetWorkloadIdentityProvider",
+          "iam:ListWorkloadIdentityProviderOutboundSigners",
+          "iam:PutWorkloadIdentityProviderResourcePolicy",
+          "iam:DeleteWorkloadIdentityProviderResourcePolicy",
+          "iam:TagWorkloadIdentityProvider",
+          "iam:UntagWorkloadIdentityProvider",
+          "iam:CreateWorkloadIdentityProviderOutboundSigner",
+          "iam:UpdateWorkloadIdentityProviderOutboundSigner",
+          "iam:DeleteWorkloadIdentityProviderOutboundSigner",
+          "iam:DisableWorkloadIdentityProviderOutboundSigner",
+          "iam:EnableWorkloadIdentityProviderOutboundSigner",
+          "acm-pca:DescribeCertificateAuthority",
+          "acm-pca:GetCertificateAuthorityCertificate",
+          "acm-pca:CreateCertificateAuthorityAssociation",
+          "acm-pca:DeleteCertificateAuthorityAssociation"
+        ],
+        "timeoutInMinutes": 30
+      }
+    },
+    "oneOf": [
+      {
+        "$comment": "SPIFFE names workloads under a customer-owned domain, so WorkloadIdentityDomain is required.",
+        "dependencies": {
+          "PolicyDocument": {
+            "$comment": "Provider resource-policy operations support organization-scoped providers only.",
+            "properties": {
+              "ResourceScope": {
+                "pattern": "^ORGANIZATION$"
+              }
+            },
+            "required": [
+              "ResourceScope"
+            ]
+          }
+        },
+        "properties": {
+          "Scheme": {
+            "pattern": "^SPIFFE$"
+          }
+        },
+        "required": [
+          "Scheme",
+          "WorkloadIdentityDomain"
+        ],
+        "title": "SPIFFE scheme"
+      },
+      {
+        "$comment": "NONE does not claim a domain, so WorkloadIdentityDomain is rejected.",
+        "dependencies": {
+          "OutboundSigners": {
+            "$comment": "Outbound signers require SPIFFE identities, so this branch excludes them.",
+            "properties": {
+              "Scheme": {
+                "pattern": "^SPIFFE$"
+              }
+            },
+            "required": [
+              "Scheme"
+            ]
+          },
+          "PolicyDocument": {
+            "$comment": "Provider resource-policy operations support organization-scoped providers only.",
+            "properties": {
+              "ResourceScope": {
+                "pattern": "^ORGANIZATION$"
+              }
+            },
+            "required": [
+              "ResourceScope"
+            ]
+          },
+          "WorkloadIdentityDomain": {
+            "$comment": "Supplying a domain pins the scheme to SPIFFE, which this branch excludes.",
+            "properties": {
+              "Scheme": {
+                "pattern": "^SPIFFE$"
+              }
+            },
+            "required": [
+              "Scheme"
+            ]
+          }
+        },
+        "properties": {
+          "Scheme": {
+            "pattern": "^NONE$"
+          }
+        },
+        "required": [
+          "Scheme"
+        ],
+        "title": "No-domain scheme"
+      }
+    ],
+    "primaryIdentifier": [
+      "/properties/Arn"
+    ],
+    "properties": {
+      "Arn": {
+        "description": "The Amazon Resource Name (ARN) of the workload identity provider.",
+        "maxLength": 2048,
+        "minLength": 20,
+        "pattern": "^arn:aws(?:-[a-z]+)*:iam::(?:[0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-provider/[A-Za-z0-9_.-]{1,128}$",
+        "type": "string"
+      },
+      "Description": {
+        "description": "An optional description of the workload identity provider. The accepted characters are tab, line feed, carriage return, printable ASCII, and U+00A1 through U+00FF, as IAM accepts them. Create-only: IAM has no operation that updates a provider's description, so changing it replaces the provider.",
+        "maxLength": 255,
+        "pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+        "type": "string"
+      },
+      "OutboundSigners": {
+        "$ref": "#/definitions/OutboundSigners"
+      },
+      "PolicyDocument": {
+        "description": "The resource policy controlling use of the workload identity provider outside its owning account. A JSON policy document, given as an object or as a JSON string.",
+        "type": [
+          "object",
+          "string"
+        ]
+      },
+      "ProviderId": {
+        "description": "The unique identifier of the provider, which does not change for the life of the provider. IAM prefixes it with AWPA for an account-scoped provider and AWPO for an organization-scoped provider.",
+        "maxLength": 128,
+        "minLength": 16,
+        "pattern": "^[\\w]+$",
+        "type": "string"
+      },
+      "ProviderName": {
+        "description": "The optional friendly name and ARN leaf of the workload identity provider. CloudFormation generates and returns a stable name when omitted.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.-]+$",
+        "type": "string"
+      },
+      "ResourceScope": {
+        "default": "ACCOUNT",
+        "description": "The scope the provider is created at, which is fixed at creation. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT.",
+        "enum": [
+          "ACCOUNT",
+          "ORGANIZATION"
+        ],
+        "type": "string"
+      },
+      "Scheme": {
+        "description": "The naming scheme of the identifiers minted under the provider. SPIFFE renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain. NONE renders the path alone, with neither the spiffe:// prefix nor the domain. SPIFFE input requires WorkloadIdentityDomain; NONE input forbids it.",
+        "enum": [
+          "NONE",
+          "SPIFFE"
+        ],
+        "type": "string"
+      },
+      "Tags": {
+        "description": "The tags attached to the workload identity provider.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 50,
+        "type": "array",
+        "uniqueItems": false
+      },
+      "Verifiers": {
+        "$ref": "#/definitions/Verifiers"
+      },
+      "WorkloadIdentityDomain": {
+        "description": "The domain that roots the identifiers minted under the provider, required on SPIFFE input. The value is a sequence of lowercase DNS labels separated by dots, for example example.org. Each label is letters, digits and hyphens, and starts and ends with a letter or digit.",
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/Arn",
+      "/properties/ProviderId",
+      "/properties/Verifiers",
+      "/properties/Verifiers/JWT/OidcIssuerUri",
+      "/properties/Verifiers/JWT/OidcDiscoveryUri",
+      "/properties/Verifiers/JWT/JwksUri",
+      "/properties/Verifiers/X509/BundleEndpointUrl",
+      "/properties/OutboundSigners/X509/Signers/*/KeyAlgorithm"
+    ],
+    "replacementStrategy": "create_then_delete",
+    "tagging": {
+      "cloudFormationSystemTags": false,
+      "permissions": [
+        "iam:TagWorkloadIdentityProvider",
+        "iam:UntagWorkloadIdentityProvider"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::IAM::WorkloadIdentityProvider",
+    "writeOnlyProperties": [
+      "/properties/OutboundSigners/X509/Signers/*/SigningDelayInHours"
+    ]
+  }
+}

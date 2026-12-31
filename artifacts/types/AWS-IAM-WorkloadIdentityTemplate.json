@@ -1,0 +1,289 @@
+{
+  "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-IAM-WorkloadIdentityTemplate",
+  "type": "AWS::IAM::WorkloadIdentityTemplate",
+  "time": "2026-12-18T12:27:42.053Z",
+  "schema": {
+    "$comment": "Handler permissions follow the IAM authorization strategy, not only the SDK calls made: iam:AssociateWorkloadIdentityTemplate and iam:DisassociateWorkloadIdentityTemplate are authorization-only actions evaluated on the provider ARN inside Create and Delete, and iam:PutWorkloadIdentityTemplateAttestationPolicy joins the Create authorization whenever AttestationPolicy is supplied.",
+    "additionalProperties": false,
+    "anyOf": [
+      {
+        "required": [
+          "TemplateDefinition"
+        ],
+        "title": "TemplateDefinition"
+      },
+      {
+        "$comment": "What each form requires is kept here, apart from the oneOf above, which only keeps the two forms apart. A branch that both requires and restricts properties misreports a template whose required values come from other resources in the same stack.",
+        "required": [
+          "Name",
+          "WorkloadIdentityProviderArn",
+          "PathPattern"
+        ],
+        "title": "Name, WorkloadIdentityProviderArn, and PathPattern"
+      }
+    ],
+    "createOnlyProperties": [
+      "/properties/Name",
+      "/properties/WorkloadIdentityProviderArn",
+      "/properties/Description",
+      "/properties/ResourceScope",
+      "/properties/PathPrefix",
+      "/properties/PathPattern",
+      "/properties/TemplateDefinition"
+    ],
+    "definitions": {
+      "Tag": {
+        "additionalProperties": false,
+        "description": "A key-value pair to associate with the workload identity template.",
+        "properties": {
+          "Key": {
+            "description": "The key name of the tag. It must be 1 to 128 Unicode characters, must not use the reserved aws: prefix, and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$",
+            "type": "string"
+          },
+          "Value": {
+            "description": "The value for the tag. It can be 0 to 256 Unicode characters and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.",
+            "maxLength": 256,
+            "minLength": 0,
+            "pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "Key",
+          "Value"
+        ],
+        "type": "object"
+      }
+    },
+    "description": "Resource Type definition for how IAM renders workload identifiers and evaluates attestation claims. Either specify TemplateDefinition to render the template from a service-owned definition, or specify Name, WorkloadIdentityProviderArn, and PathPattern to author it yourself.",
+    "handlers": {
+      "create": {
+        "permissions": [
+          "iam:CreateWorkloadIdentityTemplate",
+          "iam:AssociateWorkloadIdentityTemplate",
+          "iam:GetWorkloadIdentityTemplate",
+          "iam:PutWorkloadIdentityTemplateAttestationPolicy",
+          "iam:TagWorkloadIdentityTemplate"
+        ]
+      },
+      "delete": {
+        "permissions": [
+          "iam:GetWorkloadIdentityTemplate",
+          "iam:DeleteWorkloadIdentityTemplate",
+          "iam:DisassociateWorkloadIdentityTemplate"
+        ]
+      },
+      "list": {
+        "handlerSchema": {
+          "properties": {
+            "ResourceScope": {
+              "enum": [
+                "ACCOUNT",
+                "ORGANIZATION"
+              ],
+              "type": "string"
+            },
+            "WorkloadIdentityProviderArn": {
+              "maxLength": 2048,
+              "minLength": 20,
+              "pattern": "^arn:aws(?:-[a-z]+)*:iam::(?:[0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-provider/[A-Za-z0-9_.-]{1,128}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "WorkloadIdentityProviderArn",
+            "ResourceScope"
+          ]
+        },
+        "permissions": [
+          "iam:ListWorkloadIdentityTemplates"
+        ]
+      },
+      "read": {
+        "permissions": [
+          "iam:GetWorkloadIdentityTemplate",
+          "iam:GetWorkloadIdentityTemplateAttestationPolicy"
+        ]
+      },
+      "update": {
+        "permissions": [
+          "iam:GetWorkloadIdentityTemplate",
+          "iam:PutWorkloadIdentityTemplateAttestationPolicy",
+          "iam:DeleteWorkloadIdentityTemplateAttestationPolicy",
+          "iam:TagWorkloadIdentityTemplate",
+          "iam:UntagWorkloadIdentityTemplate"
+        ]
+      }
+    },
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "description": "A service-defined template. IAM renders Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, and AttestationPolicy from the definition, so none of them may be supplied here.",
+        "properties": {
+          "Arn": {},
+          "Tags": {},
+          "TemplateDefinition": {}
+        },
+        "required": [
+          "TemplateDefinition"
+        ],
+        "title": "TemplateDefinition"
+      },
+      {
+        "additionalProperties": false,
+        "description": "A caller-authored template. TemplateDefinition may not be supplied.",
+        "properties": {
+          "Arn": {},
+          "AttestationPolicy": {},
+          "Description": {},
+          "Name": {},
+          "PathPattern": {},
+          "PathPrefix": {},
+          "ResourceScope": {},
+          "Tags": {},
+          "WorkloadIdentityProviderArn": {}
+        },
+        "title": "Caller-authored"
+      }
+    ],
+    "primaryIdentifier": [
+      "/properties/Arn"
+    ],
+    "properties": {
+      "Arn": {
+        "description": "The Amazon Resource Name (ARN) of the workload identity template.",
+        "maxLength": 2048,
+        "minLength": 20,
+        "pattern": "^arn:aws(?:-[a-z]+)*:iam::(?:[0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[A-Za-z0-9_-]{1,128}$",
+        "type": "string"
+      },
+      "AttestationPolicy": {
+        "description": "The attestation policy for the workload identity template. A JSON policy document, given as an object or as a JSON string. Not accepted with TemplateDefinition, which supplies it from the template definition.",
+        "type": [
+          "object",
+          "string"
+        ]
+      },
+      "Description": {
+        "description": "An optional description of the workload identity template. The accepted characters are tab, line feed, carriage return, printable ASCII, and U+00A1 through U+00FF, as IAM accepts them. Not accepted with TemplateDefinition.",
+        "maxLength": 1000,
+        "pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$",
+        "type": "string"
+      },
+      "Name": {
+        "description": "The name of the workload identity template. It is the leaf of the template's own resource Amazon Resource Name (ARN), and it does not appear in any rendered workload identifier. Not accepted with TemplateDefinition.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "type": "string"
+      },
+      "PathPattern": {
+        "description": "The pattern that workload identifiers are rendered from. The value is slash-delimited segments with no leading slash, no trailing slash and no empty segment. Each segment is either a plain literal or exactly one whole placeholder, never a mix of the two, and at least one placeholder is required. A placeholder is an attestation context key wrapped in braces, spelled exactly as the condition key is spelled, for example {aws:WorkloadAttestation/aws/eks/ClusterName}/prod/{aws:WorkloadAttestation/aws/eks/Namespace}. A placeholder can contain slashes of its own, so you cannot find the number of segments in a pattern by splitting the value on the slash character. Every placeholder must name a context key that is known for its attestation source: IAM rejects the pattern when you write it if a key is unknown, or if a key resolves to the caller's identity rather than to something the workload proved. Not accepted with TemplateDefinition, which supplies it from the template definition.",
+        "maxLength": 16384,
+        "minLength": 3,
+        "pattern": "^(?=.*\\{)(?:\\{[A-Za-z0-9:/._-]+\\}|(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)(?:/(?:\\{[A-Za-z0-9:/._-]+\\}|(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+))*$",
+        "type": "string"
+      },
+      "PathPrefix": {
+        "description": "An optional namespace: the segments between the workload identity provider's naming root and the leaf of a rendered workload identifier. The value is segments only, with no leading slash, no trailing slash and no empty segment, for example analytics/jobs. No segment can be exactly . or .., because a rendered identifier must not carry a relative path modifier. Not accepted with TemplateDefinition.",
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)*$",
+        "type": "string"
+      },
+      "ResourceScope": {
+        "default": "ACCOUNT",
+        "description": "The scope the workload identity template is created at. ACCOUNT is your account and ORGANIZATION is your organization. IAM defaults an omitted value to ACCOUNT. Not accepted with TemplateDefinition.",
+        "enum": [
+          "ACCOUNT",
+          "ORGANIZATION"
+        ],
+        "type": "string"
+      },
+      "Tags": {
+        "description": "The tags attached to the workload identity template.",
+        "insertionOrder": false,
+        "items": {
+          "$ref": "#/definitions/Tag"
+        },
+        "maxItems": 50,
+        "type": "array",
+        "uniqueItems": false
+      },
+      "TemplateDefinition": {
+        "additionalProperties": false,
+        "description": "Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.",
+        "properties": {
+          "ReplacementValues": {
+            "additionalProperties": false,
+            "description": "The values the definition leaves open, keyed by the name the definition gives each one.",
+            "maxProperties": 30,
+            "patternProperties": {
+              "^.*$": {
+                "additionalProperties": false,
+                "properties": {
+                  "Values": {
+                    "description": "One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.",
+                    "insertionOrder": false,
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 20,
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "Values"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "TemplateDefinitionArn": {
+            "description": "The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.",
+            "maxLength": 2048,
+            "minLength": 20,
+            "pattern": "^arn:aws(?:-[a-z]+)*:iam::aws:workload-identity-template-definition/[A-Za-z0-9._/-]+:[0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "TemplateDefinitionArn",
+          "ReplacementValues"
+        ],
+        "type": "object"
+      },
+      "WorkloadIdentityProviderArn": {
+        "description": "The ARN of the workload identity provider the template is associated with. Not accepted with TemplateDefinition.",
+        "maxLength": 2048,
+        "minLength": 20,
+        "pattern": "^arn:aws(?:-[a-z]+)*:iam::(?:[0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-provider/[A-Za-z0-9_.-]{1,128}$",
+        "type": "string"
+      }
+    },
+    "readOnlyProperties": [
+      "/properties/Arn"
+    ],
+    "replacementStrategy": "create_then_delete",
+    "tagging": {
+      "cloudFormationSystemTags": false,
+      "permissions": [
+        "iam:TagWorkloadIdentityTemplate",
+        "iam:UntagWorkloadIdentityTemplate"
+      ],
+      "tagOnCreate": true,
+      "tagProperty": "/properties/Tags",
+      "tagUpdatable": true,
+      "taggable": true
+    },
+    "typeName": "AWS::IAM::WorkloadIdentityTemplate",
+    "writeOnlyProperties": [
+      "/properties/TemplateDefinition"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-AppStream-Stack",
   "type": "AWS::AppStream::Stack",
-  "time": "2026-11-27T05:25:21.583Z",
+  "time": "2026-12-24T22:48:37.871Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -232,6 +232,25 @@
           "Permission"
         ],
         "type": "object"
+      },
+      "WebAuthnRedirection": {
+        "additionalProperties": false,
+        "description": "The WebAuthn redirection settings for the stack.",
+        "properties": {
+          "Enabled": {
+            "description": "Specifies whether WebAuthn redirection is enabled for the stack.",
+            "type": "boolean"
+          },
+          "ProcessCompatibilityList": {
+            "description": "The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": false
+          }
+        },
+        "type": "object"
       }
     },
     "description": "Resource Type definition for AWS::AppStream::Stack",
@@ -368,6 +387,10 @@
         },
         "type": "array",
         "uniqueItems": false
+      },
+      "WebAuthnRedirection": {
+        "$ref": "#/definitions/WebAuthnRedirection",
+        "description": "The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device."
       }
     },
     "readOnlyProperties": [

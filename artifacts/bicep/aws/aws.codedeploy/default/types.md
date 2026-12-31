@@ -63,6 +63,7 @@
 * **Deployment**: [Deployment](#deployment): The application revision to deploy to this deployment group. If you specify this property, your target application revision is deployed as soon as the provisioning process is complete. If you specify this property, don't specify the AutoRollbackConfiguration property.
 * **DeploymentConfigName**: string: A deployment configuration name or a predefined configuration name. With predefined configurations, you can deploy application revisions to one instance at a time (CodeDeployDefault.OneAtATime), half of the instances at a time (CodeDeployDefault.HalfAtATime), or all the instances at once (CodeDeployDefault.AllAtOnce).
 * **DeploymentGroupName**: string (Identifier): A name for the deployment group. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment group name.
+* **DeploymentQueue**: [DeploymentQueue](#deploymentqueue): Information about deployment queuing for the deployment group.
 * **DeploymentStyle**: [DeploymentStyle](#deploymentstyle): Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
 * **Ec2DeploymentOptions**: [Ec2DeploymentOptions](#ec2deploymentoptions): Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups during deployments to the deployment group. Applies only to in-place deployment groups on the EC2/On-premises compute platform that include at least one Auto Scaling group.
 * **Ec2TagFilters**: [EC2TagFilter](#ec2tagfilter)[]: The Amazon EC2 tags that are already applied to Amazon EC2 instances that you want to include in the deployment group. CodeDeploy includes all Amazon EC2 instances identified by any of the tags you specify in this deployment group. Duplicates are not allowed. You can specify EC2TagFilters or Ec2TagSet, but not both.
@@ -93,6 +94,10 @@
 * **Description**: string: A description of the deployment.
 * **IgnoreApplicationStopFailures**: bool: If true, then if an ApplicationStop, BeforeBlockTraffic, or AfterBlockTraffic deployment lifecycle event to an instance fails, then the deployment continues to the next deployment lifecycle event. If false or not specified, then if a lifecycle event fails during a deployment to an instance, that deployment fails. If deployment to that instance is part of an overall deployment and the number of healthy hosts is not less than the minimum number of healthy hosts, then a deployment to the next instance is attempted.
 * **Revision**: [RevisionLocation](#revisionlocation) (Required): Information about the location of stored application artifacts and the service from which to retrieve them.
+
+## DeploymentQueue
+### Properties
+* **Status**: string (Required): Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
 
 ## DeploymentReadyOption
 ### Properties

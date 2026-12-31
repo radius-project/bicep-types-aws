@@ -101,6 +101,7 @@
 * **DbInstanceType**: string: The compute instance of the InfluxDB cluster.
 * **DbParameterGroupIdentifier**: string: The name of an existing InfluxDB parameter group.
 * **DbStorageType**: string: The storage type of the InfluxDB cluster.
+* **DeploymentConfiguration**: [DeploymentConfiguration](#deploymentconfiguration): The node-group topology for an InfluxDB V3 Enterprise cluster.
 * **DeploymentType**: string: Deployment type of the InfluxDB cluster.
 * **EffectiveDbParameterGroupIdentifier**: string (ReadOnly): The parameter group actually applied to the InfluxDB cluster. When the service applies optimized defaults it creates a system-managed parameter group and this field reflects that effective parameter group, while DbParameterGroupIdentifier continues to reflect the customer-provided parameter group. When no service-managed parameter group is applied, this equals DbParameterGroupIdentifier.
 * **Endpoint**: string (ReadOnly): The connection endpoint for the InfluxDB cluster.
@@ -205,6 +206,10 @@
 * **DedicatedCompactor**: bool: Indicates if the compactor instance is a standalone instance or not.
 * **IngestQueryInstances**: int: The number of ingest and query instances in the cluster.
 * **QueryOnlyInstances**: int: The number of query-only instances in the cluster.
+
+## DeploymentConfiguration
+### Properties
+* **InfluxDBv3Enterprise**: [InfluxDBv3EnterpriseDeploymentConfiguration](#influxdbv3enterprisedeploymentconfiguration) (Required)
 
 ## DimensionMapping
 ### Properties
@@ -383,6 +388,10 @@
 * **WalSnapshotSize**: int: Defines the number of WAL files to attempt to remove in a snapshot. This, multiplied by the interval, determines how often snapshots are taken.
          Default: 600
 
+## InfluxDBv3EnterpriseDeploymentConfiguration
+### Properties
+* **NodeGroups**: [NodeGroup](#nodegroup)[] (Required)
+
 ## InfluxDBv3EnterpriseParameters
 ### Properties
 * **CatalogSyncInterval**: [Duration](#duration): Defines how often the catalog synchronizes across cluster nodes.
@@ -516,6 +525,12 @@
 ### Properties
 * **MultiMeasureAttributeMappings**: [MultiMeasureAttributeMapping](#multimeasureattributemapping)[] (Required)
 * **TargetMultiMeasureName**: string
+
+## NodeGroup
+### Properties
+* **Count**: int (Required): The number of nodes in this group.
+* **InstanceModes**: string[] (Required): The modes performed by nodes in this group.
+* **InstanceType**: string (Required): The compute instance type used by nodes in this group.
 
 ## NotificationConfiguration
 ### Properties

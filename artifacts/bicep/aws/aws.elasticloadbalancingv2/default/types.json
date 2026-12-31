@@ -1976,6 +1976,26 @@
   },
   {
     "$type": "ObjectType",
+    "name": "QuicCidEncryption",
+    "properties": {
+      "SecretArn": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 2,
+        "description": "The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key."
+      },
+      "SecretStatus": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 2,
+        "description": "The status of the ELB-managed secret. The possible values are active and impaired."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "Tag",
     "properties": {
       "Key": {
@@ -2061,19 +2081,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/97"
+      "$ref": "#/98"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/100"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/99"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/98"
     }
   },
   {
@@ -2138,7 +2158,7 @@
       },
       "LoadBalancerArns": {
         "type": {
-          "$ref": "#/101"
+          "$ref": "#/102"
         },
         "flags": 2,
         "description": "The Amazon Resource Names (ARNs) of the load balancers that route traffic to this target group."
@@ -2178,9 +2198,23 @@
         "flags": 0,
         "description": "[HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2."
       },
+      "QuicCidEncryption": {
+        "type": {
+          "$ref": "#/97"
+        },
+        "flags": 0,
+        "description": "The QUIC CID encryption state for the target group. Present only when encryption is enabled."
+      },
+      "QuicCidEncryptionEnabled": {
+        "type": {
+          "$ref": "#/18"
+        },
+        "flags": 4,
+        "description": "Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward."
+      },
       "Tags": {
         "type": {
-          "$ref": "#/102"
+          "$ref": "#/103"
         },
         "flags": 0,
         "description": "The tags."
@@ -2201,7 +2235,7 @@
       },
       "TargetGroupAttributes": {
         "type": {
-          "$ref": "#/103"
+          "$ref": "#/104"
         },
         "flags": 0,
         "description": "The attributes."
@@ -2229,7 +2263,7 @@
       },
       "Targets": {
         "type": {
-          "$ref": "#/104"
+          "$ref": "#/105"
         },
         "flags": 0,
         "description": "The targets."
@@ -2270,7 +2304,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/105"
+          "$ref": "#/106"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -2281,7 +2315,7 @@
     "$type": "ResourceType",
     "name": "AWS.ElasticLoadBalancingV2/TargetGroup@default",
     "body": {
-      "$ref": "#/106"
+      "$ref": "#/107"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2311,7 +2345,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/108"
+      "$ref": "#/109"
     }
   },
   {
@@ -2362,7 +2396,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/110"
+          "$ref": "#/111"
         },
         "flags": 0,
         "description": "The tags to assign to the trust store."
@@ -2396,7 +2430,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/111"
+          "$ref": "#/112"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -2407,7 +2441,7 @@
     "$type": "ResourceType",
     "name": "AWS.ElasticLoadBalancingV2/TrustStore@default",
     "body": {
-      "$ref": "#/112"
+      "$ref": "#/113"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2484,13 +2518,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/114"
+      "$ref": "#/115"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/116"
+      "$ref": "#/117"
     }
   },
   {
@@ -2499,7 +2533,7 @@
     "properties": {
       "RevocationContents": {
         "type": {
-          "$ref": "#/118"
+          "$ref": "#/119"
         },
         "flags": 4,
         "description": "The attributes required to create a trust store revocation."
@@ -2520,7 +2554,7 @@
       },
       "TrustStoreRevocations": {
         "type": {
-          "$ref": "#/119"
+          "$ref": "#/120"
         },
         "flags": 2,
         "description": "The data associated with a trust store revocation"
@@ -2547,7 +2581,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/120"
+          "$ref": "#/121"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -2558,7 +2592,7 @@
     "$type": "ResourceType",
     "name": "AWS.ElasticLoadBalancingV2/TrustStoreRevocation@default",
     "body": {
-      "$ref": "#/121"
+      "$ref": "#/122"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2582,7 +2616,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/123"
+      "$ref": "#/124"
     }
   },
   {
@@ -2597,7 +2631,7 @@
       },
       "Certificates": {
         "type": {
-          "$ref": "#/125"
+          "$ref": "#/126"
         },
         "flags": 1
       },
@@ -2630,7 +2664,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/126"
+          "$ref": "#/127"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2641,7 +2675,7 @@
     "$type": "ResourceType",
     "name": "AWS.ElasticLoadBalancingV2/ListenerCertificate@default",
     "body": {
-      "$ref": "#/127"
+      "$ref": "#/128"
     },
     "readableScopes": 0,
     "writableScopes": 0

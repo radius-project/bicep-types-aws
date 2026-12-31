@@ -249,6 +249,302 @@
   },
   {
     "$type": "ObjectType",
+    "name": "FailureModeAssessment",
+    "properties": {
+      "FailureModeAssessmentRecency": {
+        "type": {
+          "$ref": "#/14"
+        },
+        "flags": 0,
+        "description": "How recent the latest failure mode assessment is."
+      },
+      "FailureModeFindingResolutionRate": {
+        "type": {
+          "$ref": "#/15"
+        },
+        "flags": 0,
+        "description": "How many findings are resolved within the target time."
+      },
+      "FailureModeFindingSeverity": {
+        "type": {
+          "$ref": "#/16"
+        },
+        "flags": 0,
+        "description": "How severe the open failure mode findings are."
+      },
+      "PolicyAchievability": {
+        "type": {
+          "$ref": "#/17"
+        },
+        "flags": 0,
+        "description": "How achievable the policy is."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "FailureModeAssessmentRecency",
+    "properties": {
+      "StalenessThresholdDays": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The number of days after which an assessment counts as stale."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0
+      },
+      "Weight": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "FailureModeFindingResolutionRate",
+    "properties": {
+      "ResolutionTargetDays": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The number of days within which a finding should be resolved."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0
+      },
+      "Weight": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "FailureModeFindingSeverity",
+    "properties": {
+      "Status": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0
+      },
+      "Weight": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "PolicyAchievability",
+    "properties": {
+      "Status": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0
+      },
+      "Weight": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ResilienceTesting",
+    "properties": {
+      "TestRunSuccessRate": {
+        "type": {
+          "$ref": "#/22"
+        },
+        "flags": 0,
+        "description": "The success rate of test runs."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "SignalStatus",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "SignalWeight",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Signals",
+    "properties": {
+      "FailureModeAssessment": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 0,
+        "description": "The signals from failure mode assessments."
+      },
+      "ResilienceTesting": {
+        "type": {
+          "$ref": "#/18"
+        },
+        "flags": 0,
+        "description": "The signals from resilience tests."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TestRunSuccessRate",
+    "properties": {
+      "Status": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0
+      },
+      "Weight": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Thresholds",
+    "properties": {
+      "Fair": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The minimum score of the FAIR band."
+      },
+      "Good": {
+        "type": {
+          "$ref": "#/5"
+        },
+        "flags": 0,
+        "description": "The minimum score of the GOOD band."
+      }
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.ResilienceHubV2/ScoringConfigurationProperties"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.ResilienceHubV2/ScoringConfigurationProperties",
+    "properties": {
+      "AccountId": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 18,
+        "description": "The ID of the account the configuration belongs to."
+      },
+      "Scope": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used."
+      },
+      "ScoreThresholds": {
+        "type": {
+          "$ref": "#/23"
+        },
+        "flags": 1,
+        "description": "The minimum scores of the GOOD and FAIR bands."
+      },
+      "Signals": {
+        "type": {
+          "$ref": "#/21"
+        },
+        "flags": 1,
+        "description": "The signals that make up the score."
+      },
+      "Source": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 2,
+        "description": "SELF if the account set the configuration, ORG if it is the standard another account of the Organization requires. An ORG configuration can't be created, updated or deleted from this account."
+      },
+      "Status": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 2,
+        "description": "Whether scoring is on. Always ENABLED while the resource exists: to turn scoring off, delete the resource."
+      },
+      "UpdatedAt": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 2,
+        "description": "The timestamp when the configuration was last updated."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.ResilienceHubV2/ScoringConfiguration",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 25,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/25"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.ResilienceHubV2/ScoringConfiguration@default",
+    "body": {
+      "$ref": "#/26"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
     "name": "AssertionDefinition",
     "properties": {
       "Text": {
@@ -273,7 +569,7 @@
       },
       "UserJourneyIds": {
         "type": {
-          "$ref": "#/32"
+          "$ref": "#/47"
         },
         "flags": 0,
         "description": "User journey IDs associated with this system."
@@ -337,43 +633,43 @@
     "properties": {
       "AvailabilitySlo": {
         "type": {
-          "$ref": "#/29"
+          "$ref": "#/44"
         },
         "flags": 0
       },
       "MultiAzDrApproach": {
         "type": {
-          "$ref": "#/17"
+          "$ref": "#/32"
         },
         "flags": 0
       },
       "MultiAzRpo": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/46"
         },
         "flags": 0
       },
       "MultiAzRto": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/46"
         },
         "flags": 0
       },
       "MultiRegionDrApproach": {
         "type": {
-          "$ref": "#/17"
+          "$ref": "#/32"
         },
         "flags": 0
       },
       "MultiRegionRpo": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/46"
         },
         "flags": 0
       },
       "MultiRegionRto": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/46"
         },
         "flags": 0
       }
@@ -385,14 +681,14 @@
     "properties": {
       "MatchExpressions": {
         "type": {
-          "$ref": "#/33"
+          "$ref": "#/48"
         },
         "flags": 0,
         "description": "Label selector requirements an object must satisfy to be discovered. Up to 20 requirements, all of which must match."
       },
       "MatchLabels": {
         "type": {
-          "$ref": "#/34"
+          "$ref": "#/49"
         },
         "flags": 0,
         "description": "Label key/value pairs an object must carry to be discovered. Up to 20 pairs."
@@ -419,7 +715,7 @@
       },
       "Values": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "Label values the requirement compares against. Up to 20 values. Required for IN and NOT_IN; omit for EXISTS and DOES_NOT_EXIST."
@@ -439,13 +735,13 @@
       },
       "LabelSelector": {
         "type": {
-          "$ref": "#/19"
+          "$ref": "#/34"
         },
         "flags": 0
       },
       "Namespaces": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/51"
         },
         "flags": 1,
         "description": "EKS namespaces."
@@ -458,7 +754,7 @@
     "properties": {
       "ResourceConfiguration": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/40"
         },
         "flags": 1
       }
@@ -470,7 +766,7 @@
     "properties": {
       "CrossAccountRoleArns": {
         "type": {
-          "$ref": "#/37"
+          "$ref": "#/52"
         },
         "flags": 0,
         "description": "Cross-account role ARNs."
@@ -490,7 +786,7 @@
     "properties": {
       "S3": {
         "type": {
-          "$ref": "#/27"
+          "$ref": "#/42"
         },
         "flags": 1
       }
@@ -516,13 +812,13 @@
       },
       "Eks": {
         "type": {
-          "$ref": "#/21"
+          "$ref": "#/36"
         },
         "flags": 0
       },
       "ResourceTags": {
         "type": {
-          "$ref": "#/38"
+          "$ref": "#/53"
         },
         "flags": 0,
         "description": "Resource tags to discover resources."
@@ -549,7 +845,7 @@
       },
       "Values": {
         "type": {
-          "$ref": "#/39"
+          "$ref": "#/54"
         },
         "flags": 1,
         "description": "Tag values."
@@ -582,7 +878,7 @@
     "properties": {
       "ReportOutput": {
         "type": {
-          "$ref": "#/40"
+          "$ref": "#/55"
         },
         "flags": 1,
         "description": "Output destinations for generated reports."
@@ -654,7 +950,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/20"
+      "$ref": "#/35"
     }
   },
   {
@@ -680,13 +976,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/15"
+      "$ref": "#/30"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/26"
+      "$ref": "#/41"
     }
   },
   {
@@ -698,7 +994,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/24"
+      "$ref": "#/39"
     }
   },
   {
@@ -708,19 +1004,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/13"
+      "$ref": "#/28"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/14"
+      "$ref": "#/29"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/22"
+      "$ref": "#/37"
     }
   },
   {
@@ -732,7 +1028,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/30"
+      "$ref": "#/45"
     }
   },
   {
@@ -741,14 +1037,14 @@
     "properties": {
       "Assertions": {
         "type": {
-          "$ref": "#/42"
+          "$ref": "#/57"
         },
         "flags": 0,
         "description": "Assertions associated with this service."
       },
       "AssociatedSystems": {
         "type": {
-          "$ref": "#/43"
+          "$ref": "#/58"
         },
         "flags": 0,
         "description": "Systems associated with this service."
@@ -776,19 +1072,19 @@
       },
       "DevOpsAgentConfiguration": {
         "type": {
-          "$ref": "#/16"
+          "$ref": "#/31"
         },
         "flags": 0
       },
       "EffectivePolicyValues": {
         "type": {
-          "$ref": "#/18"
+          "$ref": "#/33"
         },
         "flags": 2
       },
       "InputSources": {
         "type": {
-          "$ref": "#/44"
+          "$ref": "#/59"
         },
         "flags": 0,
         "description": "Input sources for this service."
@@ -809,7 +1105,7 @@
       },
       "PermissionModel": {
         "type": {
-          "$ref": "#/23"
+          "$ref": "#/38"
         },
         "flags": 0
       },
@@ -822,14 +1118,14 @@
       },
       "Regions": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/60"
         },
         "flags": 1,
         "description": "AWS regions for the service."
       },
       "ReportConfiguration": {
         "type": {
-          "$ref": "#/28"
+          "$ref": "#/43"
         },
         "flags": 0
       },
@@ -842,7 +1138,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/46"
+          "$ref": "#/61"
         },
         "flags": 0,
         "description": "Tags assigned to the service."
@@ -876,7 +1172,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/62"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -887,7 +1183,7 @@
     "$type": "ResourceType",
     "name": "AWS.ResilienceHubV2/Service@default",
     "body": {
-      "$ref": "#/48"
+      "$ref": "#/63"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -985,7 +1281,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/51"
+          "$ref": "#/66"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -996,7 +1292,7 @@
     "$type": "ResourceType",
     "name": "AWS.ResilienceHubV2/ServiceFunction@default",
     "body": {
-      "$ref": "#/52"
+      "$ref": "#/67"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1028,7 +1324,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/54"
+      "$ref": "#/69"
     }
   },
   {
@@ -1086,7 +1382,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/56"
+          "$ref": "#/71"
         },
         "flags": 0,
         "description": "Tags assigned to the system."
@@ -1120,7 +1416,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/57"
+          "$ref": "#/72"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1131,7 +1427,210 @@
     "$type": "ResourceType",
     "name": "AWS.ResilienceHubV2/System@default",
     "body": {
-      "$ref": "#/58"
+      "$ref": "#/73"
+    },
+    "readableScopes": 0,
+    "writableScopes": 0
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Action",
+    "properties": {
+      "ActionId": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The AWS FIS action ID, for example aws:ec2:stop-instances."
+      },
+      "ActionName": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "A name for the action, unique within the template."
+      },
+      "Parameters": {
+        "type": {
+          "$ref": "#/77"
+        },
+        "flags": 0,
+        "description": "The AWS FIS action parameters."
+      },
+      "StartAfter": {
+        "type": {
+          "$ref": "#/78"
+        },
+        "flags": 0,
+        "description": "The names of the actions that must finish before this action starts."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "Tag",
+    "properties": {
+      "Key": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The tag key."
+      },
+      "Value": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The tag value."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "TestTemplate_Parameters",
+    "properties": {},
+    "additionalProperties": {
+      "$ref": "#/6"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/6"
+    }
+  },
+  {
+    "$type": "StringLiteralType",
+    "value": "AWS.ResilienceHubV2/TestTemplateProperties"
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/75"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/76"
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.ResilienceHubV2/TestTemplateProperties",
+    "properties": {
+      "Actions": {
+        "type": {
+          "$ref": "#/80"
+        },
+        "flags": 1,
+        "description": "The fault injection actions the template runs."
+      },
+      "CreatedAt": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 2,
+        "description": "The timestamp when the test template was created."
+      },
+      "Description": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "The description of the test template."
+      },
+      "EvaluationCriteria": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "How a test run created from the template is evaluated."
+      },
+      "Name": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The name of the test template. It must be unique in the account."
+      },
+      "SharingEnabled": {
+        "type": {
+          "$ref": "#/8"
+        },
+        "flags": 0,
+        "description": "Whether the template is shared with the accounts of the organization. Only the management account or the delegated administrator can enable sharing."
+      },
+      "Tags": {
+        "type": {
+          "$ref": "#/81"
+        },
+        "flags": 0,
+        "description": "Tags assigned to the test template."
+      },
+      "TestBoundary": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 1,
+        "description": "The boundary of the tests created from the template."
+      },
+      "TestTemplateArn": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 18,
+        "description": "The ARN of the test template."
+      },
+      "Version": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 2,
+        "description": "The number of the template's latest version."
+      },
+      "VersionDescription": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "A note on the template's latest version. It can't be set when the template is created, because version 1 has no note. Setting or changing it in a stack update creates a new version."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "AWS.ResilienceHubV2/TestTemplate",
+    "properties": {
+      "name": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 0,
+        "description": "the resource name"
+      },
+      "alias": {
+        "type": {
+          "$ref": "#/6"
+        },
+        "flags": 25,
+        "description": "the resource alias"
+      },
+      "properties": {
+        "type": {
+          "$ref": "#/82"
+        },
+        "flags": 17,
+        "description": "properties of the resource"
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "AWS.ResilienceHubV2/TestTemplate@default",
+    "body": {
+      "$ref": "#/83"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1215,7 +1714,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/86"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1226,7 +1725,7 @@
     "$type": "ResourceType",
     "name": "AWS.ResilienceHubV2/UserJourney@default",
     "body": {
-      "$ref": "#/62"
+      "$ref": "#/87"
     },
     "readableScopes": 0,
     "writableScopes": 0

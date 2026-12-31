@@ -347,6 +347,7 @@
 * **StreamingExperienceSettings**: [StreamingExperienceSettings](#streamingexperiencesettings): The streaming protocol that you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.
 * **Tags**: [Tag](#tag)[]: An array of key-value pairs.
 * **UserSettings**: [UserSetting](#usersetting)[]: The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
+* **WebAuthnRedirection**: [WebAuthnRedirection](#webauthnredirection): The WebAuthn redirection settings for the stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.
 
 ## AWS.AppStream/StackUserAssociationProperties
 ### Properties
@@ -495,4 +496,9 @@
 ### Properties
 * **SecurityGroupIds**: string[]
 * **SubnetIds**: string[]
+
+## WebAuthnRedirection
+### Properties
+* **Enabled**: bool: Specifies whether WebAuthn redirection is enabled for the stack.
+* **ProcessCompatibilityList**: string[]: The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
 

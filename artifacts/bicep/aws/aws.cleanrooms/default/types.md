@@ -424,12 +424,6 @@
 
 ## PopulationAnalysisConfiguration
 ### Properties
-* **SqlParameters**: [PopulationAnalysisSqlParameters](#populationanalysissqlparameters)
-
-## PopulationAnalysisSqlParameters
-### Properties
-* **AnalysisTemplateArn**: string
-* **QueryString**: string
 
 ## PrivacyBudgetTemplate_Parameters
 ### Properties

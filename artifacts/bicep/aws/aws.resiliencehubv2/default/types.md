@@ -8,6 +8,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.ResilienceHubV2/PolicyProperties](#awsresiliencehubv2policyproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.ResilienceHubV2/ScoringConfiguration@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.ResilienceHubV2/ScoringConfigurationProperties](#awsresiliencehubv2scoringconfigurationproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.ResilienceHubV2/Service@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -32,6 +40,14 @@
 * **name**: string: the resource name
 * **properties**: [AWS.ResilienceHubV2/SystemProperties](#awsresiliencehubv2systemproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.ResilienceHubV2/TestTemplate@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.ResilienceHubV2/TestTemplateProperties](#awsresiliencehubv2testtemplateproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.ResilienceHubV2/UserJourney@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -39,6 +55,13 @@
 * **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
 * **name**: string: the resource name
 * **properties**: [AWS.ResilienceHubV2/UserJourneyProperties](#awsresiliencehubv2userjourneyproperties) (Required, Identifier): properties of the resource
+
+## Action
+### Properties
+* **ActionId**: string (Required): The AWS FIS action ID, for example aws:ec2:stop-instances.
+* **ActionName**: string (Required): A name for the action, unique within the template.
+* **Parameters**: [TestTemplate_Parameters](#testtemplateparameters): The AWS FIS action parameters.
+* **StartAfter**: string[]: The names of the actions that must finish before this action starts.
 
 ## AssertionDefinition
 ### Properties
@@ -68,6 +91,16 @@
 * **SharingEnabled**: bool: Whether the policy is enabled to be shared with other members of the Organization. Only applicable if the policy owner is a management account or delegated admin.
 * **Tags**: [Tag](#tag)[]: Tags assigned to the policy.
 * **UpdatedAt**: string (ReadOnly): The timestamp when the policy was last updated.
+
+## AWS.ResilienceHubV2/ScoringConfigurationProperties
+### Properties
+* **AccountId**: string (ReadOnly, Identifier): The ID of the account the configuration belongs to.
+* **Scope**: string: ACCOUNT applies to this account. ORG_STANDARD applies to every account of the Organization and can be set only by the management account or the delegated administrator. If you don't specify a scope, ACCOUNT is used.
+* **ScoreThresholds**: [Thresholds](#thresholds) (Required): The minimum scores of the GOOD and FAIR bands.
+* **Signals**: [Signals](#signals) (Required): The signals that make up the score.
+* **Source**: string (ReadOnly): SELF if the account set the configuration, ORG if it is the standard another account of the Organization requires. An ORG configuration can't be created, updated or deleted from this account.
+* **Status**: string (ReadOnly): Whether scoring is on. Always ENABLED while the resource exists: to turn scoring off, delete the resource.
+* **UpdatedAt**: string (ReadOnly): The timestamp when the configuration was last updated.
 
 ## AWS.ResilienceHubV2/ServiceFunctionProperties
 ### Properties
@@ -112,6 +145,20 @@
 * **SystemId**: string (ReadOnly): The system ID.
 * **Tags**: [Tag](#tag)[]: Tags assigned to the system.
 * **UpdatedAt**: string (ReadOnly): The timestamp when the system was last updated.
+
+## AWS.ResilienceHubV2/TestTemplateProperties
+### Properties
+* **Actions**: [Action](#action)[] (Required): The fault injection actions the template runs.
+* **CreatedAt**: string (ReadOnly): The timestamp when the test template was created.
+* **Description**: string: The description of the test template.
+* **EvaluationCriteria**: string (Required): How a test run created from the template is evaluated.
+* **Name**: string (Required): The name of the test template. It must be unique in the account.
+* **SharingEnabled**: bool: Whether the template is shared with the accounts of the organization. Only the management account or the delegated administrator can enable sharing.
+* **Tags**: [Tag](#tag)[]: Tags assigned to the test template.
+* **TestBoundary**: string (Required): The boundary of the tests created from the template.
+* **TestTemplateArn**: string (ReadOnly, Identifier): The ARN of the test template.
+* **Version**: string (ReadOnly): The number of the template's latest version.
+* **VersionDescription**: string: A note on the template's latest version. It can't be set when the template is created, because version 1 has no note. Setting or changing it in a stack update creates a new version.
 
 ## AWS.ResilienceHubV2/UserJourneyProperties
 ### Properties
@@ -168,6 +215,30 @@
 * **LabelSelector**: [EksLabelSelector](#ekslabelselector)
 * **Namespaces**: string[] (Required): EKS namespaces.
 
+## FailureModeAssessment
+### Properties
+* **FailureModeAssessmentRecency**: [FailureModeAssessmentRecency](#failuremodeassessmentrecency): How recent the latest failure mode assessment is.
+* **FailureModeFindingResolutionRate**: [FailureModeFindingResolutionRate](#failuremodefindingresolutionrate): How many findings are resolved within the target time.
+* **FailureModeFindingSeverity**: [FailureModeFindingSeverity](#failuremodefindingseverity): How severe the open failure mode findings are.
+* **PolicyAchievability**: [PolicyAchievability](#policyachievability): How achievable the policy is.
+
+## FailureModeAssessmentRecency
+### Properties
+* **StalenessThresholdDays**: int: The number of days after which an assessment counts as stale.
+* **Status**: string
+* **Weight**: int
+
+## FailureModeFindingResolutionRate
+### Properties
+* **ResolutionTargetDays**: int: The number of days within which a finding should be resolved.
+* **Status**: string
+* **Weight**: int
+
+## FailureModeFindingSeverity
+### Properties
+* **Status**: string
+* **Weight**: int
+
 ## InputSourceDefinition
 ### Properties
 * **ResourceConfiguration**: [ResourceConfiguration](#resourceconfiguration) (Required)
@@ -189,9 +260,18 @@
 * **CrossAccountRoleArns**: [CrossAccountRoleConfiguration](#crossaccountroleconfiguration)[]: Cross-account role ARNs.
 * **InvokerRoleName**: string (Required): Name of the invoker IAM role.
 
+## PolicyAchievability
+### Properties
+* **Status**: string
+* **Weight**: int
+
 ## ReportOutputConfiguration
 ### Properties
 * **S3**: [S3ReportOutputConfiguration](#s3reportoutputconfiguration) (Required)
+
+## ResilienceTesting
+### Properties
+* **TestRunSuccessRate**: [TestRunSuccessRate](#testrunsuccessrate): The success rate of test runs.
 
 ## ResourceConfiguration
 ### Properties
@@ -220,6 +300,11 @@
 ### Properties
 * **ReportOutput**: [ReportOutputConfiguration](#reportoutputconfiguration)[] (Required): Output destinations for generated reports.
 
+## Signals
+### Properties
+* **FailureModeAssessment**: [FailureModeAssessment](#failuremodeassessment): The signals from failure mode assessments.
+* **ResilienceTesting**: [ResilienceTesting](#resiliencetesting): The signals from resilience tests.
+
 ## SloSource
 ### Properties
 * **PolicyName**: string
@@ -240,8 +325,28 @@
 * **Key**: string (Required): The tag key.
 * **Value**: string (Required): The tag value.
 
+## Tag
+### Properties
+* **Key**: string (Required): The tag key.
+* **Value**: string (Required): The tag value.
+
 ## TargetSource
 ### Properties
 * **PolicyName**: string
 * **Value**: int
+
+## TestRunSuccessRate
+### Properties
+* **Status**: string
+* **Weight**: int
+
+## TestTemplate_Parameters
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
+
+## Thresholds
+### Properties
+* **Fair**: int: The minimum score of the FAIR band.
+* **Good**: int: The minimum score of the GOOD band.
 

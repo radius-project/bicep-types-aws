@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-DiscoveryConfiguration",
   "type": "AWS::APIPortal::DiscoveryConfiguration",
-  "time": "2026-11-23T07:44:45.895Z",
+  "time": "2026-12-21T17:56:12.913Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -50,7 +50,7 @@
         "type": "object"
       }
     },
-    "description": "Resource Type definition for AWS::APIPortal::DiscoveryConfiguration. Represents an API discovery configuration that controls how APIs are discovered in the account",
+    "description": "Resource Type definition for AWS::APIPortal::DiscoveryConfiguration",
     "handlers": {
       "create": {
         "permissions": [
@@ -97,7 +97,7 @@
         "type": "string"
       },
       "CreatedAt": {
-        "description": "The timestamp when the discovery configuration was created.",
+        "description": "When the resource was created.",
         "format": "date-time",
         "type": "string"
       },
@@ -120,7 +120,7 @@
         "uniqueItems": true
       },
       "DiscoverySources": {
-        "description": "The AWS services whose resources are scanned to discover APIs.",
+        "description": "The sources APIs are discovered from.",
         "insertionOrder": false,
         "items": {
           "$ref": "#/definitions/DiscoverySource"
@@ -130,7 +130,7 @@
         "uniqueItems": true
       },
       "ExcludedResources": {
-        "description": "ARNs of resources to exclude from discovery.",
+        "description": "The ARNs of resources left out of discovery.",
         "insertionOrder": false,
         "items": {
           "$ref": "#/definitions/ResourceArn"
@@ -149,7 +149,7 @@
         "uniqueItems": false
       },
       "UpdatedAt": {
-        "description": "The timestamp when the discovery configuration was last modified.",
+        "description": "When the resource was last updated.",
         "format": "date-time",
         "type": "string"
       }

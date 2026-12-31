@@ -175,6 +175,7 @@
 * **Description**: string: A description of the function.
 * **FunctionId**: string (Required, Identifier): The unique identifier for the function.
 * **FunctionType**: string (Required): The type of the function. Determines which configuration object is used.
+* **HlsTagProcessorConfiguration**: [HlsTagProcessorConfiguration](#hlstagprocessorconfiguration): The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR.
 * **HttpRequestConfiguration**: [HttpRequestConfiguration](#httprequestconfiguration)
 * **SequentialExecutorConfiguration**: [SequentialExecutorConfiguration](#sequentialexecutorconfiguration)
 * **Tags**: [Tag](#tag)[]: The tags to assign to the function resource.
@@ -380,6 +381,13 @@
 * **AdMarkupType**: string[]: <p>Determines the type of SCTE 35 tags to use in ad markup. Specify <code>DATERANGE</code> to use <code>DATERANGE</code> tags (for live or VOD content). Specify <code>SCTE35_ENHANCED</code> to use <code>EXT-X-CUE-OUT</code> and <code>EXT-X-CUE-IN</code> tags (for VOD content only).</p>
 * **ManifestWindowSeconds**: int: <p>The total duration (in seconds) of each manifest. Minimum value: <code>30</code> seconds. Maximum value: <code>3600</code> seconds.</p>
 
+## HlsTagProcessorConfiguration
+### Properties
+* **Output**: [StringMap](#stringmap): A map of output bindings. The tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag.
+* **RunCondition**: string: An optional JSONata expression that must evaluate to true for the processor to run.
+* **Runtime**: string (Required)
+* **TagFilter**: string[] (Required): The HLS tag names that trigger function evaluation.
+
 ## HttpConfiguration
 ### Properties
 * **BaseUrl**: string (Required): <p>The base URL for the source location host server. This string must include the protocol, such as <b>https://</b>.</p>
@@ -449,6 +457,7 @@
 ## ManifestServiceInteractionLog
 ### Properties
 * **ExcludeEventTypes**: string[]: Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration.
+* **PublishOptInEventTypes**: string[]: The event types that MediaTailor emits only when explicitly enabled.
 
 ## PlaybackConfiguration_additionalProperties
 ### Properties

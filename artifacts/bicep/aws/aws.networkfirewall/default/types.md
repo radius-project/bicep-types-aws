@@ -84,7 +84,7 @@
 ### Properties
 * **ContainerAssociationArn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the container association.
 * **ContainerAssociationName**: string (Required): The descriptive name of the container association. You can't change the name of a container association after you create it.
-* **ContainerMonitoringConfigurations**: [ContainerMonitoringConfiguration](#containermonitoringconfiguration)[] (Required): The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+* **ContainerMonitoringConfigurations**: [ContainerMonitoringConfiguration](#containermonitoringconfiguration)[] (Required): The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
 * **Description**: string: A description of the container association.
 * **ResolvedCidrCount**: int (ReadOnly): The number of CIDR blocks resolved from the monitored containers.
 * **Status**: string (ReadOnly): The current status of the container association.
@@ -169,12 +169,23 @@
 
 ## ContainerAttribute
 ### Properties
-* **Key**: string (Required): The attribute key to filter on.
-* **Value**: string (Required): The attribute value to match.
+* **Key**: string (Required): The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+* **Value**: string (Required): The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
+
+## ContainerAttributeFilterGroup
+### Properties
+* **AttributeFilters**: [ContainerAttributePredicate](#containerattributepredicate)[]: The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters.
+
+## ContainerAttributePredicate
+### Properties
+* **Key**: string (Required): The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+* **Negated**: bool: Specifies whether to exclude containers that match the filter. If true, a container matches when it has the attribute key and its value doesn't match Value. The default is false. A container that doesn't have the attribute key never matches the filter, whether or not it is negated.
+* **Value**: string (Required): The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
 
 ## ContainerMonitoringConfiguration
 ### Properties
-* **AttributeFilters**: [ContainerAttribute](#containerattribute)[]: Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+* **AttributeFilterGroups**: [ContainerAttributeFilterGroup](#containerattributefiltergroup)[]: Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+* **AttributeFilters**: [ContainerAttribute](#containerattribute)[]: Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
 * **ClusterArn**: string (Required): The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association.
 
 ## ContextSet

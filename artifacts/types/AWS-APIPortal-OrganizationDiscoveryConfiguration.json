@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-OrganizationDiscoveryConfiguration",
   "type": "AWS::APIPortal::OrganizationDiscoveryConfiguration",
-  "time": "2026-11-23T07:45:12.094Z",
+  "time": "2026-12-21T17:56:21.996Z",
   "schema": {
     "additionalProperties": false,
     "definitions": {
@@ -19,7 +19,7 @@
       },
       "DiscoveryFilters": {
         "additionalProperties": false,
-        "description": "Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.",
+        "description": "Limits organization-scoped discovery. Set exactly one member: InclusionFilters to discover only the matching targets, or ExclusionFilters to discover everything except them.",
         "oneOf": [
           {
             "required": [
@@ -151,7 +151,7 @@
         "type": "object"
       }
     },
-    "description": "Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration. Organization-wide singleton that configures API discovery across an organization.",
+    "description": "Resource Type definition for AWS::APIPortal::OrganizationDiscoveryConfiguration",
     "handlers": {
       "create": {
         "permissions": [
@@ -203,7 +203,7 @@
         "type": "string"
       },
       "CreatedAt": {
-        "description": "The timestamp when the organization discovery configuration was created.",
+        "description": "When the resource was created.",
         "format": "date-time",
         "type": "string"
       },
@@ -226,10 +226,11 @@
         "uniqueItems": true
       },
       "DiscoveryFilters": {
-        "$ref": "#/definitions/DiscoveryFilters"
+        "$ref": "#/definitions/DiscoveryFilters",
+        "description": "The accounts or organizational units included in or excluded from discovery."
       },
       "DiscoverySources": {
-        "description": "The AWS services whose resources are scanned to discover APIs.",
+        "description": "The sources APIs are discovered from.",
         "insertionOrder": false,
         "items": {
           "$ref": "#/definitions/DiscoverySource"
@@ -248,7 +249,7 @@
         "uniqueItems": false
       },
       "UpdatedAt": {
-        "description": "The timestamp when the organization discovery configuration was last modified.",
+        "description": "When the resource was last updated.",
         "format": "date-time",
         "type": "string"
       }

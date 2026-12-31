@@ -292,6 +292,7 @@
 * **Id**: string (ReadOnly)
 * **IdleTimeoutSeconds**: int
 * **LastUpdatedAt**: string (ReadOnly)
+* **MaxRequestDurationSeconds**: int: The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
 * **Name**: string
 * **Status**: string (ReadOnly)
 * **Tags**: [Tag](#tag)[]

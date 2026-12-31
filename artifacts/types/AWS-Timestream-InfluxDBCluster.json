@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-Timestream-InfluxDBCluster",
   "type": "AWS::Timestream::InfluxDBCluster",
-  "time": "2026-11-04T01:11:05.628Z",
+  "time": "2026-12-22T01:06:06.471Z",
   "schema": {
     "additionalProperties": false,
     "createOnlyProperties": [
@@ -20,6 +20,52 @@
       "/properties/KmsKeyId"
     ],
     "definitions": {
+      "DeploymentConfiguration": {
+        "additionalProperties": false,
+        "description": "The deployment topology for the InfluxDB cluster.",
+        "properties": {
+          "InfluxDBv3Enterprise": {
+            "$ref": "#/definitions/InfluxDBv3EnterpriseDeploymentConfiguration"
+          }
+        },
+        "required": [
+          "InfluxDBv3Enterprise"
+        ],
+        "type": "object"
+      },
+      "InfluxDBv3EnterpriseDeploymentConfiguration": {
+        "additionalProperties": false,
+        "description": "The node-group topology for an InfluxDB V3 Enterprise cluster.",
+        "properties": {
+          "NodeGroups": {
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/NodeGroup"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "NodeGroups"
+        ],
+        "type": "object"
+      },
+      "InstanceMode": {
+        "description": "A role performed by a Timestream for InfluxDB DB cluster member.",
+        "enum": [
+          "PRIMARY",
+          "STANDBY",
+          "REPLICA",
+          "INGEST",
+          "QUERY",
+          "COMPACT",
+          "PROCESS"
+        ],
+        "type": "string"
+      },
       "MaintenanceSchedule": {
         "additionalProperties": false,
         "description": "The maintenance schedule for the InfluxDB cluster.",
@@ -55,21 +101,56 @@
             "type": "integer"
           },
           "Mode": {
-            "description": "The instance mode reported by DB cluster members.",
+            "$ref": "#/definitions/InstanceMode",
+            "description": "The instance mode reported by DB cluster members."
+          }
+        },
+        "required": [
+          "Mode",
+          "Count"
+        ],
+        "type": "object"
+      },
+      "NodeGroup": {
+        "additionalProperties": false,
+        "description": "A group of InfluxDB nodes with the same modes and instance type.",
+        "properties": {
+          "Count": {
+            "description": "The number of nodes in this group.",
+            "maximum": 13,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "InstanceModes": {
+            "description": "The modes performed by nodes in this group.",
+            "insertionOrder": false,
+            "items": {
+              "$ref": "#/definitions/InstanceMode"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "InstanceType": {
+            "description": "The compute instance type used by nodes in this group.",
             "enum": [
-              "PRIMARY",
-              "STANDBY",
-              "REPLICA",
-              "INGEST",
-              "QUERY",
-              "COMPACT",
-              "PROCESS"
+              "db.influx.medium",
+              "db.influx.large",
+              "db.influx.xlarge",
+              "db.influx.2xlarge",
+              "db.influx.4xlarge",
+              "db.influx.8xlarge",
+              "db.influx.12xlarge",
+              "db.influx.16xlarge",
+              "db.influx.24xlarge"
             ],
             "type": "string"
           }
         },
         "required": [
-          "Mode",
+          "InstanceModes",
+          "InstanceType",
           "Count"
         ],
         "type": "object"
@@ -221,6 +302,10 @@
           "InfluxIOIncludedT3"
         ],
         "type": "string"
+      },
+      "DeploymentConfiguration": {
+        "$ref": "#/definitions/DeploymentConfiguration",
+        "description": "The node-group topology for an InfluxDB V3 Enterprise cluster."
       },
       "DeploymentType": {
         "description": "Deployment type of the InfluxDB cluster.",

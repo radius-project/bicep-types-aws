@@ -409,14 +409,14 @@
       },
       "Cache": {
         "type": {
-          "$ref": "#/34"
+          "$ref": "#/35"
         },
         "flags": 0,
         "description": "The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the AWS service, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching."
       },
       "Headers": {
         "type": {
-          "$ref": "#/42"
+          "$ref": "#/43"
         },
         "flags": 0,
         "description": "A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound request to the AWS service. Use this to pass any headers required by the target service operation. You can include a maximum of 50 headers."
@@ -429,7 +429,7 @@
       },
       "Output": {
         "type": {
-          "$ref": "#/43"
+          "$ref": "#/44"
         },
         "flags": 0,
         "description": "A map of output bindings. Each key is a namespaced output path, such as player_params.device_type. Each value is an expression that MediaTailor evaluates at runtime and can reference the response object from the target service. For more information, see JSONata expression reference (https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-jsonata.html) in the MediaTailor User Guide."
@@ -476,7 +476,7 @@
     "properties": {
       "FunctionList": {
         "type": {
-          "$ref": "#/44"
+          "$ref": "#/45"
         },
         "flags": 1,
         "description": "The list of 1 to 10 child functions that MediaTailor runs in parallel. Each entry specifies a child function to execute and an optional run condition expression that controls whether the function runs. Child functions cannot themselves be executors, and each child function's resolved namespace must be unique across the list."
@@ -490,7 +490,7 @@
       },
       "Output": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/46"
         },
         "flags": 1,
         "description": "A map of output bindings that controls which bindings the executor commits to the session state after all child functions complete. Each key is a namespaced output path, and each value is an expression that MediaTailor evaluates against the combined results of the child functions."
@@ -516,7 +516,7 @@
     "properties": {
       "Output": {
         "type": {
-          "$ref": "#/39"
+          "$ref": "#/40"
         },
         "flags": 0,
         "description": "A map of output key-value pairs that define the custom output."
@@ -564,6 +564,39 @@
   },
   {
     "$type": "ObjectType",
+    "name": "HlsTagProcessorConfiguration",
+    "properties": {
+      "Output": {
+        "type": {
+          "$ref": "#/40"
+        },
+        "flags": 0,
+        "description": "A map of output bindings. The tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag."
+      },
+      "RunCondition": {
+        "type": {
+          "$ref": "#/11"
+        },
+        "flags": 0,
+        "description": "An optional JSONata expression that must evaluate to true for the processor to run."
+      },
+      "Runtime": {
+        "type": {
+          "$ref": "#/11"
+        },
+        "flags": 1
+      },
+      "TagFilter": {
+        "type": {
+          "$ref": "#/47"
+        },
+        "flags": 1,
+        "description": "The HLS tag names that trigger function evaluation."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "HttpRequestCacheConfiguration",
     "properties": {
       "Key": {
@@ -602,14 +635,14 @@
       },
       "Cache": {
         "type": {
-          "$ref": "#/34"
+          "$ref": "#/35"
         },
         "flags": 0,
         "description": "The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the HTTP endpoint, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching."
       },
       "Headers": {
         "type": {
-          "$ref": "#/39"
+          "$ref": "#/40"
         },
         "flags": 0,
         "description": "A map of HTTP headers to include in the request."
@@ -623,7 +656,7 @@
       },
       "Output": {
         "type": {
-          "$ref": "#/39"
+          "$ref": "#/40"
         },
         "flags": 0,
         "description": "A map of output key-value pairs. Keys must start with session., temp., avail., scte., or be a valid adsRequest directive."
@@ -667,14 +700,14 @@
     "properties": {
       "FunctionList": {
         "type": {
-          "$ref": "#/46"
+          "$ref": "#/48"
         },
         "flags": 1,
         "description": "An ordered list of 1 to 10 steps. Each step specifies a child function to execute and an optional run condition expression that controls whether the step runs. MediaTailor executes the steps in order, passing data between steps through temporary data. Each step's resolved namespace must be unique across the list."
       },
       "Output": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/49"
         },
         "flags": 0,
         "description": "A map of output bindings that controls which bindings the sequence commits to the session state after all steps complete. Each key is a namespaced output path, and each value is an expression that MediaTailor evaluates against the accumulated results of the steps."
@@ -733,14 +766,14 @@
       },
       "Cache": {
         "type": {
-          "$ref": "#/34"
+          "$ref": "#/35"
         },
         "flags": 0,
         "description": "The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the HTTP endpoint, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching."
       },
       "Headers": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/50"
         },
         "flags": 0,
         "description": "A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound request. Headers beginning with X-Amz- are reserved by the service, and method override headers are not allowed."
@@ -753,7 +786,7 @@
       },
       "Output": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "A map of output bindings. Each key is a namespaced output path (such as temp.wrappedAds), and each value is an expression that MediaTailor evaluates at runtime. Output expressions in a VAST_REQUEST function can reference the response object, which exposes response.parsedAds, the ads parsed from the VAST response after schema validation and wrapper resolution, and response.statusCode. For more information about expression syntax, see JSONata expression reference (https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-jsonata.html) in the MediaTailor User Guide."
@@ -813,6 +846,12 @@
   {
     "$type": "ArrayType",
     "itemType": {
+      "$ref": "#/11"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
       "$ref": "#/32"
     }
   },
@@ -847,7 +886,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/40"
+      "$ref": "#/41"
     }
   },
   {
@@ -901,28 +940,35 @@
         "flags": 1,
         "description": "The type of the function. Determines which configuration object is used."
       },
+      "HlsTagProcessorConfiguration": {
+        "type": {
+          "$ref": "#/34"
+        },
+        "flags": 0,
+        "description": "The configuration for an HLS_TAG_PROCESSOR function. Required when FunctionType is HLS_TAG_PROCESSOR."
+      },
       "HttpRequestConfiguration": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/36"
         },
         "flags": 0
       },
       "SequentialExecutorConfiguration": {
         "type": {
-          "$ref": "#/38"
+          "$ref": "#/39"
         },
         "flags": 0
       },
       "Tags": {
         "type": {
-          "$ref": "#/51"
+          "$ref": "#/53"
         },
         "flags": 0,
         "description": "The tags to assign to the function resource."
       },
       "VastRequestConfiguration": {
         "type": {
-          "$ref": "#/41"
+          "$ref": "#/42"
         },
         "flags": 0
       }
@@ -948,7 +994,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/52"
+          "$ref": "#/54"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -959,7 +1005,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaTailor/Function@default",
     "body": {
-      "$ref": "#/53"
+      "$ref": "#/55"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1020,13 +1066,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/55"
+      "$ref": "#/57"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/56"
+      "$ref": "#/58"
     }
   },
   {
@@ -1042,7 +1088,7 @@
       },
       "HttpPackageConfigurations": {
         "type": {
-          "$ref": "#/59"
+          "$ref": "#/61"
         },
         "flags": 1,
         "description": "<p>A list of HTTP package configuration parameters for this live source.</p>"
@@ -1061,7 +1107,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/60"
+          "$ref": "#/62"
         },
         "flags": 0,
         "description": "The tags to assign to the live source."
@@ -1088,7 +1134,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/61"
+          "$ref": "#/63"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1099,7 +1145,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaTailor/LiveSource@default",
     "body": {
-      "$ref": "#/62"
+      "$ref": "#/64"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1122,13 +1168,13 @@
     "properties": {
       "HttpRequest": {
         "type": {
-          "$ref": "#/79"
+          "$ref": "#/81"
         },
         "flags": 0
       },
       "VastResponse": {
         "type": {
-          "$ref": "#/89"
+          "$ref": "#/91"
         },
         "flags": 0
       }
@@ -1148,7 +1194,7 @@
     "properties": {
       "Enabled": {
         "type": {
-          "$ref": "#/90"
+          "$ref": "#/92"
         },
         "flags": 0,
         "description": "Enables ad marker passthrough for your configuration."
@@ -1161,14 +1207,14 @@
     "properties": {
       "ExcludeEventTypes": {
         "type": {
-          "$ref": "#/91"
+          "$ref": "#/93"
         },
         "flags": 0,
         "description": "Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration."
       },
       "PublishOptInEventTypes": {
         "type": {
-          "$ref": "#/92"
+          "$ref": "#/94"
         },
         "flags": 0,
         "description": "Indicates that MediaTailor emits RAW_ADS_RESPONSE logs for playback sessions that are initialized with this configuration."
@@ -1181,7 +1227,7 @@
     "properties": {
       "EnableVodVastParallelization": {
         "type": {
-          "$ref": "#/90"
+          "$ref": "#/92"
         },
         "flags": 0,
         "description": "Enables parallel processing of ADS requests in VOD workflows when the ADS returns VAST responses. The default is false."
@@ -1269,7 +1315,7 @@
     "properties": {
       "ClientSide": {
         "type": {
-          "$ref": "#/75"
+          "$ref": "#/77"
         },
         "flags": 0,
         "description": "The beaconing settings for client-side reporting sessions. If you omit this object, MediaTailor uses INSIGHTS reporting mode."
@@ -1322,7 +1368,7 @@
     "properties": {
       "AdditionalEventTypes": {
         "type": {
-          "$ref": "#/93"
+          "$ref": "#/95"
         },
         "flags": 0,
         "description": "The player operation events to report on, in addition to the ad progress events that MediaTailor always reports on. Valid values are MUTE, UNMUTE, PAUSE, and SKIP. The default is an empty list. This parameter is valid only when ReportingMode is INSIGHTS. MediaTailor rejects the request if you specify a value while ReportingMode is DISABLED, or if you specify duplicate values."
@@ -1341,7 +1387,7 @@
     "name": "ConfigurationAliases",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/94"
+      "$ref": "#/96"
     }
   },
   {
@@ -1404,7 +1450,7 @@
       },
       "Headers": {
         "type": {
-          "$ref": "#/66"
+          "$ref": "#/68"
         },
         "flags": 0
       },
@@ -1428,7 +1474,7 @@
     "properties": {
       "AdDecisionServerConfiguration": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/87"
         },
         "flags": 0
       },
@@ -1454,21 +1500,21 @@
     "properties": {
       "AdsInteractionLog": {
         "type": {
-          "$ref": "#/68"
+          "$ref": "#/70"
         },
         "flags": 0,
         "description": "The event types that MediaTailor emits in logs for interactions with the ADS."
       },
       "EnabledLoggingStrategies": {
         "type": {
-          "$ref": "#/95"
+          "$ref": "#/97"
         },
         "flags": 0,
         "description": "The method used for collecting logs from AWS Elemental MediaTailor. To configure MediaTailor to send logs directly to Amazon CloudWatch Logs, choose LEGACY_CLOUDWATCH. To configure MediaTailor to send logs to CloudWatch, which then vends the logs to your destination of choice, choose VENDED_LOGS. Supported destinations are CloudWatch Logs log group, Amazon S3 bucket, and Amazon Data Firehose stream. To use vended logs, you must configure the delivery destination in Amazon CloudWatch"
       },
       "ManifestServiceInteractionLog": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/86"
         },
         "flags": 0,
         "description": "The event types that MediaTailor emits in logs for interactions with the origin server."
@@ -1488,7 +1534,7 @@
     "properties": {
       "AdMarkerPassthrough": {
         "type": {
-          "$ref": "#/67"
+          "$ref": "#/69"
         },
         "flags": 0,
         "description": "For HLS, when set to true, MediaTailor passes through EXT-X-CUE-IN, EXT-X-CUE-OUT, and EXT-X-SPLICEPOINT-SCTE35 ad markers from the origin manifest to the MediaTailor personalized manifest. No logic is applied to these ad markers. For example, if EXT-X-CUE-OUT has a value of 60, but no ads are filled for that ad break, MediaTailor will not set the value to 0."
@@ -1501,10 +1547,17 @@
     "properties": {
       "ExcludeEventTypes": {
         "type": {
-          "$ref": "#/96"
+          "$ref": "#/98"
         },
         "flags": 0,
         "description": "Indicates that MediaTailor won't emit the selected events in the logs for playback sessions that are initialized with this configuration."
+      },
+      "PublishOptInEventTypes": {
+        "type": {
+          "$ref": "#/99"
+        },
+        "flags": 0,
+        "description": "The event types that MediaTailor emits only when explicitly enabled."
       }
     }
   },
@@ -1514,7 +1567,7 @@
     "properties": {
       "VastResponse": {
         "type": {
-          "$ref": "#/86"
+          "$ref": "#/88"
         },
         "flags": 0
       }
@@ -1611,6 +1664,12 @@
     }
   },
   {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/11"
+    }
+  },
+  {
     "$type": "StringLiteralType",
     "value": "AWS.MediaTailor/PlaybackConfigurationProperties"
   },
@@ -1625,7 +1684,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/88"
+      "$ref": "#/90"
     }
   },
   {
@@ -1634,13 +1693,13 @@
     "properties": {
       "AdConditioningConfiguration": {
         "type": {
-          "$ref": "#/64"
+          "$ref": "#/66"
         },
         "flags": 0
       },
       "AdDecisionServerConfiguration": {
         "type": {
-          "$ref": "#/65"
+          "$ref": "#/67"
         },
         "flags": 0
       },
@@ -1653,70 +1712,70 @@
       },
       "AdsPersonalizationConcurrency": {
         "type": {
-          "$ref": "#/69"
+          "$ref": "#/71"
         },
         "flags": 0,
         "description": "The settings that control how many concurrent requests MediaTailor makes to the ad decision server (ADS)."
       },
       "AdsPersonalizationTimeouts": {
         "type": {
-          "$ref": "#/70"
+          "$ref": "#/72"
         },
         "flags": 0,
         "description": "The ad decision server (ADS) request timeouts and personalization time budgets for live, VOD, and prefetch workflows."
       },
       "AvailSuppression": {
         "type": {
-          "$ref": "#/71"
+          "$ref": "#/73"
         },
         "flags": 0,
         "description": "The configuration for avail suppression, also known as ad suppression. For more information about ad suppression, see Ad Suppression (https://docs.aws.amazon.com/mediatailor/latest/ug/ad-behavior.html)."
       },
       "BeaconingConfiguration": {
         "type": {
-          "$ref": "#/72"
+          "$ref": "#/74"
         },
         "flags": 0,
         "description": "The beaconing configuration for this playback configuration, which controls whether AWS Elemental MediaTailor includes beacons of its own in the ad tracking response. If you omit this setting, MediaTailor uses INSIGHTS."
       },
       "Bumper": {
         "type": {
-          "$ref": "#/73"
+          "$ref": "#/75"
         },
         "flags": 0,
         "description": "The configuration for bumpers. Bumpers are short audio or video clips that play at the start or before the end of an ad break. To learn more about bumpers, see Bumpers (https://docs.aws.amazon.com/mediatailor/latest/ug/bumpers.html)."
       },
       "CdnConfiguration": {
         "type": {
-          "$ref": "#/74"
+          "$ref": "#/76"
         },
         "flags": 0,
         "description": "The configuration for using a content delivery network (CDN), like Amazon CloudFront, for content and ad segment management."
       },
       "ConfigurationAliases": {
         "type": {
-          "$ref": "#/76"
+          "$ref": "#/78"
         },
         "flags": 0,
         "description": "The player parameters and aliases used as dynamic variables during session initialization. For more information, see Domain Variables. "
       },
       "DashConfiguration": {
         "type": {
-          "$ref": "#/77"
+          "$ref": "#/79"
         },
         "flags": 0,
         "description": "The configuration for DASH content."
       },
       "FunctionMapping": {
         "type": {
-          "$ref": "#/98"
+          "$ref": "#/101"
         },
         "flags": 0,
         "description": "A map of event names to function identifiers for custom processing during session lifecycle events."
       },
       "HlsConfiguration": {
         "type": {
-          "$ref": "#/78"
+          "$ref": "#/80"
         },
         "flags": 0,
         "description": "The configuration for HLS content."
@@ -1730,21 +1789,21 @@
       },
       "LivePreRollConfiguration": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/83"
         },
         "flags": 0,
         "description": "The configuration for pre-roll ad insertion."
       },
       "LogConfiguration": {
         "type": {
-          "$ref": "#/82"
+          "$ref": "#/84"
         },
         "flags": 0,
         "description": "The configuration that defines where AWS Elemental MediaTailor sends logs for the playback configuration."
       },
       "ManifestProcessingRules": {
         "type": {
-          "$ref": "#/83"
+          "$ref": "#/85"
         },
         "flags": 0,
         "description": "The configuration for manifest processing rules. Manifest processing rules enable customization of the personalized manifests created by MediaTailor."
@@ -1793,7 +1852,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/99"
+          "$ref": "#/102"
         },
         "flags": 0,
         "description": "The tags to assign to the playback configuration."
@@ -1834,7 +1893,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/100"
+          "$ref": "#/103"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1845,7 +1904,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaTailor/PlaybackConfiguration@default",
     "body": {
-      "$ref": "#/101"
+      "$ref": "#/104"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1876,7 +1935,7 @@
     "properties": {
       "AvailMatchingCriteria": {
         "type": {
-          "$ref": "#/112"
+          "$ref": "#/115"
         },
         "flags": 0,
         "description": "If you only want MediaTailor to insert prefetched ads into avails that match specific dynamic variables, set the avail matching criteria."
@@ -1903,7 +1962,7 @@
     "properties": {
       "DynamicVariables": {
         "type": {
-          "$ref": "#/113"
+          "$ref": "#/116"
         },
         "flags": 0,
         "description": "The dynamic variables to use for substitution during prefetch requests to the ad decision server (ADS)."
@@ -1924,13 +1983,13 @@
       },
       "TrafficShapingRetrievalWindow": {
         "type": {
-          "$ref": "#/110"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "TrafficShapingTpsConfiguration": {
         "type": {
-          "$ref": "#/111"
+          "$ref": "#/114"
         },
         "flags": 0
       },
@@ -1949,7 +2008,7 @@
     "properties": {
       "AvailMatchingCriteria": {
         "type": {
-          "$ref": "#/114"
+          "$ref": "#/117"
         },
         "flags": 0,
         "description": "The configuration for the dynamic variables that determine which ad breaks that MediaTailor inserts prefetched ads in."
@@ -1976,13 +2035,13 @@
       },
       "RecurringConsumption": {
         "type": {
-          "$ref": "#/106"
+          "$ref": "#/109"
         },
         "flags": 1
       },
       "RecurringRetrieval": {
         "type": {
-          "$ref": "#/108"
+          "$ref": "#/111"
         },
         "flags": 1
       },
@@ -2008,20 +2067,20 @@
       },
       "DynamicVariables": {
         "type": {
-          "$ref": "#/115"
+          "$ref": "#/118"
         },
         "flags": 0,
         "description": "The dynamic variables to use for substitution during prefetch requests to the ADS."
       },
       "TrafficShapingRetrievalWindow": {
         "type": {
-          "$ref": "#/110"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "TrafficShapingTpsConfiguration": {
         "type": {
-          "$ref": "#/111"
+          "$ref": "#/114"
         },
         "flags": 0
       },
@@ -2088,7 +2147,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/103"
+      "$ref": "#/106"
     }
   },
   {
@@ -2102,7 +2161,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/103"
+      "$ref": "#/106"
     }
   },
   {
@@ -2120,7 +2179,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/109"
+      "$ref": "#/112"
     }
   },
   {
@@ -2136,7 +2195,7 @@
       },
       "Consumption": {
         "type": {
-          "$ref": "#/104"
+          "$ref": "#/107"
         },
         "flags": 0
       },
@@ -2156,13 +2215,13 @@
       },
       "RecurringPrefetchConfiguration": {
         "type": {
-          "$ref": "#/107"
+          "$ref": "#/110"
         },
         "flags": 0
       },
       "Retrieval": {
         "type": {
-          "$ref": "#/105"
+          "$ref": "#/108"
         },
         "flags": 0
       },
@@ -2182,7 +2241,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/117"
+          "$ref": "#/120"
         },
         "flags": 0,
         "description": "The tags assigned to the prefetch schedule."
@@ -2209,7 +2268,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/118"
+          "$ref": "#/121"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2220,7 +2279,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaTailor/PrefetchSchedule@default",
     "body": {
-      "$ref": "#/119"
+      "$ref": "#/122"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2231,7 +2290,7 @@
     "properties": {
       "AdBreakMetadata": {
         "type": {
-          "$ref": "#/132"
+          "$ref": "#/135"
         },
         "flags": 0,
         "description": "Defines a list of key/value pairs that MediaTailor generates within the EXT-X-ASSET tag for SCTE35_ENHANCED output."
@@ -2252,19 +2311,19 @@
       },
       "Slate": {
         "type": {
-          "$ref": "#/128"
+          "$ref": "#/131"
         },
         "flags": 0
       },
       "SpliceInsertMessage": {
         "type": {
-          "$ref": "#/129"
+          "$ref": "#/132"
         },
         "flags": 0
       },
       "TimeSignalMessage": {
         "type": {
-          "$ref": "#/130"
+          "$ref": "#/133"
         },
         "flags": 0
       }
@@ -2276,14 +2335,14 @@
     "properties": {
       "AdBreaks": {
         "type": {
-          "$ref": "#/133"
+          "$ref": "#/136"
         },
         "flags": 0,
         "description": "Ad break configuration parameters defined in AlternateMedia."
       },
       "ClipRange": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/127"
         },
         "flags": 0
       },
@@ -2330,7 +2389,7 @@
     "properties": {
       "AlternateMedia": {
         "type": {
-          "$ref": "#/134"
+          "$ref": "#/137"
         },
         "flags": 0,
         "description": "The list of AlternateMedia defined in AudienceMedia."
@@ -2390,13 +2449,13 @@
     "properties": {
       "ClipRange": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/127"
         },
         "flags": 0
       },
       "Transition": {
         "type": {
-          "$ref": "#/131"
+          "$ref": "#/134"
         },
         "flags": 1
       }
@@ -2524,7 +2583,7 @@
     "properties": {
       "SegmentationDescriptors": {
         "type": {
-          "$ref": "#/135"
+          "$ref": "#/138"
         },
         "flags": 0,
         "description": "The configurations for the SCTE-35 segmentation_descriptor message(s)."
@@ -2575,25 +2634,25 @@
   {
     "$type": "ArrayType",
     "itemType": {
+      "$ref": "#/128"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/124"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
       "$ref": "#/125"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/121"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/122"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/127"
+      "$ref": "#/130"
     }
   },
   {
@@ -2603,13 +2662,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/121"
+      "$ref": "#/124"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/123"
+      "$ref": "#/126"
     }
   },
   {
@@ -2618,7 +2677,7 @@
     "properties": {
       "AdBreaks": {
         "type": {
-          "$ref": "#/137"
+          "$ref": "#/140"
         },
         "flags": 0,
         "description": "The ad break configuration settings."
@@ -2632,7 +2691,7 @@
       },
       "AudienceMedia": {
         "type": {
-          "$ref": "#/138"
+          "$ref": "#/141"
         },
         "flags": 0,
         "description": "The list of AudienceMedia defined in program."
@@ -2646,7 +2705,7 @@
       },
       "ClipRange": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/127"
         },
         "flags": 2,
         "description": "The clip range configuration settings."
@@ -2681,7 +2740,7 @@
       },
       "ScheduleConfiguration": {
         "type": {
-          "$ref": "#/126"
+          "$ref": "#/129"
         },
         "flags": 4,
         "description": "The schedule configuration settings."
@@ -2729,7 +2788,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/139"
+          "$ref": "#/142"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2740,7 +2799,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaTailor/Program@default",
     "body": {
-      "$ref": "#/140"
+      "$ref": "#/143"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2757,7 +2816,7 @@
       },
       "SecretsManagerAccessTokenConfiguration": {
         "type": {
-          "$ref": "#/146"
+          "$ref": "#/149"
         },
         "flags": 0
       }
@@ -2866,13 +2925,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/147"
+      "$ref": "#/150"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/148"
+      "$ref": "#/151"
     }
   },
   {
@@ -2881,7 +2940,7 @@
     "properties": {
       "AccessConfiguration": {
         "type": {
-          "$ref": "#/142"
+          "$ref": "#/145"
         },
         "flags": 0
       },
@@ -2894,19 +2953,19 @@
       },
       "DefaultSegmentDeliveryConfiguration": {
         "type": {
-          "$ref": "#/144"
+          "$ref": "#/147"
         },
         "flags": 0
       },
       "HttpConfiguration": {
         "type": {
-          "$ref": "#/145"
+          "$ref": "#/148"
         },
         "flags": 1
       },
       "SegmentDeliveryConfigurations": {
         "type": {
-          "$ref": "#/150"
+          "$ref": "#/153"
         },
         "flags": 0,
         "description": "<p>A list of the segment delivery configurations associated with this resource.</p>"
@@ -2919,7 +2978,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/151"
+          "$ref": "#/154"
         },
         "flags": 0,
         "description": "The tags to assign to the source location."
@@ -2946,7 +3005,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/152"
+          "$ref": "#/155"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2957,7 +3016,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaTailor/SourceLocation@default",
     "body": {
-      "$ref": "#/153"
+      "$ref": "#/156"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3018,13 +3077,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/155"
+      "$ref": "#/158"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/156"
+      "$ref": "#/159"
     }
   },
   {
@@ -3040,7 +3099,7 @@
       },
       "HttpPackageConfigurations": {
         "type": {
-          "$ref": "#/159"
+          "$ref": "#/162"
         },
         "flags": 1,
         "description": "<p>A list of HTTP package configuration parameters for this VOD source.</p>"
@@ -3053,7 +3112,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/160"
+          "$ref": "#/163"
         },
         "flags": 0,
         "description": "The tags to assign to the VOD source."
@@ -3086,7 +3145,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/161"
+          "$ref": "#/164"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3097,7 +3156,7 @@
     "$type": "ResourceType",
     "name": "AWS.MediaTailor/VodSource@default",
     "body": {
-      "$ref": "#/162"
+      "$ref": "#/165"
     },
     "readableScopes": 0,
     "writableScopes": 0

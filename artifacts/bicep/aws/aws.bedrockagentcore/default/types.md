@@ -522,7 +522,7 @@
 * **Name**: string (Required)
 * **PolicyEngineConfiguration**: [GatewayPolicyEngineConfiguration](#gatewaypolicyengineconfiguration)
 * **ProtocolConfiguration**: [GatewayProtocolConfiguration](#gatewayprotocolconfiguration)
-* **ProtocolType**: [Gateway_ProtocolType](#gatewayprotocoltype)
+* **ProtocolType**: string
 * **RoleArn**: string (Required)
 * **Status**: string (ReadOnly)
 * **StatusReasons**: string[] (ReadOnly)
@@ -1142,6 +1142,7 @@ Always present in responses.
 * **PrivateEndpoint**: [PrivateEndpoint](#privateendpoint)
 * **PrivateEndpointOverrides**: [PrivateEndpointOverride](#privateendpointoverride)[]: A list of private endpoint overrides. Each override maps a specific domain to a private endpoint, enabling secure connectivity through VPC Lattice resource configurations.
 * **PrivateKeyJwtConfig**: [PrivateKeyJwtConfig](#privatekeyjwtconfig)
+* **TokenRefreshConfig**: [TokenRefreshConfig](#tokenrefreshconfig)
 
 ## Dataset_Examples
 ### Properties
@@ -1333,11 +1334,6 @@ Always present in responses.
 
 ## Gateway_InterceptorConfiguration
 ### Properties
-
-## Gateway_ProtocolType
-### Properties
-### Additional Properties
-* **Additional Properties Type**: any
 
 ## GatewayInterceptorConfiguration
 ### Properties
@@ -1965,6 +1961,7 @@ Always present in responses.
 * **PrivateEndpoint**: [PrivateEndpoint](#privateendpoint)
 * **PrivateEndpointOverrides**: [PrivateEndpointOverride](#privateendpointoverride)[]: The list of private endpoint overrides for the OAuth2 provider. Each override maps a specific domain to a private endpoint, enabling secure connectivity through VPC Lattice resource configurations.
 * **PrivateKeyJwtConfig**: [PrivateKeyJwtConfig](#privatekeyjwtconfig)
+* **TokenRefreshConfig**: [TokenRefreshConfig](#tokenrefreshconfig)
 
 ## OAuthCredentialProvider
 ### Properties
@@ -1974,9 +1971,14 @@ Always present in responses.
 * **ProviderArn**: string (Required)
 * **Scopes**: string[] (Required)
 
+## OnBehalfOfAuthenticationConfig
+### Properties
+* **ClientAuthenticationMethod**: string (Required): The client authentication method to use during the on-behalf-of token exchange. NO_CLIENT omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+
 ## OnBehalfOfTokenExchangeConfig
 ### Properties
 * **GrantType**: string (Required): The grant type for on-behalf-of token exchange
+* **OnBehalfOfAuthenticationConfig**: [OnBehalfOfAuthenticationConfig](#onbehalfofauthenticationconfig)
 * **TokenExchangeGrantTypeConfig**: [TokenExchangeGrantTypeConfig](#tokenexchangegranttypeconfig)
 
 ## OpenResponsesEvaluatorModelConfig
@@ -2525,6 +2527,10 @@ Always present in responses.
 ### Properties
 * **ActorTokenContent**: string (Required): The actor token content type
 * **ActorTokenScopes**: string[]: The actor token scopes. Only valid when ActorTokenContent is M2M.
+
+## TokenRefreshConfig
+### Properties
+* **RefreshBeforeExpirySeconds**: int (Required): The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, the stored token is no longer returned from the token vault and a new access token is requested.
 
 ## TriggerConditionInput
 ### Properties

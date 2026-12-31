@@ -805,7 +805,9 @@
 ## AutoPatchConfig
 ### Properties
 * **DeploymentConfig**: [DeploymentConfig](#deploymentconfig)
-* **PatchingStrategy**: string (Required): The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+* **DrainPolicy**: [DrainPolicy](#drainpolicy)
+* **IdleWaitWindowInSeconds**: int: The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+* **PatchingStrategy**: string (Required): The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
 * **PatchSchedule**: [PatchSchedule](#patchschedule)
 
 ## AutoRollbackConfig
@@ -1996,6 +1998,7 @@
 * **AutoPatchConfig**: [AutoPatchConfig](#autopatchconfig)
 * **CapacityRequirements**: [ClusterCapacityRequirements](#clustercapacityrequirements)
 * **CurrentCount**: int (ReadOnly): The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.
+* **DeploymentConfig**: [DeploymentConfig](#deploymentconfig) (WriteOnly): The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
 * **ExecutionRole**: string (Required)
 * **ImageId**: string
 * **ImageReleaseVersion**: string: The version of the HyperPod-managed AMI for the instance group, in semantic version format MAJOR.MINOR.PATCH (for example, 1.2.3). Supported only for EKS-orchestrated clusters. If omitted at creation, the latest available version is used (or the version of an existing same-architecture instance group when adding a group). Changing this value on an existing instance group triggers a software update via UpdateClusterSoftware. Automatic patching (AutoPatchConfig) and out-of-band software updates can advance the running version past this value; CloudFormation does not revert such changes and may report the property as drifted. Only an explicit change to this value in the template triggers an update.
@@ -2501,6 +2504,11 @@ If you provide a value for this parameter, SageMaker uses AWS Security Token Ser
 * **RStudioServerProDomainSettings**: [RStudioServerProDomainSettings](#rstudioserverprodomainsettings)
 * **SecurityGroupIds**: string[]: The security groups for the Amazon Virtual Private Cloud that the Domain uses for communication between Domain-level apps and user apps.
 * **UnifiedStudioSettings**: [UnifiedStudioSettings](#unifiedstudiosettings)
+
+## DrainPolicy
+### Properties
+* **DrainTimeoutInSeconds**: int: The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).
+* **OnDrainTimeout**: string: The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
 
 ## DriftCheckBaselines
 ### Properties
@@ -4025,7 +4033,7 @@ If you provide a value for this parameter, SageMaker uses AWS Security Token Ser
 * **InstanceType**: string
 * **LifecycleConfigArn**: string: The Amazon Resource Name (ARN) of the Lifecycle Configuration to attach to the Resource.
 * **SageMakerImageArn**: string: The Amazon Resource Name (ARN) of the SageMaker image that the image version belongs to.
-* **SageMakerImageVersionArn**: string: The Amazon Resource Name (ARN) of the image version created on the instance.
+* **SageMakerImageVersionArn**: string: The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.
 * **TrainingPlanArn**: string: The Amazon Resource Name (ARN) of the training plan to use for the ResourceSpec.
 
 ## ResourceSpec

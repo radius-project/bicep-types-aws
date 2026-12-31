@@ -309,7 +309,7 @@
       },
       "IamRoles": {
         "type": {
-          "$ref": "#/21"
+          "$ref": "#/22"
         },
         "flags": 2
       },
@@ -321,7 +321,7 @@
       },
       "LogExports": {
         "type": {
-          "$ref": "#/22"
+          "$ref": "#/23"
         },
         "flags": 2
       },
@@ -382,6 +382,40 @@
   },
   {
     "$type": "ObjectType",
+    "name": "SystemTableIntegration",
+    "properties": {
+      "Granularity": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 0,
+        "description": "Where published rows are stored. namespace (default) gives this namespace its own tables. account shares tables with other data warehouses in the same account and Region."
+      },
+      "KmsKeyId": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 4,
+        "description": "The AWS KMS key ARN or ID used to encrypt the published tables. Defaults to Amazon S3 managed keys (SSE-S3). This can't be changed after the tables exist. A key ID and the ARN of the same key count as the same value; an alias does not. The key policy must allow the Redshift system tables service (systemtables.redshift.amazonaws.com) and S3 Tables maintenance (maintenance.s3tables.amazonaws.com) to use the key."
+      },
+      "S3TableNamespace": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 2,
+        "description": "The S3 Tables namespace that holds the published tables."
+      },
+      "SystemTables": {
+        "type": {
+          "$ref": "#/24"
+        },
+        "flags": 1,
+        "description": "The SYS_* system tables to publish, for example sys_query_history. Use [\"all\"] on its own to publish every supported system table, including ones added later. This list is the full set: on each stack update, tables turned on outside the template are turned off, and listed tables turned off outside the template are turned back on."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "Tag",
     "properties": {
       "Key": {
@@ -396,6 +430,12 @@
         },
         "flags": 1
       }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
     }
   },
   {
@@ -434,7 +474,7 @@
     "name": "Namespace_NamespaceResourcePolicy",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/26"
+      "$ref": "#/28"
     }
   },
   {
@@ -446,7 +486,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/20"
+      "$ref": "#/21"
     }
   },
   {
@@ -504,7 +544,7 @@
       },
       "IamRoles": {
         "type": {
-          "$ref": "#/24"
+          "$ref": "#/26"
         },
         "flags": 0,
         "description": "A list of AWS Identity and Access Management (IAM) roles that can be used by the namespace to access other AWS services. You must supply the IAM roles in their Amazon Resource Name (ARN) format. The Default role limit for each request is 10."
@@ -518,7 +558,7 @@
       },
       "LogExports": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/27"
         },
         "flags": 0,
         "description": "The collection of log types to be exported provided by the customer. Should only be one of the three supported log types: userlog, useractivitylog and connectionlog"
@@ -546,7 +586,7 @@
       },
       "NamespaceResourcePolicy": {
         "type": {
-          "$ref": "#/27"
+          "$ref": "#/29"
         },
         "flags": 0,
         "description": "The resource policy document that will be attached to the namespace."
@@ -560,14 +600,20 @@
       },
       "SnapshotCopyConfigurations": {
         "type": {
-          "$ref": "#/28"
+          "$ref": "#/30"
         },
         "flags": 0,
         "description": "The snapshot copy configurations for the namespace."
       },
+      "SystemTableIntegration": {
+        "type": {
+          "$ref": "#/20"
+        },
+        "flags": 0
+      },
       "Tags": {
         "type": {
-          "$ref": "#/29"
+          "$ref": "#/31"
         },
         "flags": 0,
         "description": "The list of tags for the namespace."
@@ -594,7 +640,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/30"
+          "$ref": "#/32"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -605,7 +651,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/Namespace@default",
     "body": {
-      "$ref": "#/31"
+      "$ref": "#/33"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -635,7 +681,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/33"
+      "$ref": "#/35"
     }
   },
   {
@@ -679,7 +725,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/35"
+          "$ref": "#/37"
         },
         "flags": 2,
         "description": "The list of tags associated with the recovery point."
@@ -713,7 +759,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/36"
+          "$ref": "#/38"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -724,7 +770,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/RecoveryPoint@default",
     "body": {
-      "$ref": "#/37"
+      "$ref": "#/39"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -825,7 +871,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/41"
+      "$ref": "#/43"
     }
   },
   {
@@ -855,7 +901,7 @@
       },
       "Snapshot": {
         "type": {
-          "$ref": "#/39"
+          "$ref": "#/41"
         },
         "flags": 2,
         "description": "Definition for snapshot resource"
@@ -869,7 +915,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/43"
+          "$ref": "#/45"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -896,7 +942,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/44"
+          "$ref": "#/46"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -907,7 +953,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/Snapshot@default",
     "body": {
-      "$ref": "#/45"
+      "$ref": "#/47"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -948,7 +994,7 @@
       },
       "VpcEndpoints": {
         "type": {
-          "$ref": "#/56"
+          "$ref": "#/58"
         },
         "flags": 0
       }
@@ -1031,7 +1077,7 @@
     "properties": {
       "NetworkInterfaces": {
         "type": {
-          "$ref": "#/57"
+          "$ref": "#/59"
         },
         "flags": 0
       },
@@ -1061,7 +1107,7 @@
       },
       "ConfigParameters": {
         "type": {
-          "$ref": "#/58"
+          "$ref": "#/60"
         },
         "flags": 2
       },
@@ -1073,7 +1119,7 @@
       },
       "Endpoint": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/50"
         },
         "flags": 0
       },
@@ -1097,7 +1143,7 @@
       },
       "PricePerformanceTarget": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/52"
         },
         "flags": 0
       },
@@ -1109,7 +1155,7 @@
       },
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/59"
+          "$ref": "#/61"
         },
         "flags": 2
       },
@@ -1121,7 +1167,7 @@
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/60"
+          "$ref": "#/62"
         },
         "flags": 2
       },
@@ -1159,19 +1205,19 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/53"
+      "$ref": "#/55"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/51"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/49"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/47"
     }
   },
   {
@@ -1193,7 +1239,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/47"
+      "$ref": "#/49"
     }
   },
   {
@@ -1229,7 +1275,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/52"
+      "$ref": "#/54"
     }
   },
   {
@@ -1245,7 +1291,7 @@
       },
       "ConfigParameters": {
         "type": {
-          "$ref": "#/62"
+          "$ref": "#/64"
         },
         "flags": 4,
         "description": "A list of parameters to set for finer control over a database. Available options are datestyle, enable_user_activity_logging, query_group, search_path, max_query_execution_time, and require_ssl."
@@ -1280,7 +1326,7 @@
       },
       "PricePerformanceTarget": {
         "type": {
-          "$ref": "#/63"
+          "$ref": "#/65"
         },
         "flags": 0,
         "description": "A property that represents the price performance target settings for the workgroup."
@@ -1301,7 +1347,7 @@
       },
       "SecurityGroupIds": {
         "type": {
-          "$ref": "#/64"
+          "$ref": "#/66"
         },
         "flags": 4,
         "description": "A list of security group IDs to associate with the workgroup."
@@ -1329,14 +1375,14 @@
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/65"
+          "$ref": "#/67"
         },
         "flags": 4,
         "description": "A list of subnet IDs the workgroup is associated with."
       },
       "Tags": {
         "type": {
-          "$ref": "#/66"
+          "$ref": "#/68"
         },
         "flags": 0,
         "description": "The map of the key-value pairs used to tag the workgroup."
@@ -1349,7 +1395,7 @@
       },
       "Workgroup": {
         "type": {
-          "$ref": "#/54"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "Definition for workgroup resource"
@@ -1383,7 +1429,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/67"
+          "$ref": "#/69"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1394,7 +1440,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/Workgroup@default",
     "body": {
-      "$ref": "#/68"
+      "$ref": "#/70"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1457,7 +1503,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/71"
+          "$ref": "#/73"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1468,7 +1514,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/CustomDomainAssociation@default",
     "body": {
-      "$ref": "#/72"
+      "$ref": "#/74"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1515,7 +1561,7 @@
     "properties": {
       "NetworkInterfaces": {
         "type": {
-          "$ref": "#/76"
+          "$ref": "#/78"
         },
         "flags": 0
       },
@@ -1536,7 +1582,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/74"
+      "$ref": "#/76"
     }
   },
   {
@@ -1575,14 +1621,14 @@
       },
       "SubnetIds": {
         "type": {
-          "$ref": "#/78"
+          "$ref": "#/80"
         },
         "flags": 1,
         "description": "The subnets Redshift Serverless chooses one from to put the endpoint in."
       },
       "VpcSecurityGroupIds": {
         "type": {
-          "$ref": "#/79"
+          "$ref": "#/81"
         },
         "flags": 1,
         "description": "The security groups of the endpoint, which say which traffic can reach it. AWS can't remove the last one, so the template always sets at least one."
@@ -1624,7 +1670,7 @@
       },
       "VpcEndpoint": {
         "type": {
-          "$ref": "#/75"
+          "$ref": "#/77"
         },
         "flags": 2,
         "description": "The VPC endpoint AWS made, with its network interfaces."
@@ -1651,7 +1697,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/80"
+          "$ref": "#/82"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1662,7 +1708,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/EndpointAccess@default",
     "body": {
-      "$ref": "#/81"
+      "$ref": "#/83"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1714,7 +1760,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/87"
+          "$ref": "#/89"
         },
         "flags": 0,
         "description": "Tags for each snapshot."
@@ -1727,7 +1773,7 @@
     "properties": {
       "CreateSnapshot": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/86"
         },
         "flags": 1
       }
@@ -1754,7 +1800,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/86"
+      "$ref": "#/88"
     }
   },
   {
@@ -1794,13 +1840,13 @@
       },
       "Schedule": {
         "type": {
-          "$ref": "#/83"
+          "$ref": "#/85"
         },
         "flags": 1
       },
       "TargetAction": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/87"
         },
         "flags": 1
       },
@@ -1848,7 +1894,7 @@
       },
       "NextInvocations": {
         "type": {
-          "$ref": "#/89"
+          "$ref": "#/91"
         },
         "flags": 2,
         "description": "When the action runs next, in UTC."
@@ -1875,7 +1921,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/90"
+          "$ref": "#/92"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1886,7 +1932,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/ScheduledAction@default",
     "body": {
-      "$ref": "#/91"
+      "$ref": "#/93"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1970,7 +2016,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/94"
+          "$ref": "#/96"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -1981,7 +2027,7 @@
     "$type": "ResourceType",
     "name": "AWS.RedshiftServerless/UsageLimit@default",
     "body": {
-      "$ref": "#/95"
+      "$ref": "#/97"
     },
     "readableScopes": 0,
     "writableScopes": 0

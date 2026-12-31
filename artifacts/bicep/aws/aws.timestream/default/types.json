@@ -456,6 +456,35 @@
   },
   {
     "$type": "ObjectType",
+    "name": "DeploymentConfiguration",
+    "properties": {
+      "InfluxDBv3Enterprise": {
+        "type": {
+          "$ref": "#/22"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "InfluxDBv3EnterpriseDeploymentConfiguration",
+    "properties": {
+      "NodeGroups": {
+        "type": {
+          "$ref": "#/28"
+        },
+        "flags": 1
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
+    "name": "InstanceMode",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
     "name": "MaintenanceSchedule",
     "properties": {
       "PreferredMaintenanceWindow": {
@@ -496,6 +525,33 @@
   },
   {
     "$type": "ObjectType",
+    "name": "NodeGroup",
+    "properties": {
+      "Count": {
+        "type": {
+          "$ref": "#/13"
+        },
+        "flags": 1,
+        "description": "The number of nodes in this group."
+      },
+      "InstanceModes": {
+        "type": {
+          "$ref": "#/29"
+        },
+        "flags": 1,
+        "description": "The modes performed by nodes in this group."
+      },
+      "InstanceType": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 1,
+        "description": "The compute instance type used by nodes in this group."
+      }
+    }
+  },
+  {
+    "$type": "ObjectType",
     "name": "Tag",
     "properties": {
       "Key": {
@@ -512,6 +568,18 @@
         "flags": 0,
         "description": "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. "
       }
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/26"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/1"
     }
   },
   {
@@ -544,7 +612,7 @@
     "properties": {
       "S3Configuration": {
         "type": {
-          "$ref": "#/25"
+          "$ref": "#/31"
         },
         "flags": 1,
         "description": "S3 configuration for sending logs to customer account from the InfluxDB cluster."
@@ -554,13 +622,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/22"
+      "$ref": "#/25"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/23"
+      "$ref": "#/27"
     }
   },
   {
@@ -621,6 +689,13 @@
         "flags": 0,
         "description": "The storage type of the InfluxDB cluster."
       },
+      "DeploymentConfiguration": {
+        "type": {
+          "$ref": "#/21"
+        },
+        "flags": 0,
+        "description": "The node-group topology for an InfluxDB V3 Enterprise cluster."
+      },
       "DeploymentType": {
         "type": {
           "$ref": "#/1"
@@ -679,14 +754,14 @@
       },
       "LogDeliveryConfiguration": {
         "type": {
-          "$ref": "#/26"
+          "$ref": "#/32"
         },
         "flags": 0,
         "description": "Configuration for sending logs to customer account from the InfluxDB cluster."
       },
       "MaintenanceSchedule": {
         "type": {
-          "$ref": "#/21"
+          "$ref": "#/24"
         },
         "flags": 0,
         "description": "The maintenance schedule for the InfluxDB cluster."
@@ -700,7 +775,7 @@
       },
       "MemberModeCounts": {
         "type": {
-          "$ref": "#/27"
+          "$ref": "#/33"
         },
         "flags": 2,
         "description": "DB cluster member counts grouped by instance mode."
@@ -770,7 +845,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/28"
+          "$ref": "#/34"
         },
         "flags": 0,
         "description": "An arbitrary set of tags (key-value pairs) for this DB cluster."
@@ -784,14 +859,14 @@
       },
       "VpcSecurityGroupIds": {
         "type": {
-          "$ref": "#/29"
+          "$ref": "#/35"
         },
         "flags": 0,
         "description": "A list of Amazon EC2 VPC security groups to associate with this InfluxDB cluster."
       },
       "VpcSubnetIds": {
         "type": {
-          "$ref": "#/30"
+          "$ref": "#/36"
         },
         "flags": 0,
         "description": "A list of EC2 subnet IDs for this InfluxDB cluster."
@@ -818,7 +893,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/31"
+          "$ref": "#/37"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -829,7 +904,7 @@
     "$type": "ResourceType",
     "name": "AWS.Timestream/InfluxDBCluster@default",
     "body": {
-      "$ref": "#/32"
+      "$ref": "#/38"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -904,7 +979,7 @@
     "properties": {
       "S3Configuration": {
         "type": {
-          "$ref": "#/37"
+          "$ref": "#/43"
         },
         "flags": 1,
         "description": "S3 configuration for sending logs to customer account from the InfluxDB instance."
@@ -914,7 +989,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/35"
+      "$ref": "#/41"
     }
   },
   {
@@ -1026,14 +1101,14 @@
       },
       "LogDeliveryConfiguration": {
         "type": {
-          "$ref": "#/38"
+          "$ref": "#/44"
         },
         "flags": 0,
         "description": "Configuration for sending logs to customer account from the InfluxDB instance."
       },
       "MaintenanceSchedule": {
         "type": {
-          "$ref": "#/34"
+          "$ref": "#/40"
         },
         "flags": 0,
         "description": "The maintenance schedule for the InfluxDB instance."
@@ -1103,7 +1178,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/39"
+          "$ref": "#/45"
         },
         "flags": 0,
         "description": "An arbitrary set of tags (key-value pairs) for this DB instance."
@@ -1117,14 +1192,14 @@
       },
       "VpcSecurityGroupIds": {
         "type": {
-          "$ref": "#/40"
+          "$ref": "#/46"
         },
         "flags": 0,
         "description": "A list of Amazon EC2 VPC security groups to associate with this InfluxDB instance."
       },
       "VpcSubnetIds": {
         "type": {
-          "$ref": "#/41"
+          "$ref": "#/47"
         },
         "flags": 0,
         "description": "A list of EC2 subnet IDs for this InfluxDB instance."
@@ -1151,7 +1226,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/42"
+          "$ref": "#/48"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -1162,7 +1237,7 @@
     "$type": "ResourceType",
     "name": "AWS.Timestream/InfluxDBInstance@default",
     "body": {
-      "$ref": "#/43"
+      "$ref": "#/49"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -1200,28 +1275,28 @@
       },
       "HttpIdleTimeout": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Maximum duration the server should keep established connections alive while waiting for new requests. Set to 0 for no timeout.\n         Default: 3 minutes"
       },
       "HttpReadHeaderTimeout": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Maximum duration the server should try to read HTTP headers for new requests. Set to 0 for no timeout.\n         Default: 10 seconds"
       },
       "HttpReadTimeout": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Maximum duration the server should try to read the entirety of new requests. Set to 0 for no timeout.\n         Default: 0"
       },
       "HttpWriteTimeout": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Maximum duration the server should spend processing and responding to write requests. Set to 0 for no timeout.\n         Default: 0"
@@ -1340,14 +1415,14 @@
       },
       "StorageCacheSnapshotWriteColdDuration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Duration at which the storage engine will snapshot the cache and write it to a new TSM file if the shard hasn’t received writes or deletes.\n         Default: 10 minutes"
       },
       "StorageCompactFullWriteColdDuration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Duration at which the storage engine will compact all TSM files in a shard if it hasn't received writes or deletes.\n         Default: 4 hours"
@@ -1382,7 +1457,7 @@
       },
       "StorageRetentionCheckInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Interval of retention policy enforcement checks. Must be greater than 0.\n         Default: 30 minutes"
@@ -1410,7 +1485,7 @@
       },
       "StorageWalMaxWriteDelay": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Maximum amount of time a write request to the WAL directory will wait when the maximum number of concurrent active writes to the WAL directory has been met. Set to 0 to disable the timeout.\n         Default: 10 minutes"
@@ -1493,7 +1568,7 @@
       },
       "DataFusionRuntimeThreadKeepAlive": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Sets a custom timeout for a thread in the blocking pool of the tokio DataFusion runtime."
@@ -1521,7 +1596,7 @@
       },
       "DeleteGracePeriod": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the grace period before permanently deleting data.\n         Default: 24h"
@@ -1535,49 +1610,49 @@
       },
       "DistinctCacheEvictionInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the interval to evict expired entries from the distinct value cache, expressed as a human-readable duration–for example: 20s, 1m, 1h.\n         Default: 10s"
       },
       "ExecMemPoolBytes": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "Specifies the size of memory pool used during query execution. Can be given as absolute value in bytes or as a percentage of the total available memory–for example: 8000000000 or 10%.\n         Default: 20%"
       },
       "ForceSnapshotMemThreshold": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "Specifies the threshold for the internal memory buffer. Supports either a percentage (portion of available memory) or absolute value in MB–for example: 70% or 100\n         Default: 70%"
       },
       "Gen1Duration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the duration that Parquet files are arranged into. Data timestamps land each row into a file of this duration. Supported durations are 1m, 5m, and 10m. These files are known as “generation 1” files that the compactor in InfluxDB 3 Enterprise can merge into larger generations.\n         Default: 10m"
       },
       "Gen1LookbackDuration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies how far back to look when creating generation 1 Parquet files.\n         Default: 24h"
       },
       "HardDeleteDefaultDuration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Sets the default duration for hard deletion of data.\n         Default: 90d"
       },
       "LastCacheEvictionInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the interval to evict expired entries from the Last-N-Value cache, expressed as a human-readable duration–for example: 20s, 1m, 1h.\n         Default: 10s"
@@ -1605,7 +1680,7 @@
       },
       "ParquetMemCachePruneInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Sets the interval to check if the in-memory Parquet cache needs to be pruned.\n         Default: 1s"
@@ -1619,21 +1694,21 @@
       },
       "ParquetMemCacheQueryPathDuration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the time window for caching recent Parquet files in memory.\n         Default: 5h"
       },
       "ParquetMemCacheSize": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "Specifies the size of the in-memory Parquet cache in megabytes or percentage of total available memory.\n         Default: 20%"
       },
       "PreemptiveCacheAge": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the interval to prefetch into the Parquet cache during compaction.\n         Default: 3d"
@@ -1654,7 +1729,7 @@
       },
       "RetentionCheckInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "The interval at which retention policies are checked and enforced. Enter as a human-readable time–for example: 30m or 1h.\n         Default: 30m"
@@ -1716,28 +1791,28 @@
     "properties": {
       "CatalogSyncInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Defines how often the catalog synchronizes across cluster nodes.\n         Default: 10s"
       },
       "CompactionCheckInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies how often the compactor checks for new compaction work to perform.\n         Default: 10s"
       },
       "CompactionCleanupWait": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the amount of time that the compactor waits after finishing a compaction run to delete files marked as needing deletion during that compaction run.\n         Default: 10m"
       },
       "CompactionGen2Duration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the duration of the first level of compaction (gen2). Later levels of compaction are multiples of this duration. This value should be equal to or greater than the gen1 duration.\n         Default: 20m"
@@ -1821,7 +1896,7 @@
       },
       "DataFusionRuntimeThreadKeepAlive": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Sets a custom timeout for a thread in the blocking pool of the tokio DataFusion runtime."
@@ -1856,7 +1931,7 @@
       },
       "DeleteGracePeriod": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the grace period before permanently deleting data.\n         Default: 24h"
@@ -1870,7 +1945,7 @@
       },
       "DistinctCacheEvictionInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the interval to evict expired entries from the distinct value cache, expressed as a human-readable duration–for example: 20s, 1m, 1h.\n         Default: 10s"
@@ -1884,35 +1959,35 @@
       },
       "ExecMemPoolBytes": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "Specifies the size of memory pool used during query execution. Can be given as absolute value in bytes or as a percentage of the total available memory–for example: 8000000000 or 10%.\n         Default: 20%"
       },
       "ForceSnapshotMemThreshold": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "Specifies the threshold for the internal memory buffer. Supports either a percentage (portion of available memory) or absolute value in MB–for example: 70% or 100\n         Default: 70%"
       },
       "Gen1Duration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the duration that Parquet files are arranged into. Data timestamps land each row into a file of this duration. Supported durations are 1m, 5m, and 10m. These files are known as “generation 1” files, which the compactor can merge into larger generations.\n         Default: 10m"
       },
       "Gen1LookbackDuration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies how far back to look when creating generation 1 Parquet files.\n         Default: 24h"
       },
       "HardDeleteDefaultDuration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Sets the default duration for hard deletion of data.\n         Default: 90d"
@@ -1926,7 +2001,7 @@
       },
       "LastCacheEvictionInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the interval to evict expired entries from the Last-N-Value cache, expressed as a human-readable duration–for example: 20s, 1m, 1h.\n         Default: 10s"
@@ -1961,7 +2036,7 @@
       },
       "ParquetMemCachePruneInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Sets the interval to check if the in-memory Parquet cache needs to be pruned.\n         Default: 1s"
@@ -1975,21 +2050,21 @@
       },
       "ParquetMemCacheQueryPathDuration": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the time window for caching recent Parquet files in memory.\n         Default: 5h"
       },
       "ParquetMemCacheSize": {
         "type": {
-          "$ref": "#/50"
+          "$ref": "#/56"
         },
         "flags": 0,
         "description": "Specifies the size of the in-memory Parquet cache in megabytes or percentage of total available memory.\n         Default: 20%"
       },
       "PreemptiveCacheAge": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the interval to prefetch into the Parquet cache during compaction.\n         Default: 3d"
@@ -2017,14 +2092,14 @@
       },
       "ReplicationInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "Specifies the interval at which data replication occurs between cluster nodes.\n         Default: 250ms"
       },
       "RetentionCheckInterval": {
         "type": {
-          "$ref": "#/45"
+          "$ref": "#/51"
         },
         "flags": 0,
         "description": "The interval at which retention policies are checked and enforced. Enter as a human-readable time–for example: 30m or 1h.\n         Default: 30m"
@@ -2086,19 +2161,19 @@
     "properties": {
       "InfluxDBv2": {
         "type": {
-          "$ref": "#/46"
+          "$ref": "#/52"
         },
         "flags": 0
       },
       "InfluxDBv3Core": {
         "type": {
-          "$ref": "#/47"
+          "$ref": "#/53"
         },
         "flags": 0
       },
       "InfluxDBv3Enterprise": {
         "type": {
-          "$ref": "#/48"
+          "$ref": "#/54"
         },
         "flags": 0
       }
@@ -2149,7 +2224,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/52"
+      "$ref": "#/58"
     }
   },
   {
@@ -2186,13 +2261,13 @@
       },
       "Parameters": {
         "type": {
-          "$ref": "#/49"
+          "$ref": "#/55"
         },
         "flags": 0
       },
       "Tags": {
         "type": {
-          "$ref": "#/53"
+          "$ref": "#/59"
         },
         "flags": 0,
         "description": "A list of key-value pairs to associate with the DB parameter group."
@@ -2219,7 +2294,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/54"
+          "$ref": "#/60"
         },
         "flags": 16,
         "description": "properties of the resource"
@@ -2230,7 +2305,7 @@
     "$type": "ResourceType",
     "name": "AWS.Timestream/InfluxDBParameterGroup@default",
     "body": {
-      "$ref": "#/55"
+      "$ref": "#/61"
     },
     "readableScopes": 31,
     "writableScopes": 0
@@ -2299,7 +2374,7 @@
     "properties": {
       "S3Configuration": {
         "type": {
-          "$ref": "#/84"
+          "$ref": "#/90"
         },
         "flags": 1
       }
@@ -2338,7 +2413,7 @@
       },
       "MultiMeasureAttributeMappings": {
         "type": {
-          "$ref": "#/101"
+          "$ref": "#/107"
         },
         "flags": 0
       },
@@ -2426,7 +2501,7 @@
     "properties": {
       "MultiMeasureAttributeMappings": {
         "type": {
-          "$ref": "#/104"
+          "$ref": "#/110"
         },
         "flags": 1
       },
@@ -2444,7 +2519,7 @@
     "properties": {
       "SnsConfiguration": {
         "type": {
-          "$ref": "#/89"
+          "$ref": "#/95"
         },
         "flags": 1
       }
@@ -2557,7 +2632,7 @@
     "properties": {
       "TimestreamConfiguration": {
         "type": {
-          "$ref": "#/97"
+          "$ref": "#/103"
         },
         "flags": 1
       }
@@ -2590,7 +2665,7 @@
       },
       "DimensionMappings": {
         "type": {
-          "$ref": "#/106"
+          "$ref": "#/112"
         },
         "flags": 1
       },
@@ -2602,13 +2677,13 @@
       },
       "MixedMeasureMappings": {
         "type": {
-          "$ref": "#/107"
+          "$ref": "#/113"
         },
         "flags": 0
       },
       "MultiMeasureMappings": {
         "type": {
-          "$ref": "#/80"
+          "$ref": "#/86"
         },
         "flags": 0
       },
@@ -2639,7 +2714,13 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/61"
+      "$ref": "#/67"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/82"
     }
   },
   {
@@ -2651,37 +2732,31 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/70"
+      "$ref": "#/82"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/82"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/97"
+    }
+  },
+  {
+    "$type": "ArrayType",
+    "itemType": {
+      "$ref": "#/67"
     }
   },
   {
     "$type": "ArrayType",
     "itemType": {
       "$ref": "#/76"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/76"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/91"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/61"
-    }
-  },
-  {
-    "$type": "ArrayType",
-    "itemType": {
-      "$ref": "#/70"
     }
   },
   {
@@ -2691,7 +2766,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/91"
+      "$ref": "#/97"
     }
   },
   {
@@ -2712,7 +2787,7 @@
       },
       "ErrorReportConfiguration": {
         "type": {
-          "$ref": "#/66"
+          "$ref": "#/72"
         },
         "flags": 1
       },
@@ -2724,7 +2799,7 @@
       },
       "NotificationConfiguration": {
         "type": {
-          "$ref": "#/81"
+          "$ref": "#/87"
         },
         "flags": 1
       },
@@ -2792,7 +2867,7 @@
       },
       "ScheduleConfiguration": {
         "type": {
-          "$ref": "#/85"
+          "$ref": "#/91"
         },
         "flags": 1
       },
@@ -2810,13 +2885,13 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/109"
+          "$ref": "#/115"
         },
         "flags": 0
       },
       "TargetConfiguration": {
         "type": {
-          "$ref": "#/93"
+          "$ref": "#/99"
         },
         "flags": 0
       }
@@ -2842,7 +2917,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/110"
+          "$ref": "#/116"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -2853,7 +2928,7 @@
     "$type": "ResourceType",
     "name": "AWS.Timestream/ScheduledQuery@default",
     "body": {
-      "$ref": "#/111"
+      "$ref": "#/117"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -2923,7 +2998,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/113"
+      "$ref": "#/119"
     }
   },
   {
@@ -2970,7 +3045,7 @@
     "properties": {
       "S3Configuration": {
         "type": {
-          "$ref": "#/121"
+          "$ref": "#/127"
         },
         "flags": 0,
         "description": "S3 configuration for location to store rejections from magnetic store writes"
@@ -2990,7 +3065,7 @@
       },
       "MagneticStoreRejectedDataLocation": {
         "type": {
-          "$ref": "#/122"
+          "$ref": "#/128"
         },
         "flags": 0,
         "description": "Location to store information about records that were asynchronously rejected during magnetic store writes."
@@ -3020,7 +3095,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/113"
+      "$ref": "#/119"
     }
   },
   {
@@ -3029,7 +3104,7 @@
     "properties": {
       "CompositePartitionKey": {
         "type": {
-          "$ref": "#/125"
+          "$ref": "#/131"
         },
         "flags": 0
       }
@@ -3038,7 +3113,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/118"
+      "$ref": "#/124"
     }
   },
   {
@@ -3060,7 +3135,7 @@
       },
       "MagneticStoreWriteProperties": {
         "type": {
-          "$ref": "#/123"
+          "$ref": "#/129"
         },
         "flags": 0,
         "description": "The properties that determine whether magnetic store writes are enabled."
@@ -3074,14 +3149,14 @@
       },
       "RetentionProperties": {
         "type": {
-          "$ref": "#/124"
+          "$ref": "#/130"
         },
         "flags": 0,
         "description": "The retention duration of the memory store and the magnetic store."
       },
       "Schema": {
         "type": {
-          "$ref": "#/126"
+          "$ref": "#/132"
         },
         "flags": 0,
         "description": "A Schema specifies the expected data model of the table."
@@ -3095,7 +3170,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/127"
+          "$ref": "#/133"
         },
         "flags": 0,
         "description": "An array of key-value pairs to apply to this resource."
@@ -3122,7 +3197,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/128"
+          "$ref": "#/134"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3133,7 +3208,7 @@
     "$type": "ResourceType",
     "name": "AWS.Timestream/Table@default",
     "body": {
-      "$ref": "#/129"
+      "$ref": "#/135"
     },
     "readableScopes": 0,
     "writableScopes": 0

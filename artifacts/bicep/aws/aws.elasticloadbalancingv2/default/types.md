@@ -243,6 +243,8 @@
 * **Port**: int: The port on which the targets receive traffic. This port is used unless you specify a port override when registering the target. If the target is a Lambda function, this parameter does not apply. If the protocol is GENEVE, the supported port is 6081.
 * **Protocol**: string: The protocol to use for routing traffic to the targets.
 * **ProtocolVersion**: string: [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
+* **QuicCidEncryption**: [QuicCidEncryption](#quiccidencryption): The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+* **QuicCidEncryptionEnabled**: bool (WriteOnly): Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
 * **Tags**: [Tag](#tag)[]: The tags.
 * **TargetControlPort**: int: The port that the target control agent uses to communicate the available capacity of targets to the load balancer.
 * **TargetGroupArn**: string (ReadOnly, Identifier): The ARN of the Target Group
@@ -470,6 +472,11 @@
 ### Properties
 * **Key**: string: The key. You can omit the key.
 * **Value**: string: The value.
+
+## QuicCidEncryption
+### Properties
+* **SecretArn**: string (ReadOnly): The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+* **SecretStatus**: string (ReadOnly): The status of the ELB-managed secret. The possible values are active and impaired.
 
 ## RedirectConfig
 ### Properties

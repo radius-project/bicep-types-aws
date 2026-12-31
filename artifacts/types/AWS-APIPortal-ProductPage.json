@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-ProductPage",
   "type": "AWS::APIPortal::ProductPage",
-  "time": "2026-11-23T07:44:40.241Z",
+  "time": "2026-12-21T17:56:12.977Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -16,16 +16,16 @@
     "definitions": {
       "DisplayContent": {
         "additionalProperties": false,
-        "description": "The displayed content of the product page.",
+        "description": "The content of a product page.",
         "properties": {
           "Body": {
-            "description": "Markdown-formatted body of the product page.",
+            "description": "The Markdown body of the page, from 1 to 32,768 characters.",
             "maxLength": 32768,
             "minLength": 1,
             "type": "string"
           },
           "Title": {
-            "description": "The title of the product page.",
+            "description": "The page title, from 1 to 255 characters.",
             "maxLength": 255,
             "minLength": 1,
             "type": "string"
@@ -108,10 +108,11 @@
     ],
     "properties": {
       "DisplayContent": {
-        "$ref": "#/definitions/DisplayContent"
+        "$ref": "#/definitions/DisplayContent",
+        "description": "The title and body of the page."
       },
       "ProductId": {
-        "description": "The identifier of the parent Product.",
+        "description": "The identifier of the product.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
@@ -124,7 +125,7 @@
         "type": "string"
       },
       "ProductPageId": {
-        "description": "The product page identifier.",
+        "description": "The identifier of the product page.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
@@ -140,7 +141,7 @@
         "uniqueItems": false
       },
       "UpdatedAt": {
-        "description": "The timestamp when the product page was last modified.",
+        "description": "When the resource was last updated.",
         "format": "date-time",
         "type": "string"
       }

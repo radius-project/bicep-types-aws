@@ -1,7 +1,7 @@
 {
   "arn": "arn:aws:cloudformation:us-west-2::type/resource/AWS-APIPortal-Product",
   "type": "AWS::APIPortal::Product",
-  "time": "2026-11-23T07:45:03.525Z",
+  "time": "2026-12-21T17:56:18.046Z",
   "schema": {
     "additionalIdentifiers": [
       [
@@ -15,7 +15,7 @@
     "definitions": {
       "ApiSelectionConfiguration": {
         "additionalProperties": false,
-        "description": "Configuration controlling how APIs are selected for the product.",
+        "description": "How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected.",
         "properties": {
           "ApiSelectionMode": {
             "description": "The mode used to select APIs for the product.",
@@ -26,7 +26,7 @@
             "type": "string"
           },
           "RuleFilters": {
-            "description": "The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.",
+            "description": "The filters that select the product's Managed APIs.",
             "insertionOrder": false,
             "items": {
               "$ref": "#/definitions/RuleFilter"
@@ -43,7 +43,7 @@
       },
       "RuleFilter": {
         "additionalProperties": false,
-        "description": "A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.",
+        "description": "A filter that selects Managed APIs by one attribute.",
         "properties": {
           "Key": {
             "description": "The Managed API attribute to match on.",
@@ -138,16 +138,16 @@
     "properties": {
       "ApiSelectionConfiguration": {
         "$ref": "#/definitions/ApiSelectionConfiguration",
-        "description": "Configuration controlling how APIs are selected for the product."
+        "description": "How Managed APIs are selected for a product. With CUSTOM, you associate APIs yourself. With RULE_BASED, the APIs that match RuleFilters are selected."
       },
       "Description": {
-        "description": "A description of the product.",
+        "description": "A description of the product, up to 1024 characters.",
         "maxLength": 1024,
         "minLength": 0,
         "type": "string"
       },
       "DisplayName": {
-        "description": "The display name of the product.",
+        "description": "The name of the product, from 1 to 255 characters.",
         "maxLength": 255,
         "minLength": 1,
         "type": "string"
@@ -159,10 +159,19 @@
         "type": "string"
       },
       "ProductId": {
-        "description": "The product identifier.",
+        "description": "The identifier of the product.",
         "maxLength": 30,
         "minLength": 10,
         "pattern": "^[a-z0-9]+$",
+        "type": "string"
+      },
+      "Status": {
+        "description": "Whether the product's member APIs match its ApiSelectionConfiguration.",
+        "enum": [
+          "ACTIVE",
+          "IN_PROGRESS",
+          "FAILED"
+        ],
         "type": "string"
       },
       "Tags": {
@@ -175,7 +184,7 @@
         "uniqueItems": false
       },
       "UpdatedAt": {
-        "description": "The timestamp when the product was last modified.",
+        "description": "When the resource was last updated.",
         "format": "date-time",
         "type": "string"
       }
@@ -183,6 +192,7 @@
     "readOnlyProperties": [
       "/properties/ProductArn",
       "/properties/ProductId",
+      "/properties/Status",
       "/properties/UpdatedAt"
     ],
     "required": [

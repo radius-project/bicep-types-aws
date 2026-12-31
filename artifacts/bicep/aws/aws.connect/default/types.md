@@ -8,6 +8,22 @@
 * **name**: string: the resource name
 * **properties**: [AWS.Connect/AgentStatusProperties](#awsconnectagentstatusproperties) (Required, Identifier): properties of the resource
 
+## Resource AWS.Connect/AnalyticsDashboard@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Connect/AnalyticsDashboardProperties](#awsconnectanalyticsdashboardproperties) (Required, Identifier): properties of the resource
+
+## Resource AWS.Connect/AnalyticsWidget@default
+* **Readable Scope(s)**: None
+* **Writable Scope(s)**: None
+### Properties
+* **alias**: string (Required, DeployTimeConstant, Identifier): the resource alias
+* **name**: string: the resource name
+* **properties**: [AWS.Connect/AnalyticsWidgetProperties](#awsconnectanalyticswidgetproperties) (Required, Identifier): properties of the resource
+
 ## Resource AWS.Connect/ApprovedOrigin@default
 * **Readable Scope(s)**: None
 * **Writable Scope(s)**: None
@@ -399,6 +415,12 @@
 ### Properties
 * **Enabled**: bool
 
+## AutoEvaluationParticipantSelection
+### Properties
+* **ParticipantIdentifiers**: string[]: The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+* **ParticipantType**: string (Required): The type of automated participant to evaluate.
+* **SelectionMode**: string (Required): Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+
 ## AutomaticFailConfiguration
 ### Properties
 * **TargetSection**: string: The referenceId of the target section for auto failure.
@@ -421,6 +443,47 @@
 * **State**: string (Required): The state of the status.
 * **Tags**: [Tag](#tag)[]: An array of key-value pairs to apply to this resource.
 * **Type**: string: The type of agent status.
+
+## AWS.Connect/AnalyticsDashboardProperties
+### Properties
+* **CreatedTime**: int (ReadOnly): The time the dashboard was created, in epoch milliseconds.
+* **CreatedUser**: [CreatedByInfo](#createdbyinfo) (ReadOnly)
+* **DashboardArn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the analytics dashboard.
+* **DashboardId**: string (ReadOnly): The identifier of the analytics dashboard.
+* **DataSegments**: [DataSegment](#datasegment)[] (Required): The data segments of the dashboard. One must have the Id INITIAL.
+* **Description**: string: The description of the analytics dashboard. An empty string reads back as absent.
+* **FilterOptions**: [FilterOption](#filteroption)[]: The filter options of the dashboard.
+* **Filters**: [DashboardFilterCriteria](#dashboardfiltercriteria)
+* **InstanceArn**: string (Required): The identifier of the Amazon Connect instance.
+* **LastModifiedRegion**: string (ReadOnly): The Region where the dashboard was last modified.
+* **LastModifiedTime**: int (ReadOnly): The time the dashboard was last modified, in epoch milliseconds.
+* **LastModifiedUser**: [CreatedByInfo](#createdbyinfo) (ReadOnly)
+* **Name**: string (Required): The name of the analytics dashboard.
+* **OwnerId**: string: The identifier of the owner of the analytics dashboard.
+* **Status**: string (Required): The status of the analytics dashboard.
+* **Tags**: [Tag](#tag)[]: One or more tags.
+* **TemplateType**: string: The template type the dashboard was created from.
+* **TemplateVersion**: int: The template version the dashboard was created from.
+* **Widgets**: [DashboardWidget](#dashboardwidget)[] (Required): The widgets of the dashboard.
+
+## AWS.Connect/AnalyticsWidgetProperties
+### Properties
+* **CreatedTime**: int (ReadOnly): The time the widget was created, in epoch milliseconds.
+* **CreatedUser**: [CreatedByInfo](#createdbyinfo) (ReadOnly)
+* **Description**: string: The description of the analytics widget. An empty string reads back as absent.
+* **InstanceArn**: string (Required): The identifier of the Amazon Connect instance.
+* **LastModifiedRegion**: string (ReadOnly): The Region where the widget was last modified.
+* **LastModifiedTime**: int (ReadOnly): The time the widget was last modified, in epoch milliseconds.
+* **LastModifiedUser**: [CreatedByInfo](#createdbyinfo) (ReadOnly)
+* **MetricConfiguration**: [MetricConfiguration](#metricconfiguration) (Required)
+* **Name**: string (Required): The name of the analytics widget.
+* **Presentation**: string (Required): The presentation of the analytics widget, as a JSON string.
+* **Status**: string (Required): The status of the analytics widget.
+* **Tags**: [Tag](#tag)[]: One or more tags.
+* **TemplateType**: string: The template type the widget was created from. Mostly relevant for AWS managed widget templates. Changing it replaces the widget.
+* **TemplateVersion**: int: The template version the widget was created from. Mostly relevant for AWS managed widget templates. Changing it replaces the widget.
+* **WidgetArn**: string (ReadOnly, Identifier): The Amazon Resource Name (ARN) of the analytics widget.
+* **WidgetId**: string (ReadOnly): The identifier of the analytics widget, generated by Amazon Connect on create. Use it as the Id of a dashboard widget that links this widget.
 
 ## AWS.Connect/ApprovedOriginProperties
 ### Properties
@@ -793,6 +856,7 @@
 * **LastModifiedTime**: int (ReadOnly): Last modified time.
 * **Name**: string (Required): The name of the test case.
 * **Status**: string: The status of the test case.
+* **SyntheticCustomerConfiguration**: [SyntheticCustomerConfiguration](#syntheticcustomerconfiguration): The configuration for an AI-driven synthetic customer simulation.
 * **Tags**: [Tag](#tag)[]: One or more tags.
 * **TestCaseArn**: string (ReadOnly, Identifier): The identifier of the test case.
 
@@ -896,6 +960,16 @@
 * **Title**: string: The title of the workspace
 * **Visibility**: string: The visibility of the workspace. Will always be set to ASSIGNED oninitial creation.
 
+## BooleanCondition
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **Key**: string (Required): The filter key.
+
+## BooleanCondition
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **Key**: string (Required): The filter key.
+
 ## CalculationComponent
 ### Properties
 * **Alias**: string (Required): Metric calculation component alias for use within a calculation
@@ -915,9 +989,58 @@
 ## CreatedByInfo
 ### Properties
 
+## CreatedByInfo
+### Properties
+
+## CreatedByInfo
+### Properties
+
 ## CrossChannelBehavior
 ### Properties
 * **BehaviorType**: string (Required)
+
+## DashboardFilterCriteria
+### Properties
+* **AndConditions**: [DashboardFilterCriteria](#dashboardfiltercriteria)[]: Criteria that must all match.
+* **BooleanCondition**: [BooleanCondition](#booleancondition)
+* **NumberCondition**: [NumberCondition](#numbercondition)
+* **OrConditions**: [DashboardFilterCriteria](#dashboardfiltercriteria)[]: Criteria of which at least one must match.
+* **StringCondition**: [StringCondition](#stringcondition)
+
+## DashboardWidget
+### Properties
+* **Description**: string: The description of an inline widget. An empty string reads back as absent.
+* **FilterOptions**: [FilterOption](#filteroption)[]: The filter options of an inline widget.
+* **Id**: string (Required): The identifier of a saved widget to link.
+* **MetricConfiguration**: [MetricConfiguration](#metricconfiguration)
+* **Name**: string: The name of an inline widget.
+* **Overrides**: string: Overrides for a saved widget, as a JSON string.
+* **Presentation**: string: The presentation of an inline widget, as a JSON string.
+* **RefId**: string: The reference ID of the widget on this dashboard. If you leave it out, Amazon Connect generates a new one on every create and update, so set it when the RefId must stay stable.
+* **TemplateType**: string: The template type of an inline widget. Mostly relevant for AWS managed widget templates.
+* **TemplateVersion**: int: The template version of an inline widget. Mostly relevant for AWS managed widget templates.
+
+## DataSegment
+### Properties
+* **Filters**: [DataSegmentFilterCriteria](#datasegmentfiltercriteria)
+* **Id**: string: The identifier of the data segment.
+* **TimeRange**: [TimeRange](#timerange)
+
+## DataSegment
+### Properties
+* **Filters**: [DataSegmentFilterCriteria](#datasegmentfiltercriteria)
+* **Id**: string: The identifier of the data segment.
+* **TimeRange**: [TimeRange](#timerange)
+
+## DataSegmentFilterCriteria
+### Properties
+* **AndConditions**: [StringFilterCriteria](#stringfiltercriteria)[]: String conditions that must all match.
+* **StringCondition**: [StringCondition](#stringcondition)
+
+## DataSegmentFilterCriteria
+### Properties
+* **AndConditions**: [StringFilterCriteria](#stringfiltercriteria)[]: String conditions that must all match.
+* **StringCondition**: [StringCondition](#stringcondition)
 
 ## DataTable_LockVersion
 ### Properties
@@ -1237,6 +1360,30 @@
 * **EmptyValue**: [Rule_EmptyValue](#ruleemptyvalue)
 * **StringValue**: string
 
+## FilterCriteria
+### Properties
+* **AndConditions**: [FilterCriteria](#filtercriteria)[]: Criteria that must all match.
+* **BooleanCondition**: [BooleanCondition](#booleancondition)
+* **MetricCondition**: [MetricCondition](#metriccondition)
+* **NumberCondition**: [NumberCondition](#numbercondition)
+* **OrConditions**: [FilterCriteria](#filtercriteria)[]: Criteria of which at least one must match.
+* **StringCondition**: [StringCondition](#stringcondition)
+* **TagCondition**: [TagCondition](#tagcondition)
+
+## FilterCriteria
+### Properties
+* **AndConditions**: [FilterCriteria](#filtercriteria)[]: Criteria that must all match.
+* **BooleanCondition**: [BooleanCondition](#booleancondition)
+* **MetricCondition**: [MetricCondition](#metriccondition)
+* **NumberCondition**: [NumberCondition](#numbercondition)
+* **OrConditions**: [FilterCriteria](#filtercriteria)[]: Criteria of which at least one must match.
+* **StringCondition**: [StringCondition](#stringcondition)
+* **TagCondition**: [TagCondition](#tagcondition)
+
+## FilterOption
+### Properties
+* **Id**: string: The identifier of the filter.
+
 ## FlowModule
 ### Properties
 * **FlowModuleId**: string: The identifier of the application that you want to give access to.
@@ -1249,6 +1396,16 @@
 ## FontFamily
 ### Properties
 * **Default**: string
+
+## Grouping
+### Properties
+* **DisplayProperties**: string: Display properties of the grouping, as a JSON string.
+* **Id**: string: The identifier of the grouping.
+
+## Grouping
+### Properties
+* **DisplayProperties**: string: Display properties of the grouping, as a JSON string.
+* **Id**: string: The identifier of the grouping.
 
 ## HoursOfOperationConfig
 ### Properties
@@ -1352,6 +1509,76 @@
 * **Calculation**: string (Required): The calculation formula
 * **CalculationComponents**: [CalculationComponent](#calculationcomponent)[] (Required): The calculation components for the metric
 
+## MetricCondition
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **MetricAlias**: string (Required): The alias of the metric.
+* **Values**: int[]: The values to compare against.
+
+## MetricCondition
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **MetricAlias**: string (Required): The alias of the metric.
+* **Values**: int[]: The values to compare against.
+
+## MetricConfiguration
+### Properties
+* **DataSegments**: [DataSegment](#datasegment)[]: The data segments of the widget.
+* **DefaultResourceType**: string: The default resource type of the widget.
+* **Filters**: [FilterCriteria](#filtercriteria)
+* **Groupings**: [Grouping](#grouping)[]: The groupings of the widget data.
+* **Metrics**: [WidgetMetric](#widgetmetric)[]: The metrics of the widget.
+* **Overrides**: [MetricConfigurationOverrides](#metricconfigurationoverrides)
+* **SortOrder**: [SortOrder](#sortorder)
+
+## MetricConfiguration
+### Properties
+* **DataSegments**: [DataSegment](#datasegment)[]: The data segments of the widget.
+* **DefaultResourceType**: string: The default resource type of the widget.
+* **Filters**: [FilterCriteria](#filtercriteria)
+* **Groupings**: [Grouping](#grouping)[]: The groupings of the widget data.
+* **Metrics**: [WidgetMetric](#widgetmetric)[] (Required): The metrics of the widget.
+* **SortOrder**: [SortOrder](#sortorder)
+
+## MetricConfigurationOverrides
+### Properties
+* **Filters**: [FilterCriteria](#filtercriteria)
+* **SortOrder**: [SortOrder](#sortorder)
+
+## MetricDefinition
+### Properties
+* **Alias**: string: The alias of the metric.
+* **MetricExpression**: string: A metric expression.
+* **MetricExpressionComponents**: [MetricExpressionComponent](#metricexpressioncomponent)[]: The metrics used in the expression.
+* **MetricFilters**: [MetricFilterV2](#metricfilterv2)[]: The filters of the metric.
+* **MetricId**: string: The identifier of the metric.
+* **SegmentId**: string: The data segment the metric reads.
+* **Thresholds**: [MetricThreshold](#metricthreshold)[]: The thresholds of the metric.
+
+## MetricDefinition
+### Properties
+* **Alias**: string: The alias of the metric.
+* **MetricExpression**: string: A metric expression.
+* **MetricExpressionComponents**: [MetricExpressionComponent](#metricexpressioncomponent)[]: The metrics used in the expression.
+* **MetricFilters**: [MetricFilterV2](#metricfilterv2)[]: The filters of the metric.
+* **MetricId**: string: The identifier of the metric.
+* **SegmentId**: string: The data segment the metric reads.
+* **Thresholds**: [MetricThreshold](#metricthreshold)[]: The thresholds of the metric.
+
+## MetricExpressionComponent
+### Properties
+* **Alias**: string: The alias used for the metric in the expression.
+* **DropLastGrouping**: bool: Whether to drop the last grouping for this component.
+* **MetricId**: string: The identifier of the metric.
+* **SegmentId**: string: The data segment the metric reads.
+
+## MetricExpressionComponent
+### Properties
+* **Alias**: string: The alias used for the metric in the expression.
+* **DropLastGrouping**: bool: Whether to drop the last grouping for this component.
+* **MetricId**: string: The identifier of the metric.
+* **SegmentId**: string: The data segment the metric reads.
+
 ## MetricFilter
 ### Properties
 * **BooleanCondition**: [MetricFilterBooleanCondition](#metricfilterbooleancondition)
@@ -1373,6 +1600,30 @@
 ### Properties
 * **Comparison**: string (Required)
 * **Values**: string[] (Required)
+
+## MetricFilterV2
+### Properties
+* **MetricFilterKey**: string: The key to filter on.
+* **MetricFilterValues**: string[]: The values to filter on.
+* **Negate**: bool: Whether to exclude the values instead of including them.
+
+## MetricFilterV2
+### Properties
+* **MetricFilterKey**: string: The key to filter on.
+* **MetricFilterValues**: string[]: The values to filter on.
+* **Negate**: bool: Whether to exclude the values instead of including them.
+
+## MetricThreshold
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **ThresholdValue**: int (Required): The threshold value.
+* **Unit**: string: The unit of the threshold value.
+
+## MetricThreshold
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **ThresholdValue**: int (Required): The threshold value.
+* **Unit**: string: The unit of the threshold value.
 
 ## MultiSelectQuestionRuleCategoryAutomation
 ### Properties
@@ -1412,6 +1663,22 @@
 ### Properties
 * **UserArns**: string[]: The Amazon Resource Name (ARN) of the user account.
 * **UserTags**: [Rule_UserTags](#ruleusertags): The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }. CON users with the specified tags will be notified.
+
+## NumberCondition
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **FilterKeyType**: string: The type of the filter key.
+* **Key**: string (Required): The filter key.
+* **Unit**: string: The unit of the values.
+* **Values**: int[] (Required): The values to compare against.
+
+## NumberCondition
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **FilterKeyType**: string: The type of the filter key.
+* **Key**: string (Required): The filter key.
+* **Unit**: string: The unit of the values.
+* **Values**: int[] (Required): The values to compare against.
 
 ## NumericQuestionPropertyValueAutomation
 ### Properties
@@ -1613,6 +1880,15 @@
 * **BucketPrefix**: string (Required)
 * **EncryptionConfig**: [EncryptionConfig](#encryptionconfig)
 
+## ScenarioKnownInput
+### Properties
+* **InputName**: string (Required): The name of the input, for example ReservationId.
+* **InputValue**: string (Required): The value of the input.
+
+## ScenarioStopConditions
+### Properties
+* **MaxTurns**: int: The maximum number of customer and agent exchanges.
+
 ## ScoringStrategy
 ### Properties
 * **Mode**: string (Required): The scoring mode of the evaluation form.
@@ -1658,14 +1934,83 @@
 ### Properties
 * **StringValue**: string
 
+## SortOrder
+### Properties
+* **Direction**: string: The sort direction.
+* **MetricAlias**: string: The alias of the metric to sort by.
+
+## SortOrder
+### Properties
+* **Direction**: string: The sort direction.
+* **MetricAlias**: string: The alias of the metric to sort by.
+
+## StringCondition
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **FilterKeyType**: string: The type of the filter key.
+* **Key**: string (Required): The filter key.
+* **Values**: string[]: The values to compare against.
+
+## StringCondition
+### Properties
+* **Comparison**: string (Required): The comparison operator.
+* **FilterKeyType**: string: The type of the filter key.
+* **Key**: string (Required): The filter key.
+* **Values**: string[]: The values to compare against.
+
+## StringFilterCriteria
+### Properties
+* **StringCondition**: [StringCondition](#stringcondition) (Required)
+
+## StringFilterCriteria
+### Properties
+* **StringCondition**: [StringCondition](#stringcondition) (Required)
+
 ## SubmitAutoEvaluationAction
 ### Properties
 * **EvaluationFormArn**: string (Required)
+* **ParticipantSelection**: [AutoEvaluationParticipantSelection](#autoevaluationparticipantselection)
+
+## SyntheticCustomerConfiguration
+### Properties
+* **Enabled**: bool (Required): Whether the test case runs as an AI-driven synthetic customer simulation. When true, a published test case requires a Persona with a Name and a Scenario with a Name, Goal and ExpectedOutcome. When false, the test case runs from its observations.
+* **Persona**: [SyntheticCustomerPersona](#syntheticcustomerpersona)
+* **Scenario**: [SyntheticCustomerScenario](#syntheticcustomerscenario)
+
+## SyntheticCustomerPersona
+### Properties
+* **CommunicationStyle**: string: How the synthetic customer speaks.
+* **Cooperativeness**: string: How cooperative the synthetic customer is.
+* **DomainKnowledge**: string: The background knowledge the synthetic customer brings to the conversation.
+* **EmotionalState**: string: How the synthetic customer feels.
+* **Language**: string: The language the synthetic customer uses, for example en-US.
+* **Name**: string: The name of the persona.
+* **Voice**: string: The Amazon Polly voice used for the synthetic customer, for example Joanna.
+* **VoiceEngine**: string: The Amazon Polly engine used to synthesize the synthetic customer's speech. It must be an engine that the selected Voice supports.
+
+## SyntheticCustomerScenario
+### Properties
+* **ExpectedOutcome**: string: The result that counts as success for the scenario.
+* **Goal**: string: What the synthetic customer is trying to accomplish.
+* **InitialQuery**: string: The synthetic customer's opening message.
+* **KnownInputs**: [ScenarioKnownInput](#scenarioknowninput)[]: The inputs the synthetic customer knows and provides when asked.
+* **Name**: string: The name of the scenario.
+* **StopConditions**: [ScenarioStopConditions](#scenariostopconditions)
 
 ## Tag
 ### Properties
 * **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 * **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
+* **Value**: string (Required): The value for the tag. You can specify a value that is maximum of 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
+
+## Tag
+### Properties
+* **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
+* **Value**: string (Required): The value for the tag. You can specify a value that is maximum of 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
 
 ## Tag
 ### Properties
@@ -1797,6 +2142,26 @@
 * **Key**: string (Required): The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 * **Value**: string (Required): The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 
+## TagCondition
+### Properties
+* **ResourceType**: string (Required): The resource type the tags belong to.
+* **Values**: [TagFilterValue](#tagfiltervalue)[]: The tags to match.
+
+## TagCondition
+### Properties
+* **ResourceType**: string (Required): The resource type the tags belong to.
+* **Values**: [TagFilterValue](#tagfiltervalue)[]: The tags to match.
+
+## TagFilterValue
+### Properties
+* **Key**: string (Required): The tag key.
+* **Value**: string (Required): The tag value.
+
+## TagFilterValue
+### Properties
+* **Key**: string (Required): The tag key.
+* **Value**: string (Required): The tag value.
+
 ## TaskAction
 ### Properties
 * **ContactFlowArn**: string (Required): The Amazon Resource Name (ARN) of the flow.
@@ -1823,6 +2188,19 @@
 * **DestinationPhoneNumber**: string: The destination phonenumber of the EntryPoint
 * **FlowId**: string: The flow id used for the TestCase
 * **SourcePhoneNumber**: string: The source phonenumber of the EntryPoint
+* **TranscriptionLanguageCodes**: string[]: Amazon Transcribe streaming language codes (for example en-US, zh-CN) used for transcription in the voice simulation. Multiple codes enable automatic language identification.
+
+## TimeRange
+### Properties
+* **End**: string: The end of the time range.
+* **Start**: string (Required): The start of the time range, for example -P1W.
+* **Timezone**: string: The time zone of the time range.
+
+## TimeRange
+### Properties
+* **End**: string: The end of the time range.
+* **Start**: string (Required): The start of the time range, for example -P1W.
+* **Timezone**: string: The time zone of the time range.
 
 ## UpdateCaseAction
 ### Properties
@@ -1877,6 +2255,28 @@
 ### Properties
 * **Channel**: string (Required)
 * **VoiceEnhancementMode**: string (Required)
+
+## WidgetMetric
+### Properties
+* **DisplayProperties**: string: Display properties of the metric, as a JSON string.
+* **MetricDefinition**: [MetricDefinition](#metricdefinition) (Required)
+* **Overrides**: [WidgetMetricOverrides](#widgetmetricoverrides)
+* **Visibility**: string: The visibility of the metric.
+
+## WidgetMetric
+### Properties
+* **DisplayProperties**: string: Display properties of the metric, as a JSON string.
+* **MetricDefinition**: [MetricDefinition](#metricdefinition) (Required)
+* **Overrides**: [WidgetMetricOverrides](#widgetmetricoverrides)
+* **Visibility**: string: The visibility of the metric.
+
+## WidgetMetricOverrides
+### Properties
+* **Name**: string: The display name of the metric.
+
+## WidgetMetricOverrides
+### Properties
+* **Name**: string: The display name of the metric.
 
 ## WorkspacePage
 ### Properties

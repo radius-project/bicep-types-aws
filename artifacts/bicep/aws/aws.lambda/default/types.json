@@ -3482,6 +3482,11 @@
   },
   {
     "$type": "ObjectType",
+    "name": "RuntimeResourceArn",
+    "properties": {}
+  },
+  {
+    "$type": "ObjectType",
     "name": "WebFunctionResourceArn",
     "properties": {}
   },
@@ -3497,7 +3502,7 @@
     "name": "ResourcePolicy_PolicyDocument",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/191"
+      "$ref": "#/192"
     }
   },
   {
@@ -3506,7 +3511,7 @@
     "properties": {
       "PolicyDocument": {
         "type": {
-          "$ref": "#/192"
+          "$ref": "#/193"
         },
         "flags": 1,
         "description": "The policy document you want to add to your LAM resource. This is formatted as a JSON string.\n For more information, see [Working with resource-based policies in](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) in the *Developer Guide*."
@@ -3516,7 +3521,7 @@
           "$ref": "#/5"
         },
         "flags": 17,
-        "description": ""
+        "description": "The Amazon Resource Name (ARN) of the LAM resource you want to add the policy to. You can specify one of the following resource types:\n  +  *event function* ? A qualified or unqualified event function ARN.\n Pattern: ``^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$``\n  +  *web function* ? A web function ARN. Web function ARNs don't have a qualified form.\n Pattern: ``^(?:arn:(?:aws[a-zA-Z-]*)?:lambda:)?(?:[a-z]{2}(?:(?:-gov)|(?:-iso(?:[a-z]?)))?-[a-z]+-\\d{1}:)?(?:\\d{12}:)?web-function/[a-zA-Z0-9-_]+$``\n  \n The value must be a complete ARN, and the operation does not accept wildcard characters."
       }
     }
   },
@@ -3540,7 +3545,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/193"
+          "$ref": "#/194"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3551,7 +3556,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/ResourcePolicy@default",
     "body": {
-      "$ref": "#/194"
+      "$ref": "#/195"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3617,7 +3622,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/197"
+      "$ref": "#/198"
     }
   },
   {
@@ -3668,7 +3673,7 @@
       },
       "ReleaseLifecycle": {
         "type": {
-          "$ref": "#/196"
+          "$ref": "#/197"
         },
         "flags": 0
       },
@@ -3681,7 +3686,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/199"
+          "$ref": "#/200"
         },
         "flags": 0,
         "description": "A list of tags to apply to the runtime."
@@ -3708,7 +3713,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/200"
+          "$ref": "#/201"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3719,7 +3724,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/Runtime@default",
     "body": {
-      "$ref": "#/201"
+      "$ref": "#/202"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3730,13 +3735,13 @@
     "properties": {
       "Architectures": {
         "type": {
-          "$ref": "#/205"
+          "$ref": "#/206"
         },
         "flags": 0
       },
       "IntegrationModels": {
         "type": {
-          "$ref": "#/206"
+          "$ref": "#/207"
         },
         "flags": 0
       },
@@ -3811,7 +3816,7 @@
       },
       "Compatibility": {
         "type": {
-          "$ref": "#/203"
+          "$ref": "#/204"
         },
         "flags": 2
       },
@@ -3845,7 +3850,7 @@
       },
       "ReleaseLifecycle": {
         "type": {
-          "$ref": "#/204"
+          "$ref": "#/205"
         },
         "flags": 0
       },
@@ -3899,7 +3904,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/208"
+          "$ref": "#/209"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -3910,7 +3915,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/RuntimeAlias@default",
     "body": {
-      "$ref": "#/209"
+      "$ref": "#/210"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -3921,14 +3926,14 @@
     "properties": {
       "Architectures": {
         "type": {
-          "$ref": "#/213"
+          "$ref": "#/214"
         },
         "flags": 0,
         "description": "Supported CPU architectures for the runtime version."
       },
       "IntegrationModels": {
         "type": {
-          "$ref": "#/214"
+          "$ref": "#/215"
         },
         "flags": 0,
         "description": "Supported integration models for the runtime version."
@@ -3985,7 +3990,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/212"
+      "$ref": "#/213"
     }
   },
   {
@@ -4001,7 +4006,7 @@
       },
       "Compatibility": {
         "type": {
-          "$ref": "#/211"
+          "$ref": "#/212"
         },
         "flags": 2
       },
@@ -4035,7 +4040,7 @@
       },
       "Platforms": {
         "type": {
-          "$ref": "#/216"
+          "$ref": "#/217"
         },
         "flags": 2,
         "description": "The OCI platforms resolved from the image manifest."
@@ -4090,7 +4095,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/217"
+          "$ref": "#/218"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4101,7 +4106,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/RuntimeVersion@default",
     "body": {
-      "$ref": "#/218"
+      "$ref": "#/219"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4134,28 +4139,28 @@
       },
       "AllowHeaders": {
         "type": {
-          "$ref": "#/228"
+          "$ref": "#/229"
         },
         "flags": 0,
         "description": "Represents a collection of allowed headers."
       },
       "AllowMethods": {
         "type": {
-          "$ref": "#/229"
+          "$ref": "#/230"
         },
         "flags": 0,
         "description": "Represents a collection of allowed HTTP methods."
       },
       "AllowOrigins": {
         "type": {
-          "$ref": "#/230"
+          "$ref": "#/231"
         },
         "flags": 0,
         "description": "Represents a collection of allowed origins."
       },
       "ExposeHeaders": {
         "type": {
-          "$ref": "#/231"
+          "$ref": "#/232"
         },
         "flags": 0,
         "description": "Represents a collection of exposed headers."
@@ -4238,7 +4243,7 @@
       },
       "Cors": {
         "type": {
-          "$ref": "#/223"
+          "$ref": "#/224"
         },
         "flags": 0
       },
@@ -4299,7 +4304,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/234"
+          "$ref": "#/235"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4310,7 +4315,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/Url@default",
     "body": {
-      "$ref": "#/235"
+      "$ref": "#/236"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4406,21 +4411,21 @@
       },
       "FunctionScalingConfig": {
         "type": {
-          "$ref": "#/237"
+          "$ref": "#/238"
         },
         "flags": 0,
         "description": "The scaling configuration to apply to the function, including minimum and maximum execution environment limits."
       },
       "ProvisionedConcurrencyConfig": {
         "type": {
-          "$ref": "#/238"
+          "$ref": "#/239"
         },
         "flags": 0,
         "description": "Specifies a provisioned concurrency configuration for a function's version. Updates are not supported for this property."
       },
       "RuntimePolicy": {
         "type": {
-          "$ref": "#/239"
+          "$ref": "#/240"
         },
         "flags": 0,
         "description": "Specifies the runtime management configuration of a function. Displays runtimeVersionArn only for Manual."
@@ -4454,7 +4459,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/241"
+          "$ref": "#/242"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4465,7 +4470,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/Version@default",
     "body": {
-      "$ref": "#/242"
+      "$ref": "#/243"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4497,7 +4502,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/244"
+      "$ref": "#/245"
     }
   },
   {
@@ -4541,7 +4546,7 @@
       },
       "Tags": {
         "type": {
-          "$ref": "#/246"
+          "$ref": "#/247"
         },
         "flags": 0,
         "description": "A list of tags to apply to the function."
@@ -4575,7 +4580,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/247"
+          "$ref": "#/248"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4586,7 +4591,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/WebFunction@default",
     "body": {
-      "$ref": "#/248"
+      "$ref": "#/249"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4611,14 +4616,14 @@
       },
       "RevisionWeights": {
         "type": {
-          "$ref": "#/254"
+          "$ref": "#/255"
         },
         "flags": 0,
         "description": "The revision weights for the endpoint."
       },
       "ScalingConfig": {
         "type": {
-          "$ref": "#/252"
+          "$ref": "#/253"
         },
         "flags": 0,
         "description": "The scaling configuration for the endpoint."
@@ -4639,7 +4644,7 @@
       },
       "ThrottleConfig": {
         "type": {
-          "$ref": "#/253"
+          "$ref": "#/254"
         },
         "flags": 0,
         "description": "The throttling configuration for the endpoint."
@@ -4709,7 +4714,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/251"
+      "$ref": "#/252"
     }
   },
   {
@@ -4721,7 +4726,7 @@
     "name": "WebFunctionEndpoint_RegionalEndpoints",
     "properties": {},
     "additionalProperties": {
-      "$ref": "#/250"
+      "$ref": "#/251"
     }
   },
   {
@@ -4733,7 +4738,7 @@
   {
     "$type": "ArrayType",
     "itemType": {
-      "$ref": "#/251"
+      "$ref": "#/252"
     }
   },
   {
@@ -4805,28 +4810,28 @@
       },
       "RegionalEndpoints": {
         "type": {
-          "$ref": "#/256"
+          "$ref": "#/257"
         },
         "flags": 2,
         "description": "Per-region endpoint status and configuration."
       },
       "Regions": {
         "type": {
-          "$ref": "#/257"
+          "$ref": "#/258"
         },
         "flags": 0,
         "description": "The list of AWS Regions for the endpoint."
       },
       "RevisionWeights": {
         "type": {
-          "$ref": "#/258"
+          "$ref": "#/259"
         },
         "flags": 0,
         "description": "List of revision routing entries. 1 or 2 entries. With 1 entry, weight must be 100. With 2 entries, weights must sum to 100."
       },
       "ScalingConfig": {
         "type": {
-          "$ref": "#/252"
+          "$ref": "#/253"
         },
         "flags": 0,
         "description": "The scaling configuration for the endpoint. Optionally constrains how many concurrent execution environments the endpoint can use, in addition to your account's vCPU quota."
@@ -4847,7 +4852,7 @@
       },
       "ThrottleConfig": {
         "type": {
-          "$ref": "#/253"
+          "$ref": "#/254"
         },
         "flags": 0,
         "description": "The throttling configuration for the endpoint. Optionally constrains the request rate that the endpoint accepts, in addition to your account's rate limit quota."
@@ -4895,7 +4900,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/259"
+          "$ref": "#/260"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -4906,7 +4911,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/WebFunctionEndpoint@default",
     "body": {
-      "$ref": "#/260"
+      "$ref": "#/261"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -4975,7 +4980,7 @@
     "properties": {
       "S3Object": {
         "type": {
-          "$ref": "#/263"
+          "$ref": "#/264"
         },
         "flags": 1,
         "description": "The Amazon S3 location of the deployment artifact."
@@ -5001,14 +5006,14 @@
     "properties": {
       "CodeConfig": {
         "type": {
-          "$ref": "#/265"
+          "$ref": "#/266"
         },
         "flags": 1,
         "description": "The code configuration for the revision."
       },
       "RuntimeConfig": {
         "type": {
-          "$ref": "#/266"
+          "$ref": "#/267"
         },
         "flags": 1,
         "description": "The runtime configuration for the revision."
@@ -5029,7 +5034,7 @@
     "properties": {
       "LoggingConfig": {
         "type": {
-          "$ref": "#/262"
+          "$ref": "#/263"
         },
         "flags": 0,
         "description": "The logging configuration for the web function."
@@ -5049,7 +5054,7 @@
       },
       "EnvironmentVariables": {
         "type": {
-          "$ref": "#/268"
+          "$ref": "#/269"
         },
         "flags": 0,
         "description": "Environment variables for the function."
@@ -5070,7 +5075,7 @@
       },
       "TelemetryConfig": {
         "type": {
-          "$ref": "#/269"
+          "$ref": "#/270"
         },
         "flags": 0,
         "description": "The telemetry configuration."
@@ -5090,7 +5095,7 @@
     "properties": {
       "BuildConfig": {
         "type": {
-          "$ref": "#/267"
+          "$ref": "#/268"
         },
         "flags": 1,
         "description": "The build configuration for the revision."
@@ -5146,7 +5151,7 @@
       },
       "ServiceConfig": {
         "type": {
-          "$ref": "#/270"
+          "$ref": "#/271"
         },
         "flags": 1,
         "description": "The service configuration for the revision."
@@ -5187,7 +5192,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/271"
+          "$ref": "#/272"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -5198,7 +5203,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/WebFunctionRevision@default",
     "body": {
-      "$ref": "#/272"
+      "$ref": "#/273"
     },
     "readableScopes": 0,
     "writableScopes": 0
@@ -5254,13 +5259,13 @@
     "properties": {
       "CloudWatch": {
         "type": {
-          "$ref": "#/275"
+          "$ref": "#/276"
         },
         "flags": 0
       },
       "Disabled": {
         "type": {
-          "$ref": "#/277"
+          "$ref": "#/278"
         },
         "flags": 0
       }
@@ -5321,27 +5326,27 @@
       },
       "IdlePolicy": {
         "type": {
-          "$ref": "#/274"
+          "$ref": "#/275"
         },
         "flags": 0
       },
       "IngressNetworkConnectors": {
         "type": {
-          "$ref": "#/279"
+          "$ref": "#/280"
         },
         "flags": 0,
         "description": "The ARNs of the network connectors that let traffic reach the MicroVM."
       },
       "EgressNetworkConnectors": {
         "type": {
-          "$ref": "#/280"
+          "$ref": "#/281"
         },
         "flags": 0,
         "description": "The ARNs of the network connectors the MicroVM can reach out through."
       },
       "Logging": {
         "type": {
-          "$ref": "#/276"
+          "$ref": "#/277"
         },
         "flags": 4
       },
@@ -5409,7 +5414,7 @@
       },
       "properties": {
         "type": {
-          "$ref": "#/281"
+          "$ref": "#/282"
         },
         "flags": 17,
         "description": "properties of the resource"
@@ -5420,7 +5425,7 @@
     "$type": "ResourceType",
     "name": "AWS.Lambda/Microvm@default",
     "body": {
-      "$ref": "#/282"
+      "$ref": "#/283"
     },
     "readableScopes": 0,
     "writableScopes": 0
